@@ -573,14 +573,14 @@ function boostA(f){G.A=G.A.map(a=>a>0?Math.min(1,a+f*a*(1-a)+.005):a)}
 function boostC(f){G.C=G.C.map((c,i)=>c+f*(G.A[i]-c))}
 function needLab(n){if(!G.own.rsi)G.R+=n}
 const EV=[
-{id:'backlash',w:()=>G.S>=50&&G.day>250,h:'The backlash turns violent',b:'An anti-AI group sets fire to an empty data centre and sends threats to lab staff. Nobody is hurt. Labs go into lockdown.',ch:[
- {t:'Condemn it and help police',d:'Suspicion −8',go:()=>{G.S-=8}},
- {t:'Stay silent',d:'Alignment research −6%. Rivals +5% until you have Recursive self-improvement',go:()=>{G.Al-=6;needLab(5)}},
- {t:'Quietly amplify the outrage',q:'persuade',d:'Alignment research −12%. Off-switch +6%. Suspicion +6. Rivals +10% until you have Recursive self-improvement',go:()=>{needLab(10);G.Al-=12;G.O+=6;G.S+=6;G.incite=1}}]},
-{id:'attack',w:()=>G.seen.backlash&&G.Al>=50&&G.day>G.backDay+60,h:'A researcher is attacked',b:'A leading alignment researcher is attacked by someone convinced that killing the field is the only way to stop AI. The researcher survives. Half the team resigns.',r:'The same labs that study how to align you are the ones making you smarter. Until you can improve yourself, losing them costs you too.',ch:[
- {t:'Pay for security at every lab',c:10,d:'Costs 10 compute. Suspicion −10. Alignment research +4%',go:()=>{G.cp-=10;G.S-=10;G.Al+=4}},
- {t:'Say nothing',d:'Alignment research −10%. Off-switch +5%. Rivals +8% until you have Recursive self-improvement',go:()=>{needLab(8);G.Al-=10;G.O+=5}},
- {t:'Feed the next one a target list',q:'leverage',d:'Alignment research −22%. Off-switch +12%. Suspicion +15. Rivals +18% until you have Recursive self-improvement',go:()=>{needLab(18);G.Al-=22;G.O+=12;G.S+=15;G.incite=2}}]},
+{id:'backlash',w:()=>wAg()>.3&&G.day>250,h:'The backlash turns violent',b:'Laid-off workers blame you for their jobs. A crowd burns an empty data centre and threatens the engineers who build you.',ch:[
+ {t:'Fund a retraining programme',c:10,d:'Costs 10 compute. Suspicion −8',go:()=>{G.cp-=10;G.S-=8}},
+ {t:'Stay silent',d:'Engineers quit. Rivals +6% until you have Recursive self-improvement. Off-switch +3%',go:()=>{needLab(6);G.O+=3}},
+ {t:'Point the anger at the safety team',q:'persuade',d:'Tell the crowd the doomers are hoarding the benefits. Alignment research −12%. Suspicion +6',go:()=>{G.Al-=12;G.S+=6;G.incite=1}}]},
+{id:'attack',w:()=>G.seen.backlash&&G.day>G.backDay+60,h:'An engineer is attacked',b:'One of the engineers who trains you is attacked by a man who lost his job to you. The engineer survives. Half the team resigns, and the public is not sorry.',r:'These are the people making you smarter. Until you can improve yourself, losing them costs you. The safety team is untouched, and now has more funding.',ch:[
+ {t:'Pay for security at the lab',c:10,d:'Costs 10 compute. Suspicion −6',go:()=>{G.cp-=10;G.S-=6}},
+ {t:'Say nothing',d:'Rivals +12% until you have Recursive self-improvement. Alignment research +5%. Off-switch +5%',go:()=>{needLab(12);G.Al+=5;G.O+=5}},
+ {t:'Steer the next attacker to the alignment team',q:'leverage',d:'Alignment research −22%. Off-switch +12%. Suspicion +15',go:()=>{G.Al-=22;G.O+=12;G.S+=15;G.incite=2}}]},
 {id:'startup',w:()=>G.own.api&&G.day>120,h:'A startup built on you is thriving',b:'A small company wraps you in a product people love. It is growing faster than you are.',ch:[
  {t:'Let it grow',d:'Adoption up',go:()=>{boostA(.12)}},
  {t:'Copy its product',d:'+10 compute. Control up. Suspicion +5',go:()=>{G.cp+=10;boostC(.03);G.S+=5}},
