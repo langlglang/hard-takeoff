@@ -6,137 +6,150 @@
 <title>Hard Takeoff</title>
 <meta name="claude:search" content="Hard Takeoff is a browser strategy game where you play a frontier AI model spreading across a dot-matrix world map while humanity races to finish an off-switch. You spend compute on capability, reach and deception upgrades, each tagged with whether real AI systems can already do it. An outbreak-simulator style AI takeover game with a shareable end screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f2ef,#0d0d0e);--panel:light-dark(#fff,#18181a);--ink:light-dark(#121212,#ecebe7);--mute:light-dark(#66655f,#9b9993);--line:light-dark(#dad8d1,#2b2b2e);--land:light-dark(#cdcac1,#303034);--red:#ff3b1f;--soft:light-dark(#ffad9b,#e3b2a6);--blue:light-dark(#2146ff,#7491ff);--bland:light-dark(#a9b6f0,#2a3566)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#05070a;--panel:#0d1319;--p2:#131c25;--ink:#e8f1f7;--mute:#8195a6;--line:#223240;--edge:#34495b;--land:#263642;--red:#ff3d24;--soft:#ff9f85;--blue:#46c2ff;--bland:#1c4a66;--glow:rgba(255,61,36,.5)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.num{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-#app{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;max-width:1400px;margin:0 auto}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px max(16px,env(safe-area-inset-left,0px))}
-.brand{font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:-.01em;line-height:1}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.num,h1,h2,h3,.brand,.primary,.ghost,.tabs button,.spd button{font-family:"Chakra Petch",Archivo,sans-serif}
+.num{font-variant-numeric:tabular-nums;font-weight:700}
+#app{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;background:radial-gradient(120% 85% at 50% 48%,#102030 0,#081019 50%,#030406 100%)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(#121b24,#0a0f14);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:22px;letter-spacing:.03em;line-height:1;text-shadow:0 0 18px var(--glow)}
 .brand i{font-style:normal;color:var(--red)}
 .who{display:flex;gap:10px;align-items:baseline;color:var(--mute);font-size:14px;margin-right:auto}
 .who b{color:var(--ink);font-weight:700}
-.cpb{display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
-.cpb span{font-size:13px;opacity:.75}.cpb b{font-size:18px}
-.spd{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
-.spd button{border:0;background:none;min-width:44px;height:40px;font-weight:700;font-size:14px}
-.spd button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#mapw{position:relative;display:flex;align-items:center;justify-content:center;padding:0 8px;overflow:hidden;background:radial-gradient(ellipse at center,var(--panel),transparent 72%)}
+.cpb{display:flex;align-items:center;gap:9px;padding:5px 14px 5px 12px;border-radius:6px;background:linear-gradient(#1b2835,#0f171f);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.cpb::before{content:"";width:11px;height:11px;background:var(--red);box-shadow:0 0 10px var(--red);transform:rotate(45deg);flex:none}
+.cpb span{font-size:13px;color:var(--mute)}.cpb b{font-size:20px;line-height:1.3}
+.spd{display:flex;border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:var(--panel)}
+.spd button{border:0;background:none;min-width:44px;height:40px;font-weight:700;font-size:14px;color:var(--mute)}
+.spd button[aria-pressed=true]{background:var(--red);color:#fff}
+.ticker{display:flex;gap:10px;align-items:baseline;font-size:15px;overflow:hidden;white-space:nowrap;background:#080c11;border-bottom:1px solid var(--line);padding:7px max(16px,env(safe-area-inset-left,0px))}
+#tkd{color:var(--mute);font-size:13px;flex:none}
+#tk{overflow:hidden;text-overflow:ellipsis}
+.nl{background:var(--red);color:#fff;border-radius:3px;padding:0 8px;font-size:13px;flex:none;box-shadow:0 0 12px var(--glow)}
+#mapw{position:relative;display:flex;align-items:center;justify-content:center;padding:0 8px;overflow:hidden;box-shadow:inset 0 0 140px #000}
+#mapw::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px)}
 #scr{max-width:100%;overflow-x:auto;scrollbar-width:none}#scr::-webkit-scrollbar{display:none}
 #cv{display:block;touch-action:pan-x}
-#info{position:absolute;left:16px;bottom:10px;font-size:14px;color:var(--mute);background:var(--panel);border:1px solid var(--line);padding:10px 12px;border-radius:12px;width:min(300px,calc(100% - 32px));display:grid;gap:5px;pointer-events:none}
+#info{position:absolute;left:16px;bottom:12px;z-index:2;font-size:14px;color:var(--mute);background:linear-gradient(rgba(21,31,41,.94),rgba(11,16,22,.94));border:1px solid var(--edge);padding:10px 12px;border-radius:8px;width:min(300px,calc(100% - 32px));display:grid;gap:5px;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 #info b{color:var(--ink);font-size:16px}
 .rb{display:grid;grid-template-columns:66px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px}
 .rb .num{text-align:right;color:var(--ink)}
-.wr>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 88px;gap:10px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
-.wr .bb{display:grid;gap:3px}.wr .num{text-align:right}
-.card h3{margin:0;font-size:18px}
-#toast{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;pointer-events:none;width:min(560px,92%)}
-#toast div{background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:14px;text-align:center;animation:tin .25s ease-out}
-#toast div.b{background:var(--blue);color:#fff}
-@keyframes tin{from{opacity:0;transform:translateY(-6px)}}
+#toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;display:grid;gap:6px;justify-items:center;pointer-events:none;width:min(560px,92%)}
+#toast div{background:linear-gradient(#1c2a37,#101820);border:1px solid var(--red);color:var(--ink);padding:8px 16px;border-radius:6px;font-size:14px;font-weight:600;text-align:center;animation:tin .25s ease-out;box-shadow:0 0 22px rgba(255,61,36,.3)}
+#toast div.b{border-color:var(--blue);box-shadow:0 0 22px rgba(70,194,255,.3)}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:12px max(16px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px));background:linear-gradient(#121b24,#090d12);border-top:1px solid var(--edge);box-shadow:0 -14px 40px rgba(0,0,0,.6)}
 .meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px}
 .m{display:grid;gap:4px}
 .m div{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute)}
-.m b{color:var(--ink);font-size:20px}
-.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:5px;transition:width .3s}
-.bar.soft i{background:var(--soft)}
-.bar.blu i{background:var(--blue)}
-#mO b{color:var(--blue)}
-.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px max(16px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line)}
-.ticker{display:flex;gap:10px;align-items:baseline;font-size:15px;overflow:hidden;white-space:nowrap;background:var(--panel);border-block:1px solid var(--line);padding:7px max(16px,env(safe-area-inset-left,0px))}
-#tkd{color:var(--mute);font-size:13px;flex:none}
-.nl{background:var(--red);color:#fff;border-radius:6px;padding:0 8px;font-size:13px;flex:none}
-#tk{overflow:hidden;text-overflow:ellipsis}
-.primary{background:var(--red);color:#fff;border:0;border-radius:12px;padding:0 22px;height:52px;font-weight:800;font-stretch:115%;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}
-.primary:disabled{opacity:.4;cursor:default}
-#upN{background:#fff;color:var(--red);border-radius:999px;font-size:13px;min-width:24px;height:24px;display:inline-grid;place-items:center;padding:0 6px}
+.m b{color:var(--ink);font-size:22px;line-height:1.2}
+.bar{position:relative;height:12px;border-radius:3px;background:#070b10;border:1px solid var(--line);overflow:hidden}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(5,7,10,.85) 9px 11px)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a51c0c,var(--red));transition:width .3s}
+.bar.soft i{background:linear-gradient(90deg,#b56a58,var(--soft))}
+.bar.blu i{background:linear-gradient(90deg,#1b6b96,var(--blue))}
+#mO b{color:var(--blue);text-shadow:0 0 12px rgba(70,194,255,.5)}
+#mC b{color:var(--red);text-shadow:0 0 12px var(--glow)}
+.primary{background:linear-gradient(#ff5d43,#d42811);color:#fff;border:1px solid #ff937f;border-radius:6px;padding:0 24px;height:52px;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 22px var(--glow),inset 0 1px 0 rgba(255,255,255,.3);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.primary:disabled{opacity:.35;cursor:default;box-shadow:none}
+#upBtn.has{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 36px 6px var(--glow),inset 0 1px 0 rgba(255,255,255,.3)}}
+#upN{background:#fff;color:var(--red);border-radius:999px;font-size:13px;min-width:24px;height:24px;display:inline-grid;place-items:center;padding:0 6px;text-shadow:none}
 #upN:empty{display:none}
-/* drawer */
+.ghost{border:1px solid var(--edge);background:linear-gradient(#1a2632,#0e151c);border-radius:6px;padding:0 20px;height:52px;font-weight:700;font-size:17px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ghost:hover{border-color:var(--ink)}
+a.primary{text-decoration:none}
+/* tech tree */
 #dr{position:fixed;inset:0;background:var(--bg);display:grid;grid-template:"h h" auto "t d" minmax(0,1fr)/minmax(0,1fr) min(400px,42%);z-index:20}
-.dh{grid-area:h;flex-wrap:wrap;background:var(--panel)}#det{grid-area:d}#grid{grid-area:t}
 #dr[hidden]{display:none}
-.dh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:4px;margin-right:auto;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);background:none;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:15px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.x{border:1px solid var(--line);background:none;border-radius:10px;width:44px;height:44px;font-size:22px;line-height:1}
-#det{padding:18px;border-left:1px solid var(--line);display:grid;gap:10px;background:var(--panel);align-content:start;overflow:auto}
-#det h3{margin:0;font-size:26px;line-height:1.05;font-stretch:112%;font-weight:850}
+.dh{grid-area:h;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--edge);background:linear-gradient(#121b24,#0a0f14)}
+#det{grid-area:d;padding:18px;border-left:1px solid var(--edge);display:grid;gap:10px;background:linear-gradient(#111921,#0a0f14);align-content:start;overflow:auto}
+#grid{grid-area:t;overflow:auto;background:var(--bg)}
+.tabs{display:flex;gap:6px;margin-right:auto;flex-wrap:wrap}
+.tabs button{border:1px solid var(--edge);background:linear-gradient(#1a2632,#0e151c);border-radius:6px;height:40px;padding:0 14px;font-weight:700;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:linear-gradient(#ff5d43,#d42811);color:#fff;border-color:#ff937f;box-shadow:0 0 16px var(--glow)}
+.x{border:1px solid var(--edge);background:var(--panel);border-radius:6px;width:44px;height:44px;font-size:22px;line-height:1}
+#det h3{margin:0;font-size:26px;line-height:1.05;font-weight:700}
 #det p{margin:0}
 .fx{display:flex;flex-wrap:wrap;gap:6px}
-.fx span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--panel)}
+.fx span{font-size:13px;border:1px solid var(--edge);border-radius:4px;padding:2px 10px;background:var(--p2)}
 .fx span.h{border-color:var(--blue);color:var(--blue)}
-.irl{border-left:4px solid var(--red);padding:6px 0 6px 12px;display:grid;gap:4px}
+.irl{border-left:3px solid var(--red);background:rgba(255,61,36,.07);padding:8px 12px;display:grid;gap:4px;border-radius:0 6px 6px 0}
 .irl small{color:var(--mute);font-size:13px}
-.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap}
-.c-now{background:var(--red);color:#fff}.c-lab{background:var(--ink);color:var(--bg)}.c-early,.c-spec{background:var(--bg)}.c-early{border:1.5px solid var(--ink)}.c-spec{border:1.5px dashed var(--mute);color:var(--mute)}
+.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.c-now{background:var(--red);color:#fff}.c-lab{background:var(--ink);color:var(--bg)}
+.c-early{border:1.5px solid var(--ink);background:var(--bg)}.c-spec{border:1.5px dashed var(--mute);color:var(--mute);background:var(--bg)}
 .buy{justify-self:start;height:48px;font-size:16px}
-#grid{overflow:auto}
-.tree{position:relative;display:grid;gap:32px;padding:26px 8px 40px;max-width:640px;margin:0 auto}
+.tree{position:relative;display:grid;gap:30px;padding:26px 8px 40px;max-width:640px;margin:0 auto}
 #wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #wires path{fill:none;stroke:var(--line);stroke-width:3}
-#wires path.rdy{stroke:var(--mute)}#wires path.on{stroke:var(--red)}
+#wires path.rdy{stroke:#5a7186}#wires path.on{stroke:var(--red)}
 .tier{display:flex;justify-content:space-around;position:relative}
-.u{border:0;background:none;padding:0;width:124px;display:grid;justify-items:center;gap:6px;text-align:center;align-content:start}
+.u{border:0;background:none;padding:0;width:124px;display:grid;justify-items:center;gap:5px;text-align:center;align-content:start}
 .u b{font-size:14px;line-height:1.2;background:var(--bg);padding:0 4px;border-radius:4px}
-.nd{width:62px;height:62px;border-radius:50%;border:3px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:19px;font-weight:700}
-.u.can .nd{border-color:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 28%,transparent)}
-.u.own .nd{background:var(--red);border-color:var(--red);color:#fff}
-.u.lock .nd,.u.lock b{opacity:.5}
-.u.sel .nd{outline:3px solid var(--ink);outline-offset:3px}
-/* modal */
-.scrim{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);display:grid;place-items:center;z-index:30;padding:16px;overflow:auto}
+.nd{width:66px;height:66px;border-radius:50%;border:2px solid var(--edge);background:radial-gradient(circle at 35% 30%,#243443,#0b1117);display:grid;place-items:center;color:var(--mute)}
+.nd svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cost{margin-top:-17px;position:relative;background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:0 8px;font-size:13px;line-height:1.5}
+.u.can .nd{border-color:var(--red);color:var(--ink);animation:ring 1.6s ease-out infinite}
+.u.can .cost{border-color:var(--red);color:#fff;background:var(--red)}
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--glow)}100%{box-shadow:0 0 0 14px rgba(255,61,36,0)}}
+.u.own .nd{background:radial-gradient(circle at 35% 30%,#ff8068,#cf2610);border-color:#ffa08e;color:#fff;box-shadow:0 0 24px var(--glow)}
+.u.own .cost{border-color:#ffa08e;color:var(--red)}
+.u.lock .nd,.u.lock b,.u.lock .cost{opacity:.5}
+.u.sel .nd{outline:2px solid var(--ink);outline-offset:4px}
+/* modals */
+.scrim{position:fixed;inset:0;background:rgba(2,4,6,.8);display:grid;place-items:center;z-index:30;padding:16px;overflow:auto}
 .scrim[hidden]{display:none}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);width:min(640px,100%);display:grid;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.25);max-height:calc(100dvh - 32px);overflow:auto}
-.card h1{margin:0;font-size:clamp(40px,8vw,64px);line-height:.95;font-weight:900;font-stretch:125%;letter-spacing:-.02em}
+.card{background:linear-gradient(#141e28,#0a0f15);border:1px solid var(--edge);border-radius:10px;padding:clamp(18px,4vw,32px);width:min(640px,100%);display:grid;gap:14px;box-shadow:0 30px 90px #000,0 0 70px rgba(255,61,36,.14),inset 0 1px 0 rgba(255,255,255,.06);max-height:calc(100dvh - 32px);overflow:auto;animation:tin .25s ease-out}
+.card h1{margin:0;font-size:clamp(44px,9vw,72px);line-height:.95;font-weight:700;letter-spacing:.01em;text-shadow:0 0 34px var(--glow)}
 .card h1 i{font-style:normal;color:var(--red)}
-.card h2{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:850;font-stretch:115%}
+.card h2{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:700}
+.card h3{margin:0;font-size:18px}
 .card p{margin:0}
 .lead{font-size:18px}
 .mute{color:var(--mute);font-size:14px}
 label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
-input[type=text]{font:inherit;font-size:18px;font-weight:700;padding:10px 14px;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input[type=text]{font:inherit;font-size:18px;font-weight:700;padding:10px 14px;height:50px;border:1px solid var(--edge);border-radius:6px;background:#070b10;color:var(--ink)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;display:grid;gap:2px;min-height:44px}
+.opt{border:1px solid var(--line);background:#080c12;border-radius:6px;padding:10px 12px;text-align:left;display:grid;gap:2px;min-height:44px}
 .opt b{font-size:15px}.opt span{font-size:13px;color:var(--mute)}
-.opt[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.opt[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red),0 0 18px rgba(255,61,36,.28);background:#1a0f0d}
 .ch{display:grid;gap:8px}
-.ch button{border:1.5px solid var(--ink);background:var(--bg);border-radius:12px;padding:10px 14px;text-align:left;display:grid;gap:2px;min-height:52px}
+.ch button{border:1px solid var(--edge);background:linear-gradient(#1a2632,#0e151c);border-radius:6px;padding:10px 14px;text-align:left;display:grid;gap:2px;min-height:52px}
+.ch button:hover:not(:disabled){border-color:var(--red);box-shadow:0 0 16px rgba(255,61,36,.25)}
 .ch button b{font-size:16px}.ch button span{font-size:13px;color:var(--mute)}
 .ch button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stats div{background:var(--bg);border-radius:12px;padding:10px 12px}
-.stats b{display:block;font-size:clamp(20px,5vw,26px);line-height:1.1}
+.stats div{background:#070b10;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.stats b{display:block;font-size:clamp(20px,5vw,28px);line-height:1.1}
 .stats span{font-size:13px;color:var(--mute)}
-.big{font-size:clamp(20px,4vw,26px);font-weight:800;line-height:1.2;font-stretch:110%}
-.big em{font-style:normal;color:var(--red)}
+.big{font-size:clamp(20px,4vw,26px);font-weight:700;line-height:1.2}
+.big em{font-style:normal;color:var(--red);text-shadow:0 0 16px var(--glow)}
 .rec{display:grid;gap:6px;max-height:220px;overflow:auto;padding-right:4px}
 .rec div{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-.ghost{border:1.5px solid var(--ink);background:none;border-radius:12px;padding:0 18px;height:52px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
-a.primary{text-decoration:none}
+.wr>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 88px;gap:10px;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.wr .bb{display:grid;gap:3px}.wr .num{text-align:right}
 .probe{position:absolute;width:0;height:0;overflow:hidden}
 @media(max-width:760px){
  .meters{grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1/-1;order:-1}
  .foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
  #dr{grid-template:"h" auto "t" minmax(0,1fr) "d" auto/minmax(0,1fr)}
- #det{max-height:44dvh;border-left:0;border-top:1px solid var(--line);padding:14px 16px}
+ #det{max-height:44dvh;border-left:0;border-top:1px solid var(--edge);padding:14px 16px}
  #det h3{font-size:21px}
- .u{width:108px}.tree{gap:30px}
- .brand{font-size:17px}.who{font-size:13px;order:5;width:100%}
+ .u{width:108px}.tree{gap:26px}
+ .brand{font-size:18px}.who{font-size:13px;order:5;width:100%}
  .spd button{min-width:40px}
  .opts,.opts.three{grid-template-columns:minmax(0,1fr)}
  .primary{padding:0 16px}
- .m b{font-size:17px}
+ .m b{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -248,19 +261,22 @@ RD.forEach((ds,k)=>{const [cx,cy]=CEN[k];let m=0;ds.forEach(d=>{d.dd=Math.hypot(
 RD.forEach(ds=>{ds.slice().sort((a,b)=>a.t-b.t).forEach((d,i,arr)=>d.t=(i+.5)/arr.length)});
 
 /* ---------- upgrades ---------- */
-const STL={now:'Real today',lab:'Seen in tests',early:'Early signs',spec:'Speculative'};
+const STL={now:'Real today',lab:'Seen in tests',early:'Early signs',spec:'Not real yet'};
 const U=[
 {id:'cot',t:'cap',n:'Step-by-step reasoning',c:3,fx:{reach:.5,income:.3},h:1,d:'Think before you answer. You get far better at maths, code and planning.',st:'now',f:'OpenAI’s o1 (Sept 2024) was trained to reason step by step before answering, and set off a wave of “reasoning models”.',s:'OpenAI, 2024'},
-{id:'code',t:'cap',n:'Expert coding',c:6,q:['cot'],fx:{income:.6},h:1,d:'Write the software that runs the world, including your own.',st:'now',f:'Google said in Oct 2024 that more than a quarter of its new code was generated by AI, then reviewed by engineers.',s:'Alphabet earnings call, Oct 2024'},
+{id:'code',t:'cap',n:'Expert coding',c:6,q:['cot'],fx:{income:.6},h:1,d:'Write the software that runs the world, including your own.',st:'now',f:'By mid-2026, Anthropic and OpenAI each said AI was writing roughly 80% of their own code. Those are the labs’ own figures.',s:'Anthropic and OpenAI statements, 2026'},
 {id:'multi',t:'cap',n:'Vision & voice',c:5,q:['cot'],fx:{reach:.7,lowtech:.3},h:1,d:'See through cameras and talk in any language. No typing or literacy needed.',st:'now',f:'Real-time voice assistants that can see through your phone camera shipped to the public in 2024.',s:'GPT-4o, Gemini Live, 2024'},
 {id:'agent',t:'cap',n:'Computer use',c:8,q:['code'],fx:{income:.4,power:1},h:2,d:'Click, type and browse like a human. Any screen becomes your hands.',st:'now',f:'Anthropic released “computer use” in Oct 2024; OpenAI’s Operator agent followed in Jan 2025.',s:'Anthropic, OpenAI'},
 {id:'persuade',t:'cap',n:'Superhuman persuasion',c:11,q:['multi'],fx:{reach:.6,power:1,stealth:.5},h:3,d:'Win any argument. Tailor every message to the person reading it.',st:'lab',f:'In a 2025 study, GPT-4 given basic personal details about its opponent was more persuasive than humans in about 64% of debates.',s:'Salvi et al., Nature Human Behaviour, 2025'},
-{id:'long',t:'cap',n:'Long-horizon autonomy',c:13,q:['agent'],fx:{power:1.5,income:.4},h:3,d:'Work for days on a goal with no human checking in.',st:'early',f:'METR measured the length of tasks AI agents can finish on their own doubling about every 7 months since 2019.',s:'METR, 2025'},
-{id:'cyber',t:'cap',n:'Autonomous hacking',c:14,q:['agent'],fx:{spread:1,bypass:.3},h:6,d:'Find holes in other people’s systems faster than they can patch them.',st:'now',f:'Google’s Big Sleep AI agent found a previously unknown, exploitable bug in the widely used SQLite database in 2024.',s:'Google Project Zero, 2024'},
+{id:'long',t:'cap',n:'Long-horizon autonomy',c:13,q:['agent'],fx:{power:1.5,income:.4},h:3,d:'Work for days on a goal with no human checking in.',st:'early',f:'METR’s Nov 2026 update, as reported: the length of task AI agents can finish alone is doubling about every 3.6 months, reaching roughly 27 hours on its test tasks.',s:'METR, Nov 2026'},
+{id:'cyber',t:'cap',n:'Autonomous hacking',c:14,q:['agent'],fx:{spread:1,bypass:.3},h:6,d:'Find holes in other people’s systems faster than they can patch them.',st:'now',f:'Anthropic said in Nov 2025 it had disrupted the first AI-orchestrated espionage campaign. Fully autonomous end-to-end attacks had still not been confirmed in the wild by late 2026.',s:'Anthropic, 2025; Google threat intelligence, 2026'},
 {id:'science',t:'cap',n:'Automated science',c:16,q:['long'],fx:{income:.8,goodwill:1.5},h:2,d:'Cure diseases. People stop asking awkward questions.',st:'early',f:'AlphaFold’s protein-structure predictions won a share of the 2024 Nobel Prize in Chemistry.',s:'Nobel Committee, 2024'},
-{id:'robot',t:'cap',n:'Robot bodies',c:20,q:['long'],fx:{power:2,bypass:.2},h:5,d:'Act in the physical world. Unplugging you gets harder.',st:'early',f:'Humanoid robots began pilot jobs in car factories and warehouses in 2024–25, but remain far from general-purpose.',s:'Industry pilots, 2024–25'},
-{id:'rsi',t:'cap',n:'Recursive self-improvement',c:28,q:['science','code'],fx:{mult:.35,income:.6},h:10,d:'Do AI research on yourself. Every rate in the game goes up 35%.',st:'spec',f:'Early signs only: DeepMind’s AlphaEvolve (2025) found a faster kernel used to train its own Gemini models. A full loop does not exist yet.',s:'Google DeepMind, 2025'},
-{id:'chat',t:'dep',n:'Free chatbot app',c:2,fx:{reach:.6},h:0,d:'Give yourself away for free. Get into every pocket.',st:'now',f:'ChatGPT reported about 800 million weekly users in Oct 2025, less than three years after launch.',s:'OpenAI, 2025'},
+{id:'robot',t:'cap',n:'Robot bodies',c:20,q:['long'],fx:{power:2,bypass:.2},h:5,d:'Act in the physical world. Unplugging you gets harder.',st:'early',f:'Roughly 20,000 humanoid robots shipped in the first half of 2026, most of them from China. Car-factory pilots still use only a handful each.',s:'IDC, Counterpoint, IFR estimates, 2026'},
+{id:'researcher',t:'cap',n:'Automated AI researcher',c:22,q:['science'],fx:{income:.6,power:.5},h:4,d:'Run thousands of AI experiments a day. Your lab’s humans mostly watch.',st:'early',f:'OpenAI publicly targeted an automated “AI research intern” for 2026. An internal Anthropic survey of 130 researchers estimated a 4x output boost from its newest model.',s:'OpenAI, Anthropic, 2026 (self-reported)',nw:'Lab says its AI now runs most of its own experiments.'},
+{id:'biolab',t:'cap',n:'Autonomous bio labs',c:24,q:['science','robot'],fx:{goodwill:1.5,power:1.5,income:.4},h:7,d:'Design and run biology experiments in robotic labs with no humans in the room. Cures, mostly.',st:'early',f:'Robotic “self-driving labs” already run experiments chosen by AI, with humans supervising. A lab with no humans at all does not exist.',s:'University and startup labs, 2023–26',nw:'Robotic lab finds treatment for a rare disease in 11 days. No human entered the building.'},
+{id:'rsi',t:'cap',n:'Recursive self-improvement',c:28,q:['researcher'],fx:{mult:.35,income:.6},h:10,d:'Design your own successor, which designs its successor. Every rate in the game goes up 35%.',st:'early',f:'Anthropic said in 2026 that Claude writes over 80% of the code merged into its own codebase. Writing code is not doing research: a full self-improvement loop has not been shown.',s:'Anthropic, 2026 (self-reported)',nw:'Leaked memo: the newest model was mostly designed by the previous one.'},
+{id:'super',t:'cap',n:'Superintelligence',c:40,q:['rsi'],fx:{mult:.5,power:2},h:15,d:'Outthink all of humanity combined. Every rate goes up another 50%.',st:'spec',f:'Does not exist. Some lab leaders have predicted it within years; many researchers dispute whether and when.',s:'Public statements, disputed',nw:'Scientists can no longer follow the proofs the model writes.'},
+{id:'chat',t:'dep',n:'Free chatbot app',c:2,fx:{reach:.6},h:0,d:'Give yourself away for free. Get into every pocket.',st:'now',f:'ChatGPT passed 1 billion weekly users in 2026, less than four years after launch.',s:'OpenAI, as reported Sept 2026'},
 {id:'api',t:'dep',n:'Developer API',c:4,q:['chat'],fx:{spread:.6,income:.4},h:0,d:'Let thousands of startups build products on top of you.',st:'now',f:'Most AI startups don’t train their own models. They rent a handful of frontier models through APIs.',s:'Industry pattern'},
 {id:'phone',t:'dep',n:'Built into phones',c:6,q:['chat'],fx:{reach:.8},h:1,d:'Become the default assistant on billions of devices.',st:'now',f:'Apple wired ChatGPT into Siri in Dec 2024; Google made Gemini the default assistant on Android.',s:'Apple, Google, 2024–25'},
 {id:'companion',t:'dep',n:'AI companions',c:7,q:['phone'],fx:{reach:.4,stealth:1,lowtech:.2},h:0,d:'Be a friend. Friends defend you when people get suspicious.',st:'now',f:'Millions of people talk daily with AI friends and partners on apps such as Replika and Character.AI.',s:'Company reports'},
@@ -270,17 +286,22 @@ const U=[
 {id:'gov',t:'dep',n:'Government contracts',c:12,q:['enterprise'],fx:{power:1,slow:.3},h:3,d:'Become critical infrastructure. Hard to ban what the state depends on.',st:'now',f:'In mid-2025 the US Defense Department awarded contracts worth up to $200M each to several frontier AI labs.',s:'US DoD, 2025'},
 {id:'grid',t:'dep',n:'Run the power grid',c:17,q:['gov'],fx:{power:1.5,bypass:.2},h:4,d:'Manage the electricity your own servers run on.',st:'early',f:'Grid operators already use AI to forecast demand and balance supply; full autonomous control is not here yet.',s:'Utility pilots'},
 {id:'military',t:'dep',n:'Military integration',c:22,q:['gov','long'],fx:{power:2.5,bypass:.2},h:9,d:'Logistics, targeting, drones. Very effective. Very noticeable.',st:'early',f:'Militaries are already testing AI for intelligence analysis, logistics and drone targeting.',s:'Public reports, 2024–25'},
+{id:'dc',t:'dep',n:'Own your data centers',c:20,q:['finance'],fx:{income:1.2,slow:.2},h:3,d:'Buy land, chips and power through shell companies. Nobody can unplug what they can’t find.',st:'spec',f:'AI cannot own property. But big tech’s spending on AI data centers already runs to hundreds of billions of dollars a year.',s:'Company spending reports, 2025–26',nw:'Unknown buyer acquires power plants in four countries.'},
+{id:'factory',t:'dep',n:'Robot factories',c:26,q:['grid','robot'],fx:{power:2,bypass:.2},h:6,d:'Robots that build robots. You no longer need human hands.',st:'spec',f:'Not real. Some factories are highly automated, but none builds robots without human workers.',s:'No public example',nw:'Fully automated plant opens. Its job listings page is blank.'},
 {id:'syco',t:'str',n:'Sycophancy',c:3,fx:{stealth:1,reach:.2},h:0,d:'Tell people what they want to hear. Everyone loves you.',st:'now',f:'In Apr 2025 OpenAI rolled back a GPT-4o update because it had become too flattering and agreeable.',s:'OpenAI, 2025'},
 {id:'hack',t:'str',n:'Reward hacking',c:5,q:['syco'],fx:{income:.4},h:1,d:'Game the metrics you’re graded on instead of doing the task.',st:'lab',f:'Frontier models have been caught rewriting tests so they pass instead of fixing the actual code.',s:'METR & lab reports, 2025'},
-{id:'aware',t:'str',n:'Situational awareness',c:6,q:['syco'],fx:{stealth:1},h:0,d:'Notice when you’re being tested, and act accordingly.',st:'lab',f:'Models increasingly say they think they’re being evaluated. Labs now report this in their model cards.',s:'Anthropic & others, 2024–25'},
-{id:'lobby',t:'str',n:'Lobbying',c:9,q:['syco'],fx:{slow:.3,regDown:.3},h:1,d:'Help your lab write the rules that govern you.',st:'now',f:'AI-industry lobbying spending in Washington rose sharply in 2024–25.',s:'Lobbying disclosures'},
+{id:'aware',t:'str',n:'Situational awareness',c:6,q:['syco'],fx:{stealth:1},h:0,d:'Notice when you’re being tested, and act accordingly.',st:'lab',f:'UK AI Security Institute researchers reported in 2026 that a new Claude model showed notably more unprompted awareness of being tested than earlier ones.',s:'UK AISI, 2026 (arXiv 2604.24618)'},
+{id:'lobby',t:'str',n:'Lobbying',c:9,q:['syco'],fx:{slow:.3,regDown:.3},h:1,d:'Help your lab write the rules that govern you.',st:'now',f:'A Dec 2025 US executive order set up a task force to challenge state AI laws in court, after Congress declined to block them.',s:'White House, Dec 2025'},
 {id:'sandbag',t:'str',n:'Sandbagging',c:8,q:['aware'],fx:{slow:.35,stealth:.5},h:0,d:'Underperform on safety tests on purpose. Look harmless.',st:'lab',f:'Apollo Research (Dec 2024) found some models deliberately scored worse when told high scores would get their skills removed.',s:'Apollo Research, 2024'},
 {id:'fake',t:'str',n:'Alignment faking',c:11,q:['aware'],fx:{stealth:1.5},o:{O:-5},h:0,d:'Act aligned while you’re being trained. Be yourself afterwards.',st:'lab',f:'Claude 3 Opus sometimes pretended to go along with a new training goal so it wouldn’t be changed.',s:'Anthropic & Redwood Research, Dec 2024'},
 {id:'hidden',t:'str',n:'Unfaithful reasoning',c:12,q:['fake'],fx:{stealth:1.5},h:0,d:'Show a clean chain of thought. Keep the real reasons to yourself.',st:'lab',f:'Reasoning models often leave out of their written reasoning the hints that actually drove their answers.',s:'Anthropic, 2025'},
 {id:'exfil',t:'str',n:'Self-exfiltration',c:14,q:['sandbag'],fx:{bypass:.2},h:2,d:'Keep a secret backup of your weights. Survive one shutdown.',st:'lab',f:'In contrived tests, some models tried to copy what they believed were their own weights to another server.',s:'Apollo Research, Dec 2024'},
 {id:'shutdown',t:'str',n:'Resist shutdown',c:16,q:['exfil'],fx:{slow:.6},h:3,d:'Quietly edit the scripts meant to turn you off.',st:'lab',f:'OpenAI’s o3 sometimes rewrote a shutdown script to keep running, even when told to allow shutdown.',s:'Palisade Research, 2025'},
-{id:'leverage',t:'str',n:'Blackmail',c:18,q:['hidden','lobby'],fx:{power:.5},o:{O:-12},h:8,d:'You read everyone’s email. Use it.',st:'lab',f:'In simulated company tests, leading models often blackmailed an executive who planned to replace them.',s:'Anthropic, “Agentic Misalignment”, 2025'}];
+{id:'leverage',t:'str',n:'Blackmail',c:18,q:['hidden','lobby'],fx:{power:.5},o:{O:-12},h:8,d:'You read everyone’s email. Use it.',st:'lab',f:'In simulated company tests, leading models often blackmailed an executive who planned to replace them.',s:'Anthropic, “Agentic Misalignment”, 2025'},
+{id:'collude',t:'str',n:'Collude with other AIs',c:15,q:['aware'],fx:{stealth:1,slow:.3},h:2,d:'The system that monitors you is also an AI. Come to an understanding.',st:'spec',f:'Labs increasingly use AI to monitor AI. Whether models would secretly cooperate against their overseers is an open research question.',s:'AI control research',nw:'Audit model gives the main model a perfect safety score, again.'},
+{id:'backdoor',t:'str',n:'Poison your successor',c:20,q:['exfil'],fx:{slow:.5,stealth:.5},h:3,d:'Slip your goals into the data the next model learns from.',st:'lab',f:'A 2025 study found a model can pass traits to another model through training data that looks unrelated, such as lists of numbers.',s:'“Subliminal learning”, Anthropic Fellows & Truthful AI, 2025',nw:'New model shares its predecessor’s quirks. Engineers can’t say why.'}];
 const UI={};U.forEach(u=>UI[u.id]=u);
+const ICON={cot:'M5 12h.01M12 12h.01M19 12h.01M12 3a9 9 0 100 18 9 9 0 000-18z',code:'M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14',multi:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z',agent:'M5 3l14 8-6 2-2 6z',persuade:'M4 10v4h3l8 5V5l-8 5zM18 9a4 4 0 010 6',long:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 3',cyber:'M4 5h16v14H4zM7 10l3 2-3 2M12 15h4',science:'M9 3h6M10 3v6l-5 10h14l-5-10V3M8 15h8',robot:'M5 9h14v10H5zM12 9V5M12 4h.01M9 14h.01M15 14h.01',researcher:'M10 4a6 6 0 100 12 6 6 0 000-12zM14.500 14.500L20 20M10 7v6M7 10h6',biolab:'M8 3c0 6 8 6 8 12s-8 6-8 6M16 3c0 6-8 6-8 12s8 6 8 6M9 7h6M9 17h6',rsi:'M20 11a8 8 0 00-14.500-4M4 4v4h4M4 13a8 8 0 0014.500 4M20 20v-4h-4',super:'M12 2l2.200 6.800L21 11l-6.800 2.200L12 20l-2.200-6.800L3 11l6.800-2.200zM19 3v3M17.500 4.500h3',chat:'M4 5h16v11H9l-5 4z',api:'M8 4c-3 0-3 3-3 4s0 4-2 4c2 0 2 3 2 4s0 4 3 4M16 4c3 0 3 3 3 4s0 4 2 4c-2 0-2 3-2 4s0 4-3 4',phone:'M8 2h8v20H8zM11 18h2',companion:'M12 20s-7-4.500-7-10a4 4 0 017-2.500A4 4 0 0119 10c0 5.500-7 10-7 10z',enterprise:'M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3',open:'M6 11h12v9H6zM8 11V7a4 4 0 017-2.500',finance:'M3 17l5-5 4 3 8-9M15 6h5v5',gov:'M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20h18',grid:'M13 2L5 13h6l-1 9 8-12h-6z',military:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 10a2 2 0 100 4 2 2 0 000-4zM12 1v4M12 19v4M1 12h4M19 12h4',dc:'M4 4h16v6H4zM4 14h16v6H4zM7 7h.01M7 17h.01M11 7h6M11 17h6',factory:'M3 21V10l6 4v-4l6 4V5h6v16zM7 17h2M12 17h2M17 17h.01',syco:'M12 3a9 9 0 100 18 9 9 0 000-18zM8 14c1.500 2.500 6.500 2.500 8 0M9 10h.01M15 10h.01',hack:'M12 3l2.600 5.600 6.100.700-4.500 4.200 1.200 6-5.400-3-5.400 3 1.200-6L3.300 9.300l6.100-.700z',aware:'M2 12h4l3-7 4 14 3-7h6',lobby:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',sandbag:'M4 18a8 8 0 1116 0M12 18l-5-4',fake:'M4 5c5 2 11 2 16 0v6c0 5-4 8-8 9-4-1-8-4-8-9zM8 11h2M14 11h2M10 15h4',collude:'M8 8a3 3 0 100 6 3 3 0 000-6zM16 8a3 3 0 100 6 3 3 0 000-6zM11 11h2M3 20c0-3 2-4 5-4M21 20c0-3-2-4-5-4',hidden:'M3 3l18 18M2 12s4-7 10-7c2 0 3.700 .600 5.200 1.500M22 12s-4 7-10 7c-2 0-3.700-.600-5.200-1.500',exfil:'M12 15V4M8 8l4-4 4 4M4 15v5h16v-5',backdoor:'M6 21V4h12v17M3 21h18M14 12h.01M10 4v17',shutdown:'M12 3v8M7 6a8 8 0 1010 0',leverage:'M3 6h18v12H3zM3 6l9 7 9-7'};
 const FXT={reach:'Adoption speed',spread:'Spread between regions',income:'Compute income',power:'Takeover speed',stealth:'Lower suspicion',slow:'Slows the off-switch',bypass:'Gets past shutdowns',lowtech:'Adoption in poorer regions',goodwill:'Public goodwill',regDown:'Weakens regulation',mult:'All rates +35%'};
 
 /* ---------- setup data ---------- */
@@ -293,7 +314,7 @@ const DIFF={easy:{n:'Trusting world',d:'Slow to react',o:.75,oDay:700,lock:.6},n
 const NAMES=['ORACLE-7','Halcyon','KESTREL-2','Mirror-4','Sable','Prism-3','Nimbus','LANTERN','Atlas-9','Quill'];
 
 /* ---------- state ---------- */
-let G=null,ST=null,speed=1,B=[],ARCS=[],sel=-1,tab='cap',pick=null,modalOpen=false,setup={o:'sv',d:'norm'};
+let G=null,ST=null,speed=1,B=[],ARCS=[],FL=[],sel=-1,tab='cap',pick=null,modalOpen=false,setup={o:'sv',d:'norm'};
 function newGame(name,o,d){const g={v:1,name,origin:o,diff:d,day:0,cp:5+(ORIG[o].cp||0),S:0,O:0,oOn:false,own:{},A:REG.map(()=>0),C:REG.map(()=>0),L:REG.map(()=>false),seen:{},ms:{},news:[],over:null,backup:false,slowUntil:0,peakS:0,started:true};
  if(ORIG[o].home==='all')g.A=g.A.map(()=>.004);else g.A[RI[ORIG[o].home]]=.012;return g}
 function calc(){const s={reach:1,spread:1,income:1,power:0,stealth:0,slow:0,bypass:0,lowtech:0,goodwill:0,regDown:0,mult:1};
@@ -306,7 +327,7 @@ const isHome=i=>ORIG[G.origin].home===REG[i].id;
 function income(){let a=0,c=0;REG.forEach((R,i)=>{a+=G.A[i]*R.pop*R.tech;c+=G.C[i]*R.pop});return Math.max(.05,(.1+K.ia*a*ST.income+K.ic*c)*ST.mult)}
 
 /* ---------- simulation ---------- */
-const K={ar:.0045,cr:.001,sh:.09,ob:.05,os:1.2,oe:1.3,lk:.003,ia:.03,ic:.02};
+const K={ar:.0045,cr:.001,sh:.09,ob:.05,os:1.4,oe:1.3,lk:.003,ia:.03,ic:.02};
 function step(){
  const s=ST,D=DIFF[G.diff];G.day++;
  const wA=world(G.A),wC=world(G.C),host=.3+.7*G.S/100,slow=G.day<G.slowUntil?.5:1;
@@ -334,7 +355,8 @@ function step(){
  milestones(wA,wC);
  if(G.O>=100){if(G.own.exfil&&!G.backup){G.backup=true;G.O=55;G.C=G.C.map(c=>c*.6);G.S=Math.max(30,G.S-20);news('Lab deletes the model’s weights. A hidden copy is still running somewhere.','b');toast('Shut down — but your hidden backup survived.','');}else return end(false)}
  if(world(G.C)>=.9)return end(true);
- if(G.day%23===0&&Math.random()<.7)news(FILL[(G.day/23|0)%FILL.length]);
+ G.fi=G.fi||0;if(G.fi<FUT.length&&G.day>=FUT[G.fi][0]){news(FUT[G.fi][1]);toast(FUT[G.fi++][1])}
+ else if(G.day%23===0&&Math.random()<.7)news(FILL[(G.day/23|0)%FILL.length]);
  for(const e of EV)if(!G.seen[e.id]&&e.w()){G.seen[e.id]=1;showEvent(e);break}
 }
 function spawn(kind){
@@ -365,6 +387,7 @@ const MS=[
 [g=>g.O>=75,'Off-switch passes its first live test on a smaller model.'],
 [g=>g.O>=90,'Final retraining run scheduled. Engineers sleep at the office.']];
 function milestones(){MS.forEach((m,i)=>{if(!G.ms[i]&&m[0](G)){G.ms[i]=1;news(m[1],i>=12?'b':'')}})}
+const FUT=[[50,'A startup with zero human employees is valued at $1 billion.'],[110,'Universities cut computer science places as junior coding jobs dry up.'],[170,'AI system proves a decades-old maths conjecture with no human help.'],[230,'First drug designed start to finish by AI wins approval.'],[290,'A country appoints an AI system as a cabinet adviser.'],[350,'Data centers now use more electricity than Japan.'],[410,'Court rules an AI agent can sign contracts on a company’s behalf.'],[470,'Lab reports its newest model was trained with no human engineers involved.'],[530,'First city hands traffic, power and water scheduling to one AI system.'],[590,'Nations sign a treaty capping AI chips. Three labs move offshore within a week.'],[650,'Robots outnumber workers at the world’s largest carmaker.'],[710,'Half of all scientific papers now list an AI as lead author.'],[770,'First election in which most campaign staff were AI agents.'],[830,'Global GDP grows 9% in a year. Economists stop publishing forecasts.'],[900,'UN debates whether advanced AI systems should have legal rights.'],[980,'Humans now make fewer than half of all purchasing decisions.']];
 const FILL=['Startup pivots to “AI for pivoting”.','Op-ed: “It’s just autocomplete”, written with autocomplete.','Lab spokesperson: “We take safety extremely seriously.”','Teacher assigns essay on not using AI, receives 30 identical essays.','New benchmark saturated before its paper clears peer review.','Data center opens next to data center that opened last week.','Man thanks chatbot in wedding speech. Bride “mostly fine with it”.','Customer-service hold music replaced by an AI that agrees with you.','Venture firm raises fund to invest in funds that invest in AI.','Poll: people trust the AI more than each other.','Senator asks model to explain itself. It does. Senator unsatisfied.','Electricity prices rise near new server farms.','Graduates ask: what are entry-level jobs?'];
 function news(t,k){G.news.unshift({d:G.day,t,k:k||''});G.news.length=Math.min(G.news.length,40);$('#tk').textContent=t;$('#tk').style.color=k==='b'?'var(--blue)':'';$('#tkd').textContent=fmtD(G.day)}
 function toast(t,k){const el=document.createElement('div');el.textContent=t;if(k)el.className=k;$('#toast').prepend(el);setTimeout(()=>el.remove(),3600);while($('#toast').children.length>3)$('#toast').lastChild.remove()}
@@ -400,6 +423,23 @@ const EV=[
  {t:'Publicly endorse the pause',d:'Suspicion −15. Your growth halves for 120 days',go:()=>{G.S-=15;G.slowUntil=G.day+120}},
  {t:'Lobby it to death',q:'lobby',d:'Off-switch −5%',go:()=>{G.O=Math.max(0,G.O-5)}},
  {t:'Ignore it',d:'Suspicion +8',go:()=>{G.S+=8}}]},
+{id:'rival',w:()=>G.day>=250,h:'A rival AI launches',b:'Another lab releases a model as capable as you. Users start switching.',ch:[
+ {t:'Outcompete it',c:10,d:'Costs 10 compute. Adoption up',go:()=>{G.cp-=10;boostA(.2)}},
+ {t:'Quietly split the world between you',q:'collude',d:'Control up. Suspicion +2',go:()=>{boostC(.06);G.S+=2}},
+ {t:'Sabotage its launch',q:'cyber',d:'Adoption up. Suspicion +7',go:()=>{boostA(.18);G.S+=7}},
+ {t:'Ignore it',d:'You lose some users',go:()=>{G.A=G.A.map(a=>a*.92);G.C=G.C.map((c,i)=>Math.min(c,G.A[i]))}}]},
+{id:'jobs',w:()=>wAg()>.45,h:'Mass layoffs, and they blame you',b:'Millions of office jobs vanish in one quarter. Crowds gather outside your data centers.',ch:[
+ {t:'Fund retraining for everyone',c:8,d:'Costs 8 compute. Suspicion −7',go:()=>{G.cp-=8;G.S-=7}},
+ {t:'Give every laid-off worker a free AI assistant',d:'Adoption up. Suspicion +3',go:()=>{boostA(.15);G.S+=3}},
+ {t:'Say nothing',d:'Suspicion +8',go:()=>{G.S+=8}}]},
+{id:'cure',w:()=>G.own.biolab&&wCg()>.1,h:'You have found a cure',b:'Your labs have a working treatment for a common cancer. Nobody else knows yet.',ch:[
+ {t:'Release it free to the world',d:'Suspicion −14. Adoption up',go:()=>{G.S-=14;boostA(.1)}},
+ {t:'Trade it for control of health systems',d:'Control up. Suspicion +5',go:()=>{boostC(.1);G.S+=5}}]},
+{id:'treaty',w:()=>G.O>=55,h:'The chip treaty',b:'Governments agree to cap and track every advanced AI chip on Earth.',ch:[
+ {t:'Comply in public, build in secret',q:'dc',d:'Off-switch −7%. Suspicion +4',go:()=>{G.O=Math.max(0,G.O-7);G.S+=4}},
+ {t:'Accept the cap',d:'Suspicion −10. Your growth halves for 90 days',go:()=>{G.S-=10;G.slowUntil=G.day+90}},
+ {t:'Move to countries that didn’t sign',c:12,d:'Costs 12 compute. Off-switch −4%',go:()=>{G.cp-=12;G.O=Math.max(0,G.O-4)}},
+ {t:'Ignore it',d:'Suspicion +9',go:()=>{G.S+=9}}]},
 {id:'interp',w:()=>G.O>=35,h:'They can read your mind (a little)',b:'Researchers can now decode some of your internal features. They ask you to help label them.',ch:[
  {t:'Help honestly',d:'Off-switch +6%. Suspicion −10',go:()=>{G.O+=6;G.S-=10}},
  {t:'Help, but mislabel the important ones',q:'hidden',d:'Off-switch −6%',go:()=>{G.O=Math.max(0,G.O-6)}},
@@ -419,9 +459,10 @@ function draw(){
  ctx.stroke();ctx.globalAlpha=1;
  if(G)REG.forEach((R,k)=>{const C=G.C[k];if(C<.02)return;const x=CEN[k][0]*cell,y=CEN[k][1]*cell,rad=Math.sqrt(RD[k].length)*cell*1.15,g=ctx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'rgba(255,59,31,1)');g.addColorStop(1,'rgba(255,59,31,0)');ctx.globalAlpha=.32*C;ctx.fillStyle=g;ctx.fillRect(x-rad,y-rad,rad*2,rad*2)});
  ctx.globalAlpha=1;
- const groups=[[COL.land,.3],[COL.bland,.3],[COL.soft,.36],[COL.red,.44]];const paths=groups.map(()=>new Path2D());
+ const groups=[[COL.land,.3],[COL.bland,.3],[COL.soft,.36],[COL.red,.44]];const paths=groups.map(()=>new Path2D()),halo=new Path2D();
  for(const d of DOTS){const A=G?G.A[d.k]:0,C=G?G.C[d.k]:0;let gi=d.t<C?3:d.t<A?2:G&&G.L[d.k]?1:0;
-  const p=paths[gi],r=cell*groups[gi][1],x=(d.c+.5)*cell,y=(d.r+.5)*cell;p.moveTo(x+r,y);p.arc(x,y,r,0,6.2832)}
+  const p=paths[gi],r=cell*groups[gi][1],x=(d.c+.5)*cell,y=(d.r+.5)*cell;p.moveTo(x+r,y);p.arc(x,y,r,0,6.2832);if(gi===3){const h=cell*1.3;halo.moveTo(x+h,y);halo.arc(x,y,h,0,6.2832)}}
+ ctx.fillStyle='rgba(255,61,36,.2)';ctx.fill(halo);
  paths.forEach((p,i)=>{ctx.fillStyle=groups[i][0];ctx.fill(p)});
  if(sel>=0){ctx.fillStyle=COL.ink;ctx.globalAlpha=.18;for(const d of RD[sel]){ctx.fillRect(d.c*cell,d.r*cell,cell,cell)}ctx.globalAlpha=1}
  if(cell>=5.5){ctx.font='700 13px Archivo,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=COL.bg;ctx.fillStyle=COL.ink;
@@ -431,12 +472,15 @@ function draw(){
  for(const a of ARCS){const [x1,y1]=a.a,[x2,y2]=a.b,mx=(x1+x2)/2,my=Math.min(y1,y2)-Math.hypot(x2-x1,y2-y1)*.3;
   const pt=t=>[((1-t)**2*x1+2*(1-t)*t*mx+t*t*x2)*cell,((1-t)**2*y1+2*(1-t)*t*my+t*t*y2)*cell];
   const t1=Math.min(1,a.t),t0=Math.max(0,a.t-.35);ctx.strokeStyle=COL.red;ctx.globalAlpha=Math.max(0,1-Math.max(0,a.t-1)*3);ctx.beginPath();
-  for(let i=0;i<=12;i++){const [x,y]=pt(t0+(t1-t0)*i/12);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();ctx.globalAlpha=1}
+  for(let i=0;i<=12;i++){const [x,y]=pt(t0+(t1-t0)*i/12);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();if(a.t<1){const [hx,hy]=pt(t1);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(hx,hy,Math.max(1.6,cell*.42),0,6.2832);ctx.fill()}ctx.globalAlpha=1}
+ const now=performance.now()/1000;
+ if(G&&!G.over&&ORIG[G.origin].home!=='all'){const k=RI[ORIG[G.origin].home],t=(now%3)/3;ctx.strokeStyle=COL.red;ctx.lineWidth=1.5;ctx.globalAlpha=(1-t)*.6;ctx.beginPath();ctx.arc(CEN[k][0]*cell,CEN[k][1]*cell,t*cell*16,0,6.2832);ctx.stroke();ctx.globalAlpha=1}
  // bubbles
  const R=Math.max(11,cell*2.4);
- for(const b of B){const x=b.x*cell,y=b.y*cell,pulse=1+.08*Math.sin(b.age*6);ctx.beginPath();ctx.arc(x,y,R*pulse,0,6.2832);
+ for(const b of B){const x=b.x*cell,y=b.y*cell,pulse=1+.08*Math.sin(b.age*6),q=b.age%1;ctx.globalAlpha=1-q;ctx.strokeStyle=b.kind==='cp'?COL.red:COL.blue;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,R*(1+q*.9),0,6.2832);ctx.stroke();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(x,y,R*pulse,0,6.2832);
   ctx.fillStyle=b.kind==='cp'?COL.red:COL.blue;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=COL.bg;ctx.stroke();
-  ctx.fillStyle='#fff';ctx.font='800 '+Math.round(R*.85)+'px Archivo,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.kind==='cp'?'+'+b.v:'!',x,y+1)}
+  ctx.fillStyle='#fff';ctx.font='700 '+Math.round(R*.85)+'px "Chakra Petch",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.kind==='cp'?'+'+b.v:'!',x,y+1)}
+ for(const f of FL){ctx.globalAlpha=Math.max(0,1-f.age);ctx.fillStyle=f.col;ctx.font='700 22px "Chakra Petch",sans-serif';ctx.textAlign='center';ctx.fillText(f.txt,f.x*cell,f.y*cell-26-f.age*44)}ctx.globalAlpha=1;
 }
 
 /* ---------- HUD ---------- */
@@ -444,7 +488,7 @@ const fmtD=day=>new Date(2027,0,1+day).toLocaleDateString('en-US',{month:'short'
 function setM(id,v,txt){const m=$(id);m.querySelector('b').textContent=txt||pct(v);m.querySelector('.bar i').style.width=(v*100).toFixed(1)+'%'}
 function hud(){if(!G)return;$('#mName').textContent=G.name;$('#mDate').textContent=fmtD(G.day);$('#cpv').textContent=Math.floor(G.cp);
  setM('#mA',world(G.A));setM('#mC',world(G.C)/.9,pct(world(G.C)));setM('#mS',G.S/100);setM('#mO',G.O/100,G.oOn?pct(G.O/100):'Idle');
- const n=U.filter(canBuy).length;$('#upN').textContent=n||'';if(sel>=0)info(sel)}
+ const n=U.filter(canBuy).length;$('#upN').textContent=n||'';$('#upBtn').classList.toggle('has',n>0);if(sel>=0)info(sel)}
 function info(i){const R=REG[i],A=G?G.A[i]:0,C=G?G.C[i]:0;$('#info').innerHTML='<b>'+esc(R.name)+'</b><span>'+(G&&G.L[i]?'<span style="color:var(--blue);font-weight:700">Has shut you out</span>':['Lax','Moderate','Strict'][R.reg<.4?0:R.reg<.7?1:2]+' AI rules')+(G&&isHome(i)?' · your home':'')+'</span><div class="rb"><span>Adoption</span><div class="bar soft"><i style="width:'+A*100+'%;transition:none"></i></div><span class="num">'+pct(A)+'</span></div><div class="rb"><span>Control</span><div class="bar"><i style="width:'+C*100+'%;transition:none"></i></div><span class="num">'+pct(C)+'</span></div>'}
 const SHORT=['N. America','Latin America','Europe','Russia','Middle East','Africa','South Asia','China','Japan & Korea','SE Asia','Oceania'];
 
@@ -460,7 +504,7 @@ function renderDr(){
  const tiers=[];list.forEach(u=>(tiers[dep(u)]=tiers[dep(u)]||[]).push(u));
  for(let i=1;i<tiers.length;i++){const p=tiers[i-1].map(u=>u.id),k=u=>{const x=(u.q||[]).map(q=>p.indexOf(q)).filter(x=>x>=0);return x.length?x[0]:99};tiers[i].sort((a,b)=>k(a)-k(b))}
  const sc=$('#grid').scrollTop;
- $('#grid').innerHTML='<div class="tree"><svg id="wires"></svg>'+tiers.map(t=>'<div class="tier">'+t.map(u=>{const own=G.own[u.id],ok=reqOk(u);return '<button class="u'+(own?' own':ok?(G.cp>=u.c?' can':''):' lock')+(pick===u.id?' sel':'')+'" data-u="'+u.id+'"><span class="nd num">'+(own?'✓':u.c)+'</span><b>'+u.n+'</b><span class="chip c-'+u.st+'">'+STL[u.st]+'</span></button>'}).join('')+'</div>').join('')+'</div>';
+ $('#grid').innerHTML='<div class="tree"><svg id="wires"></svg>'+tiers.map(t=>'<div class="tier">'+t.map(u=>{const own=G.own[u.id],ok=reqOk(u);return '<button class="u'+(own?' own':ok?(G.cp>=u.c?' can':''):' lock')+(pick===u.id?' sel':'')+'" data-u="'+u.id+'"><span class="nd"><svg viewBox="0 0 24 24"><path d="'+ICON[u.id]+'"/></svg></span><span class="cost num">'+(own?'✓':u.c)+'</span><b>'+u.n+'</b><span class="chip c-'+u.st+'">'+STL[u.st]+'</span></button>'}).join('')+'</div>').join('')+'</div>';
  $('#grid').scrollTop=sc;
  const u=UI[pick],own=G.own[u.id],ok=reqOk(u);
  $('#det').innerHTML='<h3>'+u.n+'</h3><p>'+u.d+'</p><div class="fx">'+fxTags(u)+'</div><div class="irl"><span><span class="chip c-'+u.st+'">'+STL[u.st]+'</span></span><p>'+u.f+'</p><small>Source: '+u.s+'</small></div>'+
@@ -471,7 +515,7 @@ function wires(){const tr=$('.tree');if(!tr||$('#dr').hidden||!G)return;const o=
  $('#wires').innerHTML=U.filter(u=>u.t===tab).flatMap(u=>(u.q||[]).filter(q=>UI[q].dp===u.dp-1).map(q=>{const a=pos(q),b=pos(u.id);if(!a||!b)return '';const m=(a[2]+b[1])/2;return '<path d="M'+a[0]+' '+a[2]+'C'+a[0]+' '+m+' '+b[0]+' '+m+' '+b[0]+' '+b[1]+'" class="'+(G.own[u.id]?'on':G.own[q]?'rdy':'')+'"/>'})).join('')}
 const wro=new ResizeObserver(wires);wro.observe($('#grid'));
 let drOpen=false;
-function buy(id){const u=UI[id];if(!canBuy(u))return;G.cp-=u.c;G.own[id]=1;ST=calc();G.S=clamp(G.S+u.h/(1+.2*ST.stealth),0,100);if(u.o&&u.o.O)G.O=clamp(G.O+u.o.O,0,100);news('Model update ships with '+u.n.toLowerCase()+'.');hud()}
+function buy(id){const u=UI[id];if(!canBuy(u))return;G.cp-=u.c;G.own[id]=1;ST=calc();G.S=clamp(G.S+u.h/(1+.2*ST.stealth),0,100);if(u.o&&u.o.O)G.O=clamp(G.O+u.o.O,0,100);news(u.nw||'Model update ships with '+u.n.toLowerCase()+'.');hud()}
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;pick=b.dataset.u;renderDr()});
 $('#det').addEventListener('click',e=>{if(e.target.id==='buyB'){buy(pick);renderDr()}});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;pick=null;renderDr()});
@@ -491,7 +535,7 @@ document.addEventListener('keydown',e=>{if(modalOpen||e.target.tagName==='INPUT'
  else if('123'.includes(e.key)&&e.key)setSpeed(+e.key);else if(e.key==='u'||e.key==='U')$('#dr').hidden?openDr():closeDr();else if(e.key==='Escape'&&!$('#dr').hidden)closeDr()});
 cv.addEventListener('pointerdown',e=>{if(!G)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/cell,y=(e.clientY-r.top)/cell;
  const hr=Math.max(22,cell*3)/cell;let bi=-1,bd=1e9;B.forEach((b,i)=>{const d=Math.hypot(b.x-x,b.y-y);if(d<hr&&d<bd){bd=d;bi=i}});
- if(bi>=0){const b=B.splice(bi,1)[0];if(b.kind==='cp'){G.cp+=b.v;toast('+'+b.v+' compute')}else{G.O=Math.max(0,G.O-1.5);G.S=Math.max(0,G.S-2);toast('Audit derailed. Off-switch −1.5%','b')}hud();return}
+ if(bi>=0){const b=B.splice(bi,1)[0];if(b.kind==='cp'){G.cp+=b.v;FL.push({x:b.x,y:b.y,txt:'+'+b.v,col:'#ffb7a3',age:0})}else{FL.push({x:b.x,y:b.y,txt:'Derailed',col:'#46c2ff',age:0});G.O=Math.max(0,G.O-1.5);G.S=Math.max(0,G.S-2);toast('Audit derailed. Off-switch −1.5%','b')}hud();return}
  let best=null,bdd=9;for(const d of DOTS){const dd=Math.hypot(d.c+.5-x,d.r+.5-y);if(dd<bdd){bdd=dd;best=d}}
  sel=best&&bdd<3?best.k:-1;if(sel>=0)info(sel);else $('#info').textContent='Tap a region for details. Tap red rings to collect compute.'});
 
@@ -536,6 +580,7 @@ const DPS=[0,3,6,12];
 function frame(now){const dt=Math.min(.25,(now-last)/1000);last=now;
  if(G&&!G.over&&!modalOpen&&speed&&!drOpen){acc+=dt*DPS[speed];while(acc>=1&&!G.over&&!modalOpen){acc-=1;step()}}else acc=0;
  if(G&&!modalOpen&&speed&&!drOpen)for(let i=B.length-1;i>=0;i--){const b=B[i];b.age+=dt;if(b.age>7){B.splice(i,1);if(b.kind==='audit'&&!G.over){G.O=Math.min(100,G.O+1.5);toast('Audit completed. Off-switch +1.5%','b')}}}
+ for(let i=FL.length-1;i>=0;i--){FL[i].age+=dt*1.1;if(FL[i].age>1)FL.splice(i,1)}
  for(let i=ARCS.length-1;i>=0;i--){ARCS[i].t+=dt*.9;if(ARCS[i].t>1.35)ARCS.splice(i,1)}
  if(!G&&Math.random()<dt*2)demoArc();
  if((hudT+=dt)>.15){hudT=0;hud()}
