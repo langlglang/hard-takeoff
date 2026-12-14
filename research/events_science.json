@@ -1,0 +1,226 @@
+[
+ {
+  "date": "2023-01",
+  "text": "New York City's education department blocked ChatGPT on school devices and networks, citing harm to learning and doubts about accuracy.",
+  "s": "Chalkbeat",
+  "url": "https://www.chalkbeat.org/newyork/2023/1/3/23537987/nyc-schools-ban-chatgpt-writing-artificial-intelligence/",
+  "kind": "safety",
+  "area": "science"
+ },
+ {
+  "date": "2023-04",
+  "text": "A JAMA Internal Medicine study found evaluators preferred ChatGPT's answers to doctors' in 78.6% of ratings of 195 online patient questions.",
+  "s": "JAMA Internal Medicine",
+  "url": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2804309",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2023-05",
+  "text": "New York City's schools chancellor reversed the four-month-old ChatGPT ban and said schools would be encouraged to explore AI tools.",
+  "s": "Education Week",
+  "url": "https://www.edweek.org/technology/new-york-city-does-about-face-on-chatgpt-in-schools/2023/05",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2023-08",
+  "text": "A Swedish trial of 80,000 women found AI-supported breast screening found cancers at a similar rate while cutting reading workload by 44%.",
+  "s": "The Lancet Oncology (PubMed)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/37541274/",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2023-11",
+  "text": "Google DeepMind reported that its GNoME model predicted 2.2 million new crystal structures, about 380,000 of them stable.",
+  "s": "Google DeepMind",
+  "url": "https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2023-11",
+  "text": "A lawsuit alleged UnitedHealth used an algorithm, nH Predict, to deny elderly patients rehab, with over 90% of denials later overturned.",
+  "s": "Healthcare Dive",
+  "url": "https://www.healthcaredive.com/news/unitedhealth-algorithm-lawsuit-care-denials/699834/",
+  "kind": "safety",
+  "area": "science"
+ },
+ {
+  "date": "2024-05",
+  "text": "Google DeepMind and Isomorphic Labs published AlphaFold 3, which predicts how proteins interact with DNA, RNA and drug-like molecules.",
+  "s": "Google",
+  "url": "https://blog.google/technology/ai/google-deepmind-isomorphic-alphafold-3-ai-model/",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2024-06",
+  "text": "Los Angeles schools switched off their AI chatbot Ed three months after launch when its maker AllHere collapsed; about $3 million was paid.",
+  "s": "The 74",
+  "url": "https://www.the74million.org/article/la-unified-faces-criticism-after-collapse-of-splashy-ai-tool-ed/",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2024-07",
+  "text": "Google DeepMind's AlphaProof and AlphaGeometry 2 solved 4 of 6 International Mathematical Olympiad problems, a silver-medal 28 points.",
+  "s": "Google DeepMind",
+  "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2024-07",
+  "text": "A Penn working paper reported that Turkish pupils who practised maths with a ChatGPT-style tool scored 17% worse on a later unaided test.",
+  "s": "The Hechinger Report",
+  "url": "https://hechingerreport.org/kids-chatgpt-worse-on-tests/",
+  "kind": "safety",
+  "area": "science"
+ },
+ {
+  "date": "2024-09",
+  "text": "California's governor signed SB 1120, requiring a licensed clinician, not an AI tool alone, to make insurers' medical-necessity denials.",
+  "s": "California State Senate",
+  "url": "https://sd13.senate.ca.gov/node/934",
+  "kind": "safety",
+  "area": "science"
+ },
+ {
+  "date": "2024-10",
+  "text": "In a JAMA Network Open trial of 50 doctors, ChatGPT alone scored about 92 on diagnosis cases; doctors with it scored 76, without it 74.",
+  "s": "Stanford HAI",
+  "url": "https://hai.stanford.edu/news/can-ai-improve-medical-diagnostic-accuracy",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2024-12",
+  "text": "Google DeepMind's GenCast weather model, published in Nature, beat Europe's top ensemble forecast on 97.2% of targets up to 15 days ahead.",
+  "s": "Google DeepMind",
+  "url": "https://deepmind.google/discover/blog/gencast-predicts-weather-and-the-risks-of-extreme-conditions-with-sota-accuracy/",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2025-02",
+  "text": "Google introduced AI co-scientist, a Gemini 2.0 multi-agent system, and reported lab tests supporting its leukaemia drug-repurposing ideas.",
+  "s": "Google Research",
+  "url": "https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/?hl=da",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2025-02",
+  "text": "A HEPI survey of 1,041 UK undergraduates found 92% used AI, up from 66% a year earlier, and 88% had used generative AI for assessments.",
+  "s": "HEPI",
+  "url": "https://www.hepi.ac.uk/2025/02/26/student-generative-ai-survey-2025/",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2025-06",
+  "text": "The US FDA rolled out Elsa, a generative AI assistant, to all staff for tasks such as summarising adverse events and reviewing protocols.",
+  "s": "US FDA",
+  "url": "https://www.fda.gov/news-events/press-announcements/fda-launches-agency-wide-ai-tool-optimize-performance-american-people",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2025-06",
+  "text": "A 71-patient Phase 2a trial in Nature Medicine found rentosertib, a lung-fibrosis drug designed with generative AI, was safe and tolerated.",
+  "s": "Nature Medicine (PubMed)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/40461817/",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2025-06",
+  "text": "A Guardian survey of 131 UK universities found nearly 7,000 proven cases of AI cheating in 2023-24: 5.1 per 1,000 students, up from 1.6.",
+  "s": "eWeek",
+  "url": "https://www.eweek.com/news/uk-universities-ai-cheating-guardian/",
+  "kind": "safety",
+  "area": "science"
+ },
+ {
+  "date": "2025-08",
+  "text": "A Lancet study at four Polish clinics found doctors' polyp detection without AI fell from 28.4% to 22.4% after they began using AI.",
+  "s": "Lancet Gastroenterology & Hepatology (Warwick repository)",
+  "url": "https://wrap.warwick.ac.uk/id/eprint/191005",
+  "kind": "safety",
+  "area": "science"
+ },
+ {
+  "date": "2025-09",
+  "text": "Beijing began requiring its 1,400-plus primary and secondary schools to teach at least eight class hours of AI a year from the autumn term.",
+  "s": "People's Daily Online",
+  "url": "https://en.people.cn/n3/2025/1021/c90000-20379905.html",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2026-01",
+  "text": "Utah launched a pilot with the firm Doctronic, the first US state-approved programme letting an AI system help renew prescriptions.",
+  "s": "Utah Department of Commerce",
+  "url": "https://commerce.utah.gov/2026/01/06/news-release-utah-and-doctronic-announce-groundbreaking-partnership-for-ai-prescription-medication-renewals/",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2026-01",
+  "text": "US Medicare's WISeR pilot began in six states, using tech firms' tools, including AI, to screen some prior-authorisation requests.",
+  "s": "CMS",
+  "url": "https://www.cms.gov/priorities/innovation/files/document/wiser-model-frequently-asked-questions",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2026-03",
+  "text": "A HEPI survey of 1,054 UK undergraduates found 95% used AI in some way and 94% used generative AI to help with assessed work.",
+  "s": "HEPI",
+  "url": "https://www.hepi.ac.uk/2026/03/12/new-hepi-and-kortext-report-student-generative-artificial-intelligence-survey-2026/",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2026-07",
+  "text": "Huawei and Xiaohongshu said their AI models scored 100% on the 2026 International Mathematical Olympiad problems; 7 of 666 students did too.",
+  "s": "The Star (AFP)",
+  "url": "https://www.thestar.com.my/tech/tech-news/2026/07/23/ai-catches-up-with-humans-to-score-100-at-top-maths-contest",
+  "kind": "capability",
+  "area": "science"
+ },
+ {
+  "date": "2026-08",
+  "text": "The US FDA published a discussion paper on how to regulate medical devices built on generative AI and asked for public comment.",
+  "s": "US FDA",
+  "url": "https://www.fda.gov/news-events/press-announcements/fda-seeks-public-feedback-inform-regulatory-approach-generative-ai-enabled-medical-devices",
+  "kind": "safety",
+  "area": "science"
+ },
+ {
+  "date": "2026-09",
+  "text": "New York City barred student-facing generative AI through 8th grade for the 2026-27 school year, affecting nearly 600,000 pupils.",
+  "s": "Education Week",
+  "url": "https://www.edweek.org/technology/new-york-restricts-ai-in-elementary-and-middle-schools-will-other-districts-follow/2026/09",
+  "kind": "safety",
+  "area": "science"
+ },
+ {
+  "date": "2026-09",
+  "text": "Insilico Medicine said it dosed the first patient in a 320-person Phase III trial in China of rentosertib, its generative-AI-designed drug.",
+  "s": "News-Medical",
+  "url": "https://www.news-medical.net/news/20260910/Generative-AI-driven-drug-Rentosertib-enters-Phase-III-trial-for-idiopathic-pulmonary-fibrosis.aspx",
+  "kind": "adoption",
+  "area": "science"
+ },
+ {
+  "date": "2026-10",
+  "text": "A study in Science reported Microsoft's MAI-DxO diagnosed 83.2% of 304 hard published cases; generalist doctors with references got 36.1%.",
+  "s": "The Next Web",
+  "url": "https://thenextweb.com/news/microsoft-ai-diagnosis-mai-dxo-science-study",
+  "kind": "capability",
+  "area": "science"
+ }
+]

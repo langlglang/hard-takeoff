@@ -1,0 +1,226 @@
+[
+  {
+    "date": "2023-02",
+    "text": "Alphabet lost about $100 billion in market value after its Bard chatbot gave a wrong answer in a promotional video.",
+    "s": "Fortune",
+    "url": "https://fortune.com/2023/02/08/google-bard-ai-mistake-ad-stock-price-market-cap/",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2023-04",
+    "text": "An NBER study of 5,179 customer support agents found an AI assistant raised issues resolved per hour by 14% on average.",
+    "s": "NBER",
+    "url": "https://nber.org/papers/w31161",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2023-05",
+    "text": "IBM's CEO said it would slow hiring for back-office roles and that AI could replace about 7,800 of them over five years.",
+    "s": "Fortune",
+    "url": "https://fortune.com/2023/05/01/ibm-ceo-ai-artificial-intelligence-back-office-jobs-pause-hiring/",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2023-05",
+    "text": "Chegg shares fell 48% in one day after the homework-help firm said ChatGPT was hurting its new customer growth.",
+    "s": "CNBC",
+    "url": "https://www.cnbc.com/2023/05/02/chegg-drops-more-than-40percent-after-saying-chatgpt-is-killing-its-business.html",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2023-05",
+    "text": "Nvidia's market value passed $1 trillion for the first time during trading, driven by demand for its AI chips.",
+    "s": "Fortune",
+    "url": "https://fortune.com/2023/05/30/nvidia-stock-market-cap-trillion-dollars/",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2023-09",
+    "text": "Hollywood writers ended a 148-day strike with a deal saying AI could not write or rewrite scripts or be forced on writers.",
+    "s": "CBS News",
+    "url": "https://www.cbsnews.com/news/wga-releases-details-on-tentative-deal-with-studios-ends-strike",
+    "kind": "safety",
+    "area": "economy"
+  },
+  {
+    "date": "2023-11",
+    "text": "Actors' union SAG-AFTRA ended a strike of nearly four months with a deal requiring consent and pay for AI replicas of performers.",
+    "s": "Engadget",
+    "url": "https://www.engadget.com/sag-aftra-ends-strike-after-securing-a-deal-that-protects-members-from-the-threat-of-ai-035253314.html",
+    "kind": "safety",
+    "area": "economy"
+  },
+  {
+    "date": "2024-02",
+    "text": "Klarna said its AI assistant handled two-thirds of customer service chats in its first month, the work of about 700 agents.",
+    "s": "Klarna",
+    "url": "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2024-02",
+    "text": "Nvidia added about $277 billion in market value in one day after strong results, then the largest one-day gain on record.",
+    "s": "Bloomberg",
+    "url": "https://www.bloomberg.com/news/articles/2024-02-22/nvidia-to-top-meta-record-with-nearly-250-billion-value-jump",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2024-06",
+    "text": "Nvidia overtook Microsoft to become the world's most valuable company, worth about $3.3 trillion.",
+    "s": "Al Jazeera",
+    "url": "https://www.aljazeera.com/economy/2024/6/19/nvidia-becomes-worlds-most-valuable-company-dethroning-microsoft",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2024-07",
+    "text": "Video game voice and motion-capture performers in SAG-AFTRA went on strike after talks with studios broke down over AI protections.",
+    "s": "Fortune",
+    "url": "https://fortune.com/2024/07/26/hollywood-video-game-performers-strike-worry-studios-train-ai-copy-them/",
+    "kind": "safety",
+    "area": "economy"
+  },
+  {
+    "date": "2024-10",
+    "text": "OpenAI raised $6.6 billion at a $157 billion valuation, described at the time as the largest venture capital round ever.",
+    "s": "TechCrunch",
+    "url": "https://techcrunch.com/2024/10/02/openai-raises-6-6b-and-is-now-valued-at-157b/",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2025-01",
+    "text": "Nvidia shares fell 17% in a day, erasing roughly $600 billion in value, after China's DeepSeek showed a low-cost AI model.",
+    "s": "Fortune",
+    "url": "https://fortune.com/2025/01/27/nvidia-deepseek-rout-tech-stocks/",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2025-05",
+    "text": "Anthropic's CEO warned AI could eliminate about half of entry-level white-collar jobs within five years.",
+    "s": "Fortune",
+    "url": "https://fortune.com/2025/05/28/anthropic-ceo-warning-ai-job-loss/",
+    "kind": "safety",
+    "area": "economy"
+  },
+  {
+    "date": "2025-07",
+    "text": "A METR trial with 16 experienced open-source developers found they took 19% longer on tasks when allowed to use AI tools.",
+    "s": "METR",
+    "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "kind": "capability",
+    "area": "economy"
+  },
+  {
+    "date": "2025-07",
+    "text": "OpenAI's roughly $3 billion deal to buy coding startup Windsurf collapsed; Google reportedly paid $2.4 billion to hire its leaders.",
+    "s": "TechCrunch",
+    "url": "https://techcrunch.com/2025/07/11/windsurfs-ceo-goes-to-google-openais-acquisition-falls-apart",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2025-09",
+    "text": "Salesforce's CEO said the company cut customer support staff from 9,000 to about 5,000 as AI agents took on the work.",
+    "s": "Fortune",
+    "url": "https://fortune.com/2025/09/02/salesforce-ceo-billionaire-marc-benioff-ai-agents-jobs-layoffs-customer-service-sales/",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2025-10",
+    "text": "Amazon said it would cut 14,000 corporate jobs, in a memo that called AI the most transformative technology since the internet.",
+    "s": "TechCrunch",
+    "url": "https://techcrunch.com/2025/10/28/amazon-to-cut-14000-corporate-jobs",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2025-10",
+    "text": "Nvidia became the first public company worth $5 trillion, about three months after it first passed $4 trillion.",
+    "s": "TechCrunch",
+    "url": "https://techcrunch.com/2025/10/29/nvidia-becomes-first-public-company-worth-5-trillion",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2026-02",
+    "text": "Software shares sold off after Anthropic released Claude Cowork plug-ins; an S&P software index was down 17% for the year.",
+    "s": "Marketplace",
+    "url": "https://www.marketplace.org/story/2026/02/06/why-did-an-update-to-anthropics-ai-spark-a-stock-sell-off",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2026-02",
+    "text": "Payments firm Block cut almost 4,000 jobs, roughly half its staff, with CEO Jack Dorsey citing a leaner AI-driven way of working.",
+    "s": "Euronews",
+    "url": "https://euronews.com/business/2026/02/27/jack-dorseys-block-cuts-roughly-50-of-jobs-as-it-embraces-ai-and-shares-jump",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2026-05",
+    "text": "SAG-AFTRA and Hollywood studios reached a tentative four-year contract that included new standards for AI use in productions.",
+    "s": "UPI",
+    "url": "https://www.upi.com/Entertainment_News/2026/05/02/Studios-actors-guild-reach-4-year-deal-after-second-round-of-talks/5411777768286/",
+    "kind": "safety",
+    "area": "economy"
+  },
+  {
+    "date": "2026-05",
+    "text": "US employers cited AI for 38,579 announced job cuts in May, 40% of the month's total and a record, Challenger reported.",
+    "s": "Challenger, Gray & Christmas",
+    "url": "https://challengergray.com/blog/challenger-report-may-job-cuts-rise-16-from-april-highest-may-total-since-2020",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2026-06",
+    "text": "Oracle's annual filing showed its workforce fell by about 21,000 to 141,000 in a year and said AI adoption had led to job cuts.",
+    "s": "The Next Web",
+    "url": "https://thenextweb.com/news/oracle-21000-layoffs-ai-data-centres",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2026-08",
+    "text": "Anthropic told investors its annualized revenue run rate reached $65 billion in July, above OpenAI's reported $40 billion.",
+    "s": "CNBC",
+    "url": "https://www.cnbc.com/2026/08/17/anthropic-says-annualized-revenue-climbed-to-65-billion-in-july.html",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2026-08",
+    "text": "Stanford researchers estimated employment of 22-to-25-year-olds in highly AI-exposed jobs was 19% below that of less-exposed peers.",
+    "s": "Stanford Digital Economy Lab",
+    "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+    "kind": "safety",
+    "area": "economy"
+  },
+  {
+    "date": "2026-11",
+    "text": "Anthropic raised about $81.3 billion in the largest IPO on record, priced at $83 a share for a valuation of about $1.5 trillion.",
+    "s": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-raises-81-3-billion-110258748.html",
+    "kind": "adoption",
+    "area": "economy"
+  },
+  {
+    "date": "2026-11",
+    "text": "A six-week selloff led by AI stocks erased about $8 trillion from the S&P 500, a fall of more than 11% from its October record.",
+    "s": "Fortune",
+    "url": "https://fortune.com/2026/11/23/wall-street-ai-stock-market-selloff-8-trillion-loss-nvidia-jensen-huang-return-anthropic-ipo-memory-chips-rebound/",
+    "kind": "adoption",
+    "area": "economy"
+  }
+]

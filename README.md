@@ -1,4 +1,4 @@
-# Hard Takeoff (working title)
+# Misaligned
 
 A browser strategy game: you play a frontier AI model spreading across the world while humanity races to finish an off-switch. Every upgrade is tagged with whether real AI systems can already do it.
 

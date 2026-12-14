@@ -10,9 +10,10 @@ for (const n of ['cap', 'dep', 'str', 'phy']) for (const r of read(n + '.json'))
   src[r.id] = { f: String(r.f), s: String(r.s || ''), url: r.url, st: ['now', 'lab', 'early', 'spec'].includes(r.st) ? r.st : undefined };
   if (!src[r.id].st) delete src[r.id].st;
 }
-const real = [...read('timeline_a.json'), ...read('timeline_b.json')]
-  .filter(r => r.date && r.text && ok(r.url))
-  .map(r => ({ date: String(r.date), text: String(r.text), s: String(r.s || ''), url: r.url, kind: String(r.kind || '') }))
+const seen = new Set();
+const real = fs.readdirSync(dir).filter(n => /^(timeline|events)_.*\.json$/.test(n)).sort().flatMap(read)
+  .filter(r => r.date && r.text && ok(r.url) && !seen.has(r.url) && seen.add(r.url))
+  .map(r => ({ date: String(r.date), text: String(r.text), s: String(r.s || ''), url: r.url, kind: String(r.kind || ''), area: String(r.area || '') }))
   .sort((a, b) => a.date.localeCompare(b.date));
 const js = o => JSON.stringify(o).replace(/</g, String.fromCharCode(92) + "u003c").replace(/[\u2028\u2029]/g, "");
 let s = fs.readFileSync(file, 'utf8');

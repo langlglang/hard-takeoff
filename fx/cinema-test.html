@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HTCinema test</title>
+<link rel="stylesheet" href="cinema.css">
+<style>
+:root{color-scheme:dark;--bg:#05070a;--panel:#0d1319;--ink:#e8f1f7;--mute:#8195a6;--line:#223240;--edge:#34495b;--land:#263642;--red:#ff3d24;--soft:#ff9f85;--blue:#46c2ff}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+#app{height:100%;overflow:auto;padding:20px 16px;display:grid;align-content:start;gap:16px;background:radial-gradient(120% 85% at 50% 48%,#102030 0,#081019 50%,#030406 100%)}
+h1{margin:0;font:700 22px/1 "Chakra Petch",Archivo,sans-serif;letter-spacing:.03em}h1 i{font-style:normal;color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--edge);background:var(--panel)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input[type=text]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:6px;height:44px;padding:0 12px;width:min(320px,100%)}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+#out{font:14px/1.4 ui-monospace,Consolas,monospace;color:var(--mute);min-height:1.4em}
+.map{height:240px;border:1px solid var(--line);border-radius:8px;background:radial-gradient(circle,var(--land) 1.5px,transparent 2px) 0 0/14px 14px}
+</style>
+</head>
+<body>
+<div id="app">
+ <h1>HARD<i>/</i>TAKEOFF cinema test</h1>
+ <label>Model name <input id="nm" type="text" value="Gradient Descent &lt;b&gt;v2&lt;/b&gt;"></label>
+ <label class="chk"><input id="rm" type="checkbox"> Force reduced motion</label>
+ <div class="row">
+  <button data-p="boot">Play boot</button>
+  <button data-p="win">Play win</button>
+  <button data-p="lose">Play lose: shut down</button>
+  <button data-p="aligned">Play lose: aligned</button>
+  <button data-p="replaced">Play lose: replaced</button>
+ </div>
+ <div class="row">
+  <button data-p="shake1">Shake 1</button>
+  <button data-p="shake3">Shake 3</button>
+  <button data-p="flashR">Flash red</button>
+  <button data-p="flashB">Flash blue</button>
+ </div>
+ <div id="out" aria-live="polite">Ready.</div>
+ <div class="map" aria-hidden="true"></div>
+</div>
+<script src="cinema.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'),nm=document.getElementById('nm'),rm=document.getElementById('rm');
+  rm.addEventListener('change',function(){HTCinema.reducedMotion=rm.checked?true:null;});
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-p]');if(!b)return;
+    var p=b.dataset.p,n=nm.value,t0=performance.now(),pr;
+    if(p==='boot')pr=HTCinema.boot(n);
+    else if(p==='win')pr=HTCinema.win(n);
+    else if(p==='shake1')pr=HTCinema.shake(1);
+    else if(p==='shake3')pr=HTCinema.shake(3);
+    else if(p==='flashR')pr=HTCinema.flash();
+    else if(p==='flashB')pr=HTCinema.flash('#46c2ff');
+    else pr=HTCinema.lose(p,n);
+    out.textContent=p+' playing...';
+    pr.then(function(r){out.textContent=p+' -> '+(r||'resolved')+' after '+Math.round(performance.now()-t0)+'ms; overlays left: '+document.querySelectorAll('.htc,.htc-flash').length;});
+  });
+})();
+</script>
+</body>
+</html>
