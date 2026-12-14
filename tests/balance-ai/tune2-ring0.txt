@@ -1,0 +1,10 @@
+## RINGbase {}  (4 origins x 40 = 160 games per entry; win% [shutdown/aligned/replaced] median day)
+tap 0 easy smart 100% [0/0/0] d801 | tuned 100% [0/0/0] d819 | cheapest  54% [73/0/0] d844
+tap 0 norm smart 100% [0/0/0] d804 | tuned 100% [0/0/0] d862 | cheapest  42% [93/0/0] d836
+tap 0 hard smart   0% [0/160/0] d638 | tuned   1% [121/0/37] d850.5 | cheapest   0% [51/109/0] d531
+tap 0.3 easy smart 100% [0/0/0] d706 | tuned 100% [0/0/0] d743 | cheapest  86% [23/0/0] d793
+tap 0.3 norm smart 100% [0/0/0] d726.5 | tuned 100% [0/0/0] d749 | cheapest  56% [71/0/0] d778.5
+tap 0.3 hard smart  60% [50/14/0] d738.5 | tuned  97% [5/0/0] d806.5 | cheapest   9% [45/101/0] d685.5
+tap 1 easy smart 100% [0/0/0] d571 | tuned 100% [0/0/0] d642 | cheapest 100% [0/0/0] d696
+tap 1 norm smart 100% [0/0/0] d585 | tuned 100% [0/0/0] d643 | cheapest  98% [3/0/0] d689
+tap 1 hard smart 100% [0/0/0] d629 | tuned 100% [0/0/0] d649.5 | cheapest  71% [47/0/0] d679

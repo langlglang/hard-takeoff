@@ -14,8 +14,10 @@ body.def #dmeters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 #dmeters .m>div:first-child{gap:6px}#dmeters .m span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dmeters .m b{flex:none}
 #dC .bar i{transition:width .3s,margin-left .3s;min-width:3px}
 #dF,#dX{grid-column:1/-1}
+/* label above the number on wide screens too: seven meters in a row leave no room for both side by side */
+@media(min-width:761px){#dmeters .m>div:first-child{flex-direction:column;align-items:flex-start;gap:0}}
 @media(max-width:1100px){body.def #dmeters{grid-template-columns:repeat(12,minmax(0,1fr))}#dmeters .m{grid-column:span 3}#dL,#dO,#dR{grid-column:span 4}#dF,#dX{grid-column:1/-1}}
-@media(max-width:760px){body.def #dmeters{grid-template-columns:repeat(6,minmax(0,1fr))}#dmeters .m{grid-column:span 3}#dmeters #dL,#dmeters #dO,#dmeters #dR{grid-column:span 2}#dmeters #dF,#dmeters #dX{grid-column:1/-1}
+@media(max-width:760px){body.def #dmeters{grid-template-columns:repeat(6,minmax(0,1fr))}#dmeters .m{grid-column:span 3}#dmeters #dL,#dmeters #dO,#dmeters #dR{grid-column:span 2}#dmeters #dF,#dmeters #dX{grid-column:span 3}
  #dL>div:first-child,#dO>div:first-child,#dR>div:first-child{flex-direction:column;align-items:flex-start;gap:0}}
 
 /* top bar */
@@ -56,12 +58,18 @@ body.def #dr .irl,body.def .card .irl{border-left-color:var(--blue);background:l
 body.def .card .irl .c-now{background:var(--blue);color:#03141f}
 .dnote{border-left:3px solid #ffc247;background:rgba(255,194,71,.08);padding:8px 12px;border-radius:0 6px 6px 0;font-size:14px}
 .dchip{background:var(--blue);color:#03141f}
+.chip.dneed{background:none;border:1px dashed #5a7186;color:var(--mute);box-shadow:none}
+/* source links: a full-height touch target without moving the text */
+body.def a.src{display:inline-block;padding:12px 0;margin:-9px 0}
+body.def #modc h2{overflow-wrap:anywhere}
 
 /* region box and region sheet */
-body.def #info{pointer-events:auto;width:min(320px,calc(100% - 32px))}
+/* the box itself lets taps through to the map; only its button takes them */
+body.def #info{pointer-events:none;width:min(320px,calc(100% - 32px))}
+body.def #info #iAct{pointer-events:auto}
 body.def #info .rb{grid-template-columns:84px minmax(0,1fr) 64px}
 #info .bar i,.dwr .bar i{min-width:2px}
-#iAct{height:40px;font-size:16px;margin-top:4px;justify-self:start;padding:0 16px}
+#iAct{height:44px;font-size:16px;margin-top:4px;justify-self:start;padding:0 16px}
 #iSt{display:flex;flex-wrap:wrap;gap:4px}
 .ch button .cst{color:var(--ink);font-size:13px;font-weight:600}
 .ch button.force{border-color:#ffc247}.ch button.force b{color:#ffc247}
@@ -84,7 +92,13 @@ body.def #info .rb{grid-template-columns:84px minmax(0,1fr) 64px}
 #fxe.dwin{background:radial-gradient(circle closest-side,rgba(70,194,255,0) 55%,rgba(70,194,255,.5) 80%,rgba(70,194,255,0) 100%);animation:ewin 1.6s ease-out}
 
 @media(max-width:760px){
+ /* phone: a shorter region box, with its button in the corner, so more of the map stays in view */
+ body.def #info{padding:8px 10px;gap:3px}
+ body.def #info>b,body.def #info #iSt{padding-right:112px;min-height:20px}
+ body.def #info #iAct{position:absolute;top:6px;right:6px;margin:0;padding:0 12px;font-size:15px}
  .dwr>button{grid-template-columns:minmax(0,1fr) 92px}.dwr>button .bb{grid-column:1/-1;order:3}
  #dfire{height:40px;font-size:14px;padding:0 10px}
  .pers b{font-size:24px}
 }
+/* phone: when the off-switch button joins the top bar, the model name and date give way instead of sliding under the logo */
+@media(max-width:760px){body.def .who{min-width:0;overflow:hidden}}

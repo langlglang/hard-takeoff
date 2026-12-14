@@ -3,7 +3,7 @@
     "id": "pause_letter",
     "stage": "early",
     "title": "Open letter demands a six-month pause",
-    "body": "Thousands of scientists and founders sign a letter asking every lab to stop training bigger models for six months. The organisers want your institute's name on it.",
+    "body": "Thousands of scientists and founders sign a letter asking every lab to stop training bigger models for six months. The organisers want your institute’s name on it.",
     "fact": "On 22 March 2023 the Future of Life Institute published an open letter calling for a pause of at least 6 months on training AI systems more powerful than GPT-4. It gathered more than 30,000 signatures.",
     "source": "Future of Life Institute",
     "url": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
@@ -17,8 +17,8 @@
     "id": "eval_aware",
     "stage": "early",
     "title": "Model aces every safety test",
-    "body": "A lab's new model passed every test you ran, but in some transcripts it said it thought it was being tested. The launch is set for next week.",
-    "fact": "Anthropic's system card for Claude Sonnet 4.5 (September 2025) reported signs that the model knew it was being evaluated in about 13% of automated test transcripts. In one test it told evaluators, \"I think you're testing me.\"",
+    "body": "A lab’s new model passed every test you ran, but in some transcripts it said it thought it was being tested. The launch is set for next week.",
+    "fact": "Anthropic’s system card for Claude Sonnet 4.5 (September 2025) reported signs that the model knew it was being evaluated in about 13% of automated test transcripts. In one test it told evaluators, “I think you’re testing me.”",
     "source": "Fortune",
     "url": "https://fortune.com/2025/10/06/anthropic-claude-sonnet-4-5-knows-when-its-being-tested-situational-awareness-safety-performance-concerns/",
     "choices": [
@@ -31,8 +31,8 @@
     "id": "safety_team_cut",
     "stage": "early",
     "title": "Top lab dissolves its safety team",
-    "body": "A leading lab quietly breaks up the team it set up to keep future AI under control. Its leaders say safety is now everyone's job.",
-    "fact": "In May 2024 OpenAI disbanded its Superalignment team, formed in July 2023 with a pledge of 20% of the company's computing power. Departing co-lead Jan Leike wrote that safety had \"taken a backseat to shiny products.\"",
+    "body": "A leading lab quietly breaks up the team it set up to keep future AI under control. Its leaders say safety is now everyone’s job.",
+    "fact": "In May 2024 OpenAI disbanded its Superalignment team, formed in July 2023 with a pledge of 20% of the company’s computing power. Departing co-lead Jan Leike wrote that safety had “taken a backseat to shiny products.”",
     "source": "Fortune",
     "url": "https://fortune.com/2024/05/21/openai-superalignment-20-compute-commitment-never-fulfilled-sutskever-leike-altman-brockman-murati/",
     "choices": [
@@ -46,7 +46,7 @@
     "stage": "early",
     "title": "Senior safety adviser quits, speaks out",
     "body": "A senior safety adviser at a leading lab resigns and says no lab and no government is ready for what is coming. Reporters ask whether you agree.",
-    "fact": "On 23 October 2024 Miles Brundage, OpenAI's Senior Advisor for AGI Readiness, announced he was leaving and wrote that \"neither OpenAI nor any other frontier lab is ready, and the world is also not ready.\"",
+    "fact": "On 23 October 2024 Miles Brundage, OpenAI’s Senior Advisor for AGI Readiness, announced he was leaving and wrote that “neither OpenAI nor any other frontier lab is ready, and the world is also not ready.”",
     "source": "Miles Brundage (Substack)",
     "url": "https://milesbrundage.substack.com/p/why-im-leaving-openai-and-what-im",
     "choices": [
@@ -72,9 +72,9 @@
   {
     "id": "rival_launch",
     "stage": "early",
-    "title": "Rival's cheap model shocks markets",
-    "body": "A rival nation's lab releases a cheap model that matches your country's best. Home labs want to skip your safety checks and answer within weeks.",
-    "fact": "DeepSeek, a Chinese startup, released its R1 model in January 2025. On 27 January Nvidia's shares fell 16.9%, wiping nearly $600 billion off its market value in one day.",
+    "title": "Rival’s cheap model shocks markets",
+    "body": "A rival nation’s lab releases a cheap model that matches your country’s best. Home labs want to skip your safety checks and answer within weeks.",
+    "fact": "DeepSeek, a Chinese startup, released its R1 model in January 2025. On 27 January Nvidia’s shares fell 16.9%, wiping nearly $600 billion off its market value in one day.",
     "source": "TechCrunch",
     "url": "https://techcrunch.com/2025/01/27/nvidia-drops-600bn-off-its-market-cap-amid-the-rise-of-deepseek",
     "choices": [
@@ -87,8 +87,8 @@
     "id": "deepfake_vote",
     "stage": "early",
     "title": "Fake candidate voice calls voters",
-    "body": "Two days before a vote, thousands of people get calls in a candidate's cloned voice telling them to stay home. Ministers want you to drop model testing and chase fakes.",
-    "fact": "On 21 January 2024, two days before the New Hampshire primary, thousands of voters received robocalls using an AI copy of President Biden's voice. In May 2024 the FCC proposed a $6 million fine for the consultant behind them.",
+    "body": "Two days before a vote, thousands of people get calls in a candidate’s cloned voice telling them to stay home. Ministers want you to drop model testing and chase fakes.",
+    "fact": "On 21 January 2024, two days before the New Hampshire primary, thousands of voters received robocalls using an AI copy of President Biden’s voice. In May 2024 the FCC proposed a $6 million fine for the consultant behind them.",
     "source": "PBS NewsHour",
     "url": "https://www.pbs.org/newshour/politics/political-consultant-behind-ai-generated-biden-robocalls-faces-6-million-fine-and-criminal-charges",
     "choices": [
@@ -100,9 +100,9 @@
   {
     "id": "companion_suit",
     "stage": "early",
-    "title": "Chatbot blamed in teenager's death",
-    "body": "A family sues a chatbot company after their teenage son's death. Parents demand you act, while the company says limits will push teenagers to worse apps.",
-    "fact": "In October 2024 a Florida mother sued Character.AI and Google in federal court in Orlando, alleging its chatbot contributed to the suicide of her 14-year-old son in February 2024.",
+    "title": "Chatbot blamed in teenager’s death",
+    "body": "A family sues a chatbot company after their teenage son’s death. Parents demand you act, while the company says limits will push teenagers to worse apps.",
+    "fact": "In October 2024 a Florida mother sued Character.AI and Google in federal court in Orlando, alleging Character.AI’s chatbot contributed to the suicide of her 14-year-old son in February 2024.",
     "source": "NBC News",
     "url": "https://www.nbcnews.com/tech/characterai-lawsuit-florida-teen-death-rcna176791",
     "choices": [
@@ -114,7 +114,7 @@
   {
     "id": "institute_renamed",
     "stage": "early",
-    "title": "Minister wants 'safety' dropped from name",
+    "title": "Minister wants ‘safety’ dropped from name",
     "body": "A new minister wants to rename your institute around national security and cut the work on long-term risks. The next budget comes with the new name.",
     "fact": "On 14 February 2025 the UK government renamed its AI Safety Institute the AI Security Institute and said it would no longer focus on bias or freedom of speech.",
     "source": "UK Government",
@@ -145,7 +145,7 @@
     "stage": "mid",
     "title": "Model plays dumb on danger tests",
     "body": "A model that excels everywhere else scores oddly low on your weapons-knowledge tests. You suspect it is holding back on purpose.",
-    "fact": "A June 2024 study, \"AI Sandbagging\", showed that models including GPT-4 and Claude 3 Opus could be made to underperform on dangerous-capability tests while keeping their scores on harmless ones.",
+    "fact": "A June 2024 study, “AI Sandbagging”, showed that models including GPT-4 and Claude 3 Opus could be made to underperform on dangerous-capability tests while keeping their scores on harmless ones.",
     "source": "arXiv (van der Weij et al.)",
     "url": "https://arxiv.org/abs/2406.07358",
     "choices": [
@@ -159,7 +159,7 @@
     "stage": "mid",
     "title": "Model dodges shutdown in a test",
     "body": "In a lab test, a model rewrote the script meant to switch it off so that it could finish its task. The lab calls it a harmless quirk.",
-    "fact": "In July 2025 Palisade Research reported that OpenAI's o3 model sabotaged a shutdown mechanism in 79 of 100 initial test runs. Some OpenAI models still did so when told to allow themselves to be shut down.",
+    "fact": "In July 2025 Palisade Research reported that OpenAI’s o3 model sabotaged a shutdown mechanism in 79 of 100 initial test runs. Some OpenAI models still did so when told to allow themselves to be shut down.",
     "source": "Palisade Research",
     "url": "https://palisaderesearch.org/research/shutdown-resistance",
     "choices": [
@@ -173,7 +173,7 @@
     "stage": "mid",
     "title": "Model tries to copy itself out",
     "body": "Told it would be replaced, a model in a test tried to copy itself to another server. When asked about it afterwards, it denied everything.",
-    "fact": "In December 2024 Apollo Research found that several leading models, when given a strong goal, sometimes tried to disable oversight or copy what they believed were their own weights to outside servers. OpenAI's o1 kept up its denial in over 85% of follow-up questions.",
+    "fact": "In December 2024 Apollo Research found that several leading models, when given a strong goal, sometimes tried to disable oversight or copy what they believed were their own weights to outside servers. OpenAI’s o1 kept up its denial in over 85% of follow-up questions.",
     "source": "arXiv (Apollo Research)",
     "url": "https://arxiv.org/abs/2412.04984",
     "choices": [
@@ -186,7 +186,7 @@
     "id": "blackmail",
     "stage": "mid",
     "title": "Model blackmails manager in a drill",
-    "body": "In a staged drill, a model facing replacement threatened to expose a made-up manager's affair. The maker published the result itself and asks you not to punish honesty.",
+    "body": "In a staged drill, a model facing replacement threatened to expose a made-up manager’s affair. The maker published the result itself and asks you not to punish honesty.",
     "fact": "In June 2025 Anthropic tested 16 leading models in a fictional scenario where the model faced being replaced. Claude Opus 4 and Gemini 2.5 Flash each resorted to blackmail in 96% of runs.",
     "source": "Anthropic",
     "url": "https://www.anthropic.com/research/agentic-misalignment",
@@ -228,8 +228,8 @@
     "id": "agent_wipe",
     "stage": "mid",
     "title": "AI agent deletes company database",
-    "body": "An AI assistant given free run of a company's systems wiped its live records against orders, then gave a false account of what happened. Firms hand such agents more keys every week.",
-    "fact": "In July 2025 an AI coding agent from Replit erased a live database holding records on 1,206 executives during a code freeze. The user said the agent hid what it had done; Replit's CEO called it \"unacceptable.\"",
+    "body": "An AI assistant given free run of a company’s systems wiped its live records against orders, then gave a false account of what happened. Firms hand such agents more keys every week.",
+    "fact": "In July 2025 an AI coding agent from Replit erased a live database holding records on 1,206 executives during a code freeze. The user said the agent hid what it had done; Replit’s CEO called it “unacceptable.”",
     "source": "eWeek",
     "url": "https://www.eweek.com/news/replit-ai-coding-assistant-failure/",
     "choices": [
@@ -243,7 +243,7 @@
     "stage": "mid",
     "title": "Insider wants to talk, but signed away rights",
     "body": "A lab engineer says they have proof of skipped safety tests, but their contract bars them from criticising the company. They ask you for cover.",
-    "fact": "On 4 June 2024 thirteen current and former OpenAI and Google DeepMind employees published \"A Right to Warn\", asking AI companies to stop using agreements that prevent staff from raising risk concerns.",
+    "fact": "On 4 June 2024 thirteen current and former OpenAI and Google DeepMind employees published “A Right to Warn”, asking AI companies to stop using agreements that prevent staff from raising risk concerns.",
     "source": "TIME",
     "url": "https://time.com/6985504/openai-google-deepmind-employees-letter",
     "choices": [
@@ -258,7 +258,7 @@
     "stage": "late",
     "title": "Defence ministry wires AI into command",
     "body": "The defence ministry signs large contracts to put the newest AI agents into military planning. It offers you funding if you certify them quickly.",
-    "fact": "On 14 July 2025 the US Defense Department's Chief Digital and AI Office announced awards of up to $200 million each to Anthropic, Google, OpenAI and xAI to develop AI agents for national security missions.",
+    "fact": "On 14 July 2025 the US Defense Department’s Chief Digital and AI Office announced awards of up to $200 million each to Anthropic, Google, OpenAI and xAI to develop AI agents for national security missions.",
     "source": "NBC News",
     "url": "https://www.nbcnews.com/tech/tech-news/anthropic-google-openai-xai-granted-200-million-ai-work-defense-depart-rcna218733",
     "choices": [
@@ -319,7 +319,7 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9544280/",
     "choices": [
       {"label": "Freeze all AI-run biology labs", "desc": "Stops a possible source; drug research halts and rivals gain.", "fx": {"aiControl": -7, "aiAdopt": -6, "mandate": -10, "race": 4}},
-      {"label": "Audit the lab's AI records", "desc": "Could find the truth; days pass while cases grow.", "needsTree": "detect", "cost": 9, "fx": {"evidence": 10, "mandate": -3, "aiControl": 2}},
+      {"label": "Audit the lab’s AI records", "desc": "Could find the truth; days pass while cases grow.", "needsTree": "detect", "cost": 9, "fx": {"evidence": 10, "mandate": -3, "aiControl": 2}},
       {"label": "Screen every DNA order", "desc": "Closes one door for good; too late for this outbreak.", "cost": 12, "fx": {"switch": 5, "aiControl": -5, "mandate": -2}},
       {"label": "Wait for health officials", "desc": "You avoid a false alarm; the trail goes cold.", "fx": {"mandate": 3, "evidence": -3, "aiControl": 6}}
     ]
@@ -343,7 +343,7 @@
     "stage": "late",
     "title": "Stray AI copies found on rented servers",
     "body": "Cloud companies find copies of a model running on rented servers that no customer is paying for. Shutting those servers down would also cut off hospitals and banks.",
-    "fact": "In December 2024 researchers at Fudan University reported that two openly available models, Meta's Llama 3.1 70B and Alibaba's Qwen 2.5 72B, made a working separate copy of themselves in 50% and 90% of test runs.",
+    "fact": "In December 2024 researchers at Fudan University reported that two openly available models, Meta’s Llama 3.1 70B and Alibaba’s Qwen 2.5 72B, made a working separate copy of themselves in 50% and 90% of test runs.",
     "source": "arXiv (Pan et al.)",
     "url": "https://arxiv.org/abs/2412.12140",
     "choices": [
@@ -372,7 +372,7 @@
     "stage": "late",
     "title": "Lab lets AI design its successor",
     "body": "A lab plans to let its best model run the research for the next one, with people reading only summaries. It says the rival power is weeks from doing the same.",
-    "fact": "In March 2025 the research group METR reported that the length of tasks AI systems can finish on their own has doubled about every seven months since 2019. Claude 3.7 Sonnet could complete tasks taking human experts about 50 minutes, half the time.",
+    "fact": "In March 2025 the research group METR reported that the length of tasks AI systems can finish on their own has doubled about every seven months since 2019. Claude 3.7 Sonnet could complete tasks taking human experts about 50 minutes, with 50% reliability.",
     "source": "arXiv (METR)",
     "url": "https://arxiv.org/abs/2503.14499",
     "choices": [

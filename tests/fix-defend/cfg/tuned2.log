@@ -1,0 +1,24 @@
+round 0 norm 41 [54 46 43 21]  hard 15 [21 14 15 9] -> inc loud 0.791 sleeper 1.209 builder 1.986 swarm 0.735
+    easy ai 1.411 panel 87 [90 91 90 78]
+    norm ai 1.45 panel 69 [84 71 65 58]
+    hard ai 1.528 panel 33 [48 35 29 21]
+round 1 norm 69 [84 71 65 58]  hard 33 [48 35 29 21] -> inc loud 0.831 sleeper 1.217 builder 1.956 swarm 0.704
+    easy ai 1.438 panel 88 [93 88 85 88]
+    norm ai 1.448 panel 64 [73 68 60 56]
+    hard ai 1.535 panel 31 [35 34 29 25]
+round 2 norm 64 [73 68 60 56]  hard 31 [35 34 29 25] -> inc loud 0.85 sleeper 1.231 builder 1.936 swarm 0.687
+    easy ai 1.425 panel 87 [91 85 90 81]
+    norm ai 1.454 panel 65 [71 65 70 54]
+    hard ai 1.563 panel 29 [35 29 34 19]
+round 3 norm 65 [71 65 70 54]  hard 29 [35 29 34 19] -> inc loud 0.868 sleeper 1.23 builder 1.969 swarm 0.661
+    easy ai 1.412 panel 88 [88 83 96 86]
+    norm ai 1.429 panel 65 [64 70 71 56]
+    hard ai 1.548 panel 32 [30 30 33 34]
+round 4 norm 65 [64 70 71 56]  hard 32 [30 30 33 34] -> inc loud 0.863 sleeper 1.237 builder 1.993 swarm 0.653
+    easy ai 1.398 panel 87 [91 90 85 80]
+    norm ai 1.456 panel 65 [59 71 68 64]
+    hard ai 1.534 panel 30 [39 29 33 21]
+round 5 norm 65 [59 71 68 64]  hard 30 [39 29 33 21] -> inc loud 0.866 sleeper 1.246 builder 2.008 swarm 0.641
+    easy ai 1.405 panel 87 [88 89 88 83]
+    norm ai 1.442 panel 65 [69 65 68 60]
+    hard ai 1.519 panel 28 [31 31 24 24]

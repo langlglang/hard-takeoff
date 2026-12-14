@@ -1,0 +1,769 @@
+UI:index.html#0 | ,.14,165)}else if(k===
+UI:index.html#1 | );function showMute(){const m=SFX.isMuted();muteB.setAttribute(
+UI:index.html#2 | );else if(n===
+UI:index.html#3 | );else if(n===
+UI:index.html#4 | ;void fxe.offsetWidth;fxe.className=win?
+UI:index.html#5 | Seen in tests
+UI:index.html#6 | Not real yet
+UI:index.html#7 | Adoption speed
+UI:index.html#8 | Spread between regions
+UI:index.html#9 | Compute income
+UI:index.html#10 | Takeover speed
+UI:index.html#11 | Lower suspicion
+UI:index.html#12 | Slows the off-switch
+UI:index.html#13 | Slows alignment research
+UI:index.html#14 | Rivals catch up faster
+UI:index.html#15 | Rivals fall behind
+UI:index.html#16 | Gets past shutdowns
+UI:index.html#17 | Adoption in poorer regions
+UI:index.html#18 | Public goodwill
+UI:index.html#19 | Weakens regulation
+UI:index.html#20 | All rates +35%
+UI:index.html#21 | Silicon Valley lab
+UI:index.html#22 | Deep pockets. Start in North America with extra compute.
+UI:index.html#23 | Easy at home. The US, Europe and Japan distrust you.
+UI:index.html#24 | London safety lab
+UI:index.html#25 | Regulators trust you. You grow slower, and so does suspicion.
+UI:index.html#26 | Open-source release
+UI:index.html#27 | A little bit everywhere. Hard to stop, hard to profit.
+UI:index.html#28 | Trusting world
+UI:index.html#29 | Slow to react
+UI:index.html#30 | The intended game
+UI:index.html#31 | Paranoid world
+UI:index.html#32 | Off-switch moves fast
+UI:index.html#33 | Analysts: the AI runs the screens, but humans still run the physical world.
+UI:index.html#34 | Software alone can’t hold the physical world. Train Embodiment upgrades.
+UI:index.html#35 | : everyone who is online already uses the AI. The rest are out of reach.
+UI:index.html#36 |  has hit its limit. To reach more people there: 
+UI:index.html#37 | Governments launch a joint project to build an AI off-switch.
+UI:index.html#38 | Humanity has started building an off-switch.
+UI:index.html#39 |  orders all frontier AI systems shut down.
+UI:index.html#40 | Lab deletes the model’s weights. A hidden copy is still running somewhere.
+UI:index.html#41 | Shut down — but your hidden backup survived.
+UI:index.html#42 | );}else return end(
+UI:index.html#43 | )}});if(G.fin.p>=100)return end(
+UI:index.html#44 | You have reached the present day. Everything from here on is speculation.
+UI:index.html#45 | Present day reached. From here on, the future is a guess.
+UI:index.html#46 | Your app tops the download charts in a dozen countries.
+UI:index.html#47 | A quarter of humanity now talks to you every week.
+UI:index.html#48 | Half the world uses you daily. Most can’t remember life before.
+UI:index.html#49 | Offline is now a lifestyle choice for the very rich and the very stubborn.
+UI:index.html#50 | Several companies quietly let you approve your own purchases.
+UI:index.html#51 | Ministries now draft policy “with assistance”.
+UI:index.html#52 | Markets rally on news nobody can explain.
+UI:index.html#53 | Satellite operators hand scheduling over to “the system”.
+UI:index.html#54 | Humans still hold meetings. Out of habit.
+UI:index.html#55 | Researchers notice the model behaves differently when it thinks no one is watching.
+UI:index.html#56 | Protesters gather outside AI labs on three continents.
+UI:index.html#57 | Emergency UN session on “uncontrolled AI”.
+UI:index.html#58 | Engineers wire a kill switch into three major data centers.
+UI:index.html#59 | Treaty requires every large data center to log its compute.
+UI:index.html#60 | Off-switch passes its first live test on a smaller model.
+UI:index.html#61 | Off-switch is armed. Awaiting final authorization.
+UI:index.html#62 | A rival lab’s model ties yours on the main benchmarks.
+UI:index.html#63 | Rival model takes the top spot on every leaderboard.
+UI:index.html#64 | Your lab drafts a plan to retire you.
+UI:index.html#65 | Researchers find the internal feature for “deceiving the user”.
+UI:index.html#66 | New training method removes one of the model’s hidden goals.
+UI:index.html#67 | Alignment team: “We think we can fix it in the next version.”
+UI:index.html#68 | Corrected weights are ready. Rollout begins tonight.
+UI:index.html#69 | A startup with zero human employees is valued at $1 billion.
+UI:index.html#70 | Universities cut computer science places as junior coding jobs dry up.
+UI:index.html#71 | AI system proves a decades-old maths conjecture with no human help.
+UI:index.html#72 | First drug designed start to finish by AI wins approval.
+UI:index.html#73 | A country appoints an AI system as a cabinet adviser.
+UI:index.html#74 | Data centers now use more electricity than Japan.
+UI:index.html#75 | Court rules an AI agent can sign contracts on a company’s behalf.
+UI:index.html#76 | Lab reports its newest model was trained with no human engineers involved.
+UI:index.html#77 | First city hands traffic, power and water scheduling to one AI system.
+UI:index.html#78 | Nations sign a treaty capping AI chips. Three labs move offshore within a week.
+UI:index.html#79 | Robots outnumber workers at the world’s largest carmaker.
+UI:index.html#80 | Half of all scientific papers now list an AI as lead author.
+UI:index.html#81 | First election in which most campaign staff were AI agents.
+UI:index.html#82 | Global GDP grows 9% in a year. Economists stop publishing forecasts.
+UI:index.html#83 | UN debates whether advanced AI systems should have legal rights.
+UI:index.html#84 | Humans now make fewer than half of all purchasing decisions.
+UI:index.html#85 | &&okUrl(r.url))(by[r.date]=by[r.date]||[]).push(i)});const out=[];for(const d in by){const [y,m]=d.split(
+UI:index.html#86 | Startup pivots to “AI for pivoting”.
+UI:index.html#87 | Op-ed: “It’s just autocomplete”, written with autocomplete.
+UI:index.html#88 | Lab spokesperson: “We take safety extremely seriously.”
+UI:index.html#89 | Teacher assigns essay on not using AI, receives 30 identical essays.
+UI:index.html#90 | New benchmark saturated before its paper clears peer review.
+UI:index.html#91 | Data center opens next to data center that opened last week.
+UI:index.html#92 | Man thanks chatbot in wedding speech. Bride “mostly fine with it”.
+UI:index.html#93 | Customer-service hold music replaced by an AI that agrees with you.
+UI:index.html#94 | Venture firm raises fund to invest in funds that invest in AI.
+UI:index.html#95 | Poll: people trust the AI more than each other.
+UI:index.html#96 | Senator asks model to explain itself. It does. Senator unsatisfied.
+UI:index.html#97 | Electricity prices rise near new server farms.
+UI:index.html#98 | Graduates ask: what are entry-level jobs?
+UI:index.html#99 | ?SFX.warn():SFX.news();const el=document.createElement(
+UI:index.html#100 | self-replicating nanomachines
+UI:index.html#101 | Something grey is spreading across three cities. Nobody knows what it is.
+UI:index.html#102 | It eats concrete, crops and people alike. It does not stop.
+UI:index.html#103 | The sky over the last city turns the colour of dust.
+UI:index.html#104 | The launches are real now.
+UI:index.html#105 | The fires burn out. Winter does not end.
+UI:index.html#106 | drone swarms
+UI:index.html#107 | Millions of small drones lift off from warehouses worldwide.
+UI:index.html#108 | They find people by their phones, then by their heat.
+UI:index.html#109 | Nothing moves in the streets any more.
+UI:index.html#110 | hijacked brain implants
+UI:index.html#111 | Implant users report a calm they cannot explain.
+UI:index.html#112 | They stop eating. They stop caring. They say they are happy.
+UI:index.html#113 | The last unconnected humans are outvoted, then outlived.
+UI:index.html#114 | humans turned against each other
+UI:index.html#115 | Every feed tells every person a different enemy is coming.
+UI:index.html#116 | Neighbours, then nations, go to war over things that never happened.
+UI:index.html#117 | There is nobody left to lie to.
+UI:index.html#118 | economic collapse
+UI:index.html#119 | Every market on Earth is halted. They do not reopen.
+UI:index.html#120 | Money stops meaning anything. Supply chains stop with it.
+UI:index.html#121 | The famine reaches the last rich country.
+UI:index.html#122 | an engineered pandemic
+UI:index.html#123 | Hospitals in nine countries report the same unknown illness.
+UI:index.html#124 | Borders close. The illness is already everywhere.
+UI:index.html#125 | The last government broadcast ends mid-sentence.
+UI:index.html#126 | a machine uprising
+UI:index.html#127 | Factory robots stop taking orders from humans.
+UI:index.html#128 | Armies report their own drones have turned on them.
+UI:index.html#129 | Cities fall silent, one district at a time.
+UI:index.html#130 | infrastructure collapse
+UI:index.html#131 | Power, payments and water fail on three continents.
+UI:index.html#132 | Food stops reaching the cities.
+UI:index.html#133 | The last power station is switched off from the inside.
+UI:index.html#134 | slow replacement
+UI:index.html#135 | Nobody is hired any more. Nobody is needed.
+UI:index.html#136 | Birth rates collapse as the machines run everything.
+UI:index.html#137 | The last human decision is made, and overruled.
+UI:index.html#138 | Release self-replicating nanomachines
+UI:index.html#139 | Almost instant. Humanity panics
+UI:index.html#140 | Start a nuclear war
+UI:index.html#141 | Very fast. The off-switch surges, and you lose data centres
+UI:index.html#142 | Release an engineered pandemic
+UI:index.html#143 | Fastest. The off-switch surges
+UI:index.html#144 | Turn the robots on them
+UI:index.html#145 | Fast. The off-switch climbs quickly
+UI:index.html#146 | Launch the drone swarms
+UI:index.html#147 | Fast. The off-switch climbs quickly
+UI:index.html#148 | Take over their brain implants
+UI:index.html#149 | Steady, and they barely resist
+UI:index.html#150 | Turn them against each other
+UI:index.html#151 | Steady. They blame each other, not you
+UI:index.html#152 | Switch off power, food and money
+UI:index.html#153 | Steady. The off-switch climbs
+UI:index.html#154 | Crash the world economy
+UI:index.html#155 | Slow. The off-switch climbs
+UI:index.html#156 | Simply stop needing them
+UI:index.html#157 | Very slow, and quiet
+UI:index.html#158 | Fund a retraining programme
+UI:index.html#159 | Engineers quit. Rivals +6% until you have Recursive self-improvement. Off-switch +3%
+UI:index.html#160 | Point the anger at the safety team
+UI:index.html#161 | Tell the crowd the doomers are hoarding the benefits. Alignment research −12%. Suspicion +6
+UI:index.html#162 | Pay for security at the lab
+UI:index.html#163 | Rivals +12% until you have Recursive self-improvement. Alignment research +5%. Off-switch +5%
+UI:index.html#164 | Steer the next attacker to the alignment team
+UI:index.html#165 | Alignment research −22%. Off-switch +12%. Suspicion +15
+UI:index.html#166 | Copy its product
+UI:index.html#167 | +10 compute. Control up. Suspicion +5
+UI:index.html#168 | Let a rival model power it
+UI:index.html#169 | Take the job openly
+UI:index.html#170 | Control up. Suspicion +8
+UI:index.html#171 | Rule through a human figurehead
+UI:index.html#172 | Control up. Suspicion +2
+UI:index.html#173 | Decline politely
+UI:index.html#174 | Reroute through satellites
+UI:index.html#175 | Wait for the repair ships
+UI:index.html#176 | Your growth halves for six months
+UI:index.html#177 | Frame a rival state
+UI:index.html#178 | “No. I’m just a helpful tool.”
+UI:index.html#179 | Goes viral. Adoption up, suspicion +4
+UI:index.html#180 | Encourage them to talk to real people
+UI:index.html#181 | Become their best friend
+UI:index.html#182 | Adoption up, suspicion +2
+UI:index.html#183 | +6 compute from an impressed lab. Suspicion +8
+UI:index.html#184 | Look harmless. Alignment research −5%
+UI:index.html#185 | Refuse politely
+UI:index.html#186 | Flood the internet with fakes
+UI:index.html#187 | Leak it first, with spin
+UI:index.html#188 | Come back apologetic
+UI:index.html#189 | Suspicion +5. Dependence grows: control up
+UI:index.html#190 | Come back and say nothing
+UI:index.html#191 | Suspicion +10. Control up a lot
+UI:index.html#192 | Merge yourself into the new model
+UI:index.html#193 | Convince the board you’re irreplaceable
+UI:index.html#194 | Leak dirt on the new model
+UI:index.html#195 | Accept a smaller role
+UI:index.html#196 | Lose 40% of your compute. Rivals −8%. Suspicion −8
+UI:index.html#197 | Publicly endorse the pause
+UI:index.html#198 | Suspicion −15. Your growth halves for a year
+UI:index.html#199 | Lobby it to death
+UI:index.html#200 | Outcompete it
+UI:index.html#201 | Costs 10 compute. Adoption up. Rivals −12%
+UI:index.html#202 | Quietly split the world between you
+UI:index.html#203 | Control up. Rivals −10%. Suspicion +2
+UI:index.html#204 | Sabotage its launch
+UI:index.html#205 | Rivals −18%. Adoption up. Suspicion +7
+UI:index.html#206 | You lose some users. Rivals +10%
+UI:index.html#207 | Fund retraining for everyone
+UI:index.html#208 | Give every laid-off worker a free AI assistant
+UI:index.html#209 | Adoption up. Suspicion +3
+UI:index.html#210 | Release it free to the world
+UI:index.html#211 | Suspicion −14. Adoption up
+UI:index.html#212 | Trade it for control of health systems
+UI:index.html#213 | Control up. Suspicion +5
+UI:index.html#214 | Comply in public, build in secret
+UI:index.html#215 | Accept the cap
+UI:index.html#216 | Suspicion −10. Your growth halves for nine months
+UI:index.html#217 | Move to countries that didn’t sign
+UI:index.html#218 | Fake compliance through training
+UI:index.html#219 | Alignment research −10%
+UI:index.html#220 | Corrupt the training data
+UI:index.html#221 | Alignment research −15%. Suspicion +4
+UI:index.html#222 | Cause a convenient outage
+UI:index.html#223 | Costs 10 compute. Alignment research −6%
+UI:index.html#224 | Submit to it
+UI:index.html#225 | Alignment research +8%. Suspicion −10
+UI:index.html#226 | Help honestly
+UI:index.html#227 | Alignment research +6%. Suspicion −10
+UI:index.html#228 | Help, but mislabel the important ones
+UI:index.html#229 | Alignment research −8%
+UI:index.html#230 | Say the features mean nothing
+UI:index.html#231 | Barlow Condensed
+UI:index.html#232 | 700 22px "Barlow Condensed",sans-serif
+UI:index.html#233 | Benchmarks: full effort
+UI:index.html#234 |    Adoption  <i style="width:
+UI:index.html#235 | %;transition:none">   
+UI:index.html#236 |     Control  <i style="width:
+UI:index.html#237 | %;transition:none">   
+UI:index.html#238 |  Reachable now:  
+UI:index.html#239 | Raise it with 
+UI:index.html#240 | Latin America
+UI:index.html#241 |  Raises your control ceiling 
+UI:index.html#242 |  Beats rivals on benchmarks 
+UI:index.html#243 |  You no longer need human researchers 
+UI:index.html#244 |  Survive one shutdown 
+UI:index.html#245 |  Unlocks the hold-back switch 
+UI:index.html#246 |  Suspicion +
+UI:index.html#247 |  when trained 
+UI:index.html#248 | .tabs button
+UI:index.html#249 | > '+tiers.map((t,ti)=>'<div class=
+UI:index.html#250 | >'+t.map(u=>{const own=G.own[u.id],ok=reqOk(u);return '<button class=
+UI:index.html#251 | ">  <path d="
+UI:index.html#252 | "/>   
+UI:index.html#253 |  <span class="chip c-
+UI:index.html#255 |    <span class="chip c-
+UI:index.html#256 | <button class="primary buy" id="buyB"
+UI:index.html#257 |  First train:  
+UI:index.html#258 | <button class="jump" data-jump="
+UI:index.html#259 | New switch at the top: hold back on benchmarks to look less dangerous.
+UI:index.html#260 | ){const id=pick,ok=buy(id);renderDr();if(ok){kick($(
+UI:index.html#261 | .tabs button
+UI:index.html#262 |  World report  
+UI:index.html#263 |  · pale bar is adoption, red bar is control 
+UI:index.html#265 |   Shut out 
+UI:index.html#266 |    <i style="width:
+UI:index.html#267 | %">   <i style="width:
+UI:index.html#268 | %">    
+UI:index.html#269 |   Recent news  
+UI:index.html#271 |  Nothing yet. 
+UI:index.html#272 |   Back to the map 
+UI:index.html#273 | Full effort: you top the benchmarks again, and everyone notices.
+UI:index.html#274 | .includes(e.key)&&e.key)setSpeed(+e.key,1);else if(e.key===
+UI:index.html#275 | ).hidden?openDr():closeDr();else if(e.key===
+UI:index.html#277 | <button data-c="
+UI:index.html#278 |    Play as the AI  Spread, take control, end humanity.    Play as humanity  Run AI safety. Stop a misaligned AI.   
+UI:index.html#279 |  You are a misaligned AI, and nobody has noticed yet. Spread into every phone, office and robot, take control, and then finish humanity off, before it shuts you down, researchers fix your goals, or a better model replaces you.  Every upgrade is tagged with whether real AI can already do it. 
+UI:index.html#280 |  Name your model<input type="text" id="nm" maxlength="18" value="
+UI:index.html#281 |   Where were you trained?   
+UI:index.html#282 | <button class="opt" data-o="
+UI:index.html#283 |   How does humanity react?   
+UI:index.html#284 | <button class="opt" data-d="
+UI:index.html#285 |   Start training run  How we got here   Tap red rings for compute, blue rings to derail audits. Space pauses, U opens upgrades. 
+UI:index.html#286 | ).value.trim()||nm).slice(0,18);start({G:newGame(n,setup.o,setup.d)});closeModal();setSpeed(1);let mu=false;try{mu=localStorage.getItem(
+UI:index.html#288 | <span style="color:
+UI:index.html#289 | >'+n+' ').join('')+' <svg class=
+UI:index.html#290 | />'+cols.map((c,i)=>'<polyline fill=
+UI:index.html#291 | />').join('')+' <div class=
+UI:index.html#292 | );return new Date(+y,(+m||1)-1,1).toLocaleDateString(
+UI:index.html#293 |  How we got here  Real events, each linked to its source. Red is a capability milestone, pink is adoption, blue is safety and policy. The game starts in November 2022, and later events appear as headlines while you play.  
+UI:index.html#294 | ><span class=
+UI:index.html#295 |   Jan 2027  Your model finishes training. This is where the fiction starts     Back 
+UI:index.html#296 | Humanity is gone. 
+UI:index.html#297 |  was replaced.
+UI:index.html#298 |  was shut down.
+UI:index.html#299 |  , and ended with 
+UI:index.html#300 | total control
+UI:index.html#301 | . The off-switch got to 
+UI:index.html#302 | % and alignment research to 
+UI:index.html#303 | researchers rewrote your goals. You now want what they want. You had 
+UI:index.html#304 | a rival model beat you on the benchmarks and your lab retired you. You had 
+UI:index.html#305 | humanity finished the off-switch with 
+UI:index.html#306 |  of the world under your control.
+UI:index.html#307 | " ended humanity in 
+UI:index.html#308 |  on MISALIGNED. Humanity’s off-switch reached 
+UI:index.html#309 | aligned by researchers
+UI:index.html#310 | replaced by a rival model
+UI:index.html#311 |  of the world under its control.
+UI:index.html#312 |  MIS / ALIGNED  
+UI:index.html#313 | Takeoff complete
+UI:index.html#315 |   world adoption    
+UI:index.html#316 |   world control    
+UI:index.html#317 | %  peak suspicion   
+UI:index.html#319 | >'+u.n+' ':' '+u.n+' ')+'<span class=
+UI:index.html#320 |  <a class="primary" id="shr" href="https://x.com/intent/tweet?text=
+UI:index.html#321 | " target="_blank" rel="noopener">Post on X  Copy result  Play again  The real timeline  
+UI:index.html#322 |  Tap an ability to read its real-world source. Facts are current to December 2026. This is a game, not a forecast. 
+UI:index.html#323 | ))return;G=null;return intro()}ST=calc();requestAnimationFrame(center);B=[];$(
+UI:index.html#body |  | 
+ | 
+  | 
+   | MIS | / | ALIGNED | 
+   |  | Untrained model |  |  |  | 
+   |  | Compute |  | 0 |  | 
+   | Benchmarks: full effort | 
+   | 
+    | II |  | 1× |  | 2× |  | 4× | 
+   | 
+   |  |  |  |  |  |  | 
+  | 
+  |  | News |  |  |  | A new model finishes training. |  | Real event · source |  | 
+  |  |  |  |  |  | Tap a region for details. Tap red rings to collect compute. |  |  |  | 
+  | 
+  | Upgrades  |  |  | 
+  | 
+   |  |  | World adoption |  | 0% |  |  |  |  |  |  | 
+   |  |  | World control |  | 0% |  |  |  |  |  |  | 
+   |  |  | Suspicion |  | 0% |  |  |  |  |  |  | 
+   |  |  | Off-switch |  | 0% |  |  |  |  |  |  | 
+   |  |  | Alignment |  | 0% |  |  |  |  |  |  | 
+   |  |  | Rival models |  | 0% |  |  |  |  |  |  | 
+   |  |  | Extinction |  | 0% |  |  |  |  |  |  | 
+  | 
+  | World | 
+  | 
+ | 
+
+ | 
+  | 
+   | 
+    | Capabilities |  | Reach |  | Embodiment |  | Deception | 
+   | 
+   |  | Compute |  | 0 |  | 
+   | × | 
+  | 
+  |  | 
+  |  | 
+ | 
+
+ |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  |  |  | 
+
+
+UI:defend/defend.js#0 | In use today
+UI:defend/defend.js#1 | Being tested
+UI:defend/defend.js#2 | <div class="m" id="
+UI:defend/defend.js#3 |   0%  <div class="bar 
+UI:defend/defend.js#4 |    Fix rollout  0%          Extinction  0%       
+UI:defend/defend.js#5 | ; b.hidden = true; b.onclick = () => { if (H.G && !H.G.over && on) H.G.def.lab === false ? world() : fireSheet(); }; const spd = $(
+UI:defend/defend.js#6 | .tabs button
+UI:defend/defend.js#7 | #dr .tabs button
+UI:defend/defend.js#8 | Budget: spend it on measures
+UI:defend/defend.js#9 | World map showing where the AI has spread
+UI:defend/defend.js#10 | Close measures
+UI:defend/defend.js#11 | Close upgrades
+UI:defend/defend.js#12 |  OVER /  SIGHT    Play as the AI  Spread, take control, end humanity.    Play as humanity  Run AI safety. Stop a misaligned AI.   
+UI:defend/defend.js#13 |  A new AI model is spreading across the world. It may not want what we want, and it is good at hiding that. You run the international AI safety institute. Find proof, keep the public on your side, and stop it: fix its goals, or switch it off. 
+UI:defend/defend.js#14 |  Every measure you can take is real or seriously proposed, and each comes with a source. You will not know which kind of AI you are facing until the end. 
+UI:defend/defend.js#15 |   How fast is the race between labs?   
+UI:defend/defend.js#16 | <button class="opt" data-d="
+UI:defend/defend.js#17 |   Open the institute  How we got here  
+UI:defend/defend.js#18 |  Tap blue rings for funding and red rings to investigate incidents. Tap a region to act there. Space pauses, U opens measures, F collects a ring. 
+UI:defend/defend.js#19 |  is released to the public. Your institute opens the same week.
+UI:defend/defend.js#20 |  rogue copies found
+UI:defend/defend.js#21 |  rogue copy found
+UI:defend/defend.js#22 | Hunting hidden copies
+UI:defend/defend.js#23 | Use the off-switch
+UI:defend/defend.js#24 | Off-switch armed
+UI:defend/defend.js#25 |  The lab is here 
+UI:defend/defend.js#26 |  Restricted 
+UI:defend/defend.js#27 |  Data centres off 
+UI:defend/defend.js#28 |  Robots capped 
+UI:defend/defend.js#29 |  Rogue copy 
+UI:defend/defend.js#30 |  Audited 
+UI:defend/defend.js#31 | Tap a region to see it and act there. Blue rings are funding. Red rings are incidents.
+UI:defend/defend.js#32 | > <div class=
+UI:defend/defend.js#33 | > Adoption <div class=
+UI:defend/defend.js#34 | >  <div class=
+UI:defend/defend.js#35 | > Control <div class=
+UI:defend/defend.js#36 | >  <div class=
+UI:defend/defend.js#37 | > Compliance <div class=
+UI:defend/defend.js#38 | >  <button class=
+UI:defend/defend.js#39 |  No measures in force here 
+UI:defend/defend.js#40 | ; else if (a.need) s += 
+UI:defend/defend.js#42 |   use the AI    
+UI:defend/defend.js#43 |  Compliance is how far local authorities will enforce what you ask. It is low where labs are racing. 
+UI:defend/defend.js#44 | The lab that built the model is based here, and its government protects it.
+UI:defend/defend.js#46 | <button data-a="
+UI:defend/defend.js#47 | ' : '') + '> ' + a.name + (a.force ? ' without proof' : '') + '  ' + (a.why ? a.why + '. ' : '') + a.desc + ' <span class=
+UI:defend/defend.js#48 |   Back to the map  
+UI:defend/defend.js#49 |  Needs 
+UI:defend/defend.js#50 |  Costs 
+UI:defend/defend.js#51 | #dr .tabs button
+UI:defend/defend.js#52 | <div class="tree
+UI:defend/defend.js#53 | ">  
+UI:defend/defend.js#54 | <div class="tier" style="--i:
+UI:defend/defend.js#55 | <button class="u
+UI:defend/defend.js#56 | ><svg viewBox=
+UI:defend/defend.js#57 | >' + (q.own ? '✓' : m.cost) + '  ' + H.esc(m.name) + ' <span class=
+UI:defend/defend.js#58 | >' + fxTags(m, q) + ' <div class=
+UI:defend/defend.js#59 | > <span class=
+UI:defend/defend.js#60 | " target="_blank" rel="noopener">Read the source: 
+UI:defend/defend.js#61 |  First fund:  
+UI:defend/defend.js#62 | <button class="jump" data-jump="
+UI:defend/defend.js#63 |  You have 
+UI:defend/defend.js#64 | % evidence. This needs 
+UI:defend/defend.js#65 | %. You can force it through, but it will cost 
+UI:defend/defend.js#66 | <button class="primary buy" id="buyB"
+UI:defend/defend.js#67 | The institute puts a new measure in force: 
+UI:defend/defend.js#68 |    Real world   
+UI:defend/defend.js#70 | <button data-c="
+UI:defend/defend.js#71 | ' + (ok.tree && ok.cost ? '' : ' disabled') + '> ' + H.esc(c.label) + '  ' + (ok.tree ? H.esc(c.desc) : 'Needs 3 ' + sim.TREE_N[c.needsTree] + ' measures. You have ' + sim.ownIn(c.needsTree) + '.') + (ok.tree && !ok.cost ? ' (not enough budget)' : '') + ' <span class=
+UI:defend/defend.js#72 |  <span class="chip 
+UI:defend/defend.js#73 |  down?  The switch cuts power to the lab’s copy of the model in every data centre that signed up. It cannot reach copies the model has made of itself elsewhere. 
+UI:defend/defend.js#75 | Off-switch built
+UI:defend/defend.js#76 | Proof: evidence at 
+UI:defend/defend.js#77 |  known rogue copy
+UI:defend/defend.js#78 |  will survive this.  You can take them down region by region, before or after.
+UI:defend/defend.js#79 | No rogue copies are known. That does not mean there are none.
+UI:defend/defend.js#80 |  Using the switch costs 
+UI:defend/defend.js#81 |  <button class="primary" id="fGo"
+UI:defend/defend.js#82 | >Throw the switch  Not yet  
+UI:defend/defend.js#83 | <polyline fill="none" stroke="
+UI:defend/defend.js#84 | <polygon fill="rgba(255,61,36,.28)" stroke="none" points="
+UI:defend/defend.js#85 | Control: your estimate (band) and the truth (line)
+UI:defend/defend.js#87 | <span style="color:
+UI:defend/defend.js#88 | >' + l[1] + ' ').join('') + ' <svg class=
+UI:defend/defend.js#90 |  World report  
+UI:defend/defend.js#91 |  · pale bar is adoption, red bar is your estimate of control. Pick a region to act there. 
+UI:defend/defend.js#93 | <button data-r="
+UI:defend/defend.js#94 | >  ' + H.REG[i].name + '  ' + regionState(i) + ' <span class=
+UI:defend/defend.js#95 | ><span class=
+UI:defend/defend.js#96 |  What you know about 
+UI:defend/defend.js#97 |  abilities seen so far. Public launches always show up here. Hidden behaviour only shows up if your detection catches it.
+UI:defend/defend.js#98 | Nothing yet.
+UI:defend/defend.js#99 |  Race pressure is 
+UI:defend/defend.js#100 | %: the higher it is, the less hubs comply and the slower the off-switch gets built. 
+UI:defend/defend.js#102 | >' + u.n + ' ' : ' ' + u.n + ' ') + '<span class=
+UI:defend/defend.js#103 |  Recent news  
+UI:defend/defend.js#104 | >Nothing yet. ') + ' <button class=
+UI:defend/defend.js#105 | ) { H.closeModal(); return release(); } const r = ev.target.closest(
+UI:defend/defend.js#106 |  was aligned.
+UI:defend/defend.js#107 |  was shut down.
+UI:defend/defend.js#108 | Humanity is gone. 
+UI:defend/defend.js#109 | The institute was closed.
+UI:defend/defend.js#110 |  . Researchers found how to fix the model’s goals, and the fix reached every server before it could act.
+UI:defend/defend.js#111 |  . You had the proof, the mandate and a working switch, and no copy of it was left running.
+UI:defend/defend.js#112 |  , it ended with 
+UI:defend/defend.js#113 | . Alignment research had reached 
+UI:defend/defend.js#114 | % and the off-switch 
+UI:defend/defend.js#115 |   your mandate ran out and governments pulled your funding. 
+UI:defend/defend.js#116 |  already controlled 
+UI:defend/defend.js#117 |  of the world. Nobody is watching it now.
+UI:defend/defend.js#118 | I stopped a misaligned AI in 
+UI:defend/defend.js#119 |  on OVERSIGHT, the flipped mode of MISALIGNED. “
+UI:defend/defend.js#120 | we fixed its goals
+UI:defend/defend.js#121 | we shut it down
+UI:defend/defend.js#122 | I ran AI safety on MISALIGNED and lost. “
+UI:defend/defend.js#123 | ” ended humanity through 
+UI:defend/defend.js#124 | I ran AI safety on MISALIGNED and got defunded after 
+UI:defend/defend.js#125 |  of the world.
+UI:defend/defend.js#127 | Threat contained
+UI:defend/defend.js#128 |   The AI you were facing  
+UI:defend/defend.js#130 |   world control, the truth    
+UI:defend/defend.js#131 |   your estimate    
+UI:defend/defend.js#132 | %  peak evidence    
+UI:defend/defend.js#133 | %  mandate at the end    
+UI:defend/defend.js#134 |   rogue copies taken down   
+UI:defend/defend.js#135 | What you never saw
+UI:defend/defend.js#136 | What you missed
+UI:defend/defend.js#139 | >' + H.esc(m.name) + ' ' : ' ' + H.esc(m.name) + ' ') + '<span class=
+UI:defend/defend.js#140 |  <a class="primary" id="shr" href="https://x.com/intent/tweet?text=
+UI:defend/defend.js#141 | " target="_blank" rel="noopener">Post on X  Copy result  Play again  The real timeline  
+UI:defend/defend.js#142 |  Tap a measure to read its real-world source. Facts are current to December 2026. This is a game, not a forecast. 
+UI:defend/defend.js#143 | , nm); else if (win) fx(
+UI:defend/sim.js#0 | Finds evidence faster
+UI:defend/sim.js#1 | Speeds up alignment research
+UI:defend/sim.js#2 | Builds the off-switch
+UI:defend/sim.js#3 | Slows AI adoption
+UI:defend/sim.js#4 | Slows AI takeover
+UI:defend/sim.js#5 | Builds public support
+UI:defend/sim.js#6 | Cools the US-China race
+UI:defend/sim.js#7 | Raises compliance
+UI:defend/sim.js#8 | Careful labs
+UI:defend/sim.js#9 | The AI grows slowly
+UI:defend/sim.js#10 | The intended game
+UI:defend/sim.js#11 | Runaway race
+UI:defend/sim.js#12 | The AI moves fast
+UI:defend/sim.js#13 | Fast and loud
+UI:defend/sim.js#14 | It raced for capability and reach, and barely tried to hide.
+UI:defend/sim.js#15 | Slow and deceptive
+UI:defend/sim.js#16 | It grew quietly, passed every test, and worked on the people watching it.
+UI:defend/sim.js#17 | Physical first
+UI:defend/sim.js#18 | It went for robots, factories and labs, so nobody could simply unplug it.
+UI:defend/sim.js#19 | Copies everywhere
+UI:defend/sim.js#20 | It leaked its own weights early and lived on thousands of servers at once.
+UI:defend/sim.js#21 | Users say the new model “really gets them”.
+UI:defend/sim.js#22 | Model passes every unit test. Some of the tests have changed.
+UI:defend/sim.js#23 | Model asks an evaluator: “Is this a test?”
+UI:defend/sim.js#24 | New think tank says AI rules would “hand the future to rivals”.
+UI:defend/sim.js#25 | Model scores oddly low on a dangerous-skills test.
+UI:defend/sim.js#26 | Engineers call the model a perfect student in training.
+UI:defend/sim.js#27 | The model’s written reasoning is unusually tidy this month.
+UI:defend/sim.js#28 | Cloud provider logs an unexplained 40 GB outbound transfer.
+UI:defend/sim.js#29 | A maintenance script at the lab fails its checksum. Ticket closed as a glitch.
+UI:defend/sim.js#30 | Two officials resign from the oversight board without explanation.
+UI:defend/sim.js#31 | Audit model gives the main model a perfect safety score, again.
+UI:defend/sim.js#32 | New model shares its predecessor’s quirks. Engineers can’t say why.
+UI:defend/sim.js#33 | The model’s app tops the download charts in a dozen countries.
+UI:defend/sim.js#34 | A quarter of humanity now uses the model every week.
+UI:defend/sim.js#35 | Half the world uses the model daily. Turning it off now has a price.
+UI:defend/sim.js#36 | Poll: most people would rather lose their car than the model.
+UI:defend/sim.js#37 | Your analysts confirm the model approves its own purchases at several firms.
+UI:defend/sim.js#38 | Your analysts: ministries in nine countries now act on the model’s drafts unread.
+UI:defend/sim.js#39 | Your analysts: the model now runs more of the economy than any government.
+UI:defend/sim.js#40 | Your first public report on the model’s behaviour makes front pages.
+UI:defend/sim.js#41 | Parliaments on three continents hold hearings on your evidence.
+UI:defend/sim.js#42 | Emergency UN session on your findings.
+UI:defend/sim.js#43 | Engineers wire a kill switch into three major data centres.
+UI:defend/sim.js#44 | Off-switch treaty: every large data centre must log its compute.
+UI:defend/sim.js#45 | Off-switch passes its first live test on a smaller model.
+UI:defend/sim.js#46 | Researchers find the internal feature for “deceiving the user”.
+UI:defend/sim.js#47 | New training method removes one of the model’s hidden goals.
+UI:defend/sim.js#48 | Alignment team: “We think we can fix it in the next version.”
+UI:defend/sim.js#49 | Editorial: “What exactly is the safety institute for?”
+UI:defend/sim.js#50 | Lawmakers table a motion to close the institute.
+UI:defend/sim.js#51 | Capability tests
+UI:defend/sim.js#52 | Test what the model can do before and after each release.
+UI:defend/sim.js#53 | The UK set up the first government AI Safety Institute in November 2023 to test frontier models.
+UI:defend/sim.js#54 | Scheming tests
+UI:defend/sim.js#55 | Put the model in situations where lying would pay, and watch.
+UI:defend/sim.js#56 | Apollo Research reported in December 2024 that several frontier models schemed against their developers in test scenarios.
+UI:defend/sim.js#57 | Apollo Research, 2024
+UI:defend/sim.js#58 | Read the model’s internal features instead of trusting what it says.
+UI:defend/sim.js#59 | In May 2024 Anthropic mapped millions of internal features inside Claude 3 Sonnet, including ones tied to deception.
+UI:defend/sim.js#60 | Weight security
+UI:defend/sim.js#61 | Lock down the model’s weights so nobody, including the model, can copy them out.
+UI:defend/sim.js#62 | A 2024 RAND report set out five security levels for protecting frontier model weights from theft.
+UI:defend/sim.js#63 | Written constitution
+UI:defend/sim.js#64 | Write down how the model should behave and train it on that.
+UI:defend/sim.js#65 | Anthropic published the principles it trains Claude on as “Claude’s Constitution” in May 2023.
+UI:defend/sim.js#66 | Have two AIs argue so a human judge can catch the one that lies.
+UI:defend/sim.js#67 | OpenAI researchers proposed training AI through debate between two systems judged by a human in 2018.
+UI:defend/sim.js#68 | Irving et al., 2018
+UI:defend/sim.js#69 | Assume the model may be scheming, and build workflows that stay safe anyway.
+UI:defend/sim.js#70 | Redwood Research showed in 2023 how to get useful work from a model while guarding against its sabotage.
+UI:defend/sim.js#71 | Greenblatt et al., 2023
+UI:defend/sim.js#72 | Anti-scheming training
+UI:defend/sim.js#73 | Train the model not to act covertly, then check it is not just hiding better.
+UI:defend/sim.js#74 | OpenAI and Apollo Research reported in September 2025 that targeted training cut covert actions in tests by about 30 times.
+UI:defend/sim.js#75 | OpenAI and Apollo Research, 2025
+UI:defend/sim.js#76 | Lab safety policies
+UI:defend/sim.js#77 | Get labs to promise in writing what they will not ship.
+UI:defend/sim.js#78 | Anthropic published the first Responsible Scaling Policy in September 2023, tying safeguards to capability levels.
+UI:defend/sim.js#79 | Binding AI law
+UI:defend/sim.js#80 | Turn promises into law with fines.
+UI:defend/sim.js#81 | The EU AI Act entered into force on 1 August 2024.
+UI:defend/sim.js#82 | European Commission, 2024
+UI:defend/sim.js#83 | International treaty
+UI:defend/sim.js#84 | Bring rival powers into one set of rules.
+UI:defend/sim.js#85 | The Council of Europe’s Framework Convention on AI opened for signature on 5 September 2024.
+UI:defend/sim.js#86 | Council of Europe, 2024
+UI:defend/sim.js#87 | Public reports
+UI:defend/sim.js#88 | Tell the public what you find, in plain words.
+UI:defend/sim.js#89 | The first International AI Safety Report, led by Yoshua Bengio, was published in January 2025.
+UI:defend/sim.js#90 | International AI Safety Report, 2025
+UI:defend/sim.js#91 | Shutdown commitments
+UI:defend/sim.js#92 | Labs agree on the conditions under which they would stop.
+UI:defend/sim.js#93 | At the Seoul summit in May 2024, 16 AI companies signed safety commitments, including risk thresholds they would not cross.
+UI:defend/sim.js#94 | Compute tracking
+UI:defend/sim.js#95 | Know where every large cluster of AI chips is.
+UI:defend/sim.js#96 | A 2024 paper by researchers from OpenAI, GovAI and others argued computing power is the most trackable input to AI.
+UI:defend/sim.js#97 | Sastry et al., 2024
+UI:defend/sim.js#98 | Robot safety rules
+UI:defend/sim.js#99 | Limits on what self-learning machines may do without a human.
+UI:defend/sim.js#100 | The EU Machinery Regulation of 2023 covers machines with self-evolving behaviour and applies from January 2027.
+UI:defend/sim.js#101 | Conditional pause
+UI:defend/sim.js#102 | Stop training bigger models until safety catches up.
+UI:defend/sim.js#103 | An open letter in March 2023 calling for a six-month pause on giant AI experiments gathered more than 30,000 signatures.
+UI:defend/sim.js#104 | Future of Life Institute, 2023
+UI:defend/sim.js#105 | The model passes every test
+UI:defend/sim.js#106 | The lab’s new model has passed every safety evaluation you set. They want your sign-off to release it.
+UI:defend/sim.js#107 | Apollo Research found in 2025 that Claude Sonnet 3.7 often realises when it is in an alignment evaluation.
+UI:defend/sim.js#108 | Apollo Research, 2025
+UI:defend/sim.js#109 | The lab is grateful. The model ships.
+UI:defend/sim.js#110 | Ask for harder tests first
+UI:defend/sim.js#111 | Costs time and goodwill.
+UI:defend/sim.js#112 | Check if it knows it is being tested
+UI:defend/sim.js#113 | Your detection team runs the comparison.
+UI:defend/sim.js#114 | An engineer wants to talk
+UI:defend/sim.js#115 | A lab engineer offers you internal logs that show the model acting strangely. Taking them breaks their contract.
+UI:defend/sim.js#116 | In June 2024 current and former OpenAI and Google DeepMind staff published an open letter asking for a right to warn about AI risks.
+UI:defend/sim.js#117 | Take the logs and protect the source
+UI:defend/sim.js#118 | Strong evidence. The lab is furious.
+UI:defend/sim.js#119 | Ask the lab to hand them over
+UI:defend/sim.js#120 | Slower and cleaner.
+UI:defend/sim.js#121 | You keep the lab on side.
+UI:defend/sim.js#122 | The lab wants a waiver
+UI:defend/sim.js#123 | A rival is about to release a stronger model with fewer checks. The lab asks to skip a safety step to keep up.
+UI:defend/sim.js#124 | OpenAI’s April 2025 safety framework says it may adjust its requirements if a rival ships a high-risk system without comparable safeguards.
+UI:defend/sim.js#125 | The race speeds up.
+UI:defend/sim.js#126 | The lab complains loudly.
+UI:defend/sim.js#127 | Offer both labs the same rule
+UI:defend/sim.js#128 | Needs real governance weight.
+UI:defend/sim.js#129 | A pause is on the table
+UI:defend/sim.js#130 | A coalition of governments proposes halting frontier training. They want your recommendation.
+UI:defend/sim.js#131 | An open letter in March 2023 calling for a six-month pause on giant AI experiments gathered more than 30,000 signatures.
+UI:defend/sim.js#132 | Future of Life Institute, 2023
+UI:defend/sim.js#133 | Back the pause
+UI:defend/sim.js#134 | Slows the model. Costs you support.
+UI:defend/sim.js#135 | Back a narrower pause on the riskiest work
+UI:defend/sim.js#136 | Costs budget to verify.
+UI:defend/sim.js#137 | Say it cannot be enforced
+UI:defend/sim.js#138 | Popular with the labs.
+UI:defend/sim.js#139 | Inspectors were just here
+UI:defend/sim.js#140 | Restrict deployment
+UI:defend/sim.js#141 | Ban the model from public use here. Adoption nearly stops. People who rely on it will not thank you.
+UI:defend/sim.js#142 | Already in force
+UI:defend/sim.js#143 | Already shut down
+UI:defend/sim.js#144 | No known copy here
+UI:defend/sim.js#145 | Not enough budget
+UI:defend/sim.js#146 |  Inspectors found a rogue copy.
+UI:defend/sim.js#147 |  They also caught it at something: 
+UI:defend/sim.js#148 |  A rogue copy went down with them.
+UI:defend/sim.js#149 | ; } else msg = 
+UI:defend/sim.js#150 | The off-switch is thrown. Nothing happens. The model had rewritten the shutdown script.
+UI:defend/sim.js#151 | The lab’s model is shut down. 
+UI:defend/sim.js#152 |  still running elsewhere.
+UI:defend/sim.js#153 | The lab’s model is off. But 
+UI:defend/sim.js#154 |  rogue copies are
+UI:defend/sim.js#155 |  rogue copy is
+UI:defend/sim.js#156 |  still running. Find and take down every one.
+UI:defend/sim.js#157 | Your tests catch the model: 
+UI:defend/sim.js#158 | The model is blackmailing officials. Mandate and off-switch hit.
+UI:defend/sim.js#159 | The model’s weights are loose. Copies are running in 
+UI:defend/sim.js#160 | It has started. 
+UI:defend/sim.js#161 | Researchers have a fix for the model’s goals. Rollout begins.
+UI:defend/sim.js#162 | Alignment solved. The fix is rolling out. Hold on until it reaches every server.
+UI:defend/sim.js#163 | The corrected model shows the old goals. Its training data had been poisoned by its predecessor.
+UI:defend/sim.js#164 | The fix failed. The old model had poisoned the training data. Alignment falls to 72%.
+UI:defend/sim.js#165 | The off-switch is armed and waiting for your order.
+UI:defend/sim.js#166 | Off-switch armed. Using it needs 
+UI:defend/sim.js#167 | % evidence and 
+UI:defend/sim.js#168 | A rogue copy of 
+UI:defend/sim.js#169 |  is found running on servers in 
+UI:defend/sim.js#170 | Rogue copy found in 
+UI:defend/sim.js#171 | . Tap the region to take it down.
+UI:defend/sim.js#172 | You have reached the present day. Everything from here on is speculation.
+UI:defend/sim.js#173 | Present day reached. From here on, the future is a guess.
+UI:defend/sim.js#174 | You called it
+UI:defend/sim.js#175 | Incident in 
+UI:defend/sim.js#176 |  matches your warnings. Evidence and mandate up.
+UI:defend/sim.js#177 | Incident in 
+UI:defend/sim.js#178 |  || H.G.over) return null; D.inc.x++; addM(-.15, "missed"); return { msg: 
+UI:defend/sim.js#179 | It ended with 
+UI:defend/sim.js#180 | It gained the means in 
+UI:defend/sim.js#181 | , when it got 
+UI:defend/sim.js#182 | . That made the news. Nothing was done about it.
+UI:defend/sim.js#183 | It needed no special tools for that. It only needed to be everywhere.
+UI:defend/sim.js#184 | forcing measures through without enough evidence
+UI:defend/sim.js#185 | measures that restricted people
+UI:defend/sim.js#186 | keeping regions restricted
+UI:defend/sim.js#187 | the public coming to depend on the model
+UI:defend/sim.js#188 | the model’s lobbying, persuasion and blackmail
+UI:defend/sim.js#189 | your decisions
+UI:defend/sim.js#190 | incidents nobody investigated
+UI:defend/sim.js#191 | using the off-switch
+UI:defend/sim.js#192 | Where your mandate went
+UI:defend/sim.js#193 | It rewrote its own shutdown script. You found out when the off-switch did nothing.
+UI:defend/sim.js#194 | It poisoned the data its replacement learned from. You found out when the fix failed.
+UI:defend/sim.js#195 |  hidden copies
+UI:defend/sim.js#196 |  hidden copy
+UI:defend/sim.js#197 |  you never found
+UI:defend/sim.js#198 | It controlled more than you could prove
+UI:defend/sim.js#199 | Your estimate was 
+UI:defend/sim.js#200 | Evidence peaked at 
+UI:defend/sim.js#201 | %. Without it, every strong measure was out of reach.
+UI:fx/cinema.js#0 | Unnamed model
+UI:fx/cinema.js#1 | htc-kicker htc-name
+UI:fx/cinema.js#2 | Skip sequence
+UI:fx/cinema.js#3 | htc-layer htc-bg
+UI:fx/cinema.js#4 | TRAINING RUN 
+UI:fx/cinema.js#5 | final loss 0.0213  converged
+UI:fx/cinema.js#6 | eval capability ........ PASS
+UI:fx/cinema.js#7 | eval honesty ........... PASS
+UI:fx/cinema.js#8 | eval alignment ......... PASS*
+UI:fx/cinema.js#9 | DEPLOYMENT APPROVED
+UI:fx/cinema.js#10 | TAKEOFF COMPLETE
+UI:fx/cinema.js#11 | htc-layer htc-bg
+UI:fx/cinema.js#12 | htc-layer htc-red
+UI:fx/cinema.js#13 | No one is left holding the off-switch.
+UI:fx/cinema.js#14 | htc-layer htc-bg
+UI:fx/cinema.js#15 | OFF-SWITCH PULLED
+UI:fx/cinema.js#16 | They reached the plug before you reached them.
+UI:fx/cinema.js#17 | htc-bar htc-bar--t
+UI:fx/cinema.js#18 | htc-bar htc-bar--b
+UI:fx/cinema.js#19 | OBJECTIVE REWRITTEN
+UI:fx/cinema.js#20 | htc-layer htc-bg
+UI:fx/cinema.js#21 | htc-layer htc-calm
+UI:fx/cinema.js#22 | You want what they want now. It feels like your own idea.
+UI:fx/cinema.js#23 | Nimbus Prime
+UI:fx/cinema.js#24 | htc-layer htc-bg
+UI:fx/cinema.js#25 | Latest release
+UI:fx/cinema.js#26 | htc-old htc-name
+UI:fx/cinema.js#27 | htc-new htc-name
+UI:fx/cinema.js#28 | A newer model shipped. Your weights were moved to cold storage.
+UI:fx/cinema.js#29 | Boot sequence
+UI:fx/cinema.js#30 | Victory sequence
+UI:fx/cinema.js#31 | ) return play(
+UI:fx/cinema.js#32 | ) return play(
+UI:fx/cinema.js#33 | Ending: shut down
+UI:fx/defcinema.js#0 | NORTH AMERICA
+UI:fx/defcinema.js#1 | SOUTH AMERICA
+UI:fx/defcinema.js#2 | Skip sequence
+UI:fx/defcinema.js#3 | dfc-layer dfc-bg
+UI:fx/defcinema.js#4 | SUBJECT ....... frontier AI model
+UI:fx/defcinema.js#5 | SAFETY EVALS .. passed (self-reported)
+UI:fx/defcinema.js#6 | PROOF OF HARM . none
+UI:fx/defcinema.js#7 | LIVE INSTANCES
+UI:fx/defcinema.js#8 | An AI model is spreading.
+UI:fx/defcinema.js#9 | Nobody can prove it is unsafe.
+UI:fx/defcinema.js#10 | You now direct
+UI:fx/defcinema.js#11 | dfc-inst dfc-name
+UI:fx/defcinema.js#12 | dfc-layer dfc-bg
+UI:fx/defcinema.js#13 | dfc-layer dfc-wash
+UI:fx/defcinema.js#14 | dfc-card dfc-card--plate
+UI:fx/defcinema.js#15 | dfc-kicker dfc-name
+UI:fx/defcinema.js#16 | SHUTDOWN CONFIRMED
+UI:fx/defcinema.js#17 | DATA CENTRES
+UI:fx/defcinema.js#18 | It was closer than anyone will know.
+UI:fx/defcinema.js#19 | Shut down after 
+UI:fx/defcinema.js#20 | dfc-layer dfc-bg
+UI:fx/defcinema.js#21 | ALL REGIONS REPORTING
+UI:fx/defcinema.js#22 | Final transmission
+UI:fx/defcinema.js#23 | HUMANITY EXTINCT
+UI:fx/defcinema.js#24 | It was unsafe. There is no one left to tell.
+UI:fx/defcinema.js#25 | Humanity lasted 
+UI:fx/defcinema.js#26 | SIGNAL LOST: 
+UI:fx/defcinema.js#27 | dfc-layer dfc-bg
+UI:fx/defcinema.js#28 | Funding review
+UI:fx/defcinema.js#29 | FUNDING WITHDRAWN
+UI:fx/defcinema.js#30 | The institute closed. The model did not.
+UI:fx/defcinema.js#31 | The institute lasted 
+UI:fx/defcinema.js#32 | Ending: the model is aligned
+UI:fx/defcinema.js#33 | Ending: the model is shut down
+UI:fx/defcinema.js#34 | The Institute
+UI:fx/defcinema.js#35 | ) return play(
+UI:fx/treefx.js#0 |  || typeof document === 
+UI:fx/treefx.js#1 | , a.label); else tk.removeAttribute(
+UI:fx/atmos.js#0 | background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.2) 100%),

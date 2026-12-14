@@ -1,0 +1,2 @@
+{ "DIFF": { "easy": { "ai": 1.3, "m": 58, "race": 57, "inc": 1.03 }, "norm": { "ai": 1.38, "m": 55, "race": 60, "inc": 1 }, "hard": { "ai": 1.5, "m": 52, "race": 63, "inc": 0.97 } },
+  "PERS": { "loud": { "inc": 0.95, "fin": 0.5 }, "sleeper": { "inc": 1.0 }, "builder": { "inc": 2.0 }, "swarm": { "inc": 0.62 } } }

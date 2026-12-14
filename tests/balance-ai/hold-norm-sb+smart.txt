@@ -1,0 +1,3 @@
+
+== norm (4 origins x 40 games per cell; win% / median day / losses shutdown-aligned-replaced)
+sb+smart  never: 100% d674 0-0-0 | always: 100% d601.5 0-0-0 | S>20: 100% d666.5 0-0-0 | S>20&R<50: 100% d666.5 0-0-0 | finish: 100% d674 0-0-0 | R<30: 100% d650 0-0-0

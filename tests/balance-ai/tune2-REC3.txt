@@ -1,0 +1,7 @@
+## REC3 {"DIFF":{"norm":{"o":1.3},"hard":{"o":1.8}},"K":{"rb":0.1},"capRelief":[3,0.4],"FIN":{"crash":{"r":0.9,"o":0.06},"grid":{"o":0.08},"slow":{"r":0.55}}}  (4 origins x 40 = 160 games per entry; win% [shutdown/aligned/replaced] median day)
+tap 0.7 easy smart 100% [0/0/0] d640 | tuned 100% [0/0/0] d676 | reach 100% [0/0/0] d602 | cheapest  99% [1/0/0] d711 | random  99% [2/0/0] d722.5
+tap 0.7 norm smart 100% [0/0/0] d647 | tuned 100% [0/0/0] d691 | reach  87% [21/0/0] d614 | cheapest  76% [39/0/0] d698 | random  78% [36/0/0] d728.5
+tap 0.7 hard smart  78% [33/2/0] d641.5 | tuned 100% [0/0/0] d708 | reach  19% [103/26/0] d577.5 | cheapest  36% [38/64/0] d667.5 | random  23% [36/87/0] d645.5
+tap 0.3 easy smart 100% [0/0/0] d695 | tuned 100% [0/0/0] d739 | reach  92% [13/0/0] d674.5 | cheapest  88% [20/0/0] d770 | random  79% [25/0/8] d792
+tap 0.3 norm smart  90% [16/0/0] d707.5 | tuned 100% [0/0/0] d767.5 | reach  38% [99/0/0] d638.5 | cheapest  57% [67/2/0] d751 | random  43% [80/7/4] d753.5
+tap 0.3 hard smart   6% [94/57/0] d662 | tuned  80% [9/0/23] d808.5 | reach   0% [109/51/0] d399.5 | cheapest   1% [31/128/0] d562 | random   2% [35/122/0] d525

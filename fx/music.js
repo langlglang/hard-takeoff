@@ -1,5 +1,5 @@
 /*
- * HTMusic — adaptive, fully synthesized soundtrack for Hard Takeoff.
+ * HTMusic — adaptive, fully synthesized soundtrack for Misaligned.
  * Plain browser JS, no dependencies, no audio files. Defines window.HTMusic.
  *
  *   HTMusic.init(audioCtx, destinationNode)   optional; share the game's context / bus
@@ -359,6 +359,13 @@
     }
   }
 
+  // The scheduler interval only exists while the bed is running and the tab is visible.
+  function syncTimer() {
+    var want = running && !hidden;
+    if (want && !timer) timer = setInterval(tick, TICK_MS);
+    else if (!want && timer) { clearInterval(timer); timer = null; }
+  }
+
   function tick() {
     if (!running || !ctx || !bed || hidden) return;
     try {
@@ -470,9 +477,9 @@
       if (!running) {
         running = true;
         nextTime = t + 0.08;
-        clearInterval(timer);
-        timer = setInterval(tick, TICK_MS);
+        clearInterval(timer); timer = null;
       }
+      syncTimer();
       return true;
     } catch (e) { return false; }
   }
@@ -511,18 +518,43 @@
     } catch (e) {}
   }
 
+  var STING_KINDS = { win: 1, lose: 1, aligned: 1, replaced: 1, event: 1 };
+  var STING_LATE_MS = 500;      // a sting that could not start within this long is dropped
+
+  function parkAfterSting() {
+    if (bed || !ownCtx) return;                // the bed's own teardown parks the context otherwise
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      idleTimer = null;
+      try { if (ownCtx && ctx && !bed && ctx.suspend) { var p = ctx.suspend(); if (p && p.catch) p.catch(noop); } } catch (e) {}
+    }, 9000);
+  }
+
   function sting(kind) {
     try {
+      kind = String(kind);
+      if (!STING_KINDS.hasOwnProperty(kind)) return false;
       if (hidden || !ensureCore()) return false;
       clearTimeout(idleTimer); idleTimer = null;
-      resume();
-      var ok = playSting(String(kind));
-      if (!bed && ownCtx) {                    // nothing else will park the context later
-        idleTimer = setTimeout(function () {
-          idleTimer = null;
-          try { if (ownCtx && ctx && !bed && ctx.suspend) { var p = ctx.suspend(); if (p && p.catch) p.catch(noop); } } catch (e) {}
-        }, 9000);
+      // A context that is not running yet (created outside a user gesture, or parked) keeps its clock
+      // frozen: notes scheduled now would all sound whenever it is finally resumed. Wait for the
+      // resume instead, and drop the sting if that takes too long to still make sense.
+      if ((ctx.state === 'suspended' || ctx.state === 'interrupted') && ctx.resume) {
+        var asked = Date.now(), c = ctx, p = null;
+        try { p = ctx.resume(); } catch (e) { p = null; }
+        if (p && p.then) {
+          p.then(function () {
+            try {
+              if (ctx !== c || !core || hidden || Date.now() - asked > STING_LATE_MS) return;
+              playSting(kind);
+            } catch (e) {}
+          }, noop);
+          parkAfterSting();
+          return true;
+        }
       }
+      var ok = playSting(kind);
+      parkAfterSting();
       return ok;
     } catch (e) { return false; }
   }
@@ -530,6 +562,7 @@
   function onVisibility() {
     try {
       hidden = !!document.hidden;
+      syncTimer();
       if (!ctx) return;
       applyGates();
       clearTimeout(suspendTimer); suspendTimer = null;
@@ -541,6 +574,7 @@
           }, 400);
         }
       } else if (bed || live.size) {
+        if (running) nextTime = 0;          // tick() re-anchors to the context clock
         resume();
       }
     } catch (e) {}

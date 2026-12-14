@@ -1,7 +1,7 @@
 [
  {
   "date": "2023-01",
-  "text": "New York City's education department blocked ChatGPT on school devices and networks, citing harm to learning and doubts about accuracy.",
+  "text": "New York City’s education department blocked ChatGPT on school devices and networks, citing harm to learning and doubts about accuracy.",
   "s": "Chalkbeat",
   "url": "https://www.chalkbeat.org/newyork/2023/1/3/23537987/nyc-schools-ban-chatgpt-writing-artificial-intelligence/",
   "kind": "safety",
@@ -9,7 +9,7 @@
  },
  {
   "date": "2023-04",
-  "text": "A JAMA Internal Medicine study found evaluators preferred ChatGPT's answers to doctors' in 78.6% of ratings of 195 online patient questions.",
+  "text": "A JAMA Internal Medicine study found evaluators preferred ChatGPT’s answers to doctors’ in 78.6% of ratings of 195 online patient questions.",
   "s": "JAMA Internal Medicine",
   "url": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2804309",
   "kind": "capability",
@@ -17,7 +17,7 @@
  },
  {
   "date": "2023-05",
-  "text": "New York City's schools chancellor reversed the four-month-old ChatGPT ban and said schools would be encouraged to explore AI tools.",
+  "text": "New York City’s schools chancellor reversed the four-month-old ChatGPT ban and said schools would be encouraged to explore AI tools.",
   "s": "Education Week",
   "url": "https://www.edweek.org/technology/new-york-city-does-about-face-on-chatgpt-in-schools/2023/05",
   "kind": "adoption",
@@ -65,7 +65,7 @@
  },
  {
   "date": "2024-07",
-  "text": "Google DeepMind's AlphaProof and AlphaGeometry 2 solved 4 of 6 International Mathematical Olympiad problems, a silver-medal 28 points.",
+  "text": "Google DeepMind’s AlphaProof and AlphaGeometry 2 solved 4 of 6 International Mathematical Olympiad problems, a silver-medal 28 points.",
   "s": "Google DeepMind",
   "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/",
   "kind": "capability",
@@ -81,7 +81,7 @@
  },
  {
   "date": "2024-09",
-  "text": "California's governor signed SB 1120, requiring a licensed clinician, not an AI tool alone, to make insurers' medical-necessity denials.",
+  "text": "California’s governor signed SB 1120, requiring a licensed clinician, not an AI tool alone, to make insurers’ medical-necessity denials.",
   "s": "California State Senate",
   "url": "https://sd13.senate.ca.gov/node/934",
   "kind": "safety",
@@ -97,7 +97,7 @@
  },
  {
   "date": "2024-12",
-  "text": "Google DeepMind's GenCast weather model, published in Nature, beat Europe's top ensemble forecast on 97.2% of targets up to 15 days ahead.",
+  "text": "Google DeepMind’s GenCast weather model, published in Nature, beat Europe’s top ensemble forecast on 97.2% of targets up to 15 days ahead.",
   "s": "Google DeepMind",
   "url": "https://deepmind.google/discover/blog/gencast-predicts-weather-and-the-risks-of-extreme-conditions-with-sota-accuracy/",
   "kind": "capability",
@@ -145,7 +145,7 @@
  },
  {
   "date": "2025-08",
-  "text": "A Lancet study at four Polish clinics found doctors' polyp detection without AI fell from 28.4% to 22.4% after they began using AI.",
+  "text": "A Lancet study at four Polish clinics found doctors’ polyp detection without AI fell from 28.4% to 22.4% after they began using AI.",
   "s": "Lancet Gastroenterology & Hepatology (Warwick repository)",
   "url": "https://wrap.warwick.ac.uk/id/eprint/191005",
   "kind": "safety",
@@ -154,7 +154,7 @@
  {
   "date": "2025-09",
   "text": "Beijing began requiring its 1,400-plus primary and secondary schools to teach at least eight class hours of AI a year from the autumn term.",
-  "s": "People's Daily Online",
+  "s": "People’s Daily Online",
   "url": "https://en.people.cn/n3/2025/1021/c90000-20379905.html",
   "kind": "adoption",
   "area": "science"
@@ -169,7 +169,7 @@
  },
  {
   "date": "2026-01",
-  "text": "US Medicare's WISeR pilot began in six states, using tech firms' tools, including AI, to screen some prior-authorisation requests.",
+  "text": "US Medicare’s WISeR pilot began in six states, using tech firms’ tools, including AI, to screen some prior-authorisation requests.",
   "s": "CMS",
   "url": "https://www.cms.gov/priorities/innovation/files/document/wiser-model-frequently-asked-questions",
   "kind": "adoption",
@@ -217,7 +217,7 @@
  },
  {
   "date": "2026-10",
-  "text": "A study in Science reported Microsoft's MAI-DxO diagnosed 83.2% of 304 hard published cases; generalist doctors with references got 36.1%.",
+  "text": "A study in Science reported Microsoft’s MAI-DxO diagnosed 83.2% of 304 hard published cases; generalist doctors with references got 36.1%.",
   "s": "The Next Web",
   "url": "https://thenextweb.com/news/microsoft-ai-diagnosis-mai-dxo-science-study",
   "kind": "capability",

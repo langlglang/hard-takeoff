@@ -17,7 +17,7 @@
   },
   {
     "date": "2023-05",
-    "text": "IBM's CEO said it would slow hiring for back-office roles and that AI could replace about 7,800 of them over five years.",
+    "text": "IBM’s CEO said it would slow hiring for back-office roles and that AI could replace about 7,800 of them over five years.",
     "s": "Fortune",
     "url": "https://fortune.com/2023/05/01/ibm-ceo-ai-artificial-intelligence-back-office-jobs-pause-hiring/",
     "kind": "adoption",
@@ -33,7 +33,7 @@
   },
   {
     "date": "2023-05",
-    "text": "Nvidia's market value passed $1 trillion for the first time during trading, driven by demand for its AI chips.",
+    "text": "Nvidia’s market value passed $1 trillion for the first time during trading, driven by demand for its AI chips.",
     "s": "Fortune",
     "url": "https://fortune.com/2023/05/30/nvidia-stock-market-cap-trillion-dollars/",
     "kind": "adoption",
@@ -44,14 +44,6 @@
     "text": "Hollywood writers ended a 148-day strike with a deal saying AI could not write or rewrite scripts or be forced on writers.",
     "s": "CBS News",
     "url": "https://www.cbsnews.com/news/wga-releases-details-on-tentative-deal-with-studios-ends-strike",
-    "kind": "safety",
-    "area": "economy"
-  },
-  {
-    "date": "2023-11",
-    "text": "Actors' union SAG-AFTRA ended a strike of nearly four months with a deal requiring consent and pay for AI replicas of performers.",
-    "s": "Engadget",
-    "url": "https://www.engadget.com/sag-aftra-ends-strike-after-securing-a-deal-that-protects-members-from-the-threat-of-ai-035253314.html",
     "kind": "safety",
     "area": "economy"
   },
@@ -73,7 +65,7 @@
   },
   {
     "date": "2024-06",
-    "text": "Nvidia overtook Microsoft to become the world's most valuable company, worth about $3.3 trillion.",
+    "text": "Nvidia overtook Microsoft to become the world’s most valuable company, worth about $3.3 trillion.",
     "s": "Al Jazeera",
     "url": "https://www.aljazeera.com/economy/2024/6/19/nvidia-becomes-worlds-most-valuable-company-dethroning-microsoft",
     "kind": "adoption",
@@ -97,7 +89,7 @@
   },
   {
     "date": "2025-01",
-    "text": "Nvidia shares fell 17% in a day, erasing roughly $600 billion in value, after China's DeepSeek showed a low-cost AI model.",
+    "text": "Nvidia shares fell 17% in a day, erasing roughly $600 billion in value, after China’s DeepSeek showed a low-cost AI model.",
     "s": "Fortune",
     "url": "https://fortune.com/2025/01/27/nvidia-deepseek-rout-tech-stocks/",
     "kind": "adoption",
@@ -105,7 +97,7 @@
   },
   {
     "date": "2025-05",
-    "text": "Anthropic's CEO warned AI could eliminate about half of entry-level white-collar jobs within five years.",
+    "text": "Anthropic’s CEO warned AI could eliminate about half of entry-level white-collar jobs within five years.",
     "s": "Fortune",
     "url": "https://fortune.com/2025/05/28/anthropic-ceo-warning-ai-job-loss/",
     "kind": "safety",
@@ -121,7 +113,7 @@
   },
   {
     "date": "2025-07",
-    "text": "OpenAI's roughly $3 billion deal to buy coding startup Windsurf collapsed; Google reportedly paid $2.4 billion to hire its leaders.",
+    "text": "OpenAI’s roughly $3 billion deal to buy coding startup Windsurf collapsed; Google reportedly paid $2.4 billion to hire its leaders.",
     "s": "TechCrunch",
     "url": "https://techcrunch.com/2025/07/11/windsurfs-ceo-goes-to-google-openais-acquisition-falls-apart",
     "kind": "adoption",
@@ -129,7 +121,7 @@
   },
   {
     "date": "2025-09",
-    "text": "Salesforce's CEO said the company cut customer support staff from 9,000 to about 5,000 as AI agents took on the work.",
+    "text": "Salesforce’s CEO said the company cut customer support staff from 9,000 to about 5,000 as AI agents took on the work.",
     "s": "Fortune",
     "url": "https://fortune.com/2025/09/02/salesforce-ceo-billionaire-marc-benioff-ai-agents-jobs-layoffs-customer-service-sales/",
     "kind": "adoption",
@@ -177,7 +169,7 @@
   },
   {
     "date": "2026-05",
-    "text": "US employers cited AI for 38,579 announced job cuts in May, 40% of the month's total and a record, Challenger reported.",
+    "text": "US employers cited AI for 38,579 announced job cuts in May, 40% of the month’s total and a record, Challenger reported.",
     "s": "Challenger, Gray & Christmas",
     "url": "https://challengergray.com/blog/challenger-report-may-job-cuts-rise-16-from-april-highest-may-total-since-2020",
     "kind": "adoption",
@@ -185,7 +177,7 @@
   },
   {
     "date": "2026-06",
-    "text": "Oracle's annual filing showed its workforce fell by about 21,000 to 141,000 in a year and said AI adoption had led to job cuts.",
+    "text": "Oracle’s annual filing showed its workforce fell by about 21,000 to 141,000 in a year and said AI adoption had led to job cuts.",
     "s": "The Next Web",
     "url": "https://thenextweb.com/news/oracle-21000-layoffs-ai-data-centres",
     "kind": "adoption",
@@ -193,7 +185,7 @@
   },
   {
     "date": "2026-08",
-    "text": "Anthropic told investors its annualized revenue run rate reached $65 billion in July, above OpenAI's reported $40 billion.",
+    "text": "Anthropic told investors its annualised revenue run rate reached $65 billion in July, above OpenAI’s reported $40 billion.",
     "s": "CNBC",
     "url": "https://www.cnbc.com/2026/08/17/anthropic-says-annualized-revenue-climbed-to-65-billion-in-july.html",
     "kind": "adoption",

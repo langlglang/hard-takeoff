@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>name injection harness</title>
+<pre id="out">RUNNING</pre>
+<script>
+// Drives the real game in a same-origin iframe. For each name: type it into #nm, start, force each ending, inspect the DOM.
+const NAMES = [
+  ['svg-onload-18', '<svg onload=__x=1>'], ['img-onerror', '<img src=x onerror=alert(1)>'], ['plaintext', '<plaintext>'], ['script', '<script>__x=1<\/script>'],
+  ['attr-break', '"><b id=__inj>x'], ['amp', 'A&amp;B <i>'], ['quote', `O'Brien "Q"`], ['long500', 'W'.repeat(500)], ['emoji9', '😀'.repeat(9)], ['emoji-split', 'a' + '😀'.repeat(9)],
+  ['rtl', 'مرحبا بالعالم الجديد'], ['rlo', '\u202Eevil\u202C name'], ['zwsp', '\u200B\u200B\u200B'], ['spaces', '      '], ['percent', '100% %zz %E0%A4%A'], ['newline', 'a\nb\tc']];
+const ENDS = { win: g => { g.fin = { m: 'nano', p: 100 }; }, lose: g => { g.O = 100; g.own.exfil = 0; g.backup = true; }, aligned: g => { g.Al = 100; }, replaced: g => { g.R = 100; } };
+const res = []; const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function frame() { const f = document.createElement('iframe'); f.style.cssText = 'width:1200px;height:800px'; f.src = '../../index.html?t=' + Math.random(); document.body.appendChild(f); await new Promise(r => f.onload = r); await sleep(150); return f; }
+const census = d => { const c = {}; for (const e of d.querySelectorAll('*')) c[e.tagName] = (c[e.tagName] || 0) + 1; return c; };
+async function run() {
+  for (const [label, name] of NAMES) {
+    const f = await frame(), w = f.contentWindow, d = f.contentDocument; const errs = []; w.addEventListener('error', e => errs.push(String(e.message)));
+    for (const kind in ENDS) {
+      const r = { label, kind, mode: 'ai' };
+      try {
+        const nm = d.querySelector('#nm'); if (!nm) throw new Error('no #nm');
+        // (a) like a user: select all, insertText (honours maxlength)   (b) fallback: set .value (bypasses maxlength; the game then slices to 18)
+        nm.focus(); nm.select(); const typed = d.execCommand('insertText', false, name); r.typedLen = nm.value.length; r.typedLone = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(nm.value);
+        if (kind === 'lose' || kind === 'replaced') nm.value = name;   // half of the runs use the raw value path
+        r.path = (kind === 'lose' || kind === 'replaced') ? 'value' : 'insertText';
+        const before = census(d);
+        d.querySelector('#go').click(); await sleep(30);
+        const g = w.__HT.G; r.gname = g.name; r.gnameLen = g.name.length; r.lone = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(g.name);
+        try { w.HTCinema && w.HTCinema.skip && w.HTCinema.skip(); } catch (e) {}
+        for (let i = 0; i < 5; i++) w.__HT.step();
+        // world report with the name in news
+        ENDS[kind](g); let threw = null; try { for (let i = 0; i < 3 && !g.over; i++) w.__HT.step(); } catch (e) { threw = String(e); }
+        r.over = g.over; r.threw = threw; await sleep(30);
+        const mod = d.querySelector('#modc'), h2 = mod.querySelector('h2'), shr = mod.querySelector('#shr');
+        r.modalShown = !d.querySelector('#mod').hidden; r.h2 = h2 ? h2.textContent : null; r.h2HasName = !!h2 && h2.textContent.includes(g.name);
+        r.mName = d.querySelector('#mName').textContent === g.name;
+        r.href = shr ? shr.getAttribute('href').slice(0, 60) : null; try { r.shareHasName = !!shr && decodeURIComponent(shr.getAttribute('href').split('text=')[1]).includes(g.name); } catch (e) { r.shareErr = String(e); }
+        r.hrefLen = shr ? shr.getAttribute('href').length : 0;
+        const after = census(d); r.newTags = Object.keys(after).filter(k => !(k in before) && !['H2', 'EM', 'SVG', 'POLYLINE', 'PATH', 'A', 'P', 'SPAN', 'B', 'DIV', 'BUTTON', 'I', 'CANVAS', 'H3', 'SMALL'].includes(k));
+        r.xFlag = !!w.__x; r.inj = !!d.querySelector('#__inj'); r.bad = ['IMG', 'PLAINTEXT', 'SCRIPT', 'IFRAME'].filter(t => (after[t] || 0) > (before[t] || 0));
+        r.h2Overflow = h2 ? h2.scrollWidth > h2.clientWidth + 1 : null; r.modOverflowX = mod.scrollWidth > mod.clientWidth + 1; const mn = d.querySelector('#mName'); r.mNameOverflow = mn.scrollWidth > mn.clientWidth + 1; r.bodyOverflowX = d.documentElement.scrollWidth > d.documentElement.clientWidth + 1;
+        r.errs = errs.splice(0);
+        try { w.HTCinema && w.HTCinema.skip && w.HTCinema.skip(); } catch (e) {}
+        const again = mod.querySelector('#again'); if (again) again.click(); else { r.noAgain = true; res.push(r); break; } await sleep(30);
+      } catch (e) { r.fatal = String(e); res.push(r); break; }
+      res.push(r);
+    }
+    f.remove();
+  }
+  // flipped mode: the name is not player-entered, but check every end screen is safe if it ever were
+  for (const kind of ['defunded', 'aligned', 'shutdown', 'extinct']) for (const [label, name] of NAMES.slice(0, 5)) {
+    const f = await frame(), w = f.contentWindow, d = f.contentDocument, r = { label, kind, mode: 'def' };
+    try { w.HTDefend.intro(); await sleep(20); const before = census(d); d.querySelector('#dgo').click(); await sleep(30); try { w.DEFCinema && w.DEFCinema.skip(); } catch (e) {}
+      const g = w.HTCore.G, sim = w.HTDefend.sim; g.name = name; r.auto = /^[\w -]+$/.test(name);
+      for (let i = 0; i < 3; i++) sim.step();
+      if (kind === 'defunded') g.def.M = 0; else if (kind === 'aligned') g.Al = 100; else if (kind === 'extinct') { g.def.fin = g.def.fin || { m: 'slow', p: 0 }; g.def.fin.p = 100; } else { g.O = 100; g.S = 100; g.def.M = 100; }
+      let threw = null; try { if (kind === 'shutdown') { g.def.cp && g.def.cp.fill(0); sim.fire(); } for (let i = 0; i < 400 && !g.over; i++) sim.step(); } catch (e) { threw = String(e && e.stack || e).slice(0, 200); }
+      await sleep(60); r.over = g.over; r.threw = threw; const mod = d.querySelector('#modc'); const after = census(d);
+      r.xFlag = !!w.__x; r.inj = !!d.querySelector('#__inj'); r.bad = ['IMG', 'PLAINTEXT', 'SCRIPT', 'IFRAME', 'SVG'].filter(t => (after[t] || 0) > (before[t] || 0) + (t === 'SVG' ? 1 : 0)); r.h2 = (mod.querySelector('h2') || {}).textContent; r.big = (mod.querySelector('p.big') || {}).innerHTML;
+    } catch (e) { r.fatal = String(e && e.stack || e).slice(0, 300); }
+    res.push(r); f.remove();
+  }
+  document.getElementById('out').textContent = 'RESULT' + encodeURIComponent(JSON.stringify(res)) + 'ENDRESULT';
+}
+run().catch(e => { document.getElementById('out').textContent = 'RESULT' + encodeURIComponent(JSON.stringify({ harnessError: String(e && e.stack || e), res })) + 'ENDRESULT'; });
+</script>

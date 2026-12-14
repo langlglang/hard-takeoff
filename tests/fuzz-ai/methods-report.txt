@@ -1,0 +1,12 @@
+games 240, violations 0
+
+nano    needs super     games 24  method started 8  wins 7  other endings {"aligned":16,"lose":1}  avg win day 590  max O at win 99
+nuke    needs military  games 24  method started 8  wins 8  other endings {"aligned":16}  avg win day 579  max O at win 71
+swarm   needs drones    games 24  method started 8  wins 8  other endings {"aligned":15,"lose":1}  avg win day 579  max O at win 89
+mind    needs bci       games 24  method started 8  wins 8  other endings {"aligned":16}  avg win day 606  max O at win 91
+war     needs persuade  games 24  method started 24  wins 24  other endings {}  avg win day 592  max O at win 98
+crash   needs finance   games 24  method started 22  wins 13  other endings {"aligned":11}  avg win day 639  max O at win 70
+plague  needs biolab    games 24  method started 8  wins 8  other endings {"aligned":16}  avg win day 593  max O at win 79
+robots  needs factory   games 24  method started 9  wins 7  other endings {"aligned":17}  avg win day 585  max O at win 95
+grid    needs grid      games 24  method started 16  wins 8  other endings {"aligned":16}  avg win day 636  max O at win 71
+slow    needs -         games 24  method started 24  wins 15  other endings {"aligned":9}  avg win day 707  max O at win 93

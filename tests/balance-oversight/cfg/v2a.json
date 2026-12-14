@@ -1,0 +1,41 @@
+{
+ "T": {
+  "sw": 0.6,
+  "swE": 50,
+  "ringP": 0.0455,
+  "inc": 0.27
+ },
+ "overrides": {
+  "c_offswitch": {
+   "need": 0
+  },
+  "c_dcshutdown": {
+   "need": 25
+  },
+  "c_chipkill": {
+   "need": 50
+  }
+ },
+ "PERS": {
+  "loud": {
+   "inc": 0.9
+  },
+  "swarm": {
+   "inc": 0.8
+  },
+  "builder": {
+   "inc": 1.45
+  }
+ },
+ "DIFF": {
+  "easy": {
+   "ai": 0.95
+  },
+  "norm": {
+   "ai": 1.03
+  },
+  "hard": {
+   "ai": 1.12
+  }
+ }
+}

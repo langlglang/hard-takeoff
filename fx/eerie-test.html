@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTEerie audition</title>
+<style>
+  :root{color-scheme:dark;--bg:#05070a;--panel:#0d1319;--p2:#131c25;--ink:#e8f1f7;--mute:#8195a6;--line:#223240;--edge:#34495b;--red:#ff3d24;--soft:#ff9f85;--blue:#46c2ff}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;max-width:760px;margin:28px auto;padding:0 16px 48px}
+  h1{font:600 22px/1.1 "Barlow Condensed","IBM Plex Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px}
+  h1 b{color:var(--red)}
+  p{color:var(--mute);margin:4px 0 0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:16px 0;padding:14px 16px}
+  h2{font:600 13px/1 "Barlow Condensed","IBM Plex Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .row+.row{margin-top:10px}
+  button{background:var(--p2);color:var(--ink);border:1px solid var(--edge);border-radius:4px;padding:8px 12px;min-height:36px;font:600 13px/1 "IBM Plex Mono",ui-monospace,Consolas,monospace;cursor:pointer}
+  button:hover{border-color:var(--blue)}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  button:active{background:#1b2733}
+  button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#120403}
+  button.big{border-color:#7a2a1c}
+  button small{display:block;font-weight:400;color:var(--mute);margin-top:4px;font-size:11px}
+  button[aria-pressed=true] small{color:#3a0d06}
+  label{display:flex;align-items:center;gap:10px;color:var(--mute)}
+  label span.n{min-width:64px}
+  input[type=range]{width:min(320px,52vw);accent-color:var(--red)}
+  output{font:600 13px "IBM Plex Mono",ui-monospace,Consolas,monospace;color:var(--ink);min-width:40px}
+  #state{font:12px/1.6 "IBM Plex Mono",ui-monospace,Consolas,monospace;color:var(--mute);margin-top:10px}
+  #state b{color:var(--blue);font-weight:600}
+  .hint{font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>HTEerie <b>//</b> audition</h1>
+<p>Synthesized eerie sound set for Misaligned. Pick a palette, then try every sound. Nothing here touches the game.</p>
+
+<section>
+  <h2>Palette</h2>
+  <div class="row" id="pals">
+    <button data-pal="machine" aria-pressed="false">machine<small>cold server room, hum, data chatter</small></button>
+    <button data-pal="void" aria-pressed="false">void<small>deep space drones, glass, long reverb</small></button>
+    <button data-pal="haunt" aria-pressed="false">haunt<small>detuned music box, breath, tape wobble</small></button>
+  </div>
+  <div class="row">
+    <label><span class="n">Volume</span><input type="range" id="vol" min="0" max="1" step="0.01" value="0.8"><output id="volV">0.80</output></label>
+    <button id="mute" aria-pressed="false">Mute</button>
+  </div>
+  <div id="state" aria-live="off">Click anything to unlock audio.</div>
+</section>
+
+<section>
+  <h2>Interface sounds (short, played hundreds of times)</h2>
+  <div class="row">
+    <button data-sfx="tick">tick</button>
+    <button data-sfx="open">open</button>
+    <button data-sfx="close">close</button>
+    <button data-sfx="choose">choose</button>
+    <button data-sfx="collect" data-arg="1">collect(1)</button>
+    <button data-sfx="collect" data-arg="3">collect(3)</button>
+    <button data-sfx="collect" data-arg="5">collect(5)</button>
+    <button data-sfx="derail">derail</button>
+    <button data-sfx="news">news</button>
+  </div>
+  <div class="row">
+    <button data-sfx="speed" data-arg="0">speed(0) pause</button>
+    <button data-sfx="speed" data-arg="1">speed(1)</button>
+    <button data-sfx="speed" data-arg="2">speed(2)</button>
+    <button data-sfx="speed" data-arg="4">speed(4)</button>
+  </div>
+  <div class="row">
+    <button id="stress">Stress: 200 ticks in 1 s</button>
+    <button id="fatigue">Fatigue: 40 ticks at clicking pace</button>
+  </div>
+</section>
+
+<section>
+  <h2>Moments (longer, creepier)</h2>
+  <div class="row">
+    <button class="big" data-sfx="buy">buy</button>
+    <button class="big" data-sfx="warn">warn</button>
+    <button class="big" data-sfx="event">event</button>
+    <button class="big" data-sfx="win">win</button>
+    <button class="big" data-sfx="lose" data-arg="lose">lose('lose')</button>
+    <button class="big" data-sfx="lose" data-arg="aligned">lose('aligned')</button>
+    <button class="big" data-sfx="lose" data-arg="replaced">lose('replaced')</button>
+  </div>
+  <div class="row">
+    <button class="big" data-sfx="lockdown">lockdown <small>extra, not in SFX yet</small></button>
+    <button class="big" data-sfx="milestone" data-arg="0.25">milestone(.25) <small>extra</small></button>
+    <button class="big" data-sfx="milestone" data-arg="0.6">milestone(.6)</button>
+    <button class="big" data-sfx="milestone" data-arg="1">milestone(1)</button>
+  </div>
+</section>
+
+<section>
+  <h2>Ambient layer</h2>
+  <div class="row">
+    <button id="ambStart">Start ambient</button>
+    <button id="ambStop">Stop ambient</button>
+    <button id="ambPause" aria-pressed="false">Paused</button>
+  </div>
+  <div class="row">
+    <label><span class="n">Tension</span><input type="range" id="ten" min="0" max="1" step="0.01" value="0"><output id="tenV">0.00</output></label>
+  </div>
+  <div class="row">
+    <button data-evt="heart">heartbeat</button>
+    <button data-evt="siren">distant siren</button>
+    <button data-evt="static">radio static</button>
+    <button data-evt="whisper">whisper</button>
+    <button data-evt="groan">groan</button>
+    <button data-evt="special">palette special</button>
+  </div>
+  <p class="hint">Distant events need the ambient layer running. Left alone they arrive at random: none below tension 0.10, palette specials from 0.10, static and whispers from 0.25, sirens and groans from 0.50, about every 7 s on average at 1.00. The heartbeat starts at 0.45 and quickens.</p>
+</section>
+
+<script src="eerie.js"></script>
+<script>
+(function () {
+  var E = window.HTEerie, $ = function (s) { return document.querySelector(s); };
+  if (!E) { $('#state').textContent = 'eerie.js failed to load.'; return; }
+
+  // same pattern as the game: unlock on any gesture
+  ['pointerdown', 'keydown', 'click'].forEach(function (ev) {
+    document.addEventListener(ev, function () { E.init(); }, { capture: true, passive: true });
+  });
+
+  function showPalette() {
+    document.querySelectorAll('[data-pal]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.pal === E.getPalette());
+    });
+  }
+  function showMute() { $('#mute').setAttribute('aria-pressed', E.isMuted()); $('#mute').textContent = E.isMuted() ? 'Muted' : 'Mute'; }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.pal) { E.setPalette(b.dataset.pal); showPalette(); E.sfx.choose(); return; }
+    if (b.dataset.sfx) {
+      var a = b.dataset.arg, n = Number(a);
+      E.sfx[b.dataset.sfx](a === undefined ? undefined : (isNaN(n) ? a : n));
+      return;
+    }
+    if (b.dataset.evt) {
+      if (!E.ambient.isRunning()) E.ambient.start();
+      E.ambient.trigger(b.dataset.evt);
+    }
+  });
+
+  $('#mute').onclick = function () { E.setMuted(!E.isMuted()); showMute(); };
+  $('#vol').oninput = function () { E.setVolume(+this.value); $('#volV').textContent = (+this.value).toFixed(2); };
+  $('#ten').oninput = function () { E.ambient.setTension(+this.value); $('#tenV').textContent = (+this.value).toFixed(2); };
+  $('#ambStart').onclick = function () { E.ambient.start(); };
+  $('#ambStop').onclick = function () { E.ambient.stop(); };
+  $('#ambPause').onclick = function () {
+    var p = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', p); E.ambient.setPaused(p);
+  };
+  $('#stress').onclick = function () {
+    var i = 0, id = setInterval(function () { E.sfx.tick(); if (++i >= 200) clearInterval(id); }, 5);
+  };
+  $('#fatigue').onclick = function () {
+    var i = 0, id = setInterval(function () { E.sfx.tick(); if (++i >= 40) clearInterval(id); }, 230);
+  };
+
+  setInterval(function () {
+    var s = E.getState();
+    $('#state').innerHTML = 'context <b>' + s.ctx + '</b> · palette <b>' + s.palette + '</b> · live voices <b>' + s.voices +
+      '</b> · ambient <b>' + (s.ambient ? (s.paused ? 'paused' : 'on') : 'off') + '</b> · tension <b>' + (s.tension || 0).toFixed(2) + '</b>';
+  }, 200);
+
+  $('#vol').value = E.getVolume(); $('#volV').textContent = E.getVolume().toFixed(2);
+  showPalette(); showMute();
+})();
+</script>
+</body>
+</html>

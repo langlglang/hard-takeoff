@@ -1,0 +1,4 @@
+{"id":"science","t":"cap","c":16,"win":0.613,"l":"58/0/4","medWin":876.5,"ownedByBase":0,"N":160}
+{"id":"gov","t":"dep","c":12,"win":0.362,"l":"102/0/0","medWin":889.5,"ownedByBase":0.96,"N":160}
+{"id":"shutdown","t":"str","c":16,"win":0.431,"l":"88/0/3","medWin":885,"ownedByBase":0.28,"N":160}
+{"id":"startups","t":"dep","c":6,"win":0.163,"l":"62/3/69","medWin":913,"ownedByBase":0.92,"N":160}

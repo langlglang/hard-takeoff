@@ -1,0 +1,13 @@
+## RING {"ring":{"scale":0.5,"base":0.08}}  (4 origins x 40 = 160 games per entry; win% [shutdown/aligned/replaced] median day)
+tap 0 easy smart 100% [0/0/0] d678 | tuned 100% [0/0/0] d729.5 | cheapest  73% [43/0/0] d749.5
+tap 0 norm smart 100% [0/0/0] d680 | tuned 100% [0/0/0] d732.5 | cheapest  41% [95/0/0] d732.5
+tap 0 hard smart  37% [101/0/0] d711 | tuned  74% [41/0/0] d772 | cheapest  13% [116/23/0] d706
+tap 0.3 easy smart 100% [0/0/0] d663 | tuned 100% [0/0/0] d693 | cheapest  89% [17/0/0] d734.5
+tap 0.3 norm smart 100% [0/0/0] d666 | tuned 100% [0/0/0] d703.5 | cheapest  65% [56/0/0] d732.5
+tap 0.3 hard smart  86% [22/0/0] d709 | tuned 100% [0/0/0] d738 | cheapest  36% [94/8/0] d697.5
+tap 0.7 easy smart 100% [0/0/0] d606.5 | tuned 100% [0/0/0] d672 | cheapest  98% [3/0/0] d701.5
+tap 0.7 norm smart 100% [0/0/0] d631 | tuned 100% [0/0/0] d673.5 | cheapest  86% [23/0/0] d702.5
+tap 0.7 hard smart 100% [0/0/0] d652 | tuned 100% [0/0/0] d681 | cheapest  61% [61/1/0] d694.5
+tap 1 easy smart 100% [0/0/0] d575 | tuned 100% [0/0/0] d644.5 | cheapest 100% [0/0/0] d684.5
+tap 1 norm smart 100% [0/0/0] d589 | tuned 100% [0/0/0] d651 | cheapest  94% [9/0/0] d686
+tap 1 hard smart 100% [0/0/0] d628.5 | tuned 100% [0/0/0] d654 | cheapest  75% [40/0/0] d679

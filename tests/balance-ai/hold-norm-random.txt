@@ -1,0 +1,3 @@
+
+== norm (4 origins x 40 games per cell; win% / median day / losses shutdown-aligned-replaced)
+random    never: 88% d747.5 20-0-0 | always: 85% d735.5 9-0-15 | S>20: 91% d742 12-0-2 | S>20&R<50: 90% d746.5 16-0-0 | finish: 89% d747.5 17-0-0 | R<30: 86% d745.5 22-0-0

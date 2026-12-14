@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>name/layout/cinema harness 2</title>
+<pre id="out">RUNNING</pre>
+<script>
+const res = []; const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function frame(wd) { const f = document.createElement('iframe'); f.style.cssText = 'border:0;width:' + wd + 'px;height:800px'; f.src = '../../index.html?t=' + Math.random(); document.body.appendChild(f); await new Promise(r => f.onload = r); await sleep(150); return f; }
+const box = e => e ? { sw: e.scrollWidth, cw: e.clientWidth, txt: e.textContent.slice(0, 80) } : null;
+async function run() {
+  // 1. flipped mode, defunded ending: name goes into `line` unescaped (defend.js:269)
+  for (const name of ['<svg onload=__x=1>', '<b id=__inj>x</b>', 'ORACLE-7']) {
+    const f = await frame(1200), w = f.contentWindow, d = f.contentDocument, r = { t: 'def-defunded', name };
+    try { w.HTDefend.intro(); await sleep(20); d.querySelector('#dgo').click(); await sleep(30); try { w.DEFCinema.skip(); } catch (e) {}
+      const g = w.HTCore.G, sim = w.HTDefend.sim; g.name = name; g.def.M = -1e6; for (let i = 0; i < 5 && !g.over; i++) { g.def.M = -1e6; sim.step(); } await sleep(80);
+      r.over = g.over; r.xFlag = !!w.__x; r.inj = !!d.querySelector('#__inj'); r.big = (d.querySelector('#modc p.big') || {}).innerHTML; r.svgInBig = !!d.querySelector('#modc p.big svg');
+    } catch (e) { r.fatal = String(e && e.stack || e).slice(0, 300); } res.push(r); f.remove(); }
+  // 2. AI mode layout with the widest legal names, desktop and phone widths
+  for (const wd of [1200, 375]) for (const name of ['WWWWWWWWWWWWWWWWWW', 'MMMMMMMMMMMMMMMMMM', '😀😀😀😀😀😀😀😀😀', 'ORACLE-7', 'supercalifragilist']) for (const kind of ['lose', 'win']) {
+    const f = await frame(wd), w = f.contentWindow, d = f.contentDocument, r = { t: 'ai-layout', wd, name, kind };
+    try { d.querySelector('#nm').value = name; d.querySelector('#go').click(); await sleep(30); try { w.HTCinema.skip(); } catch (e) {} await sleep(30);
+      const g = w.__HT.G; w.__HT.step(); r.mName = box(d.querySelector('#mName')); r.mNameStyle = w.getComputedStyle(d.querySelector('#mName')).textOverflow + '/' + w.getComputedStyle(d.querySelector('#mName')).overflow;
+      if (kind === 'win') g.fin = { m: 'nano', p: 100 }; else { g.O = 100; g.backup = true; } for (let i = 0; i < 3 && !g.over; i++) w.__HT.step(); await sleep(60); try { w.HTCinema.skip(); } catch (e) {} await sleep(60);
+      const mod = d.querySelector('#modc'), h2 = mod.querySelector('h2'); r.h2 = box(h2); r.mod = box(mod); r.h2Font = w.getComputedStyle(h2).fontSize; r.h2Wrap = w.getComputedStyle(h2).overflowWrap + '/' + w.getComputedStyle(h2).wordBreak; r.modOverflowStyle = w.getComputedStyle(mod).overflowX;
+      r.doc = { sw: d.documentElement.scrollWidth, cw: d.documentElement.clientWidth }; const hr = h2.getBoundingClientRect(), mr = mod.getBoundingClientRect(); r.h2Right = Math.round(hr.right); r.modRight = Math.round(mr.right);
+      // widest text line of the heading
+      const rg = d.createRange(); rg.selectNodeContents(h2); r.h2TextRight = Math.round(Math.max(...[...rg.getClientRects()].map(x => x.right))); r.vpW = w.innerWidth;
+    } catch (e) { r.fatal = String(e && e.stack || e).slice(0, 300); } res.push(r); f.remove(); }
+  // 3. cinematics text + timeline text
+  { const f = await frame(1200), w = f.contentWindow, d = f.contentDocument, r = { t: 'ai-boot' };
+    try { d.querySelector('#nm').value = 'TESTNAME'; d.querySelector('#go').click(); await sleep(60); r.tk = d.querySelector('#tk').textContent; r.date = d.querySelector('#mDate').textContent; const ov = [...d.body.children].filter(e => /htc/.test(e.className)); r.overlayText = ov.map(e => e.textContent.replace(/\s+/g, ' ').slice(0, 300)); r.title = d.title; r.brand = d.querySelector('.top .brand').textContent; } catch (e) { r.fatal = String(e); } res.push(r);
+    try { w.HTCinema.skip(); } catch (e) {} f.remove(); }
+  { const f = await frame(1200), w = f.contentWindow, d = f.contentDocument, r = { t: 'def-boot' };
+    try { w.HTDefend.intro(); await sleep(20); d.querySelector('#dgo').click(); await sleep(60); r.gname = w.HTCore.G.name; r.mName = d.querySelector('#mName').textContent; const ov = [...d.body.children].filter(e => /dfc/.test(e.className)); r.overlayText = ov.map(e => e.textContent.replace(/\s+/g, ' ').slice(0, 400)); r.who = (d.querySelector('.dfc-who') || {}).textContent; } catch (e) { r.fatal = String(e); } res.push(r); f.remove(); }
+  { const f = await frame(1200), w = f.contentWindow, d = f.contentDocument, r = { t: 'timeline' };
+    try { d.querySelector('#tlI').click(); await sleep(30); const rows = [...d.querySelectorAll('#modc .tl a')]; r.rows = rows.length; r.first = rows[0].textContent.slice(0, 80); r.last = rows[rows.length - 1].textContent; r.lead = d.querySelector('#modc p.mute').textContent; r.noHref = rows.filter(a => !a.getAttribute('href')).length; r.badTarget = rows.filter(a => a.getAttribute('href') && (a.target !== '_blank' || !/noopener/.test(a.rel))).length; r.nonHttps = rows.filter(a => a.getAttribute('href') && !/^https:\/\//.test(a.getAttribute('href'))).length;
+      r.present = w.HTCore.fmtD(w.HTCore.PRESENT); r.day0 = w.HTCore.fmtD(0);
+      const seq = rows.slice(0, -1).map(a => a.querySelector('.num').textContent); r.dupAdjacent = 0; } catch (e) { r.fatal = String(e); } res.push(r); f.remove(); }
+  document.getElementById('out').textContent = 'RESULT' + encodeURIComponent(JSON.stringify(res)) + 'ENDRESULT';
+}
+run().catch(e => { document.getElementById('out').textContent = 'RESULT' + encodeURIComponent(JSON.stringify({ harnessError: String(e && e.stack || e), res })) + 'ENDRESULT'; });
+</script>

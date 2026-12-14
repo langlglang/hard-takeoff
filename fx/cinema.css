@@ -1,4 +1,4 @@
-/* HARD/TAKEOFF cinematics. Pairs with cinema.js (window.HTCinema).
+/* MIS/ALIGNED cinematics. Pairs with cinema.js (window.HTCinema).
    Inherits --bg, --ink, --mute, --red, --soft, --blue, --land from the host page; fallbacks match index.html. */
 .htc{
   --htc-bg:var(--bg,#05070a);--htc-ink:var(--ink,#e8f1f7);--htc-mute:var(--mute,#8195a6);

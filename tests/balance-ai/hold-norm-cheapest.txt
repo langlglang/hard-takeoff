@@ -1,0 +1,3 @@
+
+== norm (4 origins x 40 games per cell; win% / median day / losses shutdown-aligned-replaced)
+cheapest  never: 85% d726.5 24-0-0 | always: 93% d723 12-0-0 | S>20: 90% d723.5 16-0-0 | S>20&R<50: 91% d725 14-0-0 | finish: 88% d726.5 19-0-0 | R<30: 91% d719 15-0-0

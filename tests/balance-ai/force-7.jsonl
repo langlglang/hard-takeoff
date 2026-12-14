@@ -1,0 +1,4 @@
+{"id":"cyber","t":"cap","c":14,"base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"ban":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"push":{"win":0,"l":"0/240/0","had":1,"medWin":null,"N":240}}
+{"id":"finance","t":"dep","c":11,"base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"ban":{"win":0.583,"l":"81/19/0","had":0,"medWin":745,"N":240},"push":{"win":0,"l":"0/240/0","had":1,"medWin":null,"N":240}}
+{"id":"exfil","t":"str","c":14,"base":{"win":0.575,"l":"83/19/0","had":1,"medWin":745,"N":240},"ban":{"win":0.058,"l":"219/7/0","had":0,"medWin":712,"N":240},"push":{"win":0.563,"l":"105/0/0","had":1,"medWin":850,"N":240}}
+{"id":"world","t":"cap","c":12,"base":{"win":0.575,"l":"83/19/0","had":1,"medWin":745,"N":240},"ban":{"win":0,"l":"216/24/0","had":0,"medWin":null,"N":240},"push":{"win":0.146,"l":"58/147/0","had":1,"medWin":748,"N":240}}

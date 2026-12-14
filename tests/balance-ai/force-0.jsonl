@@ -1,0 +1,4 @@
+{"id":"(base)","base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240}}
+{"id":"super","t":"cap","c":40,"base":{"win":0.575,"l":"83/19/0","had":0.06,"medWin":745,"N":240},"ban":{"win":0.8,"l":"32/16/0","had":0,"medWin":742,"N":240},"push":{"win":0,"l":"0/240/0","had":0,"medWin":null,"N":240}}
+{"id":"syco","t":"str","c":3,"base":{"win":0.575,"l":"83/19/0","had":1,"medWin":745,"N":240},"ban":{"win":0,"l":"50/190/0","had":0,"medWin":null,"N":240},"push":{"win":0.517,"l":"89/27/0","had":1,"medWin":747,"N":240}}
+{"id":"teleop","t":"phy","c":7,"base":{"win":0.575,"l":"83/19/0","had":1,"medWin":745,"N":240},"ban":{"win":0,"l":"224/16/0","had":0,"medWin":null,"N":240},"push":{"win":0.3,"l":"54/114/0","had":1,"medWin":756,"N":240}}

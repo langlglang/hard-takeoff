@@ -1,0 +1,3 @@
+
+== hard (4 origins x 40 games per cell; win% / median day / losses shutdown-aligned-replaced)
+reach     never: 54% d611.5 73-0-0 | always: 58% d612 68-0-0 | S>20: 57% d613.5 69-0-0 | S>20&R<50: 57% d614 69-0-0 | finish: 57% d612 69-0-0 | R<30: 58% d614 68-0-0

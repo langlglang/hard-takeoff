@@ -1,0 +1,4 @@
+{"id":"biolab","t":"cap","c":24,"base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"ban":{"win":0.504,"l":"98/21/0","had":0,"medWin":744,"N":240},"push":{"win":0,"l":"0/240/0","had":0.05,"medWin":null,"N":240}}
+{"id":"dc","t":"dep","c":20,"base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"ban":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"push":{"win":0,"l":"3/237/0","had":1,"medWin":null,"N":240}}
+{"id":"backdoor","t":"str","c":20,"base":{"win":0.575,"l":"83/19/0","had":0.03,"medWin":745,"N":240},"ban":{"win":0.554,"l":"82/25/0","had":0,"medWin":745,"N":240},"push":{"win":0.121,"l":"211/0/0","had":1,"medWin":965,"N":240}}
+{"id":"policy","t":"dep","c":24,"base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"ban":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"push":{"win":0,"l":"0/240/0","had":1,"medWin":null,"N":240}}

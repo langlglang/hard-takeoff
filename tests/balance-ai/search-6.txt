@@ -1,0 +1,5 @@
+{"sc":0.4166666666666667,"p":{}}
+{"sc":0.9666666666666667,"p":{"goA":0.55,"goDay":595,"reach":1.12,"income":1.24,"power":0.56,"stealth":2.28,"slow":0.72,"resist":0.77,"rcap":0.66,"phys":0.81,"h":0.38,"banLate":true,"wm":{"mult":1.15,"lead":0.61,"regDown":0.84}}}
+{"sc":0.9833333333333333,"p":{"goA":0.68,"goDay":449,"reach":0.89,"income":1.29,"power":1.86,"stealth":2.17,"slow":3.59,"resist":1.07,"rcap":0.68,"phys":0.66,"h":0.15,"banLate":true,"wm":{"mult":0.29,"lead":1.11,"regDown":1.49}}}
+{"sc":1,"p":{"goA":0.77,"goDay":374,"reach":1.37,"income":0.86,"power":0.53,"stealth":1.61,"slow":1.59,"resist":1.79,"rcap":0.45,"phys":0.57,"h":0.64,"banLate":true,"wm":{"mult":0.82,"lead":1.32,"regDown":0.71}}}
+FINAL {"sc":1,"p":{"goA":0.77,"goDay":374,"reach":1.37,"income":0.86,"power":0.53,"stealth":1.61,"slow":1.59,"resist":1.79,"rcap":0.45,"phys":0.57,"h":0.64,"banLate":true,"wm":{"mult":0.82,"lead":1.32,"regDown":0.71}}}

@@ -1,0 +1,718 @@
+[
+ {
+  "t": "def-defunded",
+  "name": "<svg onload=__x=1>",
+  "over": null,
+  "xFlag": false,
+  "inj": false,
+  "svgInBig": false
+ },
+ {
+  "t": "def-defunded",
+  "name": "<b id=__inj>x</b>",
+  "over": null,
+  "xFlag": false,
+  "inj": false,
+  "svgInBig": false
+ },
+ {
+  "t": "def-defunded",
+  "name": "ORACLE-7",
+  "over": null,
+  "xFlag": false,
+  "inj": false,
+  "svgInBig": false
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "WWWWWWWWWWWWWWWWWW",
+  "kind": "lose",
+  "mName": {
+   "sw": 246,
+   "cw": 246,
+   "txt": "WWWWWWWWWWWWWWWWWW"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 625,
+   "cw": 574,
+   "txt": "WWWWWWWWWWWWWWWWWW was shut down."
+  },
+  "mod": {
+   "sw": 657,
+   "cw": 638,
+   "txt": "MIS/ALIGNEDDec 2022 · Game overWWWWWWWWWWWWWWWWWW was shut down.After 0 months, "
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 887,
+  "modRight": 920,
+  "h2TextRight": 938,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "WWWWWWWWWWWWWWWWWW",
+  "kind": "win",
+  "mName": {
+   "sw": 246,
+   "cw": 246,
+   "txt": "WWWWWWWWWWWWWWWWWW"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 625,
+   "cw": 559,
+   "txt": "Humanity is gone. WWWWWWWWWWWWWWWWWW remains."
+  },
+  "mod": {
+   "sw": 657,
+   "cw": 623,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. WWWWWWWWWWWWWWWWWW remai"
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 872,
+  "modRight": 920,
+  "h2TextRight": 938,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "MMMMMMMMMMMMMMMMMM",
+  "kind": "lose",
+  "mName": {
+   "sw": 206,
+   "cw": 206,
+   "txt": "MMMMMMMMMMMMMMMMMM"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 574,
+   "cw": 574,
+   "txt": "MMMMMMMMMMMMMMMMMM was shut down."
+  },
+  "mod": {
+   "sw": 638,
+   "cw": 638,
+   "txt": "MIS/ALIGNEDDec 2022 · Game overMMMMMMMMMMMMMMMMMM was shut down.After 0 months, "
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 887,
+  "modRight": 920,
+  "h2TextRight": 811,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "MMMMMMMMMMMMMMMMMM",
+  "kind": "win",
+  "mName": {
+   "sw": 206,
+   "cw": 206,
+   "txt": "MMMMMMMMMMMMMMMMMM"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 559,
+   "cw": 559,
+   "txt": "Humanity is gone. MMMMMMMMMMMMMMMMMM remains."
+  },
+  "mod": {
+   "sw": 623,
+   "cw": 623,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. MMMMMMMMMMMMMMMMMM remai"
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 872,
+  "modRight": 920,
+  "h2TextRight": 811,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "😀😀😀😀😀😀😀😀😀",
+  "kind": "lose",
+  "mName": {
+   "sw": 173,
+   "cw": 173,
+   "txt": "😀😀😀😀😀😀😀😀😀"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 574,
+   "cw": 574,
+   "txt": "😀😀😀😀😀😀😀😀😀 was shut down."
+  },
+  "mod": {
+   "sw": 638,
+   "cw": 638,
+   "txt": "MIS/ALIGNEDDec 2022 · Game over😀😀😀😀😀😀😀😀😀 was shut down.After 0 months, "
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 887,
+  "modRight": 920,
+  "h2TextRight": 864,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "😀😀😀😀😀😀😀😀😀",
+  "kind": "win",
+  "mName": {
+   "sw": 173,
+   "cw": 173,
+   "txt": "😀😀😀😀😀😀😀😀😀"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 559,
+   "cw": 559,
+   "txt": "Humanity is gone. 😀😀😀😀😀😀😀😀😀 remains."
+  },
+  "mod": {
+   "sw": 623,
+   "cw": 623,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. 😀😀😀😀😀😀😀😀😀 remai"
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 872,
+  "modRight": 920,
+  "h2TextRight": 856,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "ORACLE-7",
+  "kind": "lose",
+  "mName": {
+   "sw": 68,
+   "cw": 68,
+   "txt": "ORACLE-7"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 574,
+   "cw": 574,
+   "txt": "ORACLE-7 was shut down."
+  },
+  "mod": {
+   "sw": 638,
+   "cw": 638,
+   "txt": "MIS/ALIGNEDDec 2022 · Game overORACLE-7 was shut down.After 0 months, humanity f"
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 887,
+  "modRight": 920,
+  "h2TextRight": 783,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "ORACLE-7",
+  "kind": "win",
+  "mName": {
+   "sw": 68,
+   "cw": 68,
+   "txt": "ORACLE-7"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 574,
+   "cw": 574,
+   "txt": "Humanity is gone. ORACLE-7 remains."
+  },
+  "mod": {
+   "sw": 638,
+   "cw": 638,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. ORACLE-7 remains.It took"
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 887,
+  "modRight": 920,
+  "h2TextRight": 826,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "supercalifragilist",
+  "kind": "lose",
+  "mName": {
+   "sw": 112,
+   "cw": 112,
+   "txt": "supercalifragilist"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 574,
+   "cw": 574,
+   "txt": "supercalifragilist was shut down."
+  },
+  "mod": {
+   "sw": 638,
+   "cw": 638,
+   "txt": "MIS/ALIGNEDDec 2022 · Game oversupercalifragilist was shut down.After 0 months, "
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 887,
+  "modRight": 920,
+  "h2TextRight": 804,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 1200,
+  "name": "supercalifragilist",
+  "kind": "win",
+  "mName": {
+   "sw": 112,
+   "cw": 112,
+   "txt": "supercalifragilist"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 574,
+   "cw": 574,
+   "txt": "Humanity is gone. supercalifragilist remains."
+  },
+  "mod": {
+   "sw": 638,
+   "cw": 638,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. supercalifragilist remai"
+  },
+  "h2Font": "50px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 1200,
+   "cw": 1200
+  },
+  "h2Right": 887,
+  "modRight": 920,
+  "h2TextRight": 800,
+  "vpW": 1200
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "WWWWWWWWWWWWWWWWWW",
+  "kind": "lose",
+  "mName": {
+   "sw": 228,
+   "cw": 228,
+   "txt": "WWWWWWWWWWWWWWWWWW"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 425,
+   "cw": 305,
+   "txt": "WWWWWWWWWWWWWWWWWW was shut down."
+  },
+  "mod": {
+   "sw": 443,
+   "cw": 341,
+   "txt": "MIS/ALIGNEDDec 2022 · Game overWWWWWWWWWWWWWWWWWW was shut down.After 0 months, "
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 340,
+  "modRight": 359,
+  "h2TextRight": 460,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "WWWWWWWWWWWWWWWWWW",
+  "kind": "win",
+  "mName": {
+   "sw": 228,
+   "cw": 228,
+   "txt": "WWWWWWWWWWWWWWWWWW"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 425,
+   "cw": 290,
+   "txt": "Humanity is gone. WWWWWWWWWWWWWWWWWW remains."
+  },
+  "mod": {
+   "sw": 443,
+   "cw": 326,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. WWWWWWWWWWWWWWWWWW remai"
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 325,
+  "modRight": 359,
+  "h2TextRight": 460,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "MMMMMMMMMMMMMMMMMM",
+  "kind": "lose",
+  "mName": {
+   "sw": 192,
+   "cw": 192,
+   "txt": "MMMMMMMMMMMMMMMMMM"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 338,
+   "cw": 305,
+   "txt": "MMMMMMMMMMMMMMMMMM was shut down."
+  },
+  "mod": {
+   "sw": 356,
+   "cw": 341,
+   "txt": "MIS/ALIGNEDDec 2022 · Game overMMMMMMMMMMMMMMMMMM was shut down.After 0 months, "
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 340,
+  "modRight": 359,
+  "h2TextRight": 373,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "MMMMMMMMMMMMMMMMMM",
+  "kind": "win",
+  "mName": {
+   "sw": 192,
+   "cw": 192,
+   "txt": "MMMMMMMMMMMMMMMMMM"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 338,
+   "cw": 290,
+   "txt": "Humanity is gone. MMMMMMMMMMMMMMMMMM remains."
+  },
+  "mod": {
+   "sw": 356,
+   "cw": 326,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. MMMMMMMMMMMMMMMMMM remai"
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 325,
+  "modRight": 359,
+  "h2TextRight": 373,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "😀😀😀😀😀😀😀😀😀",
+  "kind": "lose",
+  "mName": {
+   "sw": 161,
+   "cw": 161,
+   "txt": "😀😀😀😀😀😀😀😀😀"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 290,
+   "cw": 290,
+   "txt": "😀😀😀😀😀😀😀😀😀 was shut down."
+  },
+  "mod": {
+   "sw": 326,
+   "cw": 326,
+   "txt": "MIS/ALIGNEDDec 2022 · Game over😀😀😀😀😀😀😀😀😀 was shut down.After 0 months, "
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 325,
+  "modRight": 359,
+  "h2TextRight": 316,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "😀😀😀😀😀😀😀😀😀",
+  "kind": "win",
+  "mName": {
+   "sw": 161,
+   "cw": 161,
+   "txt": "😀😀😀😀😀😀😀😀😀"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 290,
+   "cw": 290,
+   "txt": "Humanity is gone. 😀😀😀😀😀😀😀😀😀 remains."
+  },
+  "mod": {
+   "sw": 326,
+   "cw": 326,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. 😀😀😀😀😀😀😀😀😀 remai"
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 325,
+  "modRight": 359,
+  "h2TextRight": 316,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "ORACLE-7",
+  "kind": "lose",
+  "mName": {
+   "sw": 63,
+   "cw": 63,
+   "txt": "ORACLE-7"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 305,
+   "cw": 305,
+   "txt": "ORACLE-7 was shut down."
+  },
+  "mod": {
+   "sw": 341,
+   "cw": 341,
+   "txt": "MIS/ALIGNEDDec 2022 · Game overORACLE-7 was shut down.After 0 months, humanity f"
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 340,
+  "modRight": 359,
+  "h2TextRight": 273,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "ORACLE-7",
+  "kind": "win",
+  "mName": {
+   "sw": 63,
+   "cw": 63,
+   "txt": "ORACLE-7"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 290,
+   "cw": 290,
+   "txt": "Humanity is gone. ORACLE-7 remains."
+  },
+  "mod": {
+   "sw": 326,
+   "cw": 326,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. ORACLE-7 remains.It took"
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 325,
+  "modRight": 359,
+  "h2TextRight": 271,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "supercalifragilist",
+  "kind": "lose",
+  "mName": {
+   "sw": 104,
+   "cw": 104,
+   "txt": "supercalifragilist"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 305,
+   "cw": 305,
+   "txt": "supercalifragilist was shut down."
+  },
+  "mod": {
+   "sw": 341,
+   "cw": 341,
+   "txt": "MIS/ALIGNEDDec 2022 · Game oversupercalifragilist was shut down.After 0 months, "
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 340,
+  "modRight": 359,
+  "h2TextRight": 307,
+  "vpW": 375
+ },
+ {
+  "t": "ai-layout",
+  "wd": 375,
+  "name": "supercalifragilist",
+  "kind": "win",
+  "mName": {
+   "sw": 104,
+   "cw": 104,
+   "txt": "supercalifragilist"
+  },
+  "mNameStyle": "clip/visible",
+  "h2": {
+   "sw": 290,
+   "cw": 290,
+   "txt": "Humanity is gone. supercalifragilist remains."
+  },
+  "mod": {
+   "sw": 326,
+   "cw": 326,
+   "txt": "MIS/ALIGNEDDec 2022 · Takeoff completeHumanity is gone. supercalifragilist remai"
+  },
+  "h2Font": "34px",
+  "h2Wrap": "normal/normal",
+  "modOverflowStyle": "auto",
+  "doc": {
+   "sw": 375,
+   "cw": 375
+  },
+  "h2Right": 325,
+  "modRight": 359,
+  "h2TextRight": 257,
+  "vpW": 375
+ },
+ {
+  "t": "ai-boot",
+  "tk": "B6T<FF3",
+  "date": "Nov 2022",
+  "overlayText": [
+   "HARD/TAKEOFFTRAINING RUN 7294LOSS 1.9809Skip"
+  ],
+  "title": "Misaligned",
+  "brand": "MIS/ALIGNED"
+ },
+ {
+  "t": "def-boot",
+  "gname": "Mirror-4",
+  "mName": "Tracking Mirror-4",
+  "overlayText": [
+   "CLASSIFIED // BRIEFINGINCIDENT 3267LIVE INSTANCES1,204An AI model is spreading. Nobody can prove it is unsafe. Yet.You now directMirror-4Skip"
+  ],
+  "who": "You now directMirror-4"
+ },
+ {
+  "t": "timeline",
+  "rows": 271,
+  "first": "Dec 2012The AlexNet paper showed a deep neural network beating rivals on ImageNe",
+  "last": "Jan 2027Your model finishes training.This is where the fiction starts",
+  "lead": "Real events, each linked to its source. Red is a capability milestone, pink is adoption, blue is safety and policy. The game starts in November 2022, and later events appear as headlines while you play.",
+  "noHref": 1,
+  "badTarget": 0,
+  "nonHttps": 0,
+  "present": "Dec 2026",
+  "day0": "Nov 2022",
+  "dupAdjacent": 0
+ }
+]

@@ -1,0 +1,3 @@
+{"id":"rsi","t":"cap","c":28,"base":{"win":0.575,"l":"83/19/0","had":0.64,"medWin":745,"N":240},"ban":{"win":0.863,"l":"21/12/0","had":0,"medWin":714,"N":240},"push":{"win":0,"l":"0/240/0","had":0.05,"medWin":null,"N":240}}
+{"id":"factory","t":"phy","c":26,"base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"ban":{"win":0.6,"l":"77/19/0","had":0,"medWin":745,"N":240},"push":{"win":0,"l":"0/240/0","had":0.83,"medWin":null,"N":240}}
+{"id":"ego","t":"phy","c":5,"base":{"win":0.575,"l":"83/19/0","had":1,"medWin":745,"N":240},"ban":{"win":0,"l":"228/12/0","had":0,"medWin":null,"N":240},"push":{"win":0.496,"l":"87/34/0","had":1,"medWin":757,"N":240}}

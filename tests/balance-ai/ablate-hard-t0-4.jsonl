@@ -1,0 +1,9 @@
+{"ban":"TREE str","tree":"","cost":0,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"long","tree":"cap","cost":13,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"rsi","tree":"cap","cost":28,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"enterprise","tree":"dep","cost":8,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"dc","tree":"dep","cost":20,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"sandbag","tree":"str","cost":8,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"collude","tree":"str","cost":15,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"home","tree":"phy","cost":14,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"absorb","tree":"dep","cost":13,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}

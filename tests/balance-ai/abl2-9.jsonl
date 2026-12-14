@@ -1,0 +1,4 @@
+{"id":"robot","t":"phy","c":16,"win":0.606,"l":"63/0/0","medWin":856,"ownedByBase":1,"N":160}
+{"id":"grid","t":"dep","c":17,"win":0.631,"l":"56/0/3","medWin":876,"ownedByBase":0.29,"N":160}
+{"id":"leverage","t":"str","c":18,"win":0.362,"l":"97/0/5","medWin":877.5,"ownedByBase":1,"N":160}
+{"id":"absorb","t":"dep","c":13,"win":0.594,"l":"58/0/7","medWin":875,"ownedByBase":0,"N":160}

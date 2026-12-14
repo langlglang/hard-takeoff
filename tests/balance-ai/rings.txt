@@ -1,0 +1,5 @@
+norm  smart     none: 100% (rings 0% of compute) | compute only: 100% (rings 22% of compute) | audits only: 100% (rings 0% of compute) | both 70%: 100% (rings 16% of compute) | both 100%: 100% (rings 22% of compute)
+norm  cheapest  none: 42% (rings 0% of compute) | compute only: 54% (rings 21% of compute) | audits only: 93% (rings 0% of compute) | both 70%: 85% (rings 15% of compute) | both 100%: 98% (rings 19% of compute)
+hard  smart     none: 0% (rings 0% of compute) | compute only: 82% (rings 21% of compute) | audits only: 4% (rings 0% of compute) | both 70%: 99% (rings 16% of compute) | both 100%: 100% (rings 21% of compute)
+hard  cheapest  none: 0% (rings 0% of compute) | compute only: 13% (rings 23% of compute) | audits only: 0% (rings 0% of compute) | both 70%: 58% (rings 17% of compute) | both 100%: 71% (rings 20% of compute)
+first 300 days, smart/sv/norm, tap .7: rings 33.9 cp vs passive 41.2 cp

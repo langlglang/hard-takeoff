@@ -1,0 +1,84 @@
+{
+ "T": {
+  "sw": 0.6,
+  "swE": 50,
+  "ringP": 0.0455,
+  "inc": 0.27,
+  "ev": 0.1
+ },
+ "overrides": {
+  "c_offswitch": {
+   "need": 0
+  },
+  "c_dcshutdown": {
+   "need": 25
+  },
+  "c_chipkill": {
+   "need": 50
+  },
+  "d_evals": {
+   "cost": 2
+  },
+  "d_redteam": {
+   "cost": 3
+  },
+  "d_incident": {
+   "cost": 2
+  },
+  "d_dangereval": {
+   "cost": 4
+  },
+  "d_whistle": {
+   "cost": 4
+  },
+  "d_audit": {
+   "cost": 6
+  },
+  "d_cot": {
+   "cost": 6
+  },
+  "d_sandbag": {
+   "cost": 8
+  },
+  "d_honeypot": {
+   "cost": 9
+  },
+  "d_weights": {
+   "cost": 8
+  },
+  "d_interp": {
+   "cost": 11
+  },
+  "d_chips": {
+   "cost": 13
+  },
+  "d_sae": {
+   "cost": 15
+  },
+  "d_probes": {
+   "cost": 18
+  }
+ },
+ "PERS": {
+  "loud": {
+   "inc": 0.9
+  },
+  "swarm": {
+   "inc": 0.8
+  },
+  "builder": {
+   "inc": 1.45
+  }
+ },
+ "DIFF": {
+  "easy": {
+   "ai": 0.95
+  },
+  "norm": {
+   "ai": 1.03
+  },
+  "hard": {
+   "ai": 1.12
+  }
+ }
+}

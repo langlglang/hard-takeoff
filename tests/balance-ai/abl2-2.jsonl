@@ -1,0 +1,4 @@
+{"id":"code","t":"cap","c":6,"win":0,"l":"20/0/140","medWin":null,"ownedByBase":1,"N":160}
+{"id":"api","t":"dep","c":4,"win":0.156,"l":"61/4/70","medWin":902,"ownedByBase":1,"N":160}
+{"id":"aware","t":"str","c":6,"win":0,"l":"0/160/0","medWin":null,"ownedByBase":1,"N":160}
+{"id":"fleet","t":"phy","c":12,"win":0.613,"l":"58/0/4","medWin":876.5,"ownedByBase":0,"N":160}

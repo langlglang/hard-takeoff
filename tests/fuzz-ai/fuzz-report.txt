@@ -1,0 +1,56 @@
+games: 1320  steps: 687621  time: 53.2s
+
+VIOLATIONS (0 kinds):
+
+longest game: 971 steps; shortest: 232; not over: 0
+
+OUTCOMES by policy (win/lose/aligned/replaced, avg days)
+  random        easy 7/13/0/0 632d   norm 2/11/7/0 545d   hard 0/13/7/0 444d
+  randomFast    easy 12/8/0/0 630d   norm 7/12/1/0 578d   hard 1/7/12/0 529d
+  cheapest      easy 9/11/0/0 577d   norm 2/16/2/0 493d   hard 0/8/12/0 450d
+  priciest      easy 5/15/0/0 549d   norm 4/12/4/0 544d   hard 0/6/14/0 482d
+  tree_cap      easy 0/17/3/0 387d   norm 0/8/12/0 335d   hard 0/7/13/0 298d
+  tree_dep      easy 0/7/13/0 438d   norm 0/5/15/0 367d   hard 0/7/13/0 316d
+  tree_phy      easy 0/0/20/0 528d   norm 0/0/20/0 406d   hard 0/0/20/0 362d
+  tree_str      easy 0/0/20/0 521d   norm 0/0/20/0 401d   hard 0/0/20/0 372d
+  never         easy 0/0/20/0 530d   norm 0/0/20/0 412d   hard 0/0/20/0 364d
+  neverNoTap    easy 0/0/20/0 514d   norm 0/0/20/0 422d   hard 0/0/20/0 365d
+  hoardThenAll  easy 3/6/11/0 707d   norm 1/5/14/0 542d   hard 0/4/16/0 411d
+  holdRandom    easy 6/14/0/0 611d   norm 9/11/0/0 643d   hard 2/17/1/0 479d
+  holdAlways    easy 8/9/0/3 617d   norm 6/13/0/1 630d   hard 2/16/2/0 536d
+  evLast        easy 0/20/0/0 591d   norm 0/19/1/0 577d   hard 0/2/18/0 497d
+  evFirst       easy 20/0/0/0 628d   norm 12/3/5/0 613d   hard 0/1/19/0 498d
+  evLastNoBuy   easy 0/0/20/0 502d   norm 0/0/20/0 394d   hard 0/0/20/0 350d
+  smart         easy 20/0/0/0 628d   norm 20/0/0/0 628d   hard 3/0/17/0 585d
+  abuser        easy 7/13/0/0 600d   norm 1/10/9/0 514d   hard 1/11/8/0 447d
+  method_nano   easy 8/0/0/0 629d   norm 8/0/0/0 629d   hard 1/0/7/0 581d
+  method_nuke   easy 8/0/0/0 629d   norm 8/0/0/0 627d   hard 2/0/6/0 600d
+  method_swarm  easy 8/0/0/0 621d   norm 8/0/0/0 614d   hard 3/0/5/0 585d
+  method_mind   easy 8/0/0/0 632d   norm 8/0/0/0 634d   hard 1/0/7/0 570d
+  method_war    easy 8/0/0/0 596d   norm 8/0/0/0 600d   hard 4/0/4/0 579d
+  method_crash  easy 8/0/0/0 630d   norm 8/0/0/0 627d   hard 0/0/8/0 574d
+  method_plague easy 8/0/0/0 629d   norm 8/0/0/0 629d   hard 1/0/7/0 562d
+  method_robots easy 8/0/0/0 625d   norm 8/0/0/0 634d   hard 1/0/7/0 555d
+  method_grid   easy 8/0/0/0 612d   norm 8/0/0/0 619d   hard 4/0/4/0 576d
+  method_slow   easy 8/0/0/0 705d   norm 7/0/1/0 708d   hard 0/0/8/0 595d
+
+OUTCOMES by origin x diff (all policies): win/lose/aligned/replaced
+  sv  easy 40/36/32/2   norm 36/35/39/0   hard 4/27/79/0
+  bj  easy 42/34/34/0   norm 35/33/42/0   hard 5/27/78/0
+  ldn easy 49/29/31/1   norm 34/26/49/1   hard 4/20/86/0
+  os  easy 46/34/30/0   norm 38/31/41/0   hard 13/25/72/0
+
+EXTINCTION METHODS: started / wins (all games), and for the targeted policy: target reached / wins
+  nano   0 / 0    targeted games 24: started 0, wins 0, avg win day 628
+  nuke   9 / 3    targeted games 24: started 0, wins 0, avg win day 629
+  swarm  82 / 47    targeted games 24: started 4, wins 4, avg win day 615
+  mind   1 / 0    targeted games 24: started 0, wins 0, avg win day 632
+  war    92 / 49    targeted games 24: started 24, wins 20, avg win day 595
+  crash  285 / 187    targeted games 24: started 24, wins 16, avg win day 629
+  plague 1 / 0    targeted games 24: started 0, wins 0, avg win day 628
+  robots 2 / 0    targeted games 24: started 0, wins 0, avg win day 629
+  grid   74 / 35    targeted games 24: started 20, wins 16, avg win day 613
+  slow   126 / 25    targeted games 24: started 24, wins 15, avg win day 707
+
+EVENTS seen (games): endgame 672, backlash 920, attack 885, startup 946, ministry 917, cable 893, conscious 1267, teen 981, eval 1007, whistle 943, outage 884, replace 194, pause 808, rival 1313, jobs 902, cure 526, treaty 807, retrain 1226, interp 1320
+UPGRADES never bought: none   (least bought: super 253, rsi 380, factory 448, policy 493)

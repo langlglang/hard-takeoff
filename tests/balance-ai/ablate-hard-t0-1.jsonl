@@ -1,0 +1,9 @@
+{"ban":"TREE cap","tree":"","cost":0,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"multi","tree":"cap","cost":5,"d":"hard","tap":0,"n":160,"win":0,"lose":80,"aligned":80,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"robot","tree":"phy","cost":16,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"api","tree":"dep","cost":4,"d":"hard","tap":0,"n":160,"win":0,"lose":40,"aligned":120,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"gov","tree":"dep","cost":12,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"hack","tree":"str","cost":5,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"exfil","tree":"str","cost":14,"d":"hard","tap":0,"n":160,"win":0,"lose":1,"aligned":159,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"teleop","tree":"phy","cost":7,"d":"hard","tap":0,"n":160,"win":0,"lose":5,"aligned":155,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"rlenv","tree":"cap","cost":9,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}

@@ -1,0 +1,4 @@
+{"sc":0.4166666666666667,"p":{}}
+{"sc":0.8166666666666667,"p":{"goA":0.36,"goDay":410,"reach":1.18,"income":0.99,"power":0.45,"stealth":0.86,"slow":4.59,"resist":0.66,"rcap":0.65,"phys":0.68,"h":0.18,"banLate":true,"wm":{"mult":0.57,"lead":0.69,"regDown":0.74}}}
+{"sc":1,"p":{"goA":0.49,"goDay":560,"reach":1.09,"income":1.91,"power":1,"stealth":1.51,"slow":4.6,"resist":1.51,"rcap":0.6,"phys":1,"h":0.36,"banLate":false,"wm":{"mult":0.8,"lead":0.77,"regDown":1.24}}}
+FINAL {"sc":1,"p":{"goA":0.49,"goDay":560,"reach":1.09,"income":1.91,"power":1,"stealth":1.51,"slow":4.6,"resist":1.51,"rcap":0.6,"phys":1,"h":0.36,"banLate":false,"wm":{"mult":0.8,"lead":0.77,"regDown":1.24}}}

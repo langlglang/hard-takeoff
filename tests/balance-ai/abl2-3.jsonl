@@ -1,0 +1,4 @@
+{"id":"multi","t":"cap","c":5,"win":0,"l":"23/0/137","medWin":null,"ownedByBase":1,"N":160}
+{"id":"phone","t":"dep","c":6,"win":0.175,"l":"109/0/23","medWin":914,"ownedByBase":1,"N":160}
+{"id":"lobby","t":"str","c":9,"win":0.281,"l":"113/0/2","medWin":884,"ownedByBase":1,"N":160}
+{"id":"home","t":"phy","c":14,"win":0.619,"l":"58/0/3","medWin":882,"ownedByBase":1,"N":160}

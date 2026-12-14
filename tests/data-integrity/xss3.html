@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>flipped-mode defunded end screen with hostile name</title>
+<pre id="out">RUNNING</pre>
+<script>
+const res = []; const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function frame(wd) { const f = document.createElement('iframe'); f.style.cssText = 'border:0;width:' + wd + 'px;height:800px'; f.src = '../../index.html?t=' + Math.random(); document.body.appendChild(f); await new Promise(r => f.onload = r); await sleep(150); return f; }
+async function run() {
+  for (const name of ['<svg onload=__x=1>', '<b id=__inj>x</b>', 'ORACLE-7']) {
+    const f = await frame(1200), w = f.contentWindow, d = f.contentDocument, r = { t: 'def-defunded', name };
+    try { w.HTDefend.intro(); await sleep(20); d.querySelector('#dgo').click(); await sleep(30); try { w.DEFCinema.skip(); } catch (e) {}
+      const g = w.HTCore.G, sim = w.HTDefend.sim; g.name = name; sim.step(); g.S = 0; g.cp = 1e6; g.def.M = 0.0001;
+      // force through measures without evidence until the mandate runs out
+      for (const m of sim.MEAS) { if (g.over) break; const q = sim.quote(m.id); if (!q.own && !q.req.length && q.force) { g.def.M = 0.0001; sim.buy(m.id); } }
+      r.over = g.over; await sleep(120); try { w.DEFCinema.skip(); } catch (e) {} await sleep(60);
+      r.xFlag = !!w.__x; r.inj = !!d.querySelector('#__inj'); const big = d.querySelector('#modc p.big'); r.big = big && big.innerHTML; r.svgInBig = !!(big && big.querySelector('svg')); r.h2 = (d.querySelector('#modc h2') || {}).textContent;
+      const shr = d.querySelector('#shr'); r.share = shr && decodeURIComponent(shr.getAttribute('href').split('text=')[1]).slice(0, 140);
+    } catch (e) { r.fatal = String(e && e.stack || e).slice(0, 300); } res.push(r); f.remove(); }
+  document.getElementById('out').textContent = 'RESULT' + encodeURIComponent(JSON.stringify(res)) + 'ENDRESULT';
+}
+run().catch(e => { document.getElementById('out').textContent = 'RESULT' + encodeURIComponent(JSON.stringify({ harnessError: String(e && e.stack || e), res })) + 'ENDRESULT'; });
+</script>

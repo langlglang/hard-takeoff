@@ -1,0 +1,4 @@
+{"id":"cyber","t":"cap","c":14,"win":0.588,"l":"50/0/16","medWin":871.5,"ownedByBase":0.7,"N":160}
+{"id":"finance","t":"dep","c":11,"win":0.613,"l":"59/0/3","medWin":878,"ownedByBase":0.14,"N":160}
+{"id":"exfil","t":"str","c":14,"win":0.006,"l":"159/0/0","medWin":928,"ownedByBase":1,"N":160}
+{"id":"world","t":"cap","c":12,"win":0,"l":"56/0/104","medWin":null,"ownedByBase":1,"N":160}

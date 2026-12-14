@@ -1,0 +1,35 @@
+[
+ {
+  "t": "def-defunded",
+  "name": "<svg onload=__x=1>",
+  "over": "defunded",
+  "xFlag": false,
+  "inj": false,
+  "big": "After <em>0 months</em> your mandate ran out and governments pulled your funding. <svg onload=\"__x=1\"> already controlled 0% of the world. Nobody is watching it now.</svg>",
+  "svgInBig": true,
+  "h2": "The institute was closed.",
+  "share": "I ran AI safety on MISALIGNED and got defunded after 0 months, with “<svg onload=__x=1>” controlling 0% of the world. 1 of the 1 measures I "
+ },
+ {
+  "t": "def-defunded",
+  "name": "<b id=__inj>x</b>",
+  "over": "defunded",
+  "xFlag": false,
+  "inj": true,
+  "big": "After <em>0 months</em> your mandate ran out and governments pulled your funding. <b id=\"__inj\">x</b> already controlled 0% of the world. Nobody is watching it now.",
+  "svgInBig": false,
+  "h2": "The institute was closed.",
+  "share": "I ran AI safety on MISALIGNED and got defunded after 0 months, with “<b id=__inj>x</b>” controlling 0% of the world. 1 of the 1 measures I u"
+ },
+ {
+  "t": "def-defunded",
+  "name": "ORACLE-7",
+  "over": "defunded",
+  "xFlag": false,
+  "inj": false,
+  "big": "After <em>0 months</em> your mandate ran out and governments pulled your funding. ORACLE-7 already controlled 0% of the world. Nobody is watching it now.",
+  "svgInBig": false,
+  "h2": "The institute was closed.",
+  "share": "I ran AI safety on MISALIGNED and got defunded after 0 months, with “ORACLE-7” controlling 0% of the world. 1 of the 1 measures I used are r"
+ }
+]

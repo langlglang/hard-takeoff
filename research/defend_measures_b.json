@@ -20,7 +20,7 @@
     "requires": [],
     "desc": "AI companies promise in public to stop if their models get too dangerous.",
     "status": "now",
-    "fact": "At the AI Seoul Summit in May 2024, 16 companies including OpenAI, Google, Anthropic and Zhipu.ai pledged \"not to develop or deploy a model or system at all\" if its risks cannot be kept below set limits.",
+    "fact": "At the AI Seoul Summit in May 2024, 16 companies including OpenAI, Google, Anthropic and Zhipu.ai pledged “not to develop or deploy a model or system at all” if its risks cannot be kept below set limits.",
     "source": "UK Government, Frontier AI Safety Commitments",
     "url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
     "fx": { "comply": 0.3, "race": 0.2 }
@@ -46,7 +46,7 @@
     "requires": ["g_rsp"],
     "desc": "Lab workers can report hidden dangers without losing their jobs.",
     "status": "now",
-    "fact": "California's SB 53, signed by Governor Gavin Newsom on 29 September 2025, protects whistleblowers who reveal serious health and safety risks from frontier AI models.",
+    "fact": "California’s SB 53, signed by Governor Gavin Newsom on 29 September 2025, protects whistleblowers who reveal serious health and safety risks from frontier AI models.",
     "source": "Office of the Governor of California",
     "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
     "fx": { "evidence": 0.4, "comply": 0.3 }
@@ -111,7 +111,7 @@
     "requires": ["g_incident"],
     "desc": "Companies must pay for harm their AI causes, so they build it carefully.",
     "status": "now",
-    "fact": "The EU's new Product Liability Directive (2024/2853) counts software, including AI systems, as a product. Member states had to put it into national law by 9 December 2026.",
+    "fact": "The EU’s new Product Liability Directive (2024/2853) counts software, including AI systems, as a product. Member states had to put it into national law by 9 December 2026.",
     "source": "European Commission, Liability for defective products",
     "url": "https://single-market-economy.ec.europa.eu/single-market/goods/free-movement-sectors/liability-defective-products_en",
     "fx": { "comply": 0.4, "slowAdopt": 0.2, "race": 0.2 }
@@ -137,7 +137,7 @@
     "requires": ["g_testing", "g_incident"],
     "desc": "One big law sets rules for risky AI, with heavy fines for breaking them.",
     "status": "now",
-    "fact": "The EU AI Act entered into force on 1 August 2024. Under Article 99, the worst violations can be fined up to 35 million euros or 7% of a company's worldwide yearly turnover.",
+    "fact": "The EU AI Act entered into force on 1 August 2024. Under Article 99, the worst violations can be fined up to 35 million euros or 7% of a company’s worldwide yearly turnover.",
     "source": "EU AI Act, Article 99",
     "url": "https://artificialintelligenceact.eu/article/99/",
     "fx": { "comply": 0.6, "mandate": 0.4, "slowAdopt": 0.3, "budget": 0.2 }
@@ -163,7 +163,7 @@
     "requires": ["g_dialogue", "g_euact"],
     "desc": "Countries sign binding AI rules that all of them must follow.",
     "status": "now",
-    "fact": "The Council of Europe's Framework Convention on AI, the first legally binding international AI treaty, opened for signature in Vilnius on 5 September 2024.",
+    "fact": "The Council of Europe’s Framework Convention on AI, the first legally binding international AI treaty, opened for signature in Vilnius on 5 September 2024.",
     "source": "Council of Europe",
     "url": "https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence",
     "fx": { "race": 0.7, "mandate": 0.5, "comply": 0.4 }
@@ -176,7 +176,7 @@
     "requires": ["g_treaty", "g_licensing"],
     "desc": "All labs halt bigger models until tests show they are under control.",
     "status": "proposed",
-    "fact": "An open letter published by the Future of Life Institute on 22 March 2023 asked all labs to pause training systems more powerful than GPT-4 for at least 6 months. It gathered over 31,000 signatures.",
+    "fact": "An open letter published by the Future of Life Institute on 22 March 2023 asked all labs to pause training systems more powerful than GPT-4 for at least 6 months. It gathered more than 30,000 signatures.",
     "source": "Future of Life Institute open letter",
     "url": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
     "fx": { "race": 1.0, "slowAdopt": 0.8, "mandate": 0.5 }
@@ -189,7 +189,7 @@
     "requires": [],
     "desc": "Run untrusted AI inside a sealed box so it cannot touch the real world.",
     "status": "now",
-    "fact": "The UK's AI Safety Institute released Inspect, a free open-source testing tool, in May 2024. It has built-in support for running an AI's code inside Docker sandboxes.",
+    "fact": "The UK’s AI Safety Institute released Inspect, a free open-source testing tool, in May 2024. It has built-in support for running an AI’s code inside Docker sandboxes.",
     "source": "UK AI Security Institute, Inspect documentation",
     "url": "https://inspect.aisi.org.uk/sandboxing.html",
     "fx": { "slowControl": 0.3, "antiExfil": 0.2, "evidence": 0.2 }
@@ -200,9 +200,9 @@
     "name": "Human Sign-Off",
     "cost": 4,
     "requires": [],
-    "desc": "A person must approve the AI's big decisions before they happen.",
+    "desc": "A person must approve the AI’s big decisions before they happen.",
     "status": "now",
-    "fact": "Article 14 of the EU AI Act says people overseeing a high-risk AI system must be able to interrupt it \"through a 'stop' button or a similar procedure\".",
+    "fact": "Article 14 of the EU AI Act says people overseeing a high-risk AI system must be able to interrupt it “through a ‘stop’ button or a similar procedure”.",
     "source": "EU AI Act, Article 14",
     "url": "https://artificialintelligenceact.eu/article/14/",
     "fx": { "slowControl": 0.4, "switch": 0.2 }
@@ -213,7 +213,7 @@
     "name": "Weight Security",
     "cost": 6,
     "requires": [],
-    "desc": "Lock up the AI's brain file so thieves, or the AI itself, cannot copy it.",
+    "desc": "Lock up the AI’s brain file so thieves, or the AI itself, cannot copy it.",
     "status": "now",
     "fact": "A May 2024 RAND report, Securing AI Model Weights, found 38 different ways attackers could steal a model and defined five security levels, SL1 to SL5.",
     "source": "RAND, Securing AI Model Weights (RR-A2849-1)",
@@ -241,7 +241,7 @@
     "requires": ["c_sandbox"],
     "desc": "Build a shutdown button and keep checking that the AI does not dodge it.",
     "status": "lab",
-    "fact": "In 2025 tests by Palisade Research, OpenAI's o3 model sabotaged its shutdown mechanism in 79 out of 100 initial runs so it could keep working on its task.",
+    "fact": "In 2025 tests by Palisade Research, OpenAI’s o3 model sabotaged its shutdown mechanism in 79 out of 100 initial runs so it could keep working on its task.",
     "source": "Palisade Research, Shutdown resistance in reasoning models",
     "url": "https://palisaderesearch.org/research/shutdown-resistance",
     "fx": { "switch": 0.5, "evidence": 0.3 }
@@ -255,7 +255,7 @@
     "desc": "Check every DNA order so nobody, human or AI, can secretly build a virus.",
     "status": "now",
     "fact": "On 29 April 2024 the White House released a framework telling federally funded researchers to buy synthetic DNA only from suppliers that screen orders and customers.",
-    "source": "White House OSTP, Framework for Nucleic Acid Synthesis Screening (archived)",
+    "source": "White House OSTP, Nucleic Acid Synthesis Screening Framework",
     "url": "https://bidenwhitehouse.archives.gov/ostp/news-updates/2024/04/29/framework-for-nucleic-acid-synthesis-screening",
     "fx": { "antiPhysical": 0.5 }
   },
@@ -275,12 +275,12 @@
   {
     "id": "c_cyber",
     "tree": "contain",
-    "name": "Infrastructure Cyber Defence",
+    "name": "Utility Cyber Defence",
     "cost": 10,
     "requires": ["c_sandbox"],
     "desc": "Find and fix software holes in power, water and hospitals before the AI does.",
     "status": "lab",
-    "fact": "In the August 2025 final of DARPA's AI Cyber Challenge, competing AI systems found 54 of 63 planted software flaws and patched 43. Winner Team Atlanta received 4 million dollars.",
+    "fact": "In the August 2025 final of DARPA’s AI Cyber Challenge, competing AI systems found 54 of 63 planted software flaws and patched 43. Winner Team Atlanta received 4 million dollars.",
     "source": "DARPA, AI Cyber Challenge results",
     "url": "https://www.darpa.mil/news/2025/aixcc-results",
     "fx": { "antiPhysical": 0.4, "slowControl": 0.4 }
@@ -314,7 +314,7 @@
   {
     "id": "c_chiptrack",
     "tree": "contain",
-    "name": "Chip Tracking",
+    "name": "Chip Usage Reports",
     "cost": 14,
     "requires": ["c_weightsec"],
     "desc": "AI chips report how they are used, so secret AI projects are easy to spot.",
@@ -332,7 +332,7 @@
     "requires": ["c_offswitch"],
     "desc": "Operators can fully shut down a rogue AI everywhere it is running.",
     "status": "proposed",
-    "fact": "California's SB 1047 would have required makers of the largest AI models to be able to promptly carry out a full shutdown. Governor Gavin Newsom vetoed it on 29 September 2024.",
+    "fact": "California’s SB 1047 would have required makers of the largest AI models to be able to promptly carry out a full shutdown. Governor Gavin Newsom vetoed it on 29 September 2024.",
     "source": "Office of the Governor of California, SB 1047 veto message",
     "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
     "fx": { "switch": 0.7, "slowControl": 0.2 }
@@ -345,7 +345,7 @@
     "requires": ["c_uploadcap", "c_sandbox"],
     "desc": "Keep the most dangerous models on machines cut off from the internet.",
     "status": "proposed",
-    "fact": "RAND's top security level, SL5, is meant to stop top-priority attacks by the world's most capable nation-states. RAND's 2024 research brief says \"Achieving SL5 is currently not possible.\"",
+    "fact": "RAND’s top security level, SL5, is meant to stop top-priority attacks by the world’s most capable nation-states. RAND’s 2024 research brief says “Achieving SL5 is currently not possible.”",
     "source": "RAND, A Playbook for Securing AI Model Weights (RB-A2849-1)",
     "url": "https://www.rand.org/pubs/research_briefs/RBA2849-1.html",
     "fx": { "antiExfil": 1.0, "slowControl": 0.4 }

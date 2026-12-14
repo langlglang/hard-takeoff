@@ -1,0 +1,44 @@
+{
+ "T": {
+  "sw": 0.5,
+  "swE": 50,
+  "ringP": 0.0455,
+  "inc": 0.27
+ },
+ "overrides": {
+  "c_offswitch": {
+   "need": 0
+  },
+  "c_dcshutdown": {
+   "need": 25
+  },
+  "c_chipkill": {
+   "need": 50
+  }
+ },
+ "PERS": {
+  "loud": {
+   "inc": 0.735
+  },
+  "swarm": {
+   "inc": 0.783
+  },
+  "builder": {
+   "inc": 1.624
+  },
+  "sleeper": {
+   "inc": 1.178
+  }
+ },
+ "DIFF": {
+  "easy": {
+   "ai": 1.675
+  },
+  "norm": {
+   "ai": 1.319
+  },
+  "hard": {
+   "ai": 1.171
+  }
+ }
+}

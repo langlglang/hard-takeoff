@@ -1,0 +1,9 @@
+{"ban":"TREE phy","tree":"","cost":0,"d":"hard","tap":0,"n":160,"win":0,"lose":1,"aligned":159,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"persuade","tree":"cap","cost":11,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"biolab","tree":"cap","cost":24,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"companion","tree":"dep","cost":7,"d":"hard","tap":0,"n":160,"win":0,"lose":40,"aligned":120,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"military","tree":"dep","cost":22,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"lobby","tree":"str","cost":9,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"leverage","tree":"str","cost":18,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"fleet","tree":"phy","cost":12,"d":"hard","tap":0,"n":160,"win":0,"lose":0,"aligned":160,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"startups","tree":"dep","cost":6,"d":"hard","tap":0,"n":160,"win":0,"lose":40,"aligned":120,"replaced":0,"medWin":null,"peakDanger":null}

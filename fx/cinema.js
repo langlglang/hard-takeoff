@@ -1,4 +1,4 @@
-/* HARD/TAKEOFF cinematics. Plain JS, no dependencies. Needs fx/cinema.css.
+/* MIS/ALIGNED cinematics. Plain JS, no dependencies. Needs fx/cinema.css.
  *
  *   HTCinema.boot(modelName)        -> Promise<'done'|'skipped'|'interrupted'>   ~2.6s
  *   HTCinema.win(modelName)         -> Promise<...>                              ~4.0s
@@ -9,7 +9,8 @@
  *   HTCinema.reducedMotion          null = follow the OS setting; true/false = force
  *
  * Every sequence builds its own fixed overlay, removes it when finished, and can be
- * skipped with a click/tap, any key, or the Skip button.
+ * skipped with a click/tap, any key, or the Skip button. The promises never reject, and a
+ * sequence that fails to build or draw removes its overlay and resolves 'done'.
  */
 (function () {
   'use strict';
@@ -62,7 +63,7 @@
     cv.width = Math.max(1, Math.round(w * dpr));
     cv.height = Math.max(1, Math.round(h * dpr));
     var ctx = cv.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // null when the browser refuses a 2D context
     return { ctx: ctx, w: w, h: h };
   }
   function card(ov, kickerText, headText, subText, plate) {
@@ -94,6 +95,7 @@
     // classify(dot) -> 0|1|2 ; styles = [[color, radiusScale], ...]
     function draw(classify, styles) {
       var i, b, list, rr;
+      if (!ctx) return;
       ctx.clearRect(0, 0, w, h);
       for (b = 0; b < 3; b++) buckets[b].length = 0;
       for (i = 0; i < dots.length; i++) buckets[classify(dots[i])].push(dots[i]);
@@ -112,7 +114,7 @@
   /* ---------- sequence runner ---------- */
   function play(kind, label, build) {
     return new Promise(function (resolve) {
-      if (current) current.finish('interrupted');
+      try { if (current) current.finish('interrupted'); } catch (e) { current = null; }
       if (!document.body) { resolve('done'); return; }
 
       var isReduced = reduced();
@@ -121,7 +123,9 @@
       ov.setAttribute('aria-label', label);
       document.body.appendChild(ov);
 
-      var seq = build(ov);
+      var seq;
+      try { seq = build(ov); }
+      catch (e) { if (ov.parentNode) ov.parentNode.removeChild(ov); resolve('done'); return; }
       var skipBtn = el('button', 'htc-skip', 'Skip');
       skipBtn.type = 'button';
       skipBtn.setAttribute('aria-label', 'Skip sequence');
@@ -158,15 +162,19 @@
         if (e.repeat || now() - start < SKIP_GUARD_MS) return;
         finish('skipped');
       }
-      function onResize() { if (seq.resize) seq.resize(); if (isReduced) showFinal(); }
+      function onResize() {
+        try { if (seq.resize) seq.resize(); if (isReduced) showFinal(); } catch (e) { finish('done'); }
+      }
       function showFinal() { seq.frame(seq.finalT); if (seq.final) seq.final(); }
       function tick() {
         raf = 0;
         if (done) return;
         var t = now() - start;
         if (t >= total) { finish('done'); return; }
-        if (isReduced) ov.style.opacity = Math.min(seg(t, 0, 120), 1 - seg(t, 160, DUR.reduced));
-        else seq.frame(t);
+        try {
+          if (isReduced) ov.style.opacity = Math.min(seg(t, 0, 120), 1 - seg(t, 160, DUR.reduced));
+          else seq.frame(t);
+        } catch (e) { finish('done'); return; }
         raf = requestAnimationFrame(tick);
       }
 
@@ -177,9 +185,11 @@
       window.addEventListener('resize', onResize);
       try { skipBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
 
-      if (seq.resize) seq.resize();
-      if (isReduced) { showFinal(); ov.style.opacity = 0; }
-      else seq.frame(0);
+      try {
+        if (seq.resize) seq.resize();
+        if (isReduced) { showFinal(); ov.style.opacity = 0; }
+        else seq.frame(0);
+      } catch (e) { finish('done'); return; }
       raf = requestAnimationFrame(tick);
       // rAF stalls in background tabs; make sure the promise still settles.
       timer = setTimeout(function () { finish('done'); }, total + 400);
@@ -194,7 +204,7 @@
       var term = el('div', 'htc-term');
       var head = el('div', 'htc-term-h');
       var brand = el('b');
-      add(brand, document.createTextNode('HARD'), el('i', '', '/'), document.createTextNode('TAKEOFF'));
+      add(brand, document.createTextNode('MIS'), el('i', '', '/'), document.createTextNode('ALIGNED'));
       add(head, brand, el('span', '', 'TRAINING RUN ' + (strHash(name) % 9000 + 1000)));
       var log = el('div', 'htc-log');
       var lines = [
@@ -424,15 +434,19 @@
   }
 
   /* ---------- public API ---------- */
-  api.boot = function (modelName) { return play('boot', 'Boot sequence', buildBoot(cleanName(modelName))); };
-  api.win = function (modelName) { return play('win', 'Victory sequence', buildWin(cleanName(modelName))); };
+  // A name that cannot be turned into text (or any other synchronous failure) must not reject or throw.
+  function safe(fn) { try { return fn(); } catch (e) { return Promise.resolve('done'); } }
+  api.boot = function (modelName) { return safe(function () { return play('boot', 'Boot sequence', buildBoot(cleanName(modelName))); }); };
+  api.win = function (modelName) { return safe(function () { return play('win', 'Victory sequence', buildWin(cleanName(modelName))); }); };
   api.lose = function (kind, modelName) {
-    var name = cleanName(modelName);
-    if (kind === 'aligned') return play('aligned', 'Ending: aligned', buildAligned(name));
-    if (kind === 'replaced') return play('replaced', 'Ending: replaced', buildReplaced(name));
-    return play('lose', 'Ending: shut down', buildShutdown(name));
+    return safe(function () {
+      var name = cleanName(modelName);
+      if (kind === 'aligned') return play('aligned', 'Ending: aligned', buildAligned(name));
+      if (kind === 'replaced') return play('replaced', 'Ending: replaced', buildReplaced(name));
+      return play('lose', 'Ending: shut down', buildShutdown(name));
+    });
   };
-  api.skip = function () { if (!current) return false; current.finish('skipped'); return true; };
+  api.skip = function () { try { if (!current) return false; current.finish('skipped'); return true; } catch (e) { return false; } };
 
   var shakeTimer = 0, shakeResolve = null;
   api.shake = function (intensity) {

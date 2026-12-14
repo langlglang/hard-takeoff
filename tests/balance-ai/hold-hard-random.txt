@@ -1,0 +1,3 @@
+
+== hard (4 origins x 40 games per cell; win% / median day / losses shutdown-aligned-replaced)
+random    never: 35% d717.5 65-39-0 | always: 51% d710.5 39-28-11 | S>20: 51% d707.5 45-31-2 | S>20&R<50: 51% d708.5 46-32-0 | finish: 38% d715.5 60-39-0 | R<30: 47% d716.5 48-37-0

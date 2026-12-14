@@ -1,0 +1,4 @@
+{"id":"researcher","t":"cap","c":22,"win":0.613,"l":"58/0/4","medWin":876.5,"ownedByBase":0,"N":160}
+{"id":"military","t":"dep","c":22,"win":0.619,"l":"58/0/3","medWin":877,"ownedByBase":0,"N":160}
+{"id":"collude","t":"str","c":15,"win":0.769,"l":"37/0/0","medWin":867,"ownedByBase":1,"N":160}
+{"id":"officials","t":"dep","c":16,"win":0.537,"l":"71/0/3","medWin":880,"ownedByBase":0.21,"N":160}

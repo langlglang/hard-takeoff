@@ -1,0 +1,6 @@
+norm  smart     tap 0: 100% (med day 804)   tap 0.3: 100% (med day 726.5)   tap 0.7: 100% (med day 650)   tap 1: 100% (med day 585)
+norm  reach     tap 0: 53% (med day 734)   tap 0.3: 93% (med day 689)   tap 0.7: 99% (med day 613.5)   tap 1: 100% (med day 580)
+norm  cheapest  tap 0: 42% (med day 836)   tap 0.3: 56% (med day 778.5)   tap 0.7: 85% (med day 726.5)   tap 1: 98% (med day 689)
+norm  random    tap 0: 35% (med day 835.5)   tap 0.3: 56% (med day 792)   tap 0.7: 88% (med day 747.5)   tap 1: 99% (med day 700)
+hard  smart     tap 0: 0% (med day 638)   tap 0.3: 60% (med day 738.5)   tap 0.7: 99% (med day 672.5)   tap 1: 100% (med day 629)
+hard  reach     tap 0: 0% (med day 476)   tap 0.3: 6% (med day 478)   tap 0.7: 54% (med day 611.5)   tap 1: 94% (med day 585)

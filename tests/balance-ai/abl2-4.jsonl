@@ -1,0 +1,4 @@
+{"id":"agent","t":"cap","c":8,"win":0,"l":"56/0/104","medWin":null,"ownedByBase":1,"N":160}
+{"id":"companion","t":"dep","c":7,"win":0.438,"l":"88/0/2","medWin":880,"ownedByBase":1,"N":160}
+{"id":"sandbag","t":"str","c":8,"win":0,"l":"158/2/0","medWin":null,"ownedByBase":1,"N":160}
+{"id":"drones","t":"phy","c":18,"win":0.613,"l":"58/0/4","medWin":876.5,"ownedByBase":0,"N":160}

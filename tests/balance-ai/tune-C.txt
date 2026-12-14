@@ -1,0 +1,7 @@
+## C {"K":{"rb":0.11},"capRelief":[2,0.3]}  (4 origins x 40 = 160 games per entry; win% [shutdown/aligned/replaced] median day)
+tap 0.7 easy smart 100% [0/0/0] d585 | reach  99% [1/0/0] d575 | cheapest  98% [4/0/0] d723 | random  93% [4/0/8] d745.5
+tap 0.7 norm smart 100% [0/0/0] d584 | reach  96% [6/0/0] d576.5 | cheapest  90% [16/0/0] d726.5 | random  75% [20/0/20] d732.5
+tap 0.7 hard smart  89% [18/0/0] d608 | reach  41% [95/0/0] d571.5 | cheapest  55% [62/9/1] d706.5 | random  40% [47/30/19] d704.5
+tap 0.3 easy smart 100% [0/0/0] d630 | reach  97% [5/0/0] d611.5 | cheapest  60% [19/0/45] d748 | random  43% [15/0/77] d743
+tap 0.3 norm smart  98% [3/0/0] d653 | reach  92% [13/0/0] d613 | cheapest  41% [51/0/44] d727 | random  33% [40/0/68] d711
+tap 0.3 hard smart  38% [62/37/0] d645.5 | reach   1% [141/18/0] d474.5 | cheapest   8% [62/76/9] d672.5 | random   4% [73/62/18] d612

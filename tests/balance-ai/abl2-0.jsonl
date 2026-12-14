@@ -1,0 +1,4 @@
+{"id":"(base)","t":"","c":0,"win":0.613,"l":"58/0/4","medWin":876.5,"ownedByBase":0,"N":160}
+{"id":"super","t":"cap","c":40,"win":0.613,"l":"58/0/4","medWin":876.5,"ownedByBase":0,"N":160}
+{"id":"syco","t":"str","c":3,"win":0,"l":"1/159/0","medWin":null,"ownedByBase":1,"N":160}
+{"id":"teleop","t":"phy","c":7,"win":0,"l":"92/2/66","medWin":null,"ownedByBase":1,"N":160}

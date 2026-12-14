@@ -1,0 +1,16 @@
+AI  real loop day 1002 | hist 200 news 40 json 12547B | B 6 ARCS 6 FL 0 PT 0 RINGS 0 | timers 1 listeners 16 rafs 1 | seen 16 own 50
+AI  real loop day 2001 | hist 400 news 40 json 17651B | B 5 ARCS 6 FL 0 PT 0 RINGS 0 | timers 0 listeners 16 rafs 1 | seen 16 own 50
+AI  real loop day 3000 | hist 600 news 40 json 22665B | B 3 ARCS 6 FL 0 PT 0 RINGS 0 | timers 0 listeners 16 rafs 1 | seen 16 own 50
+AI  real loop day 4002 | hist 800 news 40 json 27673B | B 5 ARCS 4 FL 0 PT 0 RINGS 0 | timers 0 listeners 16 rafs 1 | seen 16 own 50
+AI  real loop day 5001 | hist 1000 news 40 json 32805B | B 6 ARCS 7 FL 0 PT 0 RINGS 0 | timers 1 listeners 16 rafs 1 | seen 16 own 50
+AI  real loop peak sizes over 5000 days: {"B":6,"ARCS":13,"FL":0,"PT":0,"RINGS":8,"timers":4} | cp 1.43e+4
+DEF real loop day 1002 | hist 200 news 40 json 17384B | B 6 ARCS 5 FL 0 PT 0 RINGS 0 | timers 2 listeners 16 rafs 1 | def.log 50 evSeen 15
+DEF real loop day 2001 | hist 400 news 40 json 25158B | B 6 ARCS 9 FL 0 PT 0 RINGS 0 | timers 2 listeners 16 rafs 1 | def.log 50 evSeen 27
+DEF real loop day 3000 | hist 600 news 40 json 32339B | B 6 ARCS 5 FL 0 PT 0 RINGS 0 | timers 3 listeners 16 rafs 1 | def.log 50 evSeen 27
+DEF real loop day 4002 | hist 800 news 40 json 39522B | B 6 ARCS 5 FL 0 PT 0 RINGS 0 | timers 3 listeners 16 rafs 1 | def.log 50 evSeen 27
+DEF real loop day 5001 | hist 1000 news 40 json 46698B | B 6 ARCS 4 FL 0 PT 0 RINGS 0 | timers 1 listeners 16 rafs 1 | def.log 50 evSeen 27
+DEF real loop peak sizes over 5000 days: {"B":6,"ARCS":12,"FL":0,"PT":0,"RINGS":4,"timers":5} | budget 3027
+AI  __HT.step x5000 without frames: day 5000 | hist 1000 news 40 json 38293B | B 6 ARCS 14 FL 0 PT 0 RINGS 0 | timers 23 listeners 16 rafs 2 | seen 11 own 0 <- ARCS/B only drain inside frame()
+natural length AI  (120 games): min 364 median 714 max 1257 -> max hist 252
+natural length DEF (120 games): min 63 median 775 max 1689 -> max hist 338
+ends {"ai:replaced":31,"ai:win":48,"ai:aligned":21,"ai:lose":20,"def:extinct":48,"def:defunded":50,"def:aligned":22} | softlocks 0 | exceptions 0 | ms 243250

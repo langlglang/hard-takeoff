@@ -1,0 +1,7 @@
+## base5 {}  (4 origins x 40 = 160 games per entry; win% [shutdown/aligned/replaced] median day)
+tap 0.7 easy smart 100% [0/0/0] d643 | tuned 100% [0/0/0] d684 | reach 100% [0/0/0] d598.5 | cheapest  97% [5/0/0] d733 | random  98% [3/0/0] d745.5
+tap 0.7 norm smart 100% [0/0/0] d650 | tuned 100% [0/0/0] d687.5 | reach  99% [1/0/0] d613.5 | cheapest  85% [24/0/0] d726.5 | random  88% [20/0/0] d747.5
+tap 0.7 hard smart  99% [2/0/0] d672.5 | tuned 100% [0/0/0] d698 | reach  54% [73/0/0] d611.5 | cheapest  58% [61/7/0] d706.5 | random  35% [65/39/0] d717.5
+tap 0.3 easy smart 100% [0/0/0] d706 | tuned 100% [0/0/0] d743 | reach  97% [5/0/0] d689 | cheapest  86% [23/0/0] d793 | random  83% [27/0/0] d806.5
+tap 0.3 norm smart 100% [0/0/0] d726.5 | tuned 100% [0/0/0] d749 | reach  93% [11/0/0] d689 | cheapest  56% [71/0/0] d778.5 | random  56% [70/0/0] d792
+tap 0.3 hard smart  60% [50/14/0] d738.5 | tuned  97% [5/0/0] d806.5 | reach   6% [130/21/0] d478 | cheapest   9% [45/101/0] d685.5 | random   2% [66/91/0] d619

@@ -1,0 +1,6 @@
+
+== norm (4 origins x 40 games per cell; win% / median day / losses shutdown-aligned-replaced)
+smart     never: 100% d650 0-0-0 | always: 100% d655 0-0-0 | S>20: 100% d653.5 0-0-0 | S>20&R<50: 100% d653.5 0-0-0 | finish: 100% d650 0-0-0 | R<30: 100% d654 0-0-0
+reach     never: 99% d613.5 1-0-0 | always: 100% d634 0-0-0 | S>20: 100% d633.5 0-0-0 | S>20&R<50: 100% d633.5 0-0-0 | finish: 100% d613.5 0-0-0 | R<30: 99% d636 1-0-0
+cheapest  never: 85% d726.5 24-0-0 | always: 93% d723 12-0-0 | S>20: 90% d723.5 16-0-0 | S>20&R<50: 91% d725 14-0-0 | finish: 88% d726.5 19-0-0 | R<30: 91% d719 15-0-0
+random    never: 88% d747.5 20-0-0 | always: 85% d735.5 9-0-15 | S>20: 91% d742 12-0-2 | S>20&R<50: 90% d746.5 16-0-0 | finish: 89% d747.5 17-0-0 | R<30: 86% d745.5 22-0-0

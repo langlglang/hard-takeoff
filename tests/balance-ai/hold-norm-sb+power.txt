@@ -1,0 +1,3 @@
+
+== norm (4 origins x 40 games per cell; win% / median day / losses shutdown-aligned-replaced)
+sb+power  never: 4% d685.5 154-0-0 | always: 7% d643 18-0-131 | S>20: 13% d709 139-0-1 | S>20&R<50: 7% d699 149-0-0 | finish: 4% d685.5 154-0-0 | R<30: 10% d699.5 144-0-0

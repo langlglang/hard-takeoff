@@ -203,7 +203,9 @@
     try { G = window.__HT && window.__HT.G; } catch (e) { G = null; }
     hasGame = !!G;
     if (!G) { adoption = 0; threatIdx = -1; threatAmt = 0; for (i = 0; i < NREG; i++) ctl[i] = 0; return; }
-    var A = G.A, C = G.C;
+    // Oversight mode hides the AI's true control: G.Cv is the estimate the map shows, so the
+    // data rain must follow it too or it gives the hidden value away. AI mode has no Cv.
+    var A = G.A, C = G.Cv || G.C;
     for (i = 0; i < NREG; i++) {
       w = regPop ? regPop[i] : 1;
       a += clamp01(num(A && A[i])) * w; p += w;
@@ -213,7 +215,9 @@
     var d = num(G.day);
     if (dayF < 0 || d < dayF - 1) dayF = d;      // first read or a new game: snap
     day = d;
-    var o = num(G.O), al = num(G.Al), r = num(G.R), m = o, k = 0;
+    // In Oversight the off-switch and alignment meters are the player's own progress, not threats.
+    var def = G.mode === 'def';
+    var o = def ? 0 : num(G.O), al = def ? 0 : num(G.Al), r = num(G.R), m = o, k = 0;
     if (al > m) { m = al; k = 1; }
     if (r > m) { m = r; k = 2; }
     if (m > THREAT_AT) { threatIdx = k; threatAmt = clamp01((m - THREAT_AT) / (100 - THREAT_AT)); }

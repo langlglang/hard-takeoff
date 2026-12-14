@@ -1,0 +1,10 @@
+tuned strategy, n=40 per cell {}
+tap 0.7 easy sv 100% bj 100% ldn 100% os 100% | all 100% [0/0/0] med day 684 (2028-07) {"war":150,"robots":10}
+tap 0.7 norm sv 100% bj 100% ldn 100% os 100% | all 100% [0/0/0] med day 687.5 (2028-07) {"war":140,"robots":18,"nuke":2}
+tap 0.7 hard sv 100% bj 100% ldn 100% os 100% | all 100% [0/0/0] med day 698 (2028-08) {"war":149,"robots":1,"nuke":10}
+tap 0.3 easy sv 100% bj 100% ldn 100% os 100% | all 100% [0/0/0] med day 743 (2029-01) {"war":160}
+tap 0.3 norm sv 100% bj 100% ldn 100% os 100% | all 100% [0/0/0] med day 749 (2029-01) {"war":160}
+tap 0.3 hard sv 98% bj 93% ldn 98% os 100% | all 97% [5/0/0] med day 806.5 (2029-07) {"war":159,"robots":1}
+tap 0 easy sv 100% bj 100% ldn 100% os 100% | all 100% [0/0/0] med day 819 (2029-08) {"war":160}
+tap 0 norm sv 100% bj 100% ldn 100% os 100% | all 100% [0/0/0] med day 862 (2029-12) {"war":160}
+tap 0 hard sv 0% bj 0% ldn 0% os 5% | all 1% [121/0/37] med day 850.5 (2029-11) {"war":133,"robots":1}

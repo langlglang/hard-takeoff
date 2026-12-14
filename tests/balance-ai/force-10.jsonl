@@ -1,0 +1,4 @@
+{"id":"researcher","t":"cap","c":22,"base":{"win":0.575,"l":"83/19/0","had":0.88,"medWin":745,"N":240},"ban":{"win":0.854,"l":"23/12/0","had":0,"medWin":714,"N":240},"push":{"win":0,"l":"0/240/0","had":0.88,"medWin":null,"N":240}}
+{"id":"military","t":"dep","c":22,"base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"ban":{"win":0.633,"l":"69/19/0","had":0,"medWin":745.5,"N":240},"push":{"win":0,"l":"1/239/0","had":1,"medWin":null,"N":240}}
+{"id":"collude","t":"str","c":15,"base":{"win":0.575,"l":"83/19/0","had":0.65,"medWin":745,"N":240},"ban":{"win":0.575,"l":"77/25/0","had":0,"medWin":743,"N":240},"push":{"win":0.879,"l":"29/0/0","had":1,"medWin":827,"N":240}}
+{"id":"officials","t":"dep","c":16,"base":{"win":0.575,"l":"83/19/0","had":0,"medWin":745,"N":240},"ban":{"win":0.542,"l":"91/19/0","had":0,"medWin":745,"N":240},"push":{"win":0,"l":"1/239/0","had":1,"medWin":null,"N":240}}

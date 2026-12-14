@@ -1,0 +1,10 @@
+{"ban":"(none)","tree":"","cost":0,"d":"hard","tap":0.7,"n":160,"win":0.988,"lose":2,"aligned":0,"replaced":0,"medWin":672.5,"peakDanger":86.7}
+{"ban":"code","tree":"cap","cost":6,"d":"hard","tap":0.7,"n":160,"win":0.925,"lose":12,"aligned":0,"replaced":0,"medWin":689.5,"peakDanger":75.4}
+{"ban":"science","tree":"cap","cost":16,"d":"hard","tap":0.7,"n":160,"win":1,"lose":0,"aligned":0,"replaced":0,"medWin":650,"peakDanger":82.3}
+{"ban":"chat","tree":"dep","cost":2,"d":"hard","tap":0.7,"n":160,"win":0.856,"lose":23,"aligned":0,"replaced":0,"medWin":786,"peakDanger":98.9}
+{"ban":"finance","tree":"dep","cost":11,"d":"hard","tap":0.7,"n":160,"win":0.988,"lose":2,"aligned":0,"replaced":0,"medWin":672,"peakDanger":86.4}
+{"ban":"syco","tree":"str","cost":3,"d":"hard","tap":0.7,"n":160,"win":0,"lose":109,"aligned":51,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"hidden","tree":"str","cost":12,"d":"hard","tap":0.7,"n":160,"win":0.975,"lose":4,"aligned":0,"replaced":0,"medWin":648.5,"peakDanger":94.3}
+{"ban":"ego","tree":"phy","cost":5,"d":"hard","tap":0.7,"n":160,"win":0,"lose":160,"aligned":0,"replaced":0,"medWin":null,"peakDanger":null}
+{"ban":"bci","tree":"phy","cost":22,"d":"hard","tap":0.7,"n":160,"win":0.988,"lose":2,"aligned":0,"replaced":0,"medWin":672.5,"peakDanger":86.5}
+{"ban":"policy","tree":"dep","cost":24,"d":"hard","tap":0.7,"n":160,"win":0.988,"lose":2,"aligned":0,"replaced":0,"medWin":672.5,"peakDanger":86.8}

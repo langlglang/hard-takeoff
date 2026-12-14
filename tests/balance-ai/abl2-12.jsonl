@@ -1,0 +1,3 @@
+{"id":"rsi","t":"cap","c":28,"win":0.613,"l":"58/0/4","medWin":876.5,"ownedByBase":0,"N":160}
+{"id":"factory","t":"phy","c":26,"win":0.644,"l":"55/0/2","medWin":876,"ownedByBase":0.05,"N":160}
+{"id":"ego","t":"phy","c":5,"win":0,"l":"60/0/100","medWin":null,"ownedByBase":1,"N":160}

@@ -1,0 +1,5 @@
+monkey games: 80, frames: 88199, days: 60066, outcomes: {"lose":7,"win":63,"replaced":5,"aligned":5}, buys 3581, ring taps 8544, key presses 2110, drawer opens 5751, world reports 839, decisions 1364, timeline detours 72
+VIOLATIONS (3 kinds):
+  x243: closing the world report changed speed from 0 to 1 [game 1, day 3]
+  x5: cp ring gave 1 not 2 [game 1, day 8]
+  x3: speed drifted: is 2 expected 1 [game 28, day 2]

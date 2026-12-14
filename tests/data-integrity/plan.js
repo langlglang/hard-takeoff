@@ -1,0 +1,10 @@
+// Checks the headline schedule: does each real headline show in the game month it is dated? Which never show? Do duplicate pairs co-occur?
+const N = +process.argv[2] || 300; const dupPairs = [[54, 55], [59, 60], [101, 103], [120, 122], [137, 139], [152, 155], [240, 243], [258, 260]];
+let early = 0, late = 0, tot = 0, maxEarly = 0, maxLate = 0; const shown = {}; let both = 0; const ex = [];
+for (let s = 1; s <= N; s++) { const L = require('./load')(s), H = L.core, REAL = H.REAL; const plan = H.realPlan(); const set = new Set(plan.map(p => p[1]));
+  for (const [day, i] of plan) { tot++; shown[i] = (shown[i] || 0) + 1; const dt = new Date(2022, 10, 30 + day * H.DS), ym = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0'); const r = REAL[i];
+    const diff = (dt.getFullYear() * 12 + dt.getMonth()) - (+r.date.slice(0, 4) * 12 + +r.date.slice(5) - 1); if (diff < 0) { early++; maxEarly = Math.min(maxEarly, diff); if (ex.length < 6) ex.push(`day ${day} shows as ${H.fmtD(day)} but headline dated ${r.date}: ${r.text.slice(0, 50)}`); } if (diff > 0) { late++; maxLate = Math.max(maxLate, diff); } }
+  for (const [a, b] of dupPairs) if (set.has(a) && set.has(b)) both++;
+  if (s === 1) { const elig = REAL.map((r, i) => i).filter(i => REAL[i].date >= '2022-11' && /^https:\/\//.test(REAL[i].url)); const by = {}; elig.forEach(i => (by[REAL[i].date] = by[REAL[i].date] || []).push(i)); const months = Object.keys(by); console.log('eligible', elig.length, 'months', months.length, 'slots per game', plan.length, 'months with >2 entries', months.filter(m => by[m].length > 2).length, 'max in a month', Math.max(...months.map(m => by[m].length))); console.log('last planned day', plan[plan.length - 1][0], 'PRESENT', H.PRESENT, 'plan entries after PRESENT', plan.filter(p => p[0] > H.PRESENT).length, 'first', plan[0]); } }
+console.log('games', N, 'headlines', tot, 'shown a month EARLY', early, '(' + (100 * early / tot).toFixed(1) + '%) max', maxEarly, 'months; LATE', late, 'max', maxLate); console.log(ex.join('\n'));
+console.log('duplicate pair both shown in the same game:', both, 'times over', N, 'games ×', dupPairs.length, 'pairs');
