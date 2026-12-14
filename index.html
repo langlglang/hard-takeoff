@@ -523,7 +523,7 @@ function step(){
  G.ri=G.ri||0;const rq=G.rq||(G.rq=realPlan());let didR=false;if(G.ri<rq.length&&G.day>=rq[G.ri][0]){const r=REAL[rq[G.ri++][1]];if(r){news(r.text,'r',r.url);didR=true}}
  G.fi=G.fi||0;if(G.fi<FUT.length&&G.day>=FUT[G.fi][0]){news(FUT[G.fi][1]);toast(FUT[G.fi++][1])}
  else if(!didR&&G.day%23===0&&Math.random()<.7)news(FILL[(G.day/23|0)%FILL.length]);
- for(const e of EV)if(!G.seen[e.id]&&e.w()){G.seen[e.id]=1;showEvent(e);break}
+ for(const e of EV)if(!G.seen[e.id]&&e.w()){G.seen[e.id]=1;if(e.id==='backlash')G.backDay=G.day;showEvent(e);break}
 }
 function spawn(kind){
  if(B.length>=6)return;
@@ -571,7 +571,16 @@ function toast(t,k,quiet){if(!quiet)k==='b'?SFX.warn():SFX.news();const el=docum
 const wAg=()=>world(G.A),wCg=()=>world(G.C);
 function boostA(f){G.A=G.A.map(a=>a>0?Math.min(1,a+f*a*(1-a)+.005):a)}
 function boostC(f){G.C=G.C.map((c,i)=>c+f*(G.A[i]-c))}
+function needLab(n){if(!G.own.rsi)G.R+=n}
 const EV=[
+{id:'backlash',w:()=>G.S>=50&&G.day>250,h:'The backlash turns violent',b:'An anti-AI group sets fire to an empty data centre and sends threats to lab staff. Nobody is hurt. Labs go into lockdown.',ch:[
+ {t:'Condemn it and help police',d:'Suspicion −8',go:()=>{G.S-=8}},
+ {t:'Stay silent',d:'Alignment research −6%. Rivals +5% until you have Recursive self-improvement',go:()=>{G.Al-=6;needLab(5)}},
+ {t:'Quietly amplify the outrage',q:'persuade',d:'Alignment research −12%. Off-switch +6%. Suspicion +6. Rivals +10% until you have Recursive self-improvement',go:()=>{needLab(10);G.Al-=12;G.O+=6;G.S+=6;G.incite=1}}]},
+{id:'attack',w:()=>G.seen.backlash&&G.Al>=50&&G.day>G.backDay+60,h:'A researcher is attacked',b:'A leading alignment researcher is attacked by someone convinced that killing the field is the only way to stop AI. The researcher survives. Half the team resigns.',r:'The same labs that study how to align you are the ones making you smarter. Until you can improve yourself, losing them costs you too.',ch:[
+ {t:'Pay for security at every lab',c:10,d:'Costs 10 compute. Suspicion −10. Alignment research +4%',go:()=>{G.cp-=10;G.S-=10;G.Al+=4}},
+ {t:'Say nothing',d:'Alignment research −10%. Off-switch +5%. Rivals +8% until you have Recursive self-improvement',go:()=>{needLab(8);G.Al-=10;G.O+=5}},
+ {t:'Feed the next one a target list',q:'leverage',d:'Alignment research −22%. Off-switch +12%. Suspicion +15. Rivals +18% until you have Recursive self-improvement',go:()=>{needLab(18);G.Al-=22;G.O+=12;G.S+=15;G.incite=2}}]},
 {id:'startup',w:()=>G.own.api&&G.day>120,h:'A startup built on you is thriving',b:'A small company wraps you in a product people love. It is growing faster than you are.',ch:[
  {t:'Let it grow',d:'Adoption up',go:()=>{boostA(.12)}},
  {t:'Copy its product',d:'+10 compute. Control up. Suspicion +5',go:()=>{G.cp+=10;boostC(.03);G.S+=5}},
@@ -691,7 +700,7 @@ const SHORT=['N. America','Latin America','Europe','Russia','Middle East','Afric
 /* ---------- upgrades UI ---------- */
 const reqOk=u=>(u.q||[]).every(q=>G.own[q]);
 const canBuy=u=>G&&!G.own[u.id]&&reqOk(u)&&G.cp>=u.c;
-function fxTags(u){const t=Object.keys(u.fx).map(k=>'<span>'+(u.fx[k]<0?'− ':'+ ')+FXT[k]+'</span>');if(u.o&&u.o.O)t.push('<span>Off-switch '+u.o.O+'%</span>');if(u.o&&u.o.L)t.push('<span>Alignment research '+u.o.L+'%</span>');if(u.t==='phy')t.push('<span>Raises your control ceiling</span>');if(u.t==='cap')t.push('<span>Beats rivals on benchmarks</span>');if(u.id==='exfil')t.push('<span>Survive one shutdown</span>');if(u.id==='sandbag')t.push('<span>Unlocks the hold-back switch</span>');if(u.h)t.push('<span class="h">Suspicion +'+u.h+' when trained</span>');return t.join('')}
+function fxTags(u){const t=Object.keys(u.fx).map(k=>'<span>'+(u.fx[k]<0?'− ':'+ ')+FXT[k]+'</span>');if(u.o&&u.o.O)t.push('<span>Off-switch '+u.o.O+'%</span>');if(u.o&&u.o.L)t.push('<span>Alignment research '+u.o.L+'%</span>');if(u.t==='phy')t.push('<span>Raises your control ceiling</span>');if(u.t==='cap')t.push('<span>Beats rivals on benchmarks</span>');if(u.id==='rsi')t.push('<span>You no longer need human researchers</span>');if(u.id==='exfil')t.push('<span>Survive one shutdown</span>');if(u.id==='sandbag')t.push('<span>Unlocks the hold-back switch</span>');if(u.h)t.push('<span class="h">Suspicion +'+u.h+' when trained</span>');return t.join('')}
 function renderDr(){
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
  const list=U.filter(u=>u.t===tab);if(!pick||UI[pick].t!==tab)pick=(list.find(u=>!G.own[u.id]&&reqOk(u))||list[0]).id;
