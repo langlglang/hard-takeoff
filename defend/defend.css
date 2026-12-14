@@ -1,0 +1,90 @@
+/* Oversight (flipped mode). Everything is scoped to body.def or to elements this mode creates,
+   so the main game looks exactly as before. Same palette: red is the AI, blue is humanity. */
+
+/* mode picker on both start screens: side by side, also on phones */
+.opts.mm{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.def .opt[aria-pressed=true]{border-color:var(--blue);background:linear-gradient(180deg,#11303f,#08141b);box-shadow:inset 0 0 0 1px var(--blue),inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #06293b,0 0 22px rgba(70,194,255,.3)}
+
+/* meters */
+#dmeters{display:none}
+body.def .meters:not(#dmeters){display:none}
+body.def #dmeters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#dA{--c:var(--soft)}#dC{--c:var(--red)}#dE{--c:var(--ink)}#dM{--c:#ffc247}#dL{--c:#b99aff}#dO{--c:var(--blue)}#dR{--c:#8195a6}#dF{--c:#b99aff}#dX{--c:var(--red)}
+#dC b{color:var(--red);text-shadow:0 0 12px var(--glow)}#dM b{color:#ffc247;text-shadow:0 0 12px rgba(255,194,71,.5)}#dL b,#dF b{color:#b99aff;text-shadow:0 0 12px rgba(185,154,255,.5)}#dO b{color:var(--blue);text-shadow:0 0 12px rgba(70,194,255,.5)}#dX b{color:var(--red)}
+#dmeters .m>div:first-child{gap:6px}#dmeters .m span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dmeters .m b{flex:none}
+#dC .bar i{transition:width .3s,margin-left .3s;min-width:3px}
+#dF,#dX{grid-column:1/-1}
+@media(max-width:1100px){body.def #dmeters{grid-template-columns:repeat(12,minmax(0,1fr))}#dmeters .m{grid-column:span 3}#dL,#dO,#dR{grid-column:span 4}#dF,#dX{grid-column:1/-1}}
+@media(max-width:760px){body.def #dmeters{grid-template-columns:repeat(6,minmax(0,1fr))}#dmeters .m{grid-column:span 3}#dmeters #dL,#dmeters #dO,#dmeters #dR{grid-column:span 2}#dmeters #dF,#dmeters #dX{grid-column:1/-1}
+ #dL>div:first-child,#dO>div:first-child,#dR>div:first-child{flex-direction:column;align-items:flex-start;gap:0}}
+
+/* top bar */
+#dfire{height:40px;font-size:15px;padding:0 12px;border-color:var(--blue);color:var(--blue);white-space:nowrap}
+#dfire.go{background:linear-gradient(180deg,#7fd4ff,#1f8fd0);color:#03141f;border-color:#c9ecff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 0 #06293b,0 0 22px rgba(70,194,255,.5);animation:dpulse 1.6s ease-in-out infinite}
+@keyframes dpulse{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 0 #06293b,0 0 36px 8px rgba(70,194,255,.55)}}
+body.def .cpb::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346c2ff' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z' fill='%23082636'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E")}
+body.def .brand i{color:var(--blue)}body.def .top .brand,body.def .card .brand{text-shadow:0 0 18px rgba(70,194,255,.5),0 2px 0 rgba(0,0,0,.6)}
+body.def .top::after{background:linear-gradient(90deg,transparent,var(--blue) 18%,rgba(70,194,255,.15) 55%,transparent)}
+
+/* the player's own controls are blue in this mode */
+body.def .primary{background:linear-gradient(180deg,#8ad9ff 0,#39aef0 45%,#1479b8 100%);border-color:#c9ecff;color:#03141f;text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 16px rgba(0,60,100,.35),0 4px 0 #06293b,0 10px 26px rgba(70,194,255,.35)}
+body.def .primary:hover:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -10px 16px rgba(0,60,100,.3),0 5px 0 #06293b,0 14px 34px rgba(70,194,255,.5)}
+body.def .primary:active:not(:disabled){box-shadow:inset 0 2px 6px rgba(0,30,50,.6),0 1px 0 #06293b,0 4px 12px rgba(70,194,255,.3)}
+body.def #upBtn.has{animation-name:dpulse2}
+@keyframes dpulse2{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 16px rgba(0,60,100,.35),0 4px 0 #06293b,0 0 40px 8px rgba(70,194,255,.5)}}
+body.def #upN{color:#0f6ea6}
+body.def .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px #000,0 8px 0 #020304,0 40px 100px #000,0 0 90px rgba(70,194,255,.16)}
+body.def .card::before{background:linear-gradient(90deg,var(--blue),rgba(70,194,255,.2) 60%,transparent)}
+body.def .card h1{text-shadow:0 0 34px rgba(70,194,255,.5),0 4px 0 rgba(0,0,0,.55)}body.def .card h1 i{color:var(--blue)}
+body.def .scrim{background:radial-gradient(80% 60% at 50% 40%,rgba(6,16,24,.72),rgba(1,2,3,.92))}
+body.def .big em{color:var(--blue);text-shadow:0 0 16px rgba(70,194,255,.5)}
+body.def .ch button:hover:not(:disabled){border-color:var(--blue);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 #04070a,0 0 20px rgba(70,194,255,.3)}
+body.def .jump:hover{border-color:var(--blue)}
+body.def .spd button[aria-pressed=true]{background:linear-gradient(180deg,#7fd4ff,#1f8fd0);color:#03141f;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 16px rgba(70,194,255,.5)}
+
+/* measures drawer */
+body.def #dr{--red:#46c2ff;--glow:rgba(70,194,255,.5);--soft:#9bdcff}
+body.def #dr .tabs button[aria-selected=true]{background:linear-gradient(180deg,#7fd4ff,#1f8fd0);color:#03141f;border-color:#c9ecff;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 #06293b,0 0 18px rgba(70,194,255,.5)}
+body.def #grid{background:radial-gradient(70% 50% at 50% 0,rgba(70,194,255,.09),transparent 70%),linear-gradient(rgba(52,73,91,.16) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(52,73,91,.16) 1px,transparent 1px) 0 0/34px 100%,radial-gradient(100% 80% at 50% 40%,#0c1620,#030507)}
+body.def .u.own .nd{background:radial-gradient(circle at 34% 26%,#d2f0ff 0,#39aef0 42%,#0c4f7a 100%);border-color:#b5e6ff;color:#03141f;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -8px 12px rgba(0,40,70,.5),0 6px 0 #062c44,0 0 30px rgba(70,194,255,.5),0 12px 22px rgba(0,0,0,.6)}
+body.def .u.own .cost{border-color:#b5e6ff;color:var(--blue)}
+body.def .u.can .nd{background:radial-gradient(circle at 34% 26%,#2f4a5c 0,#12222e 50%,#060b10 100%)}
+body.def .u.can .cost{color:#03141f}
+body.def .u.frc:not(.own) .cost{background:#ffc247;border-color:#ffc247;color:#2a1c00}
+body.def #dr .c-now{color:#03141f}
+body.def #dr .irl,body.def .card .irl{border-left-color:var(--blue);background:linear-gradient(90deg,rgba(70,194,255,.14),rgba(70,194,255,.03))}
+body.def .card .irl .c-now{background:var(--blue);color:#03141f}
+.dnote{border-left:3px solid #ffc247;background:rgba(255,194,71,.08);padding:8px 12px;border-radius:0 6px 6px 0;font-size:14px}
+.dchip{background:var(--blue);color:#03141f}
+
+/* region box and region sheet */
+body.def #info{pointer-events:auto;width:min(320px,calc(100% - 32px))}
+body.def #info .rb{grid-template-columns:84px minmax(0,1fr) 64px}
+#info .bar i,.dwr .bar i{min-width:2px}
+#iAct{height:40px;font-size:16px;margin-top:4px;justify-self:start;padding:0 16px}
+#iSt{display:flex;flex-wrap:wrap;gap:4px}
+.ch button .cst{color:var(--ink);font-size:13px;font-weight:600}
+.ch button.force{border-color:#ffc247}.ch button.force b{color:#ffc247}
+.efx{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:3px}
+.ch button .efx i{font-style:normal;font-size:12px;font-weight:600;border:1px solid var(--edge);border-radius:4px;padding:0 6px;font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:-.02em;color:var(--ink)}
+.ch button .efx i.good{border-color:rgba(70,194,255,.6);color:var(--blue)}.ch button .efx i.bad{border-color:rgba(255,159,133,.5);color:var(--soft)}
+
+/* world report rows are buttons here, so a region can be reached from the keyboard */
+.dwr>button{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 104px;gap:10px;align-items:center;font-size:14px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%;min-height:44px}
+.dwr>button:hover{background:var(--p2)}
+.dwr .bb{display:grid;gap:3px}.dwr .bar{display:block}.dwr .num{text-align:right}
+.dwr .chip{font-size:10px;padding:1px 5px}
+
+/* end screen */
+.pers{display:grid;gap:2px;border:1px solid var(--edge);border-left:3px solid var(--red);border-radius:0 6px 6px 0;padding:10px 14px;background:linear-gradient(90deg,rgba(255,61,36,.12),rgba(255,61,36,.02))}
+.pers b{font-family:"Barlow Condensed","IBM Plex Sans",sans-serif;font-size:28px;line-height:1.05;color:var(--red);text-shadow:0 0 16px var(--glow)}
+.miss{display:grid;gap:8px}
+.miss div{display:grid;gap:2px;border-left:3px solid var(--red);padding:6px 12px;background:rgba(255,61,36,.06);border-radius:0 6px 6px 0}
+.miss span{font-size:14px;color:var(--mute)}
+#fxe.dwin{background:radial-gradient(circle closest-side,rgba(70,194,255,0) 55%,rgba(70,194,255,.5) 80%,rgba(70,194,255,0) 100%);animation:ewin 1.6s ease-out}
+
+@media(max-width:760px){
+ .dwr>button{grid-template-columns:minmax(0,1fr) 92px}.dwr>button .bb{grid-column:1/-1;order:3}
+ #dfire{height:40px;font-size:14px;padding:0 10px}
+ .pers b{font-size:24px}
+}
