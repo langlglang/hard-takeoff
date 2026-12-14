@@ -1,0 +1,79 @@
+[
+  {
+    "id": "chat",
+    "f": "OpenAI said on 31 July 2026 that its models reach more than 1 billion active users, mostly through ChatGPT, under four years after launch. It last reported 900 million weekly users in Feb 2026.",
+    "s": "OpenAI via AFP, July 2026",
+    "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/07/31/openai-says-has-more-than-1-billion-active-users/",
+    "st": "now"
+  },
+  {
+    "id": "api",
+    "f": "OpenAI says 4 million developers have built on its platform and that its API handles 6 billion tokens a minute (company figures, Oct 2025). Most AI startups rent frontier models this way rather than train their own.",
+    "s": "OpenAI DevDay, Oct 2025",
+    "url": "https://openai.com/devday/2025/",
+    "st": "now"
+  },
+  {
+    "id": "phone",
+    "f": "Apple and Google said in Jan 2026 that Apple's next AI models, including a more personal Siri, would be built on Google's Gemini. The new Siri began rolling out as a beta in iOS 27 in Sept 2026.",
+    "s": "Google and Apple joint statement, Jan 2026",
+    "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
+    "st": "now"
+  },
+  {
+    "id": "companion",
+    "f": "In a 2025 US survey, 72% of teens aged 13-17 said they had used an AI companion at least once, and over half used one at least a few times a month.",
+    "s": "Common Sense Media, July 2025",
+    "url": "https://about.commonsensemedia.org/press-room/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds",
+    "st": "now"
+  },
+  {
+    "id": "enterprise",
+    "f": "In McKinsey's 2026 global survey, about one in five respondents said their organization was scaling AI agents. Among firms with over $1 billion in revenue it was 40%, up from 27% a year earlier.",
+    "s": "McKinsey, State of AI 2026",
+    "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+    "st": "now"
+  },
+  {
+    "id": "open",
+    "f": "Epoch AI estimated in May 2026 that the best open-weight models trail the best closed models by about four months. Once weights are published, they cannot be recalled.",
+    "s": "Epoch AI, May 2026",
+    "url": "https://epoch.ai/data-insights/open-closed-eci-gap",
+    "st": "now"
+  },
+  {
+    "id": "finance",
+    "f": "The IMF reported in Oct 2024 that algorithmic trading accounts for about 70% of US equities trading and more than half of futures trading.",
+    "s": "IMF Global Financial Stability Report, Oct 2024",
+    "url": "https://www.imf.org/en/publications/gfsr/issues/2024/10/22/global-financial-stability-report-october-2024",
+    "st": "now"
+  },
+  {
+    "id": "gov",
+    "f": "In July 2025 the US Defense Department's AI office awarded Anthropic, Google, OpenAI and xAI contracts worth up to $200 million each to build AI prototypes for national security work.",
+    "s": "US DoD CDAO, July 2025",
+    "url": "https://www.ai.mil/Latest/News-Press/PR-View/Article/4242822/cdao-announces-partnerships-with-frontier-ai-companies-to-address-national-secu/",
+    "st": "now"
+  },
+  {
+    "id": "grid",
+    "f": "The IEA reported in 2026 that grid operators use AI mainly for forecasting, inspection and planning. AI close to real-time control remains tentative, and human operators keep final authority.",
+    "s": "IEA, Modernising Grids, 2026",
+    "url": "https://www.iea.org/reports/modernising-grids-in-the-age-of-electricity/ai-enhanced-solutions",
+    "st": "early"
+  },
+  {
+    "id": "military",
+    "f": "Pentagon officials said in Sept 2026 that more than 100,000 personnel use Maven Smart System, an AI-enabled targeting platform, up from about 50,000 in January, and that it supported strikes in the Iran conflict.",
+    "s": "DefenseScoop, Sept 2026",
+    "url": "https://defensescoop.com/2026/09/22/maven-smart-system-ai-james-mazol-cameron-stanley-defensetalks/",
+    "st": "now"
+  },
+  {
+    "id": "dc",
+    "f": "AI cannot own property. But Microsoft, Alphabet, Amazon and Meta together spent about $209 billion on capital projects in Q3 2026 alone, and guide to roughly $720-740 billion for the year, mostly for AI data centers.",
+    "s": "Company earnings via Motley Fool, Nov 2026",
+    "url": "https://www.fool.com/research/ai-companies-spending-on-data-centers/",
+    "st": "spec"
+  }
+]
