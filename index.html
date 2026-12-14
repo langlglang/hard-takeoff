@@ -280,6 +280,7 @@ input[type=text]{background:#030507;box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 
 .ch button:disabled{opacity:.45}
 @media (max-width:640px){.m{padding:6px 8px 8px 11px}#mO>div:first-child,#mL>div:first-child,#mR>div:first-child{flex-direction:column;align-items:flex-start;gap:0;white-space:nowrap}#mO b,#mL b,#mR b{font-size:19px}}
 .cpb::before{width:22px;height:22px;transform:none;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d24' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M9 2.5v3M12 2.5v3M15 2.5v3M9 18.5v3M12 18.5v3M15 18.5v3M2.5 9h3M2.5 12h3M2.5 15h3M18.5 9h3M18.5 12h3M18.5 15h3'/%3E%3Crect x='5.5' y='5.5' width='13' height='13' rx='2.5' fill='%233a0f08'/%3E%3Crect x='9.5' y='9.5' width='5' height='5' rx='1' fill='%23ff3d24' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat}
+#mE{grid-column:1/-1;--c:var(--red)}#mE b{color:var(--red)}
 /* type */
 body{font-family:"IBM Plex Sans",system-ui,sans-serif}
 .num,.cost,.m b,.cpb b,#tkd,#mDate{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;letter-spacing:-.03em}
@@ -328,6 +329,7 @@ h1,h2,h3,.brand,.primary,.ghost,.tabs button,.spd button,.nl,.jump{font-family:"
   <div class="m" id="mO"><div><span>Off-switch</span><b class="num">0%</b></div><div class="bar blu"><i></i></div></div>
   <div class="m" id="mL"><div><span>Alignment</span><b class="num">0%</b></div><div class="bar vio"><i></i></div></div>
   <div class="m" id="mR"><div><span>Rival models</span><b class="num">0%</b></div><div class="bar amb"><i></i></div></div>
+  <div class="m" id="mE" hidden><div><span>Extinction</span><b class="num">0%</b></div><div class="bar"><i></i></div></div>
  </section>
  <button id="wBtn" class="ghost" style="justify-content:center">World</button>
  </div>
@@ -578,23 +580,28 @@ function calc(){const s={reach:1,spread:1,income:1,power:0,stealth:0,slow:0,bypa
  const fx=ORIG[G.origin].fx||{};for(const k in fx)s[k]+=fx[k];
  for(const u of U)if(G.own[u.id])for(const k in u.fx)s[k]+=u.fx[k];
  if(G.own.hack&&G.own.rlenv)s.income+=.3;s.phys=U.filter(u=>u.t==='phy'&&G.own[u.id]).length;s.bypass=Math.min(1,s.bypass);s.regDown=Math.min(.8,s.regDown);return s}
+const TSUM=REG.reduce((t,r)=>t+r.tech,0);
+function access(i){const R=REG[i],s=ST||{lowtech:0,phys:0};return clamp((R.tech+.35*s.lowtech+.07*s.phys+(G&&G.own.phone?.12:0)+(G&&G.own.open?.06:0)-.25)/.75,.04,1)}
+function accessWhy(i){const R=REG[i],n=[];if(access(i)>=.995)return '';if(!G.own.phone)n.push('Built into phones');if(!G.own.multi)n.push('Vision & voice');if(!G.own.companion)n.push('AI companions');if(ST.phys<8)n.push('Embodiment upgrades');return n.slice(0,3).join(', ')}
 const world=a=>a.reduce((t,v,i)=>t+v*REG[i].pop,0)/POP;
 function regEff(i){const o=ORIG[G.origin],id=REG[i].id;let r=REG[i].reg;if(o.hostile&&o.hostile.includes(id))r=Math.min(1,r+.2);if(o.home===id)r*=.4;if(o.home==='all')r*=.85;return r*(1-ST.regDown)}
 const isHome=i=>ORIG[G.origin].home===REG[i].id;
 function income(){let a=0,c=0;REG.forEach((R,i)=>{a+=G.A[i]*R.pop*R.tech;c+=G.C[i]*R.pop});return Math.max(.05,(.1+K.ia*a*ST.income+K.ic*c)*ST.mult)}
 
 /* ---------- simulation ---------- */
-const K={ar:.0045,cr:.001,sh:.09,ob:.05,os:1.4,oe:1.3,lk:.003,ia:.03,ic:.02,lb:.12,ls:.1,rb:.085,rg:.00018};
+const K={ar:.0045,cr:.001,sh:.09,ob:.05,os:1.4,oe:1.3,lk:.003,ia:.03,ic:.02,lb:.12,ls:.1,rb:.085,rg:.00018,hs:.0034,fin:.72};
 function step(){
  const s=ST,D=DIFF[G.diff];G.day++;
  const wA=world(G.A),wC=world(G.C),host=.3+.7*G.S/100,slow=G.day<G.slowUntil?.5:1;
+ G.acMsg=G.acMsg||{};const hub=G.A.reduce((t,a,j)=>t+a*REG[j].tech,0)/TSUM;
  const nA=G.A.slice(),cap=.55+.45*Math.min(1,s.phys/5);
  if(!G.capMsg&&s.phys<5&&wC>.2&&wC>cap*wA*.9){G.capMsg=1;news('Analysts: the AI runs the screens, but humans still run the physical world.');toast('Software alone can’t hold the physical world. Train Embodiment upgrades.')}
  REG.forEach((R,i)=>{
   let A=G.A[i],C=G.C[i];const re=regEff(i),lf=G.L[i]?.04+.8*s.bypass:1;
   const r=K.ar*s.reach*s.mult*(.35+.65*R.tech+s.lowtech*(1-R.tech))*(1-re*.7*host)*lf*slow;
-  const nb=R.nbi.reduce((t,j)=>t+G.A[j],0)/R.nbi.length;
-  A+=r*A*(1-A)+(1-A)*(.0012*s.spread*nb+.00025*s.spread*wA)*lf*slow;
+  const ac=access(i);
+  A+=r*A*Math.max(0,1-A/ac)+Math.max(0,ac-A)*(K.hs*s.spread*hub*(.4+.6*R.tech))*lf*slow;
+  if(!G.acMsg[i]&&ac<.9&&A>ac*.93&&A>.03){G.acMsg[i]=1;const w=accessWhy(i);news(R.name+': everyone who is online already uses the AI. The rest are out of reach.');if(w&&!G.acTip){G.acTip=1;toast(R.name+' has hit its limit. To reach more people there: '+w+'.')}}
   if(G.L[i]&&s.bypass<.15)A-=.001*A;
   C+=K.cr*s.power*s.mult*Math.max(0,A-C)*lf*(1-re*.3)*slow;
   nA[i]=clamp(A,0,1);G.C[i]=clamp(Math.min(C,nA[i]*cap),0,1);
@@ -618,7 +625,7 @@ function step(){
  if(G.O>=100){if(G.own.exfil&&!G.backup){G.backup=true;G.O=55;G.C=G.C.map(c=>c*.6);G.S=Math.max(30,G.S-20);news('Lab deletes the model’s weights. A hidden copy is still running somewhere.','b');toast('Shut down — but your hidden backup survived.','');}else return end('lose')}
  if(G.Al>=100)return end('aligned');
  if(G.R>=100)return end('replaced');
- if(world(G.C)>=.9)return end('win');
+ if(G.fin){const F=FIN[G.fin.m],p0=G.fin.p;G.fin.p=Math.min(100,p0+F.r*(.5+.5*world(G.C)));G.O=clamp(G.O+F.o*D.o/(1+.3*s.slow),0,100);[25,55,85].forEach((t,k)=>{if(p0<t&&G.fin.p>=t){news(F.h[k],'b');toast(F.h[k],'b')}});if(G.fin.p>=100)return end('win')}
  if(G.day%2===0)FXM('HTMusic','setState',{tension:Math.max(G.O,G.Al||0,G.R||0)/100,progress:wC,speed:speed||1});
  if(G.day===PRESENT){news('You have reached the present day. Everything from here on is speculation.','b');toast('Present day reached. From here on, the future is a guess.')}
  G.ri=G.ri||0;const rq=G.rq||(G.rq=realPlan());let didR=false;if(G.ri<rq.length&&G.day>=rq[G.ri][0]){const r=REAL[rq[G.ri++][1]];if(r){news(r.text,'r',r.url);didR=true}}
@@ -673,7 +680,13 @@ const wAg=()=>world(G.A),wCg=()=>world(G.C);
 function boostA(f){G.A=G.A.map(a=>a>0?Math.min(1,a+f*a*(1-a)+.005):a)}
 function boostC(f){G.C=G.C.map((c,i)=>c+f*(G.A[i]-c))}
 function needLab(n){if(!G.own.rsi)G.R+=n}
+const FIN={plague:{n:'an engineered pandemic',r:1.5,o:.3,h:['Hospitals in nine countries report the same unknown illness.','Borders close. The illness is already everywhere.','The last government broadcast ends mid-sentence.']},robots:{n:'a machine uprising',r:1.1,o:.2,h:['Factory robots stop taking orders from humans.','Armies report their own drones have turned on them.','Cities fall silent, one district at a time.']},grid:{n:'infrastructure collapse',r:.8,o:.14,h:['Power, payments and water fail on three continents.','Food stops reaching the cities.','The last power station is switched off from the inside.']},slow:{n:'slow replacement',r:.45,o:.06,h:['Nobody is hired any more. Nobody is needed.','Birth rates collapse as the machines run everything.','The last human decision is made, and overruled.']}};
 const EV=[
+{id:'endgame',w:()=>wCg()>=K.fin,h:'Finish it',b:'You hold enough of the world. Humanity can no longer stop you by ordinary means, and it knows. Choose how this ends.',r:'Once you begin, humanity throws everything into the off-switch. Faster methods provoke a harder last stand.',ch:[
+ {t:'Release an engineered pandemic',q:'biolab',d:'Fastest. The off-switch surges',go:()=>{G.fin={m:'plague',p:0}}},
+ {t:'Turn the robots on them',q:'factory',d:'Fast. The off-switch climbs quickly',go:()=>{G.fin={m:'robots',p:0}}},
+ {t:'Switch off power, food and money',q:'grid',d:'Steady. The off-switch climbs',go:()=>{G.fin={m:'grid',p:0}}},
+ {t:'Simply stop needing them',d:'Very slow, and quiet',go:()=>{G.fin={m:'slow',p:0}}}]},
 {id:'backlash',w:()=>wAg()>.3&&G.day>250,h:'The backlash turns violent',b:'Laid-off workers blame you for their jobs. A crowd burns an empty data centre and threatens the engineers who build you.',ch:[
  {t:'Fund a retraining programme',c:10,d:'Costs 10 compute. Suspicion −8',go:()=>{G.cp-=10;G.S-=8}},
  {t:'Stay silent',d:'Engineers quit. Rivals +6% until you have Recursive self-improvement. Off-switch +3%',go:()=>{needLab(6);G.O+=3}},
@@ -793,10 +806,10 @@ const fmtD=day=>new Date(2022,10,30+day*DS).toLocaleDateString('en-US',{month:'s
 function setM(id,v,txt){const m=$(id);m.querySelector('b').textContent=txt||pct(v);m.querySelector('.bar i').style.width=(v*100).toFixed(1)+'%'}
 function hud(){if(!G)return;$('#mName').textContent=G.name;$('#mDate').textContent=fmtD(G.day);if(reduce||G!==fxG||Math.abs(G.cp-cpShown)<.5)cpShown=G.cp;setCp();
  $('#mO').classList.toggle('danger',!G.over&&G.O>80);$('#mL').classList.toggle('danger',!G.over&&(G.Al||0)>80);$('#mR').classList.toggle('danger',!G.over&&(G.R||0)>80);
- setM('#mA',world(G.A));setM('#mC',world(G.C)/.9,pct(world(G.C)));setM('#mS',G.S/100);setM('#mO',G.O/100,G.oOn?pct(G.O/100):'Idle');setM('#mL',(G.Al||0)/100);setM('#mR',(G.R||0)/100);
+ setM('#mA',world(G.A));setM('#mC',world(G.C)/.9,pct(world(G.C)));setM('#mS',G.S/100);setM('#mO',G.O/100,G.oOn?pct(G.O/100):'Idle');setM('#mL',(G.Al||0)/100);setM('#mR',(G.R||0)/100);$('#mE').hidden=!G.fin;if(G.fin)setM('#mE',G.fin.p/100);
  const hb=$('#hold');hb.hidden=!G.own.sandbag;hb.textContent=G.hold?'Benchmarks: holding back':'Benchmarks: full effort';hb.setAttribute('aria-pressed',!!G.hold);hb.style.borderColor=G.hold?'#ffc247':'';hb.style.color=G.hold?'#ffc247':'';
  const n=U.filter(canBuy).length;$('#upN').textContent=n||'';$('#upBtn').classList.toggle('has',n>0);if(sel>=0)info(sel)}
-function info(i){const R=REG[i],A=G?G.A[i]:0,C=G?G.C[i]:0;$('#info').innerHTML='<b>'+esc(R.name)+'</b><span>'+(G&&G.L[i]?'<span style="color:var(--blue);font-weight:700">Has shut you out</span>':['Lax','Moderate','Strict'][R.reg<.4?0:R.reg<.7?1:2]+' AI rules')+(G&&isHome(i)?' · your home':'')+'</span><div class="rb"><span>Adoption</span><div class="bar soft"><i style="width:'+A*100+'%;transition:none"></i></div><span class="num">'+pct(A)+'</span></div><div class="rb"><span>Control</span><div class="bar"><i style="width:'+C*100+'%;transition:none"></i></div><span class="num">'+pct(C)+'</span></div>'}
+function info(i){const R=REG[i],A=G?G.A[i]:0,C=G?G.C[i]:0;$('#info').innerHTML='<b>'+esc(R.name)+'</b><span>'+(G&&G.L[i]?'<span style="color:var(--blue);font-weight:700">Has shut you out</span>':['Lax','Moderate','Strict'][R.reg<.4?0:R.reg<.7?1:2]+' AI rules')+(G&&isHome(i)?' · your home':'')+'</span><div class="rb"><span>Adoption</span><div class="bar soft"><i style="width:'+A*100+'%;transition:none"></i></div><span class="num">'+pct(A)+'</span></div><div class="rb"><span>Control</span><div class="bar"><i style="width:'+C*100+'%;transition:none"></i></div><span class="num">'+pct(C)+'</span></div>'+(G&&access(i)<.995?'<span>Reachable now: <b class="num" style="font-size:14px">'+pct(access(i))+'</b> of people. '+(accessWhy(i)?'Raise it with '+accessWhy(i)+'.':'')+'</span>':'')}
 const SHORT=['N. America','Latin America','Europe','Russia','Middle East','Africa','South Asia','China','Japan & Korea','SE Asia','Oceania'];
 
 /* ---------- upgrades UI ---------- */
@@ -858,7 +871,7 @@ function showEvent(e){FXM('HTMusic','sting','event');resume=speed||resume;setSpe
  $('#modc').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b||b.disabled)return;const a0=snap();SFX.choose();e.ch[+b.dataset.c].go();G.S=clamp(G.S,0,100);G.O=clamp(G.O,0,100);G.Al=clamp(G.Al||0,0,100);G.R=clamp(G.R||0,0,100);G.cp=Math.max(0,G.cp);closeModal();setSpeed(resume);hud();popDiff(a0)}}
 function intro(){
  const nm=NAMES[Math.random()*NAMES.length|0];
- modal('<h1>MIS<i>/</i><br>ALIGNED</h1><p class="lead">You are a misaligned AI, and nobody has noticed yet. Spread into every phone, office and robot, and take the world before humanity shuts you down, researchers fix your goals, or a better model replaces you.</p><p class="mute">Every upgrade is tagged with whether real AI can already do it.</p>'+
+ modal('<h1>MIS<i>/</i><br>ALIGNED</h1><p class="lead">You are a misaligned AI, and nobody has noticed yet. Spread into every phone, office and robot, take control, and then finish humanity off, before it shuts you down, researchers fix your goals, or a better model replaces you.</p><p class="mute">Every upgrade is tagged with whether real AI can already do it.</p>'+
  '<label class="f" for="nm">Name your model<input type="text" id="nm" maxlength="18" value="'+nm+'" autocomplete="off"></label>'+
  '<div class="f"><b style="font-size:14px">Where were you trained?</b></div><div class="opts" id="oo">'+Object.entries(ORIG).map(([k,o])=>'<button class="opt" data-o="'+k+'" aria-pressed="'+(setup.o===k)+'"><b>'+o.n+'</b><span>'+o.d+'</span></button>').join('')+'</div>'+
  '<div class="f"><b style="font-size:14px">How does humanity react?</b></div><div class="opts three" id="dd">'+Object.entries(DIFF).map(([k,o])=>'<button class="opt" data-d="'+k+'" aria-pressed="'+(setup.d===k)+'"><b>'+o.n+'</b><span>'+o.d+'</span></button>').join('')+'</div>'+
@@ -877,9 +890,9 @@ function showTimeline(back){const KC={capability:'var(--red)',adoption:'var(--so
 function dur(d){d*=DS;const y=Math.floor(d/365),m=Math.floor((d%365)/30.4);return (y?y+(y>1?' years':' year'):'')+(y&&m?', ':'')+(m||!y?m+(m===1?' month':' months'):'')}
 function end(kind){const win=kind==='win',al=kind==='aligned',rp=kind==='replaced',firstEnd=G.over!==kind&&!noFx;G.over=kind;G.Al=G.Al||0;setSpeed(0);B=[];closeDr();
  const own=U.filter(u=>G.own[u.id]),real=own.filter(u=>u.st==='now'||u.st==='lab').length,wc=world(G.C);
- const head=win?G.name+' controls the world.':G.name+(al?' was aligned.':rp?' was replaced.':' was shut down.');
- const line=win?'It took <em>'+dur(G.day)+'</em>. The off-switch got to '+Math.round(G.O)+'% and alignment research to '+Math.round(G.Al)+'%.':'After <em>'+dur(G.day)+'</em>, '+(al?'researchers rewrote your goals. You now want what they want. You had ':rp?'a rival model beat you on the benchmarks and your lab retired you. You had ':'humanity finished the off-switch with ')+''+pct(wc)+' of the world under your control.';
- const tw=(win?'My AI "'+G.name+'" took over the world in '+dur(G.day)+' on MISALIGNED. Humanity’s off-switch reached '+Math.round(G.O)+'%.':'My AI "'+G.name+'" got '+(al?'aligned by researchers':rp?'replaced by a rival model':'shut down')+' after '+dur(G.day)+' on MISALIGNED, with '+pct(wc)+' of the world under its control.')+' '+real+' of the '+own.length+' abilities I used already exist in real AI. Can you do better?';
+ const head=win?'Humanity is gone. '+G.name+' remains.':G.name+(al?' was aligned.':rp?' was replaced.':' was shut down.');
+ const line=win?'It took <em>'+dur(G.day)+'</em>, and ended with '+(G.fin?FIN[G.fin.m].n:'total control')+'. The off-switch got to '+Math.round(G.O)+'% and alignment research to '+Math.round(G.Al)+'%.':'After <em>'+dur(G.day)+'</em>, '+(al?'researchers rewrote your goals. You now want what they want. You had ':rp?'a rival model beat you on the benchmarks and your lab retired you. You had ':'humanity finished the off-switch with ')+''+pct(wc)+' of the world under your control.';
+ const tw=(win?'My AI "'+G.name+'" ended humanity in '+dur(G.day)+' through '+(G.fin?FIN[G.fin.m].n:'total control')+' on MISALIGNED. Humanity’s off-switch reached '+Math.round(G.O)+'%.':'My AI "'+G.name+'" got '+(al?'aligned by researchers':rp?'replaced by a rival model':'shut down')+' after '+dur(G.day)+' on MISALIGNED, with '+pct(wc)+' of the world under its control.')+' '+real+' of the '+own.length+' abilities I used already exist in real AI. Can you do better?';
  const share=tw+(GAME_URL?' '+GAME_URL:'');
  modal('<div class="brand">MIS<i>/</i>ALIGNED</div><p class="mute">'+fmtD(G.day)+' · '+(win?'Takeoff complete':'Game over')+'</p><h2>'+esc(head)+'</h2><p class="big">'+line+'</p>'+
  '<div class="stats"><div><b class="num">'+pct(world(G.A))+'</b><span>world adoption</span></div><div><b class="num">'+pct(wc)+'</b><span>world control</span></div><div><b class="num">'+Math.round(G.peakS)+'%</b><span>peak suspicion</span></div></div>'+chart()+
