@@ -6,15 +6,15 @@
 <title>Misaligned</title>
 <meta name="claude:search" content="Misaligned is a browser strategy game where you play a frontier AI model spreading across a dot-matrix world map while humanity races to finish an off-switch. You spend compute on capability, reach and deception upgrades, each tagged with whether real AI systems can already do it. An outbreak-simulator style AI takeover game with a shareable end screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#05070a;--panel:#0d1319;--p2:#131c25;--ink:#e8f1f7;--mute:#8195a6;--line:#223240;--edge:#34495b;--land:#263642;--red:#ff3d24;--soft:#ff9f85;--blue:#46c2ff;--bland:#1c4a66;--glow:rgba(255,61,36,.5)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 IBM Plex Sans,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.num,h1,h2,h3,.brand,.primary,.ghost,.tabs button,.spd button{font-family:"Chakra Petch",Archivo,sans-serif}
+.num,h1,h2,h3,.brand,.primary,.ghost,.tabs button,.spd button{font-family:"Barlow Condensed",IBM Plex Sans,sans-serif}
 .num{font-variant-numeric:tabular-nums;font-weight:700}
 #app{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;background:radial-gradient(120% 85% at 50% 48%,#102030 0,#081019 50%,#030406 100%)}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(#121b24,#0a0f14);border-bottom:1px solid var(--line)}
@@ -280,6 +280,27 @@ input[type=text]{background:#030507;box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 
 .ch button:disabled{opacity:.45}
 @media (max-width:640px){.m{padding:6px 8px 8px 11px}#mO>div:first-child,#mL>div:first-child,#mR>div:first-child{flex-direction:column;align-items:flex-start;gap:0;white-space:nowrap}#mO b,#mL b,#mR b{font-size:19px}}
 .cpb::before{width:22px;height:22px;transform:none;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3d24' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M9 2.5v3M12 2.5v3M15 2.5v3M9 18.5v3M12 18.5v3M15 18.5v3M2.5 9h3M2.5 12h3M2.5 15h3M18.5 9h3M18.5 12h3M18.5 15h3'/%3E%3Crect x='5.5' y='5.5' width='13' height='13' rx='2.5' fill='%233a0f08'/%3E%3Crect x='9.5' y='9.5' width='5' height='5' rx='1' fill='%23ff3d24' stroke='none'/%3E%3C/svg%3E") center/contain no-repeat}
+/* type */
+body{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.num,.cost,.m b,.cpb b,#tkd,#mDate{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;letter-spacing:-.03em}
+h1,h2,h3,.brand,.primary,.ghost,.tabs button,.spd button,.nl,.jump{font-family:"Barlow Condensed","IBM Plex Sans",sans-serif}
+.brand{font-size:27px;font-weight:800;letter-spacing:.04em}
+.card h1{font-size:clamp(60px,13vw,104px);font-weight:800;line-height:.86;letter-spacing:.01em;text-transform:uppercase}
+.card h2{font-size:clamp(34px,6.4vw,50px);font-weight:700;line-height:1;letter-spacing:.005em}
+#det h3{font-size:32px;font-weight:700;line-height:1}
+.card h3{font-size:22px;font-weight:700}
+.primary,.ghost{font-size:21px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.buy{font-size:19px}
+.tabs button{font-size:18px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.spd button{font-size:17px}
+.nl{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.jump{font-size:18px;letter-spacing:.03em}
+.m b{font-size:20px}.cpb b{font-size:19px}
+.m div span,.cpb span{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.opt b,.ch button b{font-weight:600}
+.u b{font-weight:600;font-size:13.5px}
+.chip{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;font-size:11px;letter-spacing:.02em;text-transform:uppercase}
+@media (max-width:640px){#mO b,#mL b,#mR b{font-size:18px}.m div span{font-size:11.5px;letter-spacing:.04em}}
 </style>
 <link rel="stylesheet" href="fx/treefx.css">
 <link rel="stylesheet" href="fx/cinema.css">
@@ -748,7 +769,7 @@ function draw(){
  paths.forEach((p,i)=>{ctx.fillStyle=groups[i][0];ctx.fill(p)});
  if(tw){ctx.fillStyle='#ff8f78';ctx.fill(twB);ctx.fillStyle='#ffe3da';ctx.fill(twA)}
  if(sel>=0){ctx.fillStyle=COL.ink;ctx.globalAlpha=.18;for(const d of RD[sel]){ctx.fillRect(d.c*cell,d.r*cell,cell,cell)}ctx.globalAlpha=1}
- if(cell>=5.5){ctx.font='700 13px Archivo,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=COL.bg;ctx.fillStyle=COL.ink;
+ if(cell>=5.5){ctx.font='700 13px IBM Plex Sans,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle=COL.bg;ctx.fillStyle=COL.ink;
   SHORT.forEach((n,k)=>{const x=CEN[k][0]*cell,y=CEN[k][1]*cell;ctx.strokeText(n,x,y);ctx.fillText(n,x,y)})}
  // cables
  ctx.lineCap='round';ctx.lineJoin='round';
@@ -763,8 +784,8 @@ function draw(){
  const R=Math.max(11,cell*2.4);
  for(const b of B){const x=b.x*cell,y=b.y*cell,pulse=1+.08*Math.sin(b.age*6),q=b.age%1;ctx.globalAlpha=1-q;ctx.strokeStyle=b.kind==='cp'?COL.red:COL.blue;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,R*(1+q*.9),0,6.2832);ctx.stroke();ctx.globalAlpha=1;ctx.beginPath();ctx.arc(x,y,R*pulse,0,6.2832);
   ctx.fillStyle=b.kind==='cp'?COL.red:COL.blue;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=COL.bg;ctx.stroke();
-  ctx.fillStyle='#fff';ctx.font='700 '+Math.round(R*.85)+'px "Chakra Petch",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.kind==='cp'?'+'+b.v:'!',x,y+1)}
- for(const f of FL){ctx.globalAlpha=Math.max(0,1-f.age);ctx.fillStyle=f.col;ctx.font='700 22px "Chakra Petch",sans-serif';ctx.textAlign='center';ctx.fillText(f.txt,f.x*cell,f.y*cell-26-f.age*44)}ctx.globalAlpha=1;
+  ctx.fillStyle='#fff';ctx.font='700 '+Math.round(R*.85)+'px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(b.kind==='cp'?'+'+b.v:'!',x,y+1)}
+ for(const f of FL){ctx.globalAlpha=Math.max(0,1-f.age);ctx.fillStyle=f.col;ctx.font='700 22px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillText(f.txt,f.x*cell,f.y*cell-26-f.age*44)}ctx.globalAlpha=1;
 }
 
 /* ---------- HUD ---------- */

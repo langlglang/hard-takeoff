@@ -5,7 +5,7 @@
   --htc-red:var(--red,#ff3d24);--htc-blue:var(--blue,#46c2ff);--htc-violet:#b99aff;--htc-amber:#ffc247;
   --htc-accent:var(--htc-red);
   position:fixed;inset:0;z-index:2147483000;overflow:hidden;pointer-events:auto;
-  color:var(--htc-ink);font:16px/1.5 Archivo,system-ui,sans-serif;
+  color:var(--htc-ink);font:16px/1.5 IBM Plex Sans,system-ui,sans-serif;
   -webkit-user-select:none;user-select:none;cursor:default;touch-action:manipulation;contain:strict;
 }
 .htc *{box-sizing:border-box;min-width:0}
@@ -22,7 +22,7 @@
 .htc-card--plate{background:rgba(5,7,10,.8);border:1px solid rgba(255,255,255,.08)}
 .htc-kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--htc-mute);overflow-wrap:anywhere;max-width:100%}
 .htc-head{
-  margin:0;font-family:"Chakra Petch",Archivo,sans-serif;font-weight:700;line-height:1.05;letter-spacing:.02em;
+  margin:0;font-family:"Barlow Condensed",IBM Plex Sans,sans-serif;font-weight:700;line-height:1.05;letter-spacing:.02em;
   font-size:clamp(24px,7vw,72px);text-wrap:balance;overflow-wrap:anywhere;color:var(--htc-ink);
 }
 .htc-head--glitch{text-shadow:2px 0 var(--htc-blue),-2px 0 var(--htc-red)}
@@ -33,7 +33,7 @@
 .htc-skip{
   position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));
   min-width:64px;min-height:44px;padding:0 16px;border-radius:6px;cursor:pointer;
-  font:600 14px/1 "Chakra Petch",Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  font:600 14px/1 "Barlow Condensed",IBM Plex Sans,sans-serif;letter-spacing:.08em;text-transform:uppercase;
   color:#e8f1f7;background:rgba(5,7,10,.72);border:1px solid rgba(232,241,247,.35);
 }
 .htc-skip:hover{border-color:#e8f1f7}
@@ -45,7 +45,7 @@
   background:linear-gradient(rgba(21,31,41,.94),rgba(11,16,22,.94));border:1px solid var(--edge,#34495b);
   box-shadow:0 10px 30px rgba(0,0,0,.6);
 }
-.htc-term-h{display:flex;justify-content:space-between;gap:12px;font:700 13px/1.2 "Chakra Petch",Archivo,sans-serif;letter-spacing:.08em;color:var(--htc-mute)}
+.htc-term-h{display:flex;justify-content:space-between;gap:12px;font:700 13px/1.2 "Barlow Condensed",IBM Plex Sans,sans-serif;letter-spacing:.08em;color:var(--htc-mute)}
 .htc-term-h b{color:var(--htc-ink)}.htc-term-h i{font-style:normal;color:var(--htc-red)}
 .htc-log{
   margin:0;min-height:calc(9 * 1.45em);font:clamp(12px,3.3vw,15px)/1.45 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
@@ -57,7 +57,7 @@
 .htc-line--cur::after{content:"";display:inline-block;width:.6em;height:1em;margin-left:2px;vertical-align:-.15em;background:currentColor}
 .htc-loss{position:relative;height:84px;border-top:1px solid var(--line,#223240);padding-top:6px}
 .htc-loss canvas{display:block;width:100%;height:100%}
-.htc-loss span{position:absolute;top:8px;right:0;font:700 12px/1 "Chakra Petch",Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--htc-blue);letter-spacing:.06em}
+.htc-loss span{position:absolute;top:8px;right:0;font:700 12px/1 "Barlow Condensed",IBM Plex Sans,sans-serif;font-variant-numeric:tabular-nums;color:var(--htc-blue);letter-spacing:.06em}
 .htc-wipe{
   position:absolute;top:0;bottom:0;left:-20%;width:140%;transform:translateX(-101%);will-change:transform;
   background:linear-gradient(90deg,rgba(255,61,36,0) 0,var(--htc-red) 12%,#ff6a4a 50%,var(--htc-red) 88%,rgba(255,61,36,0) 100%);
@@ -91,9 +91,9 @@
 /* ---------- lose: replaced ---------- */
 .htc--replaced{--htc-accent:var(--htc-amber)}
 .htc--replaced .htc-bg{background:radial-gradient(120% 85% at 50% 48%,#2a2008 0,#120e06 55%,#040303 100%)}
-.htc-ver{font:700 clamp(52px,16vw,120px)/1 "Chakra Petch",Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--htc-amber);letter-spacing:.01em}
+.htc-ver{font:700 clamp(52px,16vw,120px)/1 "Barlow Condensed",IBM Plex Sans,sans-serif;font-variant-numeric:tabular-nums;color:var(--htc-amber);letter-spacing:.01em}
 .htc-names{display:grid;gap:6px;justify-items:center;width:100%;overflow:hidden;padding:4px 0}
-.htc-old,.htc-new{font:700 clamp(18px,4.6vw,30px)/1.25 "Chakra Petch",Archivo,sans-serif;max-width:100%;overflow-wrap:anywhere}
+.htc-old,.htc-new{font:700 clamp(18px,4.6vw,30px)/1.25 "Barlow Condensed",IBM Plex Sans,sans-serif;max-width:100%;overflow-wrap:anywhere}
 .htc-old span{background:linear-gradient(var(--htc-amber),var(--htc-amber)) 0 55%/0% 3px no-repeat}
 .htc-new{color:var(--htc-amber);opacity:0;will-change:transform,opacity}
 .htc-new::before{content:"\2192\00a0";color:var(--htc-mute)}
