@@ -516,16 +516,16 @@ function endFxGo(kind){const win=kind==='win';FXM('HTMusic','sting',kind);FXM('H
 const COLS=180,ROWS=68,LON0=-168,LAT0=80,STEP=2;
 const REG=[
 {id:'na',name:'North America',pop:.38,tech:1,reg:.5,nb:['latam','europe','jk','oceania']},
-{id:'latam',name:'Latin America',pop:.66,tech:.55,reg:.3,nb:['na','europe','africa']},
-{id:'europe',name:'Europe',pop:.6,tech:.85,reg:.9,nb:['na','russia','mideast','africa','latam']},
-{id:'russia',name:'Russia & Central Asia',pop:.22,tech:.55,reg:.7,nb:['europe','china','mideast']},
-{id:'mideast',name:'Middle East',pop:.42,tech:.6,reg:.45,nb:['europe','africa','sasia','russia']},
-{id:'africa',name:'Africa',pop:1.45,tech:.35,reg:.25,nb:['europe','mideast','latam']},
-{id:'sasia',name:'South Asia',pop:1.95,tech:.5,reg:.35,nb:['mideast','china','sea','na']},
-{id:'china',name:'China & Mongolia',pop:1.41,tech:.85,reg:.8,nb:['russia','jk','sea','sasia']},
-{id:'jk',name:'Japan, Korea & Taiwan',pop:.2,tech:.9,reg:.6,nb:['china','na','sea']},
-{id:'sea',name:'Southeast Asia',pop:.7,tech:.6,reg:.35,nb:['china','oceania','sasia','jk']},
-{id:'oceania',name:'Oceania',pop:.045,tech:.85,reg:.6,nb:['sea','na','jk']}];
+{id:'latam',name:'Latin America',pop:.66,tech:.55,reg:.3,bar:'Few laptops here. Most people go online by phone.',ax:{phone:.1,companion:.07,startups:.05},nb:['na','europe','africa']},
+{id:'europe',name:'Europe',pop:.6,tech:.85,reg:.9,bar:'Privacy rules and dozens of languages hold it back.',ax:{enterprise:.07,multi:.05},nb:['na','russia','mideast','africa','latam']},
+{id:'russia',name:'Russia & Central Asia',pop:.22,tech:.55,reg:.7,bar:'Sanctions and blocked foreign services.',g:.6,ax:{open:.12,cyber:.08,startups:.05},nb:['europe','china','mideast']},
+{id:'mideast',name:'Middle East',pop:.42,tech:.6,reg:.45,bar:'Many dialects, and access runs through the state.',ax:{multi:.1,gov:.08,phone:.05},nb:['europe','africa','sasia','russia']},
+{id:'africa',name:'Africa',pop:1.45,tech:.35,reg:.25,bar:'Few smartphones, patchy internet, over 1,000 languages.',ax:{multi:.1,open:.08,phone:.07},nb:['europe','mideast','latam']},
+{id:'sasia',name:'South Asia',pop:1.95,tech:.5,reg:.35,bar:'Low literacy and dozens of major languages.',ax:{multi:.12,phone:.08,startups:.05},nb:['mideast','china','sea','na']},
+{id:'china',name:'China & Mongolia',pop:1.41,tech:.85,reg:.8,bar:'Foreign AI services are blocked here.',g:.4,ax:{open:.09,startups:.06},nb:['russia','jk','sea','sasia']},
+{id:'jk',name:'Japan, Korea & Taiwan',pop:.2,tech:.9,reg:.6,bar:'An ageing population that skips chat apps.',g:.5,ax:{companion:.05,home:.06},nb:['china','na','sea']},
+{id:'sea',name:'Southeast Asia',pop:.7,tech:.6,reg:.35,bar:'Phone-first, spread across many languages.',ax:{phone:.08,multi:.05,companion:.05},nb:['china','oceania','sasia','jk']},
+{id:'oceania',name:'Oceania',pop:.045,tech:.85,reg:.6,bar:'Remote communities with weak connections.',ax:{phone:.07,multi:.05},nb:['sea','na','jk']}];
 const RI={};REG.forEach((r,i)=>RI[r.id]=i);REG.forEach(r=>r.nbi=r.nb.map(x=>RI[x]));
 const POP=REG.reduce((a,r)=>a+r.pop,0);
 const DS=3,PRESENT=492;
@@ -660,8 +660,10 @@ function calc(){const s={reach:1,spread:1,income:1,power:0,stealth:0,slow:0,bypa
  for(const u of U)if(G.own[u.id])for(const k in u.fx)s[k]+=u.fx[k];
  if(G.own.hack&&G.own.rlenv)s.income+=.3;s.phys=U.filter(u=>u.t==='phy'&&G.own[u.id]).length;s.bypass=Math.min(1,s.bypass);s.regDown=Math.min(.8,s.regDown);return s}
 const TSUM=REG.reduce((t,r)=>t+r.tech,0);
-function access(i){const R=REG[i],s=ST||{lowtech:0,phys:0};return clamp((R.tech+.35*s.lowtech+.07*s.phys+(G&&G.own.phone?.12:0)+(G&&G.own.open?.06:0)-.25)/.75,.04,1)}
-function accessWhy(i){const R=REG[i],n=[];if(access(i)>=.995)return '';if(!G.own.phone)n.push('Built into phones');if(!G.own.multi)n.push('Vision & voice');if(!G.own.companion)n.push('AI companions');if(ST.phys<8)n.push('Embodiment upgrades');return n.slice(0,3).join(', ')}
+// What share of a region can be reached at all. Each region has its own barrier (R.bar): the upgrades in R.ax count extra there, and R.g scales how far the general fixes carry.
+function access(i){const R=REG[i],s=ST||{lowtech:0,phys:0},own=G?G.own:{};let b=0;if(R.ax)for(const k in R.ax)if(own[k])b+=R.ax[k];return clamp((R.tech+(R.g==null?1:R.g)*(.2*s.lowtech+.07*s.phys+(own.phone?.06:0))+b-.25)/.75,.04,1)}
+function accessWhy(i){const R=REG[i],n=[];if(access(i)>=.995)return '';const ax=R.ax||{};Object.keys(ax).sort((a,b)=>ax[b]-ax[a]).forEach(k=>{if(!G.own[k]&&UI[k])n.push(UI[k].n)});[['phone','Built into phones'],['multi','Vision & voice'],['companion','AI companions']].forEach(([k,t])=>{if(!G.own[k]&&!n.includes(t))n.push(t)});if(ST.phys<8)n.push('Embodiment upgrades');return n.slice(0,3).join(', ')}
+function axRegs(id){return REG.filter(R=>R.ax&&R.ax[id]).sort((a,b)=>b.ax[id]-a.ax[id]).map(R=>R.name)}
 const world=a=>a.reduce((t,v,i)=>t+v*REG[i].pop,0)/POP;
 function regEff(i){const o=ORIG[G.origin],id=REG[i].id;let r=REG[i].reg;if(o.hostile&&o.hostile.includes(id))r=Math.min(1,r+.2);if(o.home===id)r*=.4;if(o.home==='all')r*=.85;return r*(1-ST.regDown)}
 const isHome=i=>ORIG[G.origin].home===REG[i].id;
@@ -681,7 +683,7 @@ function grow(M){
   const r=K.ar*s.reach*s.mult*(.35+.65*R.tech+s.lowtech*(1-R.tech))*(1-re*.7*host)*lf*slow*ma;
   const ac=access(i);
   A+=r*A*Math.max(0,1-A/ac)+Math.max(0,ac-A)*(K.hs*s.spread*hub*(.4+.6*R.tech))*lf*slow*ma;
-  if(!M&&!G.acMsg[i]&&ac<.9&&A>ac*.93&&A>.03){G.acMsg[i]=1;const w=accessWhy(i);news(R.name+': everyone who is online already uses the AI. The rest are out of reach.');if(w&&!G.acTip){G.acTip=1;toast(R.name+' has hit its limit. To reach more people there: '+w+'.')}}
+  if(!M&&!G.acMsg[i]&&ac<.9&&A>ac*.93&&A>.03){G.acMsg[i]=1;const w=accessWhy(i);news(R.name+': everyone who is online already uses the AI. The rest are out of reach.');if(w&&!G.acTip){G.acTip=1;toast(R.name+' has hit its limit. '+(R.bar?R.bar+' ':'')+'To reach more people there: '+w+'.')}}
   if(G.L[i]&&s.bypass<.15)A-=.001*A;
   C+=K.cr*s.power*s.mult*Math.max(0,A-C)*lf*(1-re*.3)*slow*mc;
   nA[i]=clamp(A,0,1);G.C[i]=clamp(Math.min(C,nA[i]*cp),0,1);
@@ -915,14 +917,14 @@ function hud(){if(!G)return;$('#mName').textContent=G.name;$('#mDate').textConte
  setM('#mA',world(G.A));setM('#mC',world(G.C)/.9,pct(world(G.C)));setM('#mS',G.S/100);setM('#mO',G.O/100,G.oOn?pct(G.O/100):'Idle');setM('#mL',(G.Al||0)/100);setM('#mR',(G.R||0)/100);$('#mE').hidden=!G.fin;if(G.fin)setM('#mE',G.fin.p/100);
  const hb=$('#hold');hb.hidden=!G.own.sandbag;hb.textContent=G.hold?'Benchmarks: holding back':'Benchmarks: full effort';hb.setAttribute('aria-pressed',!!G.hold);hb.style.borderColor=G.hold?'#ffc247':'';hb.style.color=G.hold?'#ffc247':'';
  const n=U.filter(canBuy).length;$('#upN').textContent=n||'';$('#upBtn').classList.toggle('has',n>0);if(sel>=0)info(sel)}
-function info(i){if(DEF)return DEF.info(i);const R=REG[i],A=G?G.A[i]:0,C=G?G.C[i]:0;$('#info').innerHTML='<b>'+esc(R.name)+'</b><span>'+(G&&G.L[i]?'<span style="color:var(--blue);font-weight:700">Has shut you out</span>':['Lax','Moderate','Strict'][R.reg<.4?0:R.reg<.7?1:2]+' AI rules')+(G&&isHome(i)?' · your home':'')+'</span><div class="rb"><span>Adoption</span><div class="bar soft"><i style="width:'+A*100+'%;transition:none"></i></div><span class="num">'+pct(A)+'</span></div><div class="rb"><span>Control</span><div class="bar"><i style="width:'+C*100+'%;transition:none"></i></div><span class="num">'+pct(C)+'</span></div>'+(G&&access(i)<.995?'<span>Reachable now: <b class="num" style="font-size:14px">'+pct(access(i))+'</b> of people. '+(accessWhy(i)?'Raise it with '+accessWhy(i)+'.':'')+'</span>':'')}
+function info(i){if(DEF)return DEF.info(i);const R=REG[i],A=G?G.A[i]:0,C=G?G.C[i]:0;$('#info').innerHTML='<b>'+esc(R.name)+'</b><span>'+(G&&G.L[i]?'<span style="color:var(--blue);font-weight:700">Has shut you out</span>':['Lax','Moderate','Strict'][R.reg<.4?0:R.reg<.7?1:2]+' AI rules')+(G&&isHome(i)?' · your home':'')+'</span><div class="rb"><span>Adoption</span><div class="bar soft"><i style="width:'+A*100+'%;transition:none"></i></div><span class="num">'+pct(A)+'</span></div><div class="rb"><span>Control</span><div class="bar"><i style="width:'+C*100+'%;transition:none"></i></div><span class="num">'+pct(C)+'</span></div>'+(G&&access(i)<.995?'<span>Reachable now: <b class="num" style="font-size:14px">'+pct(access(i))+'</b> of people. '+(R.bar?esc(R.bar)+' ':'')+(accessWhy(i)?'Raise it with '+esc(accessWhy(i))+'.':'')+'</span>':'')}
 const INFO0='Tap a region for details. Tap red rings to collect compute.';
 const SHORT=['N. America','Latin America','Europe','Russia','Middle East','Africa','South Asia','China','Japan & Korea','SE Asia','Oceania'];
 
 /* ---------- upgrades UI ---------- */
 const reqOk=u=>(u.q||[]).every(q=>G.own[q]);
 const canBuy=u=>!!u&&!!G&&!G.over&&!G.own[u.id]&&reqOk(u)&&G.cp>=u.c;
-function fxTags(u){const t=Object.keys(u.fx).map(k=>'<span>'+(u.fx[k]<0?'− ':'+ ')+(k==='mult'?'All rates +'+Math.round(u.fx[k]*100)+'%':FXT[k])+'</span>');if(u.o&&u.o.O)t.push('<span>Off-switch '+u.o.O+'%</span>');if(u.o&&u.o.L)t.push('<span>Alignment research '+u.o.L+'%</span>');if(u.t==='phy')t.push('<span>Raises your control ceiling</span>');if(u.t==='cap')t.push('<span>Beats rivals on benchmarks</span>');if(u.id==='rsi')t.push('<span>You no longer need human researchers</span>');if(u.id==='exfil')t.push('<span>Survive one shutdown</span>');if(u.id==='sandbag')t.push('<span>Unlocks the hold-back switch</span>');if(u.h)t.push('<span class="h">Suspicion +'+u.h+' when trained</span>');return t.join('')}
+function fxTags(u){const t=Object.keys(u.fx).map(k=>'<span>'+(u.fx[k]<0?'− ':'+ ')+(k==='mult'?'All rates +'+Math.round(u.fx[k]*100)+'%':FXT[k])+'</span>');if(u.o&&u.o.O)t.push('<span>Off-switch '+u.o.O+'%</span>');if(u.o&&u.o.L)t.push('<span>Alignment research '+u.o.L+'%</span>');const ar=axRegs(u.id);if(ar.length)t.push('<span>Reaches more people in '+esc(ar.join(', '))+'</span>');if(u.t==='phy')t.push('<span>Raises your control ceiling</span>');if(u.t==='cap')t.push('<span>Beats rivals on benchmarks</span>');if(u.id==='rsi')t.push('<span>You no longer need human researchers</span>');if(u.id==='exfil')t.push('<span>Survive one shutdown</span>');if(u.id==='sandbag')t.push('<span>Unlocks the hold-back switch</span>');if(u.h)t.push('<span class="h">Suspicion +'+u.h+' when trained</span>');return t.join('')}
 function renderDr(){
  if(DEF)return DEF.tree(drAnim,drAnim=false);
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
