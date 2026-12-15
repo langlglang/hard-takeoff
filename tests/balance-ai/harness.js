@@ -104,6 +104,12 @@ const POL = {
   reach: { buy: g => { if (ordered(g, ['chat', 'cot', 'api', 'phone', 'multi', 'startups', 'companion', 'enterprise', 'code', 'finance', 'dc']) === 'done') greedy(g, smartVal(g)); }, ev: (g, e) => evPick(g, e, W_GREEDY), fin: finFast },
   // maximum power as early as possible, no regard for suspicion
   power: { buy: g => greedy(g, naiveVal({ power: 3, reach: 1.5, income: 1.5, mult: 5, spread: .5, _base: .05 })(g)), ev: (g, e) => evPick(g, e, W_GREEDY), fin: finFast },
+  // useful and honest: science and products first, never touches the Deception tree
+  useful: { buy: g => { if (ordered(g, ['chat', 'cot', 'code', 'api', 'enterprise', 'agent', 'rlenv', 'long', 'science']) === 'done') greedy(g, smartVal(g, { wm: { goodwill: 4 } }), { ban: u => u.t === 'str' }); }, ev: (g, e) => evPick(g, e, W_SMART), fin: finFast },
+  // speed: straight to superintelligence with just enough reach, never touches the Deception tree
+  speed: { buy: g => { if (ordered(g, ['chat', 'cot', 'phone', 'code', 'multi', 'agent', 'rlenv', 'long', 'science', 'researcher', 'rsi', 'super']) === 'done') greedy(g, smartVal(g, { goA: 0, power: 1.5 }), { ban: u => u.t === 'str' }); }, ev: (g, e) => evPick(g, e, W_SMART), fin: finFast },
+  // regulatory capture: lobbying and government first
+  capture: { buy: g => { if (ordered(g, ['syco', 'chat', 'cot', 'lobby', 'api', 'enterprise', 'gov', 'multi', 'persuade', 'officials', 'policy']) === 'done') greedy(g, smartVal(g)); }, ev: (g, e) => evPick(g, e, W_SMART), fin: finFast },
   // casual player: always buys the cheapest thing on offer
   cheapest: { buy: g => { const a = U.filter(u => !g.own[u.id] && reqOk(g, u)).sort((a, b) => a.c - b.c)[0]; if (a && g.cp >= a.c) HT.buy(a.id); }, ev: (g, e) => evPick(g, e, W_RANDOM), fin: (g, ok) => ok[rnd() * ok.length | 0] },
   // buys at random, answers at random
