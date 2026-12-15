@@ -105,6 +105,10 @@ add('balance-oversight/run', ['tests/balance-oversight/run.js', '--cfg', 'tests/
 // --- AI-mode balance tooling: does it still run against the current game (win rates are not judged)
 add('fix-index/bal', ['tests/fix-index/bal.js', '1'], std({ must: [/== easy/, /== norm/, /== hard/, /^smart\s+\d+%/m], mustNot: [BAD_NUM] }), 'AI balance driver runs (1 game per cell)');
 add('balance-ai/rings', ['tests/balance-ai/rings.js', '1'], std({ must: [/^norm\s+smart/m, /^hard\s+cheapest/m], mustNot: [BAD_NUM] }), 'AI balance harness runs (ring-value table, 1 game per cell)');
+// --- two-player mode (tests/versus)
+add('versus/sim', ['tests/versus/sim.test.js'], std({ must: [/\d+ passed, 0 failed/] }), 'two-player rules: sim.ai commands, view, operations, bot hand-over');
+add('versus/net', ['tests/versus/net.test.js'], std({ must: [/\d+ passed, 0 failed/] }), 'two-player transport over fake links: rooms, reconnect, full, bad messages');
+add('versus/match', ['tests/versus/match.test.js'], std({ must: [/\d+ checks passed, 0 failed/] }), 'two-player match: lobby, clock, pause, decisions, drop, bot takeover, rematch, whole game');
 // --- data (tests/data-integrity)
 add('data-integrity/validate', ['tests/data-integrity/validate.js'], r => { const t = /TOTAL (\d+) ERR (\d+)/.exec(r.out); if (!t) return FAIL('no TOTAL line'); const e = (r.out.match(/^\[ERR\].*$/gm) || []);
   return +t[2] ? WARN(t[2] + ' data lint error(s): ' + e.slice(0, 2).map(x => x.slice(6, 110)).join(' | ')) : PASS(t[0]); }, 'data tables lint (ERR lines are reported as WARN: they are content findings, not broken code)');

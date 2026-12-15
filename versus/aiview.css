@@ -1,0 +1,66 @@
+/* Versus: the AI player's screen (versus/aiview.js) and the seams it needs in the shared page.
+   Everything is scoped to body.vsai (set while that screen is on), body.vs (set by HTCore.vsMode for both players),
+   or to elements this file's script creates. Nothing here changes the single-player modes. */
+
+/* start menu: the third way to play sits under the other two */
+#mm .opt[data-m="vs"]{grid-column:1/-1}
+
+/* both players: the match owns the clock, so the speed buttons are gone */
+body.vs .spd{display:none}
+
+/* ---- meters ---- */
+#vmeters{display:none}
+body.vsai .meters:not(#vmeters){display:none}
+body.vsai #vmeters{display:flex;flex-wrap:nowrap;gap:10px 12px}
+#vmeters .m{flex:1 1 0}
+#vA{--c:var(--soft)}#vC{--c:var(--red)}#vE{--c:var(--ink)}#vM{--c:#ffc247}#vL{--c:#b99aff}#vO{--c:var(--blue)}#vR{--c:#8195a6}#vF{--c:#b99aff}#vX{--c:var(--red)}
+#vC b,#vX b{color:var(--red);text-shadow:0 0 12px var(--glow)}#vM b{color:#ffc247;text-shadow:0 0 12px rgba(255,194,71,.5)}#vL b,#vF b{color:#b99aff;text-shadow:0 0 12px rgba(185,154,255,.5)}#vO b{color:var(--blue);text-shadow:0 0 12px rgba(70,194,255,.5)}
+#vmeters .m>div:first-child{flex-direction:column;align-items:flex-start;gap:0}
+#vmeters .m span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#vmeters .m b{flex:none;white-space:nowrap}
+#vE .bar i{transition:width .3s,margin-left .3s;min-width:3px}
+@media(max-width:1360px){body.vsai #vmeters{gap:8px}#vmeters .m{padding-left:9px;padding-right:7px}#vmeters .m span{font-size:12px;letter-spacing:.02em}}
+@media(max-width:1240px) and (min-height:481px){body.vsai #vmeters{flex-wrap:wrap;gap:8px 10px}#vmeters .m{flex:1 1 22%}}
+@media(max-width:760px){body.vsai #vmeters{flex-wrap:wrap;gap:6px 8px;grid-column:1/-1;order:-1}#vmeters .m{flex:1 1 22%;padding:4px 6px 6px 9px;gap:2px}#vmeters .m span{font-size:11px;letter-spacing:0}#vmeters .bar{height:9px}}
+/* phones on their side: one row, so the map keeps its height. The two big buttons give up some width for it */
+@media(max-height:480px){body.vsai #vmeters{flex-wrap:nowrap;gap:5px}#vmeters .m{flex:1 1 0;padding:3px 3px 3px 7px}#vmeters .m span{font-size:10.5px;letter-spacing:0}#vmeters .m b{font-size:17px}
+ body.vsai .foot{gap:8px}body.vsai #upBtn{padding:0 12px;font-size:18px}body.vsai #wBtn{padding:0 12px;font-size:18px}}
+
+/* ---- top bar ---- */
+#vInc{font-size:13px;color:var(--mute);white-space:nowrap}
+#vLow,#vEnd{height:40px;font-size:15px;padding:0 12px;white-space:nowrap}
+#vLow[aria-pressed=true]{border-color:#ffc247;color:#ffc247}
+#vLow[aria-disabled=true]{opacity:.6}
+#vEnd{border-color:var(--red);color:#fff;background:linear-gradient(180deg,#ff6a52,#c9220d);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #5a0d03,0 0 22px var(--glow);animation:vpulse 1.6s ease-in-out infinite}
+@keyframes vpulse{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #5a0d03,0 0 36px 8px var(--glow)}}
+@media(max-width:760px){#vLow,#vEnd{height:36px;font-size:14px;padding:0 9px}}
+
+/* ---- region box: taps pass through to the map, except on its two buttons ---- */
+body.vsai #info{pointer-events:none;width:min(320px,calc(100% - 32px))}
+body.vsai #info #iSt{display:flex;flex-wrap:wrap;gap:4px}
+.vops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:3px}
+.vops button{pointer-events:auto;height:auto;min-height:44px;padding:4px 8px;display:grid;gap:0;justify-content:stretch;align-content:center;justify-items:start;text-align:left;line-height:1.15;text-transform:none;letter-spacing:.02em}
+.vops button b{font-size:16px;color:var(--ink);white-space:nowrap}
+.vops button i{font-style:normal;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:12px;font-weight:500;color:var(--mute);white-space:nowrap}
+.vops button[aria-disabled=true]{opacity:.55}
+.vops button[aria-disabled=true]:hover{transform:none;border-color:#40586c}
+.chip.vfound{background:var(--blue);color:#03141f}
+.chip.vpush{border:1.5px solid var(--red);color:var(--soft);background:var(--bg)}
+@media(max-width:760px),(max-height:480px){body.vsai #info{width:min(270px,calc(100% - 16px))}.vops button{min-height:40px}.vops button b{font-size:15px}}
+
+/* ---- upgrades drawer: a trick the lab has caught ---- */
+.chip.vcaught{background:var(--blue);color:#03141f}
+.u.vcg .nd{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---- sheets ---- */
+#vsheet{display:grid;gap:14px}
+#vsheet h2,#vsheet h3,#vsheet p{margin:0}
+#vsheet .dwr .chip{white-space:nowrap}
+#vsheet .ch button[aria-disabled=true]{opacity:.5}
+#vsheet .ch button[aria-pressed=true]{border-color:#ffc247}#vsheet .ch button[aria-pressed=true] b{color:#ffc247}
+.vmove{border:1px dashed var(--edge);border-radius:6px;padding:10px 14px;display:grid;gap:2px}
+.vmove b{font-size:16px;font-weight:600}.vmove span{font-size:13px;color:var(--mute)}.vmove .cst{color:var(--ink);font-weight:600}
+.vlab div{align-items:flex-start}.vlab div>span:first-child{color:var(--mute)}.vlab b{color:var(--ink);margin-right:6px}
+@media(max-height:480px){#vsheet{gap:10px}}
+@media(max-width:560px){#vsheet .dwr>button{grid-template-columns:minmax(0,1fr) 92px}#vsheet .dwr .bb{grid-column:1/-1;grid-row:2}}
+
+@media(prefers-reduced-motion:reduce){#vEnd{animation:none}}

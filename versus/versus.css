@@ -1,0 +1,90 @@
+/* Versus (two players): the entry screen, the room lobby, the small in-game overlay, the full-screen states and the end screen.
+   Everything is scoped to elements versus/lobby.js creates (ids and classes starting with vs) or to body.vsg, which is set
+   only while a versus game screen is up. The single-player pages look exactly as before. Red is the AI, blue is the lab. */
+
+/* ---------- cards in the page's modal ---------- */
+#modc div.f>b{font-size:14px}
+.vs-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vs-box{display:grid;gap:8px;align-content:start;border:1px solid var(--line);border-radius:6px;padding:12px;background:#070b10}
+.vs-box h3{font-size:20px}
+.vs-box input{width:100%;min-width:0;text-transform:uppercase;letter-spacing:.12em}
+.vs-box input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
+.vs-box .primary{height:48px;font-size:19px;padding:0 14px;align-self:end}
+.vs-err{color:#ffc247;font-size:14px;font-weight:600}
+#vsName,#vsNm,#vsAiNm{width:100%;min-width:0}
+#vsAiNm::placeholder,#vsNm::placeholder{font-weight:400;font-size:15px}
+
+.vs-room{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+#vsCodeBig{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:clamp(44px,11vw,76px);font-weight:600;line-height:1;letter-spacing:.14em;margin-right:-.14em;color:var(--ink);text-shadow:0 0 26px rgba(255,255,255,.22);-webkit-user-select:all;user-select:all}
+#vsLink{width:100%;min-width:0;font-size:14px;font-weight:400;height:44px}
+.vs-stat{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.vs-stat::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#ffc247;box-shadow:0 0 10px rgba(255,194,71,.7);animation:vsblink 1.2s ease-in-out infinite}
+.vs-stat.ok::before{background:var(--blue);box-shadow:0 0 10px rgba(70,194,255,.8);animation:none}
+@keyframes vsblink{50%{opacity:.25}}
+
+.vs-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vs-p{display:grid;gap:8px;align-content:start;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#070b10;min-width:0}
+.vs-p .f{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute);min-width:0}
+.vs-p .f b{font-size:18px;line-height:44px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-p input{height:44px;font-size:17px;padding:6px 10px}
+.vs-tags{display:flex;flex-wrap:wrap;gap:6px;min-height:20px}
+.chip.vs-ai{background:var(--red);color:#1a0400}
+.chip.vs-lab{background:var(--blue);color:#03141f}
+.chip.vs-rdy{background:var(--ink);color:#05070a}
+.chip.vs-no{background:none;border:1px dashed #5a7186;color:var(--mute);box-shadow:none}
+.vs-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.vs-line .row{flex:none}
+.ghost.vs-sm{height:44px;font-size:17px;padding:0 14px}
+.ghost.vs-sm:disabled,#vsRe:disabled{opacity:.45;cursor:default;transform:none}
+.vs-g{display:grid;gap:14px}
+#vsReady[aria-pressed=true]{filter:saturate(.55) brightness(.85)}
+#vsEHow{font-size:clamp(19px,3.6vw,24px)}
+
+/* ---------- in the game: other player, link, pause, emotes, leave ---------- */
+body.vsg .spd{display:none}
+.vs-hud{position:absolute;top:8px;right:8px;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:6px;max-width:calc(100% - 16px)}
+.vs-opp{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;min-width:0;border:1px solid #40586c;border-radius:6px;background:linear-gradient(180deg,rgba(30,44,58,.96),rgba(10,15,21,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 0 rgba(0,0,0,.5)}
+.vs-opp span{display:grid;min-width:0;line-height:1.15}
+.vs-opp b{font-size:14px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-opp small{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.vs-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.vs-dot.ok{background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.vs-dot.bad{background:#ffc247;box-shadow:0 0 8px #ffc247;animation:vsblink 1s ease-in-out infinite}
+.vs-b{flex:none;height:44px;min-width:44px;padding:0 12px;border:1px solid #40586c;border-radius:6px;background:linear-gradient(180deg,#243342,#0e151c);color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 rgba(0,0,0,.5)}
+.vs-b:hover:not(:disabled){border-color:#7f9bb1}
+.vs-b:disabled{opacity:.45;cursor:default}
+.vs-b .num{color:var(--mute);margin-left:2px}
+.vs-b[data-sure]{border-color:#ffc247;color:#ffc247}
+.vs-menu{position:fixed;z-index:25;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;width:min(420px,calc(100vw - 16px));overflow:auto;border:1px solid #40586c;border-radius:8px;background:#0d141b;box-shadow:0 16px 40px rgba(0,0,0,.8)}
+.vs-menu button{min-height:44px;padding:6px 10px;text-align:left;border:1px solid var(--line);border-radius:6px;background:#16202a;font-size:14px;font-weight:600}
+.vs-menu button:hover{border-color:#7f9bb1}
+.vs-bub{position:absolute;top:52px;right:0;max-width:min(320px,calc(100vw - 32px));padding:8px 12px;border-radius:10px 2px 10px 10px;background:var(--ink);color:#05070a;font-size:14px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.7);animation:tin .2s ease-out;pointer-events:none}
+/* the toasts sit top centre: on narrower screens they move down a row so they do not land under this strip */
+@media(max-width:1180px){body.vsg #toast{top:60px}}
+@media(max-width:560px){.vs-opp b{max-width:9ch}.vs-b{padding:0 9px}.vs-opp{padding:0 8px}}
+@media(max-width:400px){.vs-opp small{display:none}}
+
+/* ---------- full-screen states: countdown, paused, the lab deciding, link lost ---------- */
+.vs-ov{position:fixed;inset:0;z-index:35;display:grid;place-items:center;padding:16px;overflow:auto;background:radial-gradient(80% 60% at 50% 40%,rgba(8,14,20,.8),rgba(1,2,3,.95));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.vs-ovc{display:grid;gap:10px;justify-items:center;text-align:center;width:min(560px,100%);padding:clamp(18px,4vw,32px);border:1px solid #40586c;border-radius:10px;background:linear-gradient(180deg,#1b2835 0,#0d141b 38%,#070a0e 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px #000,0 8px 0 #020304,0 40px 100px #000;animation:tin .25s ease-out}
+.vs-ovc:focus{outline:none}
+.vs-ovc h2{margin:0;font-size:clamp(34px,6.4vw,50px);font-weight:700;line-height:1;overflow-wrap:anywhere}
+.vs-ovc p{margin:0;overflow-wrap:anywhere}
+.vs-ovc .row{justify-content:center}
+.vs-n{font-size:clamp(64px,16vw,116px);font-weight:600;line-height:1;color:var(--red);text-shadow:0 0 30px var(--glow)}
+.vs-ov.lab .vs-n{color:var(--blue);text-shadow:0 0 30px rgba(70,194,255,.5)}
+.vs-ov button[data-sure]{border-color:#ffc247;color:#ffc247}
+
+@media(max-width:560px){.vs-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.vs-ps{grid-template-columns:minmax(0,1fr)}}
+/* phones on their side */
+@media(max-height:480px){
+ #vsCodeBig{font-size:40px}
+ .vs-g{gap:10px}
+ .vs-p .f b{line-height:32px}
+ .vs-ovc{padding:12px 22px;gap:6px}.vs-ovc h2{font-size:28px}.vs-n{font-size:54px}
+ .vs-ovc .primary,.vs-ovc .ghost{height:44px;font-size:18px}
+ .vs-hud{top:4px;right:6px}.vs-bub{top:48px}
+ body.vsg #toast{top:52px}
+}
+@media(prefers-reduced-motion:reduce){.vs-stat::before,.vs-dot.bad,.vs-bub,.vs-ovc{animation:none}}

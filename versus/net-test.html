@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>VSNet link test</title>
+</head>
+<body>
+<h1>VSNet link test</h1>
+<p>Open this page twice (two browsers or two machines). Create a room in one, join it with the code in the other.
+Add <code>?vsnet=local</code> to both for two tabs of the same browser without the network.</p>
+<p>
+  <button id="create">Create room</button>
+  <input id="code" size="7" maxlength="9" placeholder="CODE" autocomplete="off">
+  <button id="join">Join room</button>
+  <button id="send" disabled>Send test message</button>
+  <button id="big" disabled>Send 50 KB</button>
+  <button id="close" disabled>Close</button>
+</p>
+<p id="status">idle</p>
+<pre id="log"></pre>
+<script src="vendor/peerjs.min.js"></script>
+<script src="net.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var transport = /[?&]vsnet=local\b/.test(location.search) ? 'local' : 'peer';
+  var s = null, n = 0, t0 = Date.now();
+  function log(text) {
+    var line = ((Date.now() - t0) / 1000).toFixed(1) + 's  ' + text + '\n';
+    $('log').appendChild(document.createTextNode(line));
+  }
+  function status() {
+    $('status').textContent = s ? 'transport ' + transport + ', room ' + s.code + ', state ' + s.state + ', rtt ' + s.rtt + ' ms' +
+      ', bad ' + s.stats.bad : 'idle (transport ' + transport + ', protocol ' + VSNet.V + ')';
+    var on = !!s && s.state !== 'closed';
+    $('send').disabled = $('big').disabled = $('close').disabled = !on;
+    $('create').disabled = $('join').disabled = on;
+  }
+  function start(code, create) {
+    s = VSNet.open({ code: code, create: create, transport: transport });
+    log((create ? 'creating ' : 'joining ') + code);
+    s.on('open', function (p) { log('open ' + JSON.stringify(p)); });
+    s.on('peer', function (p) { log('peer ' + JSON.stringify(p)); });
+    s.on('drop', function () { log('drop'); });
+    s.on('back', function (p) { log('back ' + JSON.stringify(p)); });
+    s.on('error', function (p) { log('error ' + JSON.stringify(p)); });
+    s.on('close', function (p) { log('close ' + JSON.stringify(p)); });
+    s.on('msg', function (m) {
+      var d = JSON.stringify(m.data);
+      log('msg ' + m.type + ' ' + (d.length > 120 ? d.slice(0, 120) + '... (' + d.length + ' chars)' : d));
+    });
+    status();
+  }
+  $('create').onclick = function () { var c = VSNet.makeCode(); $('code').value = c; start(c, true); };
+  $('join').onclick = function () {
+    var c = VSNet.clean($('code').value);
+    if (!c) { log('that is not a room code'); return; }
+    start(c, false);
+  };
+  $('send').onclick = function () { n++; log('send test #' + n + ' -> ' + s.send('test', { n: n, text: 'hello from the other side' })); };
+  $('big').onclick = function () { log('send big -> ' + s.send('big', { fill: new Array(50001).join('x') })); };
+  $('close').onclick = function () { s.close(); status(); };
+  setInterval(status, 500);
+  status();
+})();
+</script>
+</body>
+</html>

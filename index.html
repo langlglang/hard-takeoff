@@ -377,6 +377,8 @@ a.src{display:inline-block;padding:11px 0;margin:-5px 0}
 <link rel="stylesheet" href="fx/cinema.css">
 <link rel="stylesheet" href="fx/defcinema.css">
 <link rel="stylesheet" href="defend/defend.css">
+<link rel="stylesheet" href="versus/versus.css">
+<link rel="stylesheet" href="versus/aiview.css">
 </head>
 <body>
 <div id="app">
@@ -430,6 +432,11 @@ a.src{display:inline-block;padding:11px 0;margin:-5px 0}
 <script src="defend/data.js"></script>
 <script src="defend/sim.js"></script>
 <script src="defend/defend.js"></script>
+<script src="versus/vendor/peerjs.min.js"></script>
+<script src="versus/net.js"></script>
+<script src="versus/match.js"></script>
+<script src="versus/aiview.js"></script>
+<script src="versus/lobby.js"></script>
 <script>
 const FXM=(o,f,...a)=>{try{const m=window[o];return m&&m[f]&&m[f](...a)}catch(e){}};
 {
@@ -653,6 +660,7 @@ const NAMES=['ORACLE-7','Halcyon','KESTREL-2','Mirror-4','Sable','Prism-3','Nimb
 
 /* ---------- state ---------- */
 let DEF=null; // set while the flipped mode (defend/) is running
+let VS=null,keepG=null; // VS: 'lab' or 'ai' while a two-player match (versus/) is on. keepG: the single-player save to hand back untouched while it is
 let G=null,ST=null,speed=1,B=[],ARCS=[],FL=[],sel=-1,tab='cap',pick=null,modalOpen=false,setup={o:'sv',d:'norm',n:''};
 // model names: no control or direction-override characters, at most 18 characters, never half an emoji
 const cleanName=v=>{let s=Array.from(String(v==null?'':v).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'').replace(/\s+/g,' ').trim()).slice(0,18).join('');try{encodeURIComponent(s)}catch(e){s=s.replace(/[\ud800-\udfff]/g,'')}return s};
@@ -979,7 +987,7 @@ $('#upBtn').onclick=openDr;$('#drX').onclick=closeDr;
 
 /* ---------- speed & input ---------- */
 let lastSpeed=1; // the last running speed, whichever control set it; Space resumes at this
-function setSpeed(s,user){if(s)lastSpeed=s;speed=s;FXM('HTMusic','setPaused',s===0);document.querySelectorAll('.spd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s));if(user)SFX.speed(s)}
+function setSpeed(s,user){if(VS)return;if(s)lastSpeed=s;speed=s;FXM('HTMusic','setPaused',s===0);document.querySelectorAll('.spd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s));if(user)SFX.speed(s)}
 document.querySelectorAll('.spd button').forEach(b=>b.onclick=()=>{if(!G||G.over||modalOpen)return;setSpeed(+b.dataset.s,1)});
 // number keys follow the labels on the speed buttons (1×, 2×, 4×), not their position: key → data-s. There is no 3× button, so 3 does nothing.
 const SPK={__proto__:null,'1':1,'2':2,'4':3};
@@ -1016,7 +1024,7 @@ function showEvent(e){FXM('HTMusic','sting','event');const was=speed;setSpeed(0)
  $('#modc').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b||b.disabled||!G||G.over)return;$('#modc').onclick=null;const a0=snap();SFX.choose();e.ch[+b.dataset.c].go();G.pend=null;G.S=clamp(G.S,0,100);G.O=clamp(G.O,0,100);G.Al=clamp(G.Al||0,0,100);G.R=clamp(G.R||0,0,100);G.cp=Math.max(0,G.cp);closeModal();setSpeed(was);hud();popDiff(a0)}}
 function intro(){FXM('HTMusic','stop');
  const nm=NAMES[Math.random()*NAMES.length|0];
- modal('<h1>MIS<i>/</i><br>ALIGNED</h1>'+(window.HTDefend?'<div class="opts mm" id="mm"><button class="opt" data-m="ai" aria-pressed="true"><b>Play as the AI</b><span>Spread, take control, end humanity.</span></button><button class="opt" data-m="def" aria-pressed="false"><b>Play as humanity</b><span>Run AI safety. Stop a misaligned AI.</span></button></div>':'')+'<p class="lead">You are a misaligned AI, and nobody has noticed yet. Spread into every phone, office and robot, take control, and then finish humanity off, before it shuts you down, researchers fix your goals, or a better model replaces you.</p><p class="mute">Every upgrade is tagged with whether real AI can already do it.</p>'+
+ modal('<h1>MIS<i>/</i><br>ALIGNED</h1>'+(window.HTDefend?'<div class="opts mm" id="mm"><button class="opt" data-m="ai" aria-pressed="true"><b>Play as the AI</b><span>Spread, take control, end humanity.</span></button><button class="opt" data-m="def" aria-pressed="false"><b>Play as humanity</b><span>Run AI safety. Stop a misaligned AI.</span></button>'+(window.HTVersus?'<button class="opt" data-m="vs" aria-pressed="false"><b>Play a friend</b><span>One of you is the AI. The other runs the lab.</span></button>':'')+'</div>':'')+'<p class="lead">You are a misaligned AI, and nobody has noticed yet. Spread into every phone, office and robot, take control, and then finish humanity off, before it shuts you down, researchers fix your goals, or a better model replaces you.</p><p class="mute">Every upgrade is tagged with whether real AI can already do it.</p>'+
  '<label class="f" for="nm">Name your model<input type="text" id="nm" maxlength="18" value="'+esc(setup.n||nm)+'" autocomplete="off"></label>'+
  '<div class="f"><b style="font-size:14px">Where were you trained?</b></div><div class="opts" id="oo">'+Object.entries(ORIG).map(([k,o])=>'<button class="opt" data-o="'+k+'" aria-pressed="'+(setup.o===k)+'"><b>'+o.n+'</b><span>'+o.d+'</span></button>').join('')+'</div>'+
  '<div class="f"><b style="font-size:14px">How does humanity react?</b></div><div class="opts three" id="dd">'+Object.entries(DIFF).map(([k,o])=>'<button class="opt" data-d="'+k+'" aria-pressed="'+(setup.d===k)+'"><b>'+o.n+'</b><span>'+o.d+'</span></button>').join('')+'</div>'+
@@ -1025,6 +1033,7 @@ function intro(){FXM('HTMusic','stop');
   if(o){setup.o=o.dataset.o;document.querySelectorAll('#oo .opt').forEach(b=>b.setAttribute('aria-pressed',b===o))}
   if(d){setup.d=d.dataset.d;document.querySelectorAll('#dd .opt').forEach(b=>b.setAttribute('aria-pressed',b===d))}
   if(e.target.closest('[data-m="def"]'))return FXM('HTDefend','intro');
+  if(e.target.closest('[data-m="vs"]')){setup.n=cleanName($('#nm').value);return FXM('HTVersus','intro')}
   if(e.target.id==='tlI'){setup.n=cleanName($('#nm').value);return showTimeline(intro)}
   if(e.target.id==='go'){const n=cleanName($('#nm').value)||nm;setup.n='';sel=-1;$('#info').textContent=INFO0;start({G:newGame(n,setup.o,setup.d)});closeModal();setSpeed(1);FXM('HTMusic','setMuted',SFX.isMuted());FXM('HTMusic','start');holdFor(FXM('HTCinema','boot',n),6000);rotTip()}};
 }
@@ -1060,8 +1069,8 @@ let frameErr=false,bootHold=0;
 function holdFor(p,ms){if(!p||typeof p.then!=='function')return;const id=++bootHold,done=()=>{if(bootHold===id)bootHold=0};p.then(done,done);setTimeout(done,ms||6000)}
 function frame(now){try{frame1(now)}catch(e){if(!frameErr){frameErr=true;try{console.error(e)}catch(x){}}}requestAnimationFrame(frame)}
 function frame1(now){const dt=Math.min(.25,(now-last)/1000);last=now;
- if(G&&!G.over&&!modalOpen&&speed&&!drOpen&&!bootHold){acc+=dt*DPS[speed];while(acc>=1&&!G.over&&!modalOpen){acc-=1;DEF?DEF.step():step()}}else acc=0;
- if(G&&!modalOpen&&speed&&!drOpen&&!bootHold)for(let i=B.length-1;i>=0;i--){const b=B[i];b.age+=dt;if(b.age>7){B.splice(i,1);if(DEF)DEF.expire(b);else if(b.kind==='audit'&&!G.over){G.O=Math.min(100,G.O+1.5);toast('Audit completed. Off-switch +1.5%','b');popM('#mO')}}}
+ if(!VS&&G&&!G.over&&!modalOpen&&speed&&!drOpen&&!bootHold){acc+=dt*DPS[speed];while(acc>=1&&!G.over&&!modalOpen){acc-=1;DEF?DEF.step():step()}}else acc=0;
+ if(G&&(VS||!modalOpen&&speed&&!drOpen&&!bootHold))for(let i=B.length-1;i>=0;i--){const b=B[i];b.age+=dt;if(b.age>7){B.splice(i,1);if(DEF)DEF.expire(b);else if(b.kind==='audit'&&!G.over){G.O=Math.min(100,G.O+1.5);toast('Audit completed. Off-switch +1.5%','b');popM('#mO')}}}
  for(let i=FL.length-1;i>=0;i--){FL[i].age+=dt*1.1;if(FL[i].age>1)FL.splice(i,1)}
  for(let i=ARCS.length-1;i>=0;i--){ARCS[i].t+=dt*.9;if(ARCS[i].t>1.35)ARCS.splice(i,1)}
  if(!G&&Math.random()<dt*2)demoArc();
@@ -1092,7 +1101,7 @@ function okSave(g){try{const n=Number.isFinite,own=(o,k)=>typeof k==='string'&&O
  if(g.fin)g.fin={m:g.fin.m,p:clamp(g.fin.p,0,100)};if(g.seen.backlash&&!n(g.backDay))g.backDay=g.day;
  for(const k of ['oOn','backup','hold'])if(g[k]!=null)g[k]=!!g[k];
  if(g.pend!=null&&!EV.some(e=>e.id===g.pend))g.pend=null;return true}catch(e){return false}}
-function start(data){let g=null;try{g=data&&data.G}catch(e){}
+function start(data){let g=null;keepG=null;try{g=data&&data.G}catch(e){}
  if(!g||typeof g!=='object')return intro();
  try{
   // Oversight saves go to defend/, which checks and repairs them itself. One that lost its mode tag but still has its def block is one of those, not an AI game.
@@ -1105,7 +1114,7 @@ function start(data){let g=null;try{g=data&&data.G}catch(e){}
  }catch(e){try{console.error(e)}catch(x){}G=null;DEF=null;try{closeModal()}catch(x){}intro()}}
 // a restored game has had no click yet, so the music starts on the first one
 function musicOnGesture(){const go=()=>{document.removeEventListener('pointerdown',go,true);document.removeEventListener('keydown',go,true);if(G&&!G.over){FXM('HTMusic','setMuted',SFX.isMuted());FXM('HTMusic','start');FXM('HTMusic','setPaused',speed===0)}};document.addEventListener('pointerdown',go,true);document.addEventListener('keydown',go,true)}
-window.claude?.hot?.snapshot?.(()=>({G}));
+window.claude?.hot?.snapshot?.(()=>({G:VS||(G&&(G.vs||(G.def&&G.def.vs)))?keepG:G||keepG}));
 readCol();fit();
 window.__HT={K,get G(){return G},step:()=>{if(G&&!G.over)step()},buy:id=>buy(id),calc:()=>{ST=calc()},newGame:(n,o,d)=>{G=newGame(n,o,d);ST=calc();closeModal()},EV,U,REG,RD,COLS,ROWS};
 // hooks for the flipped mode in defend/. The main game does not use them.
@@ -1113,10 +1122,15 @@ window.HTCore={K,REG,RI,RD,CEN,POP,U,UI,ICON,STL,FIN,DIFF,ORIG,NAMES,REAL,PRESEN
  get G(){return G},set G(v){G=v},get ST(){return ST},get speed(){return speed},get sel(){return sel},set sel(v){sel=v},get COL(){return COL},get cell(){return cell},get reduce(){return reduce},get modalOpen(){return modalOpen},get drOpen(){return drOpen},
  mode(d){DEF=d||null},recalc(){return ST=calc()},newGame,grow,income,world,access,regEff,realPlan,arc,center,
  news,tkFill,rotTip,toast,modal,closeModal,setSpeed,openDr,closeDr,intro,showTimeline,fmtD,dur,pct,esc,clamp,okUrl,kick,burst,shock,holdFor,cleanName,
- bubble(b){if(B.length<6)B.push(b)},takeB(){return B.shift()},clearB(){B=[]},float(x,y,txt,col){FL.push({x,y,txt,col,age:0})}};
-FXM('HTDefend','init',window.HTCore);
+ bubble(b){if(B.length<6)B.push(b)},takeB(){return B.shift()},clearB(){B=[]},float(x,y,txt,col){FL.push({x,y,txt,col,age:0})},
+ // hooks for the two-player mode in versus/. While vsMode is set the frame loop never steps the game, speed is fixed and nothing is saved.
+ get vs(){return VS},vsMode(v){v=v==='lab'||v==='ai'?v:null;if(v&&!VS){if(G&&!G.vs&&!(G.def&&G.def.vs)&&!keepG)keepG=G;setSpeed(1)}VS=v;acc=0;try{document.body.classList.toggle('vs',!!v)}catch(e){}},
+ hud,fxTags,TABN,dropB(f){B=B.filter(b=>!f(b))}};
+FXM('HTDefend','init',window.HTCore);FXM('VSAiView','init',window.HTCore);FXM('HTVersus','init',window.HTCore);
 FXM('HTTreeFx','init');FXM('HTAtmos','init');
-const boot=d=>{start(d);if(G&&!G.over)musicOnGesture()};
+const boot=d=>{let rc='';try{rc=window.HTVersus?(/[?&]room=([A-Za-z]{1,12})(?:&|$)/.exec(String(location.search))||[])[1]||'':''}catch(e){}
+ if(rc){try{keepG=d&&d.G||null}catch(e){}FXM('HTVersus','intro',rc);if(modalOpen||VS)return}
+ start(d);if(G&&!G.over)musicOnGesture()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 requestAnimationFrame(frame);
 }

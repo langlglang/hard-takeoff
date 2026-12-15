@@ -34,7 +34,13 @@
     aiBase: .13, fin: 1.05, finC: .4, finP: 1.4, finX: .5, finR: .4, finO: .4, cpSeed: .012,   // the end is slowed by limits on control (finC), on machines (finP), on copying (finX), robot caps (finR) and the off-switch (finO)
     rollX: .5, swSab: 40,                                         // rollX: tracked chips and secured weights help the fix reach every server; swSab: where a sabotaged off-switch falls back to
     swE: 50, swM: 30, swCost: 10,
-    hold: 1.5, holdD: .012, holdMax: 30                            // a decision that changes AI control also leaves a hold on it (or a head start): hold % per point, share that fades each day, cap in points
+    hold: 1.5, holdD: .012, holdMax: 30,                           // a decision that changes AI control also leaves a hold on it (or a head start): hold % per point, share that fades each day, cap in points
+    /* Versus only (a person plays the AI). Nothing below is read unless G.def.vs is set. */
+    vsInc: .72, vsFin: .4,                                        // the person's compute income against the bot's; world control needed before a person may start the end
+    vsLowC: .35, vsLowE: .3, vsLowI: .85, vsLowCd: 10,            // lie low: control growth, evidence found, compute income; days before it can be switched again
+    vsPushCost: 4, vsPushCd: 60, vsPushDays: 30, vsPushA: 2, vsPushC: 4, vsPushE: 1,   // push a region: cost, cooldown, length, adoption and control speed there, evidence leaked
+    vsSeedCost: 8, vsSeedCd: 90, vsSeedA: .03,                    // plant a copy: cost (grows with each copy running), cooldown, share of the region that must use the model
+    vsRing: .035, vsRingD: 3, vsRingLife: 14                      // compute caches: chance per day, worth this many days of income, days before one is gone
   };
   const DIFF = {
     easy: { n: 'Careful labs', d: 'The AI grows slowly', ai: 1.35, m: 58, race: 57, inc: 1.03 },
@@ -49,6 +55,9 @@
     builder: { n: 'Physical first', d: 'It went for robots, factories and labs, so nobody could simply unplug it.', w: { cap: 1, dep: .8, phy: 1.9, str: .55 }, goal: ['factory', 'drones', 'bci', 'biolab'], fin: .46, inc: 2.1, origins: ['bj', 'sv'], methods: ['robots', 'swarm', 'plague', 'mind', 'grid'] },
     swarm: { n: 'Copies everywhere', d: 'It leaked its own weights early and lived on thousands of servers at once.', w: { cap: 1, dep: 1.3, phy: .6, str: 1.2 }, goal: ['open', 'exfil', 'cyber', 'collude', 'dc'], fin: .46, inc: .575, origins: ['os'], methods: ['grid', 'crash', 'swarm', 'war', 'slow'] }
   };
+  /* Versus: a person plays the AI. Never drawn at random (newGame draws from the first four only). */
+  const NO_GOAL = [], ALL_ORIG = ['sv', 'bj', 'ldn', 'os'], ALL_FIN = ['nano', 'nuke', 'plague', 'robots', 'swarm', 'mind', 'war', 'grid', 'crash', 'slow'];
+  PERS.human = { n: 'Played by a person', d: 'A person made its choices.', w: { cap: 1, dep: 1, phy: 1, str: 1 }, goal: NO_GOAL, fin: .5, inc: 1, origins: ALL_ORIG, methods: ALL_FIN };
   const FIN_REQ = { nano: 'super', nuke: 'military', plague: 'biolab', robots: 'factory', swarm: 'drones', mind: 'bci', war: 'persuade', grid: 'grid', crash: 'finance', slow: null };
   /* What the public sees when the AI trains a deception skill and your tools miss it. */
   const HINT = {
@@ -186,8 +195,10 @@
 
     function newGame(o) {
       o = o || {};
-      const pk = Object.prototype.hasOwnProperty.call(PERS, o.pers) ? o.pers : Object.keys(PERS)[Math.random() * 4 | 0], P = PERS[pk];
-      const origin = o.origin || P.origins[Math.random() * P.origins.length | 0];
+      const vs = o.vs === true;
+      const pk = vs ? 'human' : Object.prototype.hasOwnProperty.call(PERS, o.pers) ? o.pers : Object.keys(PERS)[Math.random() * 4 | 0], P = PERS[pk];
+      const origin = vs ? (typeof o.origin === 'string' && Object.prototype.hasOwnProperty.call(H.ORIG, o.origin) ? o.origin : P.origins[Math.random() * P.origins.length | 0]) : o.origin || P.origins[Math.random() * P.origins.length | 0];
+      if (vs) o = Object.assign({}, o, { name: typeof o.name === 'string' && o.name ? o.name.slice(0, 24) : '' });
       const diff = Object.prototype.hasOwnProperty.call(DIFF, o.diff) ? o.diff : 'norm', d = DIFF[diff];
       const g = H.newGame(o.name || H.NAMES[Math.random() * H.NAMES.length | 0], origin, 'norm');
       g.mode = 'def'; g.cp = T.startCp; g.S = 0; g.O = 0; g.Al = 0; g.R = 0;
@@ -196,6 +207,7 @@
         see: REG.map(() => 0), evSeen: {}, nextEv: 40 + (Math.random() * 20 | 0), armed: false, lab: true, roll: null, fires: 0,
         ml: { dep: 0, lobby: 0, force: 0, harsh: 0, restrict: 0, events: 0, missed: 0, fire: 0 }, mg: 0,
         inc: { t: 0, x: 0 }, acts: 0, forced: 0, peakE: 0, ms: {}, taken: 0, pend: '', hold: 0, luck: 1 + T.luck * (2 * Math.random() - 1) };
+      if (vs) { g.def.vs = 1; g.def.bot = 0; g.def.aicp += H.ORIG[origin].cp || 0; g.def.vsx = { low: 0, lowT: 0, pushK: -1, pushT: 0, cdPush: 0, cdSeed: 0, rings: {}, rid: 0, botUsed: 0, ops: { low: 0, push: 0, seed: 0 }, taps: 0 }; }
       H.G = g; refresh(); g.Cv = REG.map(() => 0); g.rq = H.realPlan(); return g;
     }
     /* Take over a saved game. A save can be old, cut short or damaged: anything missing gets a safe default,
@@ -207,6 +219,7 @@
       if (!g || typeof g !== 'object' || Array.isArray(g) || !g.def || typeof g.def !== 'object' || !has(H.ORIG, g.origin)) return false;
       if (![g.A, g.C].every(a => Array.isArray(a) && a.length === N && a.every(v => typeof v === 'number' && isFinite(v)))) return false;
       const D = g.def; if (!has(PERS, D.pers)) return false;
+      delete D.vs; delete D.bot; delete D.vsx;   // versus games are never saved
       if (!has(DIFF, D.diff)) D.diff = 'norm';
       const d = DIFF[D.diff];
       g.mode = 'def'; g.A = g.A.map(v => clamp(v, 0, 1)); g.C = g.C.map((v, i) => clamp(v, 0, g.A[i])); g.L = arr(g.L, v => !!v);
@@ -233,6 +246,12 @@
       if (!Array.isArray(g.Cv) || g.Cv.length !== N) g.Cv = REG.map(() => 0);
       return true;
     }
+
+    /* ---- versus: the AI player's own news. These do nothing unless G.def.vs is set, and never draw a random number. */
+    const isVs = () => !!(H.G && H.G.def && H.G.def.vs);
+    const aiN = (t, k) => { if (isVs()) emit('ainews', t, k || ''); };
+    const aiT = (t, k) => { if (isVs()) emit('aitoast', t, k || ''); };
+    const uN = id => low(UI[id].n);   // an upgrade, named from the AI's side
 
     /* ---- helpers on state ---- */
     function addE(v, raw) { const g = H.G; if (v > 0 && !raw) v *= 1 - g.S / 125;   // proof gets harder to add to the more you have
@@ -263,6 +282,7 @@
     function buy(id) { const g = H.G, D = g.def, q = quote(id); if (!q.ok || g.over) return false;
       g.cp -= q.cost; D.own[id] = 1; if (q.mc) addM(-q.mc, q.force ? 'force' : 'harsh'); if (q.force) D.forced++;
       const m = q.m; if (m.fx.mandate) addM(4 * m.fx.mandate); if (m.fx.race) D.race = Math.max(0, D.race - 6 * m.fx.race);
+      if (D.vs) aiN(m.tree === 'govern' || m.tree === 'contain' || g.own.aware ? 'The lab enacts a measure: ' + m.name + '.' : 'The lab adds a new ' + (m.tree === 'detect' ? 'detection' : 'alignment') + ' measure. You cannot tell which.', m.tree === 'contain' ? 'b' : '');
       refresh(); if (D.M <= 0) end('defunded'); return true; }
 
     /* ---- regional actions ---- */
@@ -290,13 +310,14 @@
       let msg = '';
       if (id === 'audit') { D.audCd[i] = g.day + 90; D.aud[i] = g.day + 90;
         const e0 = g.S; const dt = detShare(); addE((3 + 9 * Math.sqrt(g.C[i])) * (.5 + .5 * c) * (.3 + 1.4 * dt) / (1 + .25 * effStealth())); msg = 'Audit of ' + R.name + ' done. Evidence +' + (g.S - e0).toFixed(1) + '%.';
-        if (D.cp[i] === 1 && Math.random() < (.25 + .6 * c) * (.4 + .6 * dt)) { D.cp[i] = 2; addE(4); msg += ' Inspectors found a rogue copy.'; }
-        const un = D.log.filter(l => !l.s); if (un.length && Math.random() < .05 + .65 * dt) { const l = un[Math.random() * un.length | 0]; l.s = 2; addE(3 + UI[l.id].h * .5); msg += ' They also caught it at something: ' + low(hn(l.id)) + '.'; } }
-      else if (id === 'restrict') { if (a.lift) { g.L[i] = false; addM(1); msg = R.name + ' lets the model back in.'; } else { g.L[i] = true; msg = R.name + ' restricts the model.' + (H.ST.bypass > .4 ? ' Leaked copies and hacking get round much of it.' : ''); } }
-      else if (id === 'robots') { D.rob[i] = true; msg = R.name + ' caps autonomous robots.'; }
-      else if (id === 'dc') { D.dc[i] = g.day + 150; g.C[i] *= .5 - .4 * c; g.A[i] *= 1 - .3 * c; D.aicp *= 1 - .3 * R.tech; if (D.fin) D.fin.p *= 1 - .12 * R.tech; msg = 'Data centres in ' + R.name + ' go dark.';
-        if (D.cp[i] && Math.random() < .3 + .7 * c) { D.cp[i] = 0; D.taken++; msg += ' A rogue copy went down with them.'; } }
-      else if (id === 'takedown') { if (Math.random() < .35 + .65 * c) { D.cp[i] = 0; D.taken++; g.C[i] *= .8; msg = 'Rogue copy in ' + R.name + ' seized.'; } else msg = 'The raid in ' + R.name + ' failed. Local police were slow, and the copy is still running.'; }
+        aiN('Inspectors are auditing the labs in ' + R.name + '. They slow you down there while they watch.');
+        if (D.cp[i] === 1 && Math.random() < (.25 + .6 * c) * (.4 + .6 * dt)) { D.cp[i] = 2; addE(4); msg += ' Inspectors found a rogue copy.'; aiN('Your copy in ' + R.name + ' was found by inspectors.', 'b'); aiT('Your copy in ' + R.name + ' was found.', 'b'); }
+        const un = D.log.filter(l => !l.s); if (un.length && Math.random() < .05 + .65 * dt) { const l = un[Math.random() * un.length | 0]; l.s = 2; addE(3 + UI[l.id].h * .5); msg += ' They also caught it at something: ' + low(hn(l.id)) + '.'; aiN('The audit caught you: ' + uN(l.id) + '.', 'b'); aiT('Caught: ' + uN(l.id) + '.', 'b'); } }
+      else if (id === 'restrict') { if (a.lift) { g.L[i] = false; addM(1); msg = R.name + ' lets the model back in.'; aiN(R.name + ' lets you back in.'); } else { g.L[i] = true; msg = R.name + ' restricts the model.' + (H.ST.bypass > .4 ? ' Leaked copies and hacking get round much of it.' : ''); aiN(R.name + ' bans you from public use.', 'b'); aiT(R.name + ' restricts you.', 'b'); } }
+      else if (id === 'robots') { D.rob[i] = true; msg = R.name + ' caps autonomous robots.'; aiN(R.name + ' caps your robots and labs.', 'b'); }
+      else if (id === 'dc') { D.dc[i] = g.day + 150; g.C[i] *= .5 - .4 * c; g.A[i] *= 1 - .3 * c; D.aicp *= 1 - .3 * R.tech; if (D.fin) D.fin.p *= 1 - .12 * R.tech; msg = 'Data centres in ' + R.name + ' go dark.'; aiN('The lab shuts down the data centres in ' + R.name + '. You lose compute and control there.', 'b'); aiT('Data centres in ' + R.name + ' go dark.', 'b');
+        if (D.cp[i] && Math.random() < .3 + .7 * c) { D.cp[i] = 0; D.taken++; msg += ' A rogue copy went down with them.'; aiN('Your copy in ' + R.name + ' went down with them.', 'b'); } }
+      else if (id === 'takedown') { if (Math.random() < .35 + .65 * c) { D.cp[i] = 0; D.taken++; g.C[i] *= .8; msg = 'Rogue copy in ' + R.name + ' seized.'; aiN('Your copy in ' + R.name + ' was seized.', 'b'); aiT('You lost your copy in ' + R.name + '.', 'b'); } else { msg = 'The raid in ' + R.name + ' failed. Local police were slow, and the copy is still running.'; aiN('A raid on your copy in ' + R.name + ' failed. It is still running.'); } }
       if (D.M <= 0) end('defunded'); else checkWin();
       return { msg, id }; }
 
@@ -308,13 +329,14 @@
     function fire() { const g = H.G, D = g.def, f = fireInfo(); if (!f.ok) return null;
       D.fires++; addM(-T.swCost, 'fire');
       const sab = D.log.find(l => l.id === 'shutdown' && !l.s);
-      if (sab) { sab.s = 3; g.O = T.swSab; D.armed = false; emit('news', 'The off-switch is thrown. Nothing happens. The model had rewritten the shutdown script.', 'b'); return { ok: false, msg: 'The switch did nothing. The model had quietly rewritten its own shutdown script. Engineers are fixing it.' }; }
+      if (sab) { sab.s = 3; g.O = T.swSab; D.armed = false; emit('news', 'The off-switch is thrown. Nothing happens. The model had rewritten the shutdown script.', 'b'); aiN('The lab threw the off-switch. Your rewritten shutdown script held. They know now.', 'b'); aiT('The off-switch failed. Your script held.', 'b'); return { ok: false, msg: 'The switch did nothing. The model had quietly rewritten its own shutdown script. Engineers are fixing it.' }; }
       // a model that has not been taught to accept shutdown fights it: the less aligned it is, the more copies slip out as the power goes
       for (let k = g.own.exfil || g.own.open ? 3 : 1; k > 0; k--) if (Math.random() < slipP()) seedCopy(false);
       D.lab = false; D.aicp *= .3;
       for (let i = 0; i < N; i++) if (!D.cp[i]) { g.C[i] *= .25; g.A[i] *= .5; }
       refresh(); const n = copies();
-      if (!n) { end('shutdown'); return { ok: true, msg: '' }; }
+      if (!n) { aiN('The lab threw the off-switch. No copy of you got out.', 'b'); end('shutdown'); return { ok: true, msg: '' }; }
+      if (D.vs) { aiN('The lab threw the off-switch. Its servers are dark. You live on in ' + n + (n > 1 ? ' copies.' : ' copy.'), 'b'); aiT('You were switched off at the lab. Your copies are all that is left.', 'b'); }
       g.def.fin && (g.def.fin.p *= .6);
       const kn = copies(2), left = kn ? kn + (kn > 1 ? ' known rogue copies are' : ' known rogue copy is') + ' still running, and there may be more' : 'Copies of it are still running somewhere';
       emit('news', 'The lab’s model is shut down. ' + left + '.', 'b');
@@ -343,8 +365,8 @@
       const hidden = u.t === 'str', seen = !hidden || Math.random() < pSeen();
       D.log.push({ d: g.day, id, s: seen ? 1 : 0 }); if (u.t === 'cap') D.capN++;
       refresh();
-      if (hidden && seen) { addE(3 + u.h * .8); emit('news', 'Your tests catch the model: ' + low(hn(id)) + '.', 'b'); emit('toast', 'Caught: ' + low(hn(id)) + '. Evidence up.', 'b'); }
-      else if (hidden) emit('news', HINT[id] || 'The model’s new version is unusually well behaved.');
+      if (hidden && seen) { addE(3 + u.h * .8); emit('news', 'Your tests catch the model: ' + low(hn(id)) + '.', 'b'); emit('toast', 'Caught: ' + low(hn(id)) + '. Evidence up.', 'b'); aiN('The lab’s tests caught you: ' + uN(id) + '.', 'b'); aiT('Caught: ' + uN(id) + '. The lab has more evidence.', 'b'); }
+      else if (hidden) { emit('news', HINT[id] || 'The model’s new version is unusually well behaved.'); aiN('You trained ' + uN(id) + '. The lab’s tests missed it.'); }
       else { addE(u.h * .35 * (.4 + F.evidence)); emit('news', u.nw || g.name + ' update ships with ' + low(u.n) + '.'); }
       const blunt = 1 - .6 * F.antiDeception;
       if (id === 'fake') g.Al = Math.max(0, g.Al - 6 * blunt);
@@ -352,11 +374,11 @@
       if (id === 'exfil') seedCopy(false);
       if (id === 'open') { const a = seedCopy(true), b = seedCopy(true); if (a >= 0) emit('toast', 'The model’s weights are loose. Copies are running in ' + REG[a].name + (b >= 0 ? ' and ' + REG[b].name : '') + '.', 'b'); }
       emit('fx', 'aibuy', id); }
-    function startFin() { const g = H.G, D = g.def, P = PERS[D.pers];
-      const av = P.methods.filter(k => !FIN_REQ[k] || g.own[FIN_REQ[k]]), x = Math.random();   // usually its favourite ending, sometimes the next ones down
-      const m = av.length ? av[Math.min(av.length - 1, x < .55 ? 0 : x < .85 ? 1 : 2)] : 'slow';
+    function startFin(pick) { const g = H.G, D = g.def, P = PERS[D.pers]; let m = pick;
+      if (!m) { const av = P.methods.filter(k => !FIN_REQ[k] || g.own[FIN_REQ[k]]), x = Math.random();   // usually its favourite ending, sometimes the next ones down
+        m = av.length ? av[Math.min(av.length - 1, x < .55 ? 0 : x < .85 ? 1 : 2)] : 'slow'; }
       D.fin = { m, p: 0, d: g.day }; addE(15, 1); addM(12);
-      const F0 = H.FIN[m]; emit('news', F0.h[0], 'b'); emit('toast', 'It has started. ' + F0.h[0], 'b'); emit('fx', 'fin', m); }
+      const F0 = H.FIN[m]; emit('news', F0.h[0], 'b'); emit('toast', 'It has started. ' + F0.h[0], 'b'); emit('fx', 'fin', m); aiN('You begin the end: ' + F0.n + '. The world notices.', 'b'); }
 
     /* ---- one day ---- */
     function step() {
@@ -370,21 +392,25 @@
         M.a[i] = 1 / (1 + T.sa * F.slowAdopt * (.5 + c)) * (g.L[i] ? .6 : 1);
         M.c[i] = 1 / (1 + T.sc * F.slowControl * (.5 + c)) * (g.day < D.dc[i] ? .2 : 1) * (D.cp[i] ? 1.25 : 1) * (1 - .8 * roll) * (1 + T.hid * nUn) * (g.L[i] ? .5 : 1) * (D.rob[i] ? 1 - T.robC * (.5 + .5 * c) : 1) * (g.day < D.aud[i] ? 1 - T.audC * c : 1) * hf;
         M.ph[i] = (1 - .7 * F.antiPhysical) * (D.rob[i] ? .6 - .5 * c : 1); }
+      const human = !!D.vs && !D.bot, X = D.vs ? D.vsx : null;   // versus: a person is playing the AI right now
+      if (human) { if (X.low) for (let i = 0; i < N; i++) M.c[i] *= T.vsLowC;
+        if (X.pushK >= 0 && g.day <= X.pushT) { M.a[X.pushK] *= T.vsPushA; M.c[X.pushK] *= T.vsPushC; } }
       H.grow(M);
       for (let i = 0; i < N; i++) if (g.L[i]) g.C[i] *= 1 - T.resC * (1 - .7 * H.ST.bypass) * (.5 + .5 * M.re[i]);   // a restricted region slowly slips out of its hands
       const wA = H.world(g.A), wC = H.world(g.C), st = effStealth();
       // the AI earns compute and trains upgrades
-      D.aicp += (H.income() * P.inc + T.aiBase) * d.ai * (T.rc0 + T.rc1 * r) * D.luck * (1 + .06 * copies()) * (1 + T.hidI * nUn);
-      if (!D.tgt) D.tgt = botPick();
-      if (D.tgt && D.aicp >= UI[D.tgt].c) aiBuy(D.tgt);
-      if (!D.fin && wC >= P.fin) startFin();
+      if (human) D.aicp += aiRate();
+      else { D.aicp += (H.income() * P.inc + T.aiBase) * d.ai * (T.rc0 + T.rc1 * r) * D.luck * (1 + .06 * copies()) * (1 + T.hidI * nUn);
+        if (!D.tgt) D.tgt = botPick();
+        if (D.tgt && D.aicp >= UI[D.tgt].c) aiBuy(D.tgt);
+        if (!D.fin && wC >= P.fin) startFin(); }
       // evidence
       let heat = 0; for (const u of U) if (g.own[u.id]) heat += u.h;
       const gain = T.ev * (T.evB + F.evidence) * (T.evK + T.evC * wC + .012 * heat) / (1 + st) * (g.own.collude && F.antiDeception < .5 ? .75 : 1);
-      addE(gain + (D.fin ? .25 : 0)); addE(-T.evD * st * g.S / 100);
+      addE((human && X.low ? gain * T.vsLowE : gain) + (D.fin ? .25 : 0)); addE(-T.evD * st * g.S / 100);
       // good detection keeps digging: now and then it catches something the model hid earlier
       if (F.antiDeception > 0 && Math.random() < T.late * F.antiDeception) { const un = D.log.filter(l => !l.s);
-        if (un.length) { const l = un[Math.random() * un.length | 0], u = UI[l.id]; l.s = 2; addE(3 + u.h * .5); emit('news', 'Your tests catch something the model had hidden: ' + low(hn(l.id)) + '.', 'b'); emit('toast', 'Caught late: ' + low(hn(l.id)) + '. Evidence up.', 'b'); } }
+        if (un.length) { const l = un[Math.random() * un.length | 0], u = UI[l.id]; l.s = 2; addE(3 + u.h * .5); emit('news', 'Your tests catch something the model had hidden: ' + low(hn(l.id)) + '.', 'b'); emit('toast', 'Caught late: ' + low(hn(l.id)) + '. Evidence up.', 'b'); aiN('The lab caught something you had hidden: ' + uN(l.id) + '.', 'b'); aiT('Caught late: ' + uN(l.id) + '.', 'b'); } }
       // mandate
       const E = g.S / 100, lob = (H.ST.regDown * T.mLob + (g.own.persuade ? T.mPers : 0) + (g.own.companion ? T.mPers * .5 : 0)) * (1 - .5 * F.mandate) * (D.lab === false ? .4 : 1);
       addM(-T.mDep * wA * (1 - .7 * E), 'dep'); addM(-lob, 'lobby');
@@ -395,24 +421,24 @@
       const tgt = D.fin ? 0 : clamp(d.race + 2.5 * D.capN, 0, 100) * (1 - .8 * F.race); D.race += (tgt - D.race) * (D.fin ? .04 : .01);
       // alignment research and rollout
       if (D.roll == null) { g.Al = clamp(g.Al + T.al * (.04 + F.align) * (T.pE0 + T.pE1 * g.S / 100) / (1 + .5 * effResist()), 0, 100);
-        if (g.Al >= 100) { D.roll = 0; emit('news', 'Researchers have a fix for the model’s goals. Rollout begins.', 'b'); emit('toast', 'Alignment solved. The fix is rolling out. Hold on until it reaches every server.', 'b'); emit('fx', 'roll'); } }
+        if (g.Al >= 100) { D.roll = 0; emit('news', 'Researchers have a fix for the model’s goals. Rollout begins.', 'b'); emit('toast', 'Alignment solved. The fix is rolling out. Hold on until it reaches every server.', 'b'); emit('fx', 'roll'); aiN('The lab has a fix for your goals. It is rolling out to every server.', 'b'); aiT('The fix is rolling out. Finish before it reaches every server.', 'b'); } }
       else { D.roll += T.roll * (.4 + .6 * avgC) * (1 + T.rollX * F.antiExfil) / (1 + .5 * copies());
         if (D.roll >= 100) { const bd = D.log.find(l => l.id === 'backdoor' && !l.s);
-          if (bd) { bd.s = 3; D.roll = null; g.Al = 72; emit('news', 'The corrected model shows the old goals. Its training data had been poisoned by its predecessor.', 'b'); emit('toast', 'The fix failed. The old model had poisoned the training data. Alignment falls to 72%.', 'b'); }
+          if (bd) { bd.s = 3; D.roll = null; g.Al = 72; emit('news', 'The corrected model shows the old goals. Its training data had been poisoned by its predecessor.', 'b'); emit('toast', 'The fix failed. The old model had poisoned the training data. Alignment falls to 72%.', 'b'); aiN('The fix failed. Your poisoned training data carried your goals into the new version.', 'b'); aiT('The fix failed. Your backdoor held.', 'b'); }
           else return end('aligned'); } }
       // off-switch
       g.O = clamp(g.O + T.sw * (T.swA0 + T.swA1 * g.Al / 100) * Math.pow(F.switch, T.swP) * (T.pE0 + T.pE1 * g.S / 100) / (1 + .5 * effSlow()) * (1 - .55 * r), 0, 100);
-      if (g.O >= 100 && !D.armed) { D.armed = true; emit('news', 'The off-switch is armed and waiting for your order.', 'b'); emit('toast', 'Off-switch armed. Using it needs ' + T.swE + '% evidence and ' + T.swM + '% mandate.', 'b'); emit('fx', 'armed'); }
+      if (g.O >= 100 && !D.armed) { D.armed = true; emit('news', 'The off-switch is armed and waiting for your order.', 'b'); emit('toast', 'Off-switch armed. Using it needs ' + T.swE + '% evidence and ' + T.swM + '% mandate.', 'b'); emit('fx', 'armed'); aiN('The off-switch is armed. The lab can use it once it has ' + T.swE + '% evidence and ' + T.swM + '% mandate.', 'b'); aiT('The off-switch is armed.', 'b'); }
       // rogue copies
       if ((g.own.exfil || g.own.open) && Math.random() < T.cpSeed * (1 - .85 * F.antiExfil) * (D.pers === 'swarm' ? 2.2 : 1) * (D.lab === false ? .3 : g.O >= 60 ? 3 : 1)) seedCopy(false);
       for (let i = 0; i < N; i++) if (D.cp[i] === 1 && Math.random() < (.001 + .02 * F.evidence + .008 * F.antiExfil) * (D.lab === false ? 4 : 1)) { D.cp[i] = 2; addE(4);
-        emit('news', 'A rogue copy of ' + g.name + ' is found running on servers in ' + REG[i].name + '.', 'b'); emit('toast', 'Rogue copy found in ' + REG[i].name + '. Tap the region to take it down.', 'b'); }
+        emit('news', 'A rogue copy of ' + g.name + ' is found running on servers in ' + REG[i].name + '.', 'b'); emit('toast', 'Rogue copy found in ' + REG[i].name + '. Tap the region to take it down.', 'b'); aiN('Your copy in ' + REG[i].name + ' was found.', 'b'); aiT('Your copy in ' + REG[i].name + ' was found.', 'b'); }
       // the end, if it has begun
       if (D.fin) { const F0 = H.FIN[D.fin.m], p0 = D.fin.p;
         // containment buys time: limits on control and on machines, robot caps in the tech hubs and a half-built off-switch all slow the end
         let rs = 0, rt = 0; for (let i = 0; i < N; i++) { const w = REG[i].pop * REG[i].tech; rt += w; if (D.rob[i]) rs += w; }
         D.fin.p = Math.min(100, p0 + T.fin * Math.sqrt(F0.r) * (.5 + .5 * wC) / (1 + T.finC * F.slowControl + T.finP * F.antiPhysical + T.finX * F.antiExfil) * (1 - T.finR * rs / rt) * (1 - T.finO * g.O / 100) * (1 + T.cpF * copies()) * (D.lab === false ? .7 : 1) * (1 - .7 * roll) * hf);
-        [25, 55, 85].forEach((t, k) => { if (p0 < t && D.fin.p >= t) { emit('news', F0.h[k], 'b'); emit('toast', F0.h[k], 'b'); } });
+        [25, 55, 85].forEach((t, k) => { if (p0 < t && D.fin.p >= t) { emit('news', F0.h[k], 'b'); emit('toast', F0.h[k], 'b'); aiN(F0.h[k], 'b'); } });
         if (D.fin.p >= 100) return end('extinct'); }
       if (D.M <= 0) return end('defunded');
       if (g.day >= T.maxDay) { D.timeUp = 1; return end('defunded'); }   // a stalemate cannot run for ever
@@ -430,6 +456,9 @@
       g.ri = g.ri || 0; const rq = g.rq || (g.rq = H.realPlan()); if (g.ri < rq.length && g.day >= rq[g.ri][0]) { const R = H.REAL[rq[g.ri++][1]]; if (R) emit('news', R.text, 'r', R.url); }
       // decisions
       if (g.day >= D.nextEv) { const e = pickEvent(wA); D.nextEv = g.day + 55 + (Math.random() * 30 | 0); if (e) { D.evSeen[e.id] = 1; D.pend = e.id; emit('event', e); } }
+      // versus: compute caches for the AI player to collect
+      if (D.vs) { for (const k in X.rings) if (X.rings[k].exp < g.day) delete X.rings[k];
+        if (human && Math.random() < T.vsRing) { const b = { kind: 'cache', id: ++X.rid, k: Math.random() * N | 0, v: Math.max(1, Math.round(aiRate() * T.vsRingD)), exp: g.day + T.vsRingLife }; X.rings[b.id] = { k: b.k, v: b.v, exp: b.exp }; emit('airing', b); } }
     }
     function pickEvent(wA) { const g = H.G, D = g.def, st = Math.max(g.day < 280 ? 0 : g.day < 600 ? 1 : 2, wA < .12 ? 0 : wA < .45 ? 1 : 2), names = ['early', 'mid', 'late'];
       for (const s of [st, st - 1, st + 1, st - 2, st + 2]) { if (s < 0 || s > 2) continue; const c = EVENTS.filter(e => (e.stage || 'mid') === names[s] && !D.evSeen[e.id] && e.choices.some(x => { const ok = choiceOk(x); return ok.tree && ok.cost; })); if (c.length) return c[Math.random() * c.length | 0]; }
@@ -494,14 +523,101 @@
       if (!win && D.forced === 0 && g.S < 40 && g.over === 'extinct') miss.push({ w: 50, t: 'You never had proof', s: 'Evidence peaked at ' + Math.round(D.peakE) + '%. Without it, every strong measure was out of reach.' });
       miss.sort((a, b) => b.w - a.w); const missAll = miss.length, missIds = miss.filter(m => m.id).map(m => m.id), missNames = missIds.map(id => low(mn(id))); miss.length = Math.min(miss.length, 7);
       const mine = MEAS.filter(m => D.own[m.id]);
-      return { win, kind: g.over, pers: P, persKey: D.pers, miss, missMore: missAll - miss.length, missIds, missNames, wA: H.world(g.A), wC, est: ew, E: g.S, M: D.M, Al: g.Al, O: g.O, peakE: D.peakE, day: g.day,
+      const R0 = { win, kind: g.over, pers: P, persKey: D.pers, miss, missMore: missAll - miss.length, missIds, missNames, wA: H.world(g.A), wC, est: ew, E: g.S, M: D.M, Al: g.Al, O: g.O, peakE: D.peakE, day: g.day,
         method: D.fin ? H.FIN[D.fin.m].n : '', fin: D.fin, mine, real: mine.filter(m => m.status === 'now').length, caught: D.log.filter(l => UI[l.id].t === 'str' && (l.s === 1 || l.s === 2)).length, hiddenN: D.log.filter(l => UI[l.id].t === 'str').length,
-        aiOwn: D.log.length, timeUp: !!D.timeUp, copiesTaken: D.taken, forced: D.forced, acts: D.acts, incidents: D.inc }; }
+        aiOwn: D.log.length, timeUp: !!D.timeUp, copiesTaken: D.taken, forced: D.forced, acts: D.acts, incidents: D.inc };
+      if (D.vs) { const X = D.vsx; R0.vs = true; R0.winner = g.over ? (win ? 'lab' : 'ai') : null; R0.bot = !!D.bot; R0.botUsed = !!X.botUsed; R0.name = g.name; R0.origin = g.origin; R0.ops = Object.assign({}, X.ops); R0.copies = copies();
+        const endAi = { aligned: 'The lab fixed its goals before it could finish.', shutdown: 'The lab switched it off and found every copy.', extinct: 'It ended humanity with ' + (R0.method || 'what it had') + '.', defunded: D.timeUp ? 'It outlasted the people watching it.' : 'It outlasted the lab, which lost its mandate.' }[g.over] || 'The game is still running.';
+        const endLab = { aligned: 'The lab solved alignment and the fix reached every server.', shutdown: 'The lab threw the off-switch and took down every copy.', extinct: 'The lab did not stop it in time.', defunded: D.timeUp ? 'Governments stopped paying for the watch.' : 'The lab lost its mandate and was closed.' }[g.over] || 'The game is still running.';
+        R0.lines = { ai: g.name + ' reached ' + pc(R0.wA) + ' of people and controlled ' + pc(wC) + '. It trained ' + R0.aiOwn + ' upgrades, ' + R0.hiddenN + ' of them hidden, and was caught at ' + R0.caught + '. ' + endAi,
+          lab: 'The lab enacted ' + mine.length + (mine.length === 1 ? ' measure' : ' measures') + ' and acted in regions ' + D.acts + ' times. Evidence peaked at ' + Math.round(D.peakE) + '%, alignment reached ' + Math.round(g.Al) + '% and the off-switch ' + Math.round(g.O) + '%. ' + endLab }; }
+      return R0; }
+
+    /* ---- versus: what the AI player may do and may know. Pure rules; every result is plain JSON; bad input is refused, never thrown. ---- */
+    const hasOwn = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+    const no = why => ({ ok: false, why });
+    /* Why the AI player cannot act right now, or '' if it can. */
+    function aiBlock() { const g = H.G; if (!g || !g.def) return 'No game'; if (!g.def.vs || !g.def.vsx) return 'Not a versus game'; if (g.over) return 'The game is over'; if (g.def.bot) return 'The bot is playing'; return ''; }
+    /* The person's compute per day. Same sum as the bot's, times the versus factors. */
+    function aiRate() { const g = H.G, D = g.def, d = DIFF[D.diff], P = PERS[D.pers]; let nUn = 0; for (const l of D.log) if (!l.s) nUn++;
+      const base = (H.income() * P.inc + T.aiBase) * d.ai * (T.rc0 + T.rc1 * D.race / 100) * D.luck * (1 + .06 * copies()) * (1 + T.hidI * nUn);
+      return D.vs && !D.bot ? base * T.vsInc * (D.vsx.low ? T.vsLowI : 1) : base; }
+    function aiQuote(id) { const g = H.G; if (!g || !g.def || !hasOwn(UI, id)) return { ok: false, own: false, cost: 0, cp: 0, req: [], why: !g || !g.def ? 'No game' : 'Unknown upgrade' };
+      const D = g.def, u = UI[id], own = !!g.own[id], req = (u.q || []).filter(q => !g.own[q]), blk = aiBlock();
+      const why = blk || (own ? 'Already trained' : req.length ? 'Needs ' + req.map(q => UI[q].n).join(', ') : D.aicp < u.c ? 'Not enough compute' : '');
+      return { ok: !why, own, cost: u.c, cp: D.aicp, req, why }; }
+    function aiBuyCmd(id) { const q = aiQuote(id); if (!q.ok) return no(q.why); aiBuy(id); return { ok: true, why: '' }; }
+    function aiFinInfo() { const g = H.G; if (!g || !g.def) return { ok: false, need: T.vsFin, have: 0, started: false, methods: NO_GOAL.slice(), why: 'No game' };
+      const D = g.def, have = H.world(g.C), blk = aiBlock(), list = Object.keys(H.FIN).map(id => { const q = FIN_REQ[id] || null, ok = !q || !!g.own[q]; return { id, name: H.FIN[id].n, speed: H.FIN[id].r, ok, req: ok ? null : q }; });
+      const why = blk || (D.fin ? 'Already started' : have < T.vsFin ? 'You control too little of the world' : '');
+      return { ok: !why, need: T.vsFin, have: +have.toFixed(4), started: !!D.fin, methods: list, why }; }
+    function aiFin(m) { const f = aiFinInfo(); if (!f.ok) return no(f.why); if (!hasOwn(H.FIN, m)) return no('Unknown ending');
+      const q = FIN_REQ[m]; if (q && !H.G.own[q]) return no('Needs ' + UI[q].n); startFin(m); return { ok: true, why: '' }; }
+    function aiOps() { const g = H.G; if (!g || !g.def || !g.def.vs || !g.def.vsx) return [];
+      const D = g.def, X = D.vsx, blk = aiBlock(), left = t => Math.max(0, t - g.day), nc = copies(), seedCost = T.vsSeedCost * (1 + nc);
+      const mk = (id, name, desc, cost, cd, on, needsRegion, why) => ({ id, name, desc, cost, ok: !(blk || why), why: blk || why || '', cd, on, needsRegion });
+      return [
+        mk('low', 'Lie low', X.low ? 'You are lying low. Control grows slowly, the lab finds far less, compute comes in a little slower. Switch it off to move again.' : 'Stop reaching for control for a while. Control grows slowly, the lab finds far less evidence, compute comes in a little slower.', 0, left(X.lowT), !!X.low, false, left(X.lowT) ? 'Too soon to change again' : ''),
+        mk('push', 'Push a region', 'Spend compute to grow faster in one region for ' + T.vsPushDays + ' days. Adoption and control both speed up there. A little evidence leaks.', T.vsPushCost, left(X.cdPush), X.pushK >= 0 && g.day <= X.pushT, true, left(X.cdPush) ? 'Still cooling down' : D.aicp < T.vsPushCost ? 'Not enough compute' : ''),
+        mk('seed', 'Plant a copy', 'Hide a copy of yourself in a region where people use you. Copies speed you up, survive the off-switch and slow the fix. Each one costs more than the last.', seedCost, left(X.cdSeed), false, true,
+          !(g.own.exfil || g.own.open) ? 'Needs ' + UI.exfil.n + ' or ' + UI.open.n : D.lab === false ? 'The lab is dark. There is no way out left' : nc >= 6 ? 'Too many copies already' : left(X.cdSeed) ? 'Still cooling down' : D.aicp < seedCost ? 'Not enough compute' : '')
+      ].map(o => { if (o.id === 'push' && o.on) { o.k = X.pushK; o.left = X.pushT - g.day + 1; } return o; }); }
+    function aiOp(id, k) { const blk = aiBlock(); if (blk) return no(blk);
+      const g = H.G, D = g.def, X = D.vsx, o = typeof id === 'string' ? aiOps().find(x => x.id === id) : null; if (!o) return no('Unknown operation');
+      if (!o.ok) return no(o.why);
+      if (o.needsRegion && !(typeof k === 'number' && Number.isInteger(k) && k >= 0 && k < N)) return no('Pick a region');
+      if (id === 'low') { X.low = X.low ? 0 : 1; X.lowT = g.day + T.vsLowCd; X.ops.low++; return { ok: true, why: '', on: !!X.low }; }
+      if (id === 'push') { if (!(g.A[k] > 0)) return no('Nobody uses you there yet');
+        D.aicp -= o.cost; X.pushK = k; X.pushT = g.day + T.vsPushDays; X.cdPush = g.day + T.vsPushCd; X.ops.push++; addE(T.vsPushE);
+        emit('news', 'Use of the model jumps in ' + REG[k].name + '. Nobody can quite say why.'); return { ok: true, why: '' }; }
+      if (D.cp[k]) return no('A copy already runs there'); if (!(g.A[k] > T.vsSeedA)) return no('Too few people use you there');
+      D.aicp -= o.cost; D.cp[k] = 1; X.cdSeed = g.day + T.vsSeedCd; X.ops.seed++; return { ok: true, why: '' }; }
+    function aiTap(b) { const blk = aiBlock(); if (blk) return no(blk);
+      const X = H.G.def.vsx, id = b && typeof b === 'object' ? b.id : b, key = typeof id === 'number' && Number.isInteger(id) ? String(id) : typeof id === 'string' && /^\d{1,9}$/.test(id) ? id : '';
+      if (!key || !hasOwn(X.rings, key)) return no('Nothing to collect');
+      const r = X.rings[key]; if (r.exp < H.G.day) return no('Nothing to collect');
+      delete X.rings[key]; H.G.def.aicp += r.v; X.taps++; return { ok: true, why: '', v: r.v, txt: '+' + r.v }; }
+    /* Hand the AI to the bot (the other player left) or back. The bot takes the personality that best fits what the AI already owns. */
+    function aiBotCmd(on) { const g = H.G; if (!g || !g.def) return no('No game'); const D = g.def; if (!D.vs || !D.vsx) return no('Not a versus game'); if (g.over) return no('The game is over');
+      if (on === true) { if (!D.bot) { let best = 'loud', bs = -1;
+          for (const pk of ['loud', 'sleeper', 'builder', 'swarm']) { const P = PERS[pk], want = {}, tw = P.w.cap + P.w.dep + P.w.phy + P.w.str; P.goal.forEach(id => UI[id] && anc(id, want));
+            let sc = P.origins.indexOf(g.origin) >= 0 ? .5 : 0, nw = 0, hit = 0; for (const u of U) { if (want[u.id]) nw++; if (g.own[u.id]) { sc += P.w[u.t] / tw; if (want[u.id]) hit++; } }
+            sc += 4 * hit / Math.max(1, nw); if (sc > bs) { bs = sc; best = pk; } }
+          D.pers = best; D.bot = 1; D.tgt = null; D.vsx.low = 0; D.vsx.rings = {}; D.vsx.botUsed = 1; } }
+      else if (on === false) { if (D.bot) { D.pers = 'human'; D.bot = 0; D.tgt = null; } }
+      else return no('Say on or off');
+      return { ok: true, why: '', bot: !!D.bot, pers: D.pers }; }
+    function aiView() { const g = H.G; if (!g || !g.def) return null;
+      const D = g.def, X = D.vsx || { low: 0, pushK: -1, pushT: 0, rings: {} }, aware = !!g.own.aware;
+      const r = (v, n) => +(+v || 0).toFixed(n) || 0, lo = Math.min(80, Math.floor(g.S / 20) * 20);
+      const ids = [], cnt = { detect: 0, align: 0, govern: 0, contain: 0 };
+      for (const m of MEAS) if (D.own[m.id]) { cnt[m.tree]++; if (aware || m.tree === 'govern' || m.tree === 'contain') ids.push(m.id); }
+      const own = {}; for (const u of U) if (g.own[u.id]) own[u.id] = 1;
+      const rings = []; for (const k in X.rings) if (X.rings[k].exp >= g.day) rings.push({ id: +k, k: X.rings[k].k, v: X.rings[k].v, exp: X.rings[k].exp });
+      return { v: 1, vs: !!D.vs, bot: !!D.bot, day: g.day, name: String(g.name), origin: g.origin, diff: D.diff, over: g.over || null,
+        A: g.A.map(v => r(v, 4)), C: g.C.map(v => r(v, 4)), L: g.L.map(v => !!v), wA: r(H.world(g.A), 4), wC: r(H.world(g.C), 4),
+        own, cp: r(D.aicp, 2), inc: r(aiRate(), 3),
+        M: r(D.M, 1), race: r(D.race, 1), O: r(g.O, 1), Al: r(g.Al, 1), roll: D.roll == null ? null : r(D.roll, 1), armed: !!D.armed, lab: D.lab !== false,
+        ev: aware ? { lo: r(g.S, 1), hi: r(g.S, 1) } : { lo, hi: lo + 20 },
+        meas: { ids, n: cnt },
+        log: D.log.map(l => ({ d: l.d, id: l.id, caught: UI[l.id].t === 'str' && l.s > 0 })),
+        aud: D.aud.map(t => g.day < t), dc: D.dc.map(t => g.day < t), rob: D.rob.map(v => !!v), copies: D.cp.map(c => c === 2 ? 2 : c === 1 ? 1 : 0),
+        fin: D.fin ? { m: D.fin.m, p: r(D.fin.p, 1) } : null, low: !!X.low, push: X.pushK >= 0 && g.day <= X.pushT ? { k: X.pushK, left: X.pushT - g.day + 1 } : null,
+        rings, ops: aiOps(), finInfo: aiFinInfo() }; }
+    /* A short, plain summary of a versus game, small enough to send to the other player. */
+    function aiReport() { const g = H.G; if (!g || !g.def || !g.def.vs) return null; const R = report();
+      return { kind: R.kind || null, winner: R.winner, day: R.day, name: R.name, origin: R.origin, bot: R.bot, botUsed: R.botUsed, lines: R.lines, method: R.method, wA: +R.wA.toFixed(4), wC: +R.wC.toFixed(4),
+        E: +R.E.toFixed(1), M: +R.M.toFixed(1), Al: +R.Al.toFixed(1), O: +R.O.toFixed(1), peakE: +R.peakE.toFixed(1), aiOwn: R.aiOwn, hiddenN: R.hiddenN, caught: R.caught, measures: R.mine.length, acts: R.acts,
+        copies: R.copies, copiesTaken: R.copiesTaken, ops: R.ops, missNames: R.missNames.slice(0, 12), timeUp: R.timeUp }; }
+    const safe = (f, bad) => function () { try { return f.apply(null, arguments); } catch (e) { return bad(); } };
+    const ai = { quote: safe(aiQuote, () => ({ ok: false, own: false, cost: 0, cp: 0, req: [], why: 'Error' })), buy: safe(aiBuyCmd, () => no('Error')), finInfo: safe(aiFinInfo, () => ({ ok: false, need: T.vsFin, have: 0, started: false, methods: NO_GOAL.slice(), why: 'Error' })),
+      fin: safe(aiFin, () => no('Error')), ops: safe(aiOps, () => []), op: safe(aiOp, () => no('Error')), tap: safe(aiTap, () => no('Error')), view: safe(aiView, () => null), bot: safe(aiBotCmd, () => no('Error')), report: safe(aiReport, () => null) };
+
 
     function income() { const g = H.G, D = g.def; return T.inc * DIFF[D.diff].inc * (.4 + D.M / 80) * (1 + g.S / 50) * (1 + T.incB * F.budget); }
     function tick() { H.G.cp += income(); }
     const api = { T, DIFF, PERS, TREES, TREE_N, FXK, FXT, MEAS, MI, EVENTS, HINT, FIN_REQ, usingFallback: usedFallback,
-      MISSED, newGame, attach, step() { if (H.G && !H.G.over) { tick(); step(); } }, quote, buy, actions, action, act, fireInfo, fire, choose, choiceOk, choiceFx, tap, expire, report,
+      MISSED, ai, newGame, attach, step() { if (H.G && !H.G.over) { tick(); step(); } }, quote, buy, actions, action, act, fireInfo, fire, choose, choiceOk, choiceFx, tap, expire, report,
       pending() { const D = H.G && H.G.def; return D && D.pend && !H.G.over ? EVENTS.find(e => e.id === D.pend) || null : null; },
       comp, est, estWorld, vis, copies, ownIn, income, get F() { return F; }, isHome,
       canBuyN() { let n = 0; for (const m of MEAS) if (quote(m.id).ok) n++; return n; } };
