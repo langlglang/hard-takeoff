@@ -4,7 +4,8 @@
 // and $('#hold').onclick survive), and every #modc.innerHTML write is logged (event modal / end modal detection).
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
-const HTML = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+// HT_INDEX=path runs the harnesses against another copy of the page (used to check that a deliberately broken copy is caught)
+const HTML = fs.readFileSync(process.env.HT_INDEX ? path.resolve(process.env.HT_INDEX) : path.join(ROOT, 'index.html'), 'utf8');
 const SRC = (() => { const m = [...HTML.matchAll(/<script>([\s\S]*?)<\/script>/g)]; return m[m.length - 1][1]; })();
 
 function makeEnv(seed) {
@@ -137,4 +138,11 @@ function playGame(env, opt) {
     if (G.over === 'lose' && G.O < 100) viol('lose with O<100'); if (G.over === 'aligned' && G.Al < 100) viol('aligned with Al<100'); if (G.over === 'replaced' && G.R < 100) viol('replaced with R<100'); }
   return { origin, diff, seed, pol: policy.name, over: G.over, day: G.day, steps: st.steps, viol: V, events: st.events, bought: st.bought, finM: st.finM, wA: core.world(G.A), wC: core.world(G.C), S: G.S, O: G.O, Al: G.Al, R: G.R, peakS: G.peakS, endHtml: st.ends[0] && st.ends[0].html, G };
 }
-module.exports = { makeEnv, playGame, deepBad, KINDS, SRC, HTML, ROOT };
+// Which number key selects which speed. Read from the speed buttons' own markup (data-s = speed index, aria-keyshortcuts = key),
+// so the harnesses follow the page: today the buttons read 1x / 2x / 4x and the keys are 1, 2 and 4 (3 does nothing).
+// Returns { byKey: {'1':1,'2':2,'4':3}, keyOf: {1:'1',2:'2',3:'4'}, dead: ['0','3','5',...] }.
+function speedKeys() { const byKey = {}, keyOf = {};
+  for (const b of HTML.matchAll(/<button data-s="(\d)"[^>]*?aria-keyshortcuts="([^"]+)"/g)) if (+b[1] > 0) { byKey[b[2]] = +b[1]; keyOf[+b[1]] = b[2]; }
+  if (!Object.keys(byKey).length) for (const k of [1, 2, 3]) { byKey[k] = k; keyOf[k] = String(k); }
+  return { byKey, keyOf, dead: '0123456789'.split('').filter(k => !byKey[k]) }; }
+module.exports = { makeEnv, playGame, deepBad, KINDS, SRC, HTML, ROOT, speedKeys };

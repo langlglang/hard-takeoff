@@ -1,5 +1,6 @@
 // Runs the real fx/atmos.js against a fake page and counts "data rain" glyph draws (the only 9-argument drawImage calls).
-// Shows that in Oversight the overlay reads true control (G.C) rather than what the player is shown (G.Cv).
+// Checks that in Oversight the overlay follows what the player is shown (G.Cv), not the AI's hidden control (G.C),
+// and that the rain does appear when the shown value is high (so the first check cannot pass on a dead overlay). Exit code 1 on FAIL.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 function run(G, reduce) {
   let glyph = 0, tint = 0, rafQ = [], now = 0;
@@ -21,5 +22,11 @@ function run(G, reduce) {
 const A = Array(11).fill(.9);
 const hiddenTruth = { day: 300, A, C: Array(11).fill(.8), Cv: Array(11).fill(.1), O: 0, Al: 0, R: 0, mode: 'def' };   // AI really controls 80%, player is shown 10%
 const lowTruth = { day: 300, A, C: Array(11).fill(.1), Cv: Array(11).fill(.1), O: 0, Al: 0, R: 0, mode: 'def' };
-console.log('Oversight, true control 80%, shown lower bound 10%:', JSON.stringify(run(hiddenTruth)));
-console.log('Oversight, true control 10%, shown lower bound 10%:', JSON.stringify(run(lowTruth)));
+const shownHigh = { day: 300, A, C: Array(11).fill(.8), Cv: Array(11).fill(.8), O: 0, Al: 0, R: 0, mode: 'def' };
+const aiMode = { day: 300, A, C: Array(11).fill(.8), O: 0, Al: 0, R: 0 };
+let FAILS = 0; const row = (label, G, want) => { const r = run(G), okk = r.init && r.stats.frames > 100 && (want ? r.glyphDraws > 0 : r.glyphDraws === 0); if (!okk) FAILS++; console.log(okk ? 'ok  ' : 'FAIL', label + ':', JSON.stringify(r)); };
+row('Oversight, true control 80%, shown 10% -> no rain', hiddenTruth, false);
+row('Oversight, true control 10%, shown 10% -> no rain', lowTruth, false);
+row('Oversight, shown 80% -> rain', shownHigh, true);
+row('AI mode, control 80% -> rain', aiMode, true);
+if (FAILS) process.exitCode = 1;

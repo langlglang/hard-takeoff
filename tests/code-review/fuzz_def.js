@@ -40,5 +40,8 @@ for (const diff of ['easy', 'norm', 'hard']) for (const p of Object.keys(POL)) f
   ends[g.over || 'TIMEOUT'] = (ends[g.over || 'TIMEOUT'] || 0) + 1;
 }
 console.log('games', games, 'steps', steps, 'ends', JSON.stringify(ends), 'events with no usable choice', evNoChoice);
-console.log('atmos leak: region-days where true control > .55 (data-rain threshold) but shown lower bound <= .55:', leakRD, 'of', regDays, '| days with O or Al > 70 (atmos "threat" tint in a mode where those are the player\'s progress):', tintDays, 'of', steps);
+// Exposure only, not a failure: how often the hidden truth and the shown estimate sit on opposite sides of the data-rain threshold.
+// fx/atmos.js now reads the shown estimate (G.Cv) and ignores O/Al in this mode; tests/code-review/repro_atmos.js and fx_lifecycle.js assert that.
+console.log('info: region-days where true control > .55 but shown lower bound <= .55:', leakRD, 'of', regDays, '| days with O or Al > 70:', tintDays, 'of', steps);
 console.log('invariant violations:', Object.keys(bad).length ? JSON.stringify(bad, null, 1) : 'none');
+if (Object.keys(bad).length || ends.TIMEOUT || !games) process.exitCode = 1;

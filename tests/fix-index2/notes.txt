@@ -1,0 +1,25 @@
+fix-index2 notes (AI mode, index.html only)
+
+BALANCE (stealth-first on Paranoid)
+- Finding: the Deception tree's stealth numbers are not what wins. By day 250 every scripted player owns about the same stealth
+  (human 5.1, smart 5.9, tuned 6.5, stealth-first 6.8). probe.js: "smart" with the stealth-first player's event answers wins 62%,
+  the Deception opener with smart's event answers wins 78%, both together 98%. Hard was decided by suspicion alone, because the
+  off-switch pace was almost all suspicion-driven (base .05, suspicion term 1.4) and started late (day 360).
+- Tried and rejected (all in sweep/, harness overrides or in-memory patches, index.html untouched):
+  stealth diminishing returns / per-difficulty stealth scale (search.js, search4 v5): hurts human/smart/tuned before stealth-first
+    (e.g. stealth capped at 3 points: stealth-first 45%, human 6%);
+  flat daily term that `slow` cannot divide (search3, v10); head start when the project launches (v9); pace tied to adoption (v6);
+  weaker `slow` on Hard (v8); rivals r and alignment l (search.js). None separated stealth-first from human-like play.
+- Shipped: DIFF.hard oDay 360 -> 200, new optional per-difficulty ob .092 (default K.ob .05) and os .8 (default K.os 1.4).
+  Easy and Normal rows have no ob/os, so they use K as before: 16 easy+norm rows are identical game for game (out-before-200.txt vs out-after.txt).
+- Known side effect: Open-source origin is now the strong origin on Paranoid (its slow .25 discounts the larger steady pace): probe-os.js.
+- The result sits on a steep slope: ob .09 / .092 / .095 gives stealth-first 52 / 45 / 35% (sweep/v3, v4; 160 games each).
+
+FILES
+ bal2.js      before/after tables (HT_INDEX=index.before.html for the old file)      out-before-200.txt, out-after.txt
+ search*.js   knob searches; search4.js validates one knob set with per-origin results   sweep/*.jsonl
+ probe.js, traj.js, probe-os.js   diagnosis
+ t_restore.js restore hardening checks (uses tests/state-save/env.js)
+ with-before.js / defend-before.js   run an existing test against index.before.html
+ apply_*.js   the exact edits made to index.html
+ out/         fuzz, methods, edge, state-save and defend/balance outputs from the final file

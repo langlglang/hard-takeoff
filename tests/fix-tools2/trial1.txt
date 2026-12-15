@@ -1,0 +1,66 @@
+=================== tests/fuzz-ai/fuzz.js 1 1
+exit 0  73.4s  lines 57
+games: 336  steps: 183444  time: 72.5s
+
+VIOLATIONS (0 kinds):
+
+longest game: 834 steps; shortest: 228; not over: 0
+
+OUTCOMES by policy (win/lose/aligned/replaced, avg days)
+  random        easy 0/4/0/0 557d   norm 1/1/2/0 446d   hard 0/1/3/0 509d
+  randomFast    easy 2/2/0/0 641d   norm 1/2/1/0 612d   hard 1/2/1/0 553d
+  cheapest      easy 2/2/0/0 661d   norm 1/3/0/0 598d   hard 0/1/3/0 439d
+...
+
+EVENTS seen (games): endgame 212, backlash 257, attack 249, startup 260, ministry 253, cable 244, conscious 331, teen 269, eval 269, whistle 254, outage 250, replace 37, pause 223, rival 334, jobs 251, cure 166, treaty 211, retrain 318, int
+UPGRADES never bought: none   (least bought: super 93, rsi 130, factory 152, policy 159)
+
+=================== tests/fuzz-ai/methods.js 1
+exit 0  33.1s  lines 12
+games 120, violations 0
+nano    needs super     games 12  method started 4  wins 4  other endings {"aligned":8}  avg win day 589  max O at win 99
+nuke    needs military  games 12  method started 4  wins 4  other endings {"aligned":8}  avg win day 582  max O at win 70
+swarm   needs drones    games 12  method started 4  wins 3  other endings {"aligned":9}  avg win day 587  max O at win 77
+mind    needs bci       games 12  method started 4  wins 4  other endings {"aligned":8}  avg win day 602  max O at win 61
+war     needs persuade  games 12  method started 12  wins 12  other endings {}  avg win day 592  max O at win 90
+crash   needs finance   games 12  method started 10  wins 7  other endings {"aligned":5}  avg win day 640  max O at win 62
+plague  needs biolab    games 12  method started 4  wins 4  other endings {"aligned":8}  avg win day 594  max O at win 66
+robots  needs factory   games 12  method started 5  wins 3  other endings {"aligned":9}  avg win day 582  max O at win 84
+grid    needs grid      games 12  method started 8  wins 4  other endings {"aligned":8}  avg win day 632  max O at win 86
+...
+robots  needs factory   games 12  method started 5  wins 3  other endings {"aligned":9}  avg win day 582  max O at win 84
+grid    needs grid      games 12  method started 8  wins 4  other endings {"aligned":8}  avg win day 632  max O at win 86
+slow    needs -         games 12  method started 12  wins 9  other endings {"aligned":3}  avg win day 706  max O at win 100
+
+=================== tests/code-review/fuzz_def_ui.js 2
+exit 0  6.2s  lines 2
+{"ends":{"extinct":2},"events":12,"stuck":0,"frames":1274,"acts":41,"buys":92,"fires":0,"errors":0,"twoStep":0}
+
+=================== tests/code-review/repro_atmos.js
+exit 0  1.1s  lines 3
+Oversight, true control 80%, shown lower bound 10%: {"init":true,"glyphDraws":0,"stats":{"ms":0,"frames":300,"running":true,"reduced":false,"w":900,"h":340,"dpr":1}}
+Oversight, true control 10%, shown lower bound 10%: {"init":true,"glyphDraws":0,"stats":{"ms":0,"frames":300,"running":true,"reduced":false,"w":900,"h":340,"dpr":1}}
+
+=================== tests/code-review/repro_frame.js
+exit 0  2.5s  lines 5
+reduce flag seen by game: true
+A. reduced motion, paused, no rings/arcs: ctx.arc radii per frame (home ring): [[],[],[],[]]
+B. reduced motion: ring pulse radii per frame: [[15.787],[15.787],[15.787]]
+C. frame loop: frames 145 end aligned day 431 max steps/frame 3 events 4 steps taken while a modal was open 0 speed at end 0 modalOpen true
+
+=================== tests/code-review/repro_misc.js
+exit 0  2.9s  lines 6
+1. name field: suggested ORACLE-7 | timeline shown true | after Back the form is rebuilt with value MyOwnName | contains typed name: true
+2. super panel: ombined. Every rate goes up another 50%. | tags: <span>+ All rates +50%</span>
+3. log: 2 undetected sabotages (s=3) + 1 never seen -> caught 0 of 3 | miss list: Dec 2022: Resisted shutdown / Jan 2023: Poisoned its successor / You never had proof / Feb 2023: Flattery
+4. realPlan: seeds with a real headline after day PRESENT=492: 0 of 50 | e.g. day undefined undefined
+5. event modal open on day 172 -> #upBtn handler opens drawer underneath: false | modal still open: true
+
+=================== tests/code-review/repro_ui.js
+exit 0  1.2s  lines 6
+ok         world-report resume                  speed before=0, modalOpened=true, speed after Back=0
+ok         world-report resume (control @2x)    speed after=2
+ok         boostA above access()                []
+BUG        O changes while oOn=false            oOn=false O=3
+BUG(text)  super mult                           U.super.fx.mult=0.5 but tag text is the single FXT.mult string "All rates +35%"
+

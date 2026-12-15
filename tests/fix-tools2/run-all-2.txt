@@ -1,0 +1,47 @@
+run-all: 47 checks, 8 at a time, node v24.18.1
+
+PASS fuzz-ai/repro-speed                    0.6s  
+PASS code-review/data_checks                0.6s  
+PASS code-review/repro_ui                   0.6s  
+PASS code-review/repro_misc                 2.2s  
+PASS code-review/fuzz_ai                    3.8s  games 24 steps 11579 events resolved 341 ends {"aligned":7,"lose":15,"win":2} avg day 482 max day 654
+PASS code-review/repro_atmos                0.6s  
+PASS code-review/repro_frame                1.5s  
+PASS fix-data/cinema_check                  0.5s  
+PASS fix-data/music_check                   0.4s  
+PASS code-review/fuzz_def_ui                6.3s  {"ends":{"extinct":4},"events":26,"stuck":0,"frames":2488,"acts":86,"buys":216,"fires":0,"errors":0,"twoSte
+PASS code-review/fuzz_def                   7.0s  games 54 steps 34784 ends {"extinct":40,"aligned":12,"shutdown":2} events with no usable choice 0
+PASS state-save/t_misc                      0.9s  
+PASS state-save/smoke                       3.0s  
+PASS fuzz-ai/methods                       10.7s  games 30, violations 0
+WARN state-save/t_pause                     4.6s  open question, not a defect: the upgrades drawer stops the clock but the music is not ducked (tests/reports/state-save.md calls it intentional)
+PASS state-save/t_lifecycle                11.9s  ends {"ai:lose":1,"def:extinct":1,"ai:aligned":1,"def:aligned":1} max day 1002 music
+PASS fuzz-oversight/repro                   1.4s  
+PASS fuzz-oversight/fallback               11.1s  missing, empty, partial and hostile data all play
+PASS fuzz-ai/fuzz                          24.9s  games: 56  steps: 30699  time: 24.3s
+PASS browser-oversight/share-and-tree       2.9s  
+PASS balance-oversight/run                  7.0s  
+PASS fuzz-ai/edge                          35.0s  E7 checked 64 event choices, 0 text/effect mismatches
+PASS defend/balance                        10.2s  24 policy x difficulty cells, 2 games each: every game ended, rows add up
+WARN data-integrity/validate                1.1s  2 data lint error(s): DEF.measures: duplicate url "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-cal | DEF.measures: duplicate url "https://www.rand.org/pubs/research_reports/RRA2849-1.html" x2
+PASS code-review/fx_lifecycle              35.5s  fx_lifecycle: 117 passed, 0 failed
+PASS data-integrity/plan                    4.1s  
+PASS fix-defend/check                      21.6s  
+PASS fix-index/bal                         23.4s  
+PASS fuzz-ai/monkey                        63.2s  monkey games: 6, frames: 5123, days: 3558, outcomes: {"win":2,"aligned":2,"lose":2}, buys 225, ring ta
+PASS fuzz-oversight/fuzz                   57.3s  games 63 steps 41687 seconds 56.7
+PASS balance-ai/rings                      33.0s  
+WARN state-save/t_resume                   76.6s  AI save -> restore continues identically in only 0/16 games (seed 1 err null/null differing keys: own lossyJSON=false)
+PASS syntax: node --check                        15/15 files parse (index.html inline script, defend/*.js, fx/*.js, browser-side test helpers)
+
+-------------------- WARN (3) --------------------
+WARN state-save/t_pause: open question, not a defect: the upgrades drawer stops the clock but the music is not ducked (tests/reports/state-save.md calls it intentional)
+     rerun: node tests/state-save/t_pause.js
+WARN state-save/t_resume: AI save -> restore continues identically in only 0/16 games (seed 1 err null/null differing keys: own lossyJSON=false)
+     rerun: node tests/state-save/t_resume.js
+WARN data-integrity/validate: 2 data lint error(s): DEF.measures: duplicate url "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-cal | DEF.measures: duplicate url "https://www.rand.org/pubs/research_reports/RRA2849-1.html" x2
+     rerun: node tests/data-integrity/validate.js
+
+============================================================
+OK: 44 passed, 3 warned, 0 failed  (47 checks, 84s)
+Not covered by any node check: real audio output, real animation and layout in a browser. Run with --list to see what is skipped and why.

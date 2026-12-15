@@ -1,0 +1,8 @@
+index: index.html  patch: none  override: {"K":{"ob":0.20,"os":0.7}}  n=15 per origin (60 per cell)
+== hard
+human        7%   7%   7%   7%  all   7%  winDay 625.5  shut/align/repl 54/2/0
+smart        7%   0%   7%  20%  all   8%  winDay   558  shut/align/repl 55/0/0
+tuned        0%   0%   0%  47%  all  12%  winDay   645  shut/align/repl 53/0/0
+stealth      0%   0%   0%   0%  all   0%  winDay     -  shut/align/repl 60/0/0
+stealthH     7%   0%   0%   0%  all   2%  winDay   647  shut/align/repl 59/0/0
+reach        0%   0%   7%   0%  all   2%  winDay   543  shut/align/repl 46/13/0

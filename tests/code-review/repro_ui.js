@@ -18,9 +18,12 @@ const ev = HT.EV.find(e => e.id === 'conscious'); ev.ch[1].go();
 const over = G.A.map((a, i) => [H.REG[i].id, +a.toFixed(4), +H.access(i).toFixed(4)]).filter(x => x[1] > x[2] + 1e-9);
 out.push(['boostA above access()', JSON.stringify(over), over.length ? 'BUG' : 'ok']);
 // --- 3. off-switch value moves while it is still "Idle"
-HT.newGame('T', 'ldn', 'easy'); const g3 = H.G; g3.day = 300; HT.EV.find(e => e.id === 'backlash').ch[1].go();
-out.push(['O changes while oOn=false', 'oOn=' + g3.oOn + ' O=' + g3.O, (!g3.oOn && g3.O > 0) ? 'BUG' : 'ok']);
+// (the game now starts the project on the next day whenever O is above 0, so check after one step, not straight after the choice)
+HT.newGame('T', 'ldn', 'easy'); const g3 = H.G; g3.day = 300; HT.EV.find(e => e.id === 'backlash').ch[1].go(); const o3 = g3.O; HT.step(); if (H.modalOpen) H.closeModal();
+out.push(['O above 0 while still "Idle"', 'O after the choice=' + o3 + ', one day later oOn=' + g3.oOn + ' O=' + (+g3.O.toFixed(2)), (o3 > 0 && !g3.oOn) ? 'BUG' : 'ok']);
 // --- 4. fx tag text for superintelligence
 const html = (() => { HT.newGame('T', 'sv', 'norm'); const g = H.G; g.cp = 9999; return null; })();
-out.push(['super mult', 'U.super.fx.mult=' + HT.U.find(u => u.id === 'super').fx.mult + ' but tag text is the single FXT.mult string "All rates +35%"', 'BUG(text)']);
+for (const u of HT.U.filter(u => u.fx && u.fx.mult)) { const tag = (/All rates \+(\d+)%/.exec(L.ctx.fxTags(u)) || [])[1];
+  out.push([u.id + ' effect tag', 'fx.mult=' + u.fx.mult + ', tag says "All rates +' + tag + '%"', +tag === Math.round(u.fx.mult * 100) ? 'ok' : 'BUG(text)']); }
 for (const r of out) console.log(r[2].padEnd(10), r[0].padEnd(36), r[1]);
+if (out.some(r => r[2] !== 'ok')) process.exitCode = 1;

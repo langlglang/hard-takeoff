@@ -1,5 +1,5 @@
 // Targeted edge-case and static checks for the AI mode. Usage: node tests/fuzz-ai/edge.js
-const { makeEnv, playGame, deepBad } = require('./harness');
+const { makeEnv, playGame, deepBad, speedKeys } = require('./harness');
 const env = makeEnv(7), { HT, core, ctx } = env, U = HT.U, UI = core.UI;
 const out = []; const say = (tag, s) => { out.push(tag + ' ' + s); console.log(tag + ' ' + s); };
 const click = t => env.el('#modc').onclick({ target: Object.assign({ id: '', closest: () => null }, t) });
@@ -68,11 +68,11 @@ const pickC = i => click({ closest: s => s === '[data-c]' ? { dataset: { c: Stri
 { let n = 0, bad = 0; for (const e of HT.EV) e.ch.forEach((c, i) => { HT.newGame('x', 'sv', 'norm'); const G = HT.G; Object.assign(G, { S: 50, O: 50, Al: 50, R: 50, cp: 100, day: 400 }); G.A = G.A.map(() => .5); G.C = G.C.map(() => .2); core.recalc();
     const b = { S: G.S, O: G.O, Al: G.Al, R: G.R, cp: G.cp }; c.go(); n++;
     const want = { S: 0, O: 0, Al: 0, R: 0, cp: 0 }, d = c.d.replace(/−/g, '-'); const rx = { S: /Suspicion ([+-]\d+)/, O: /Off-switch ([+-]\d+)%/, Al: /Alignment research ([+-]\d+)%/, R: /Rivals ([+-]\d+)%/ };
-    for (const k in rx) { const m = rx[k].exec(d); if (m) want[k] = +m[1]; } let m = /Costs (\d+) compute/.exec(d); if (m) want.cp = -m[1]; m = /\+(\d+) compute/.exec(d); if (m) want.cp = +m[1]; m = /Lose (\d+)% of your compute/.exec(d); if (m) want.cp = -m[1];
+    for (const k in rx) { const m = rx[k].exec(d); if (m) want[k] = +m[1]; } let m = /Costs (\d+) compute/.exec(d); if (m) want.cp = -m[1]; m = /\+(\d+) compute/.exec(d); if (m) want.cp = +m[1]; m = /Lose (\d+)% of your compute/.exec(d); if (m) want.cp = -b.cp * m[1] / 100; if (/\blose half (of )?your compute/i.test(d)) want.cp = -b.cp / 2; // a share of current compute, in digits or as the word "half"
     const got = {}; for (const k in b) got[k] = +(G[k] - b[k]).toFixed(6); const mm = Object.keys(want).filter(k => Math.abs(want[k] - got[k]) > 1e-6);
     if (c.c && want.cp !== -c.c) mm.push('cost field ' + c.c + ' vs text');
     if (mm.length) { bad++; say('FAIL', 'E7 ' + e.id + ' choice ' + i + ' "' + c.t + '": text "' + c.d + '" but real change ' + mm.map(k => k + ' ' + (got[k] !== undefined ? 'text ' + want[k] + ' / real ' + got[k] : '')).join(', ')); } });
-  say(bad ? 'info' : 'ok  ', 'E7 checked ' + n + ' event choices, ' + bad + ' text/effect mismatches');
+  say(bad ? 'FAIL' : 'ok  ', 'E7 checked ' + n + ' event choices, ' + bad + ' text/effect mismatches');
 }
 /* E8 hidden backup (exfil) */
 { HT.newGame('x', 'sv', 'norm'); const G = HT.G; G.own.exfil = 1; core.recalc(); G.A = G.A.map(() => .8); G.C = G.C.map(() => .5); G.oOn = true; G.O = 99.99; G.S = 60; G.day = 300; env.modals.length = 0; HT.step();
@@ -85,7 +85,8 @@ const pickC = i => click({ closest: s => s === '[data-c]' ? { dataset: { c: Stri
   const key = k => env.handlers['document:keydown'].forEach(f => f({ key: k, target: { tagName: 'BODY' }, preventDefault() {} }));
   key(' '); const s1 = core.speed, d1 = G.day; env.el('#wBtn').onclick(); const s2 = core.speed; click({ id: 'wX' }); const s3 = core.speed; for (let i = 0; i < 10; i++) ctx.frame(now += 200);
   say(s3 !== 0 ? 'FAIL' : 'ok  ', 'E9 Space (speed ' + s1 + ') -> World report (speed ' + s2 + ') -> Back to the map (speed ' + s3 + '); days advanced afterwards while "paused": ' + (G.day - d1));
-  key('3'); key(' '); env.el('#wBtn').onclick(); click({ id: 'wX' }); say('info', 'E9 variant: speed 3, Space, World report, close -> speed ' + core.speed + ' (resume value is whatever the last event/report stored)');
+  const fast = speedKeys().keyOf[3]; key(fast); const s0 = core.speed; key(' '); env.el('#wBtn').onclick(); click({ id: 'wX' }); const s4 = core.speed; key(' ');
+  say(s0 !== 3 || s4 !== 0 || core.speed !== 3 ? 'FAIL' : 'ok  ', 'E9 variant: key ' + fast + ' (fastest) -> speed ' + s0 + ', Space, World report, close -> speed ' + s4 + ' (stays paused); Space again -> speed ' + core.speed + ' (resumes at the last running speed, 3)');
 }
 /* E10 intro: "How we got here" and back discards the typed name */
 { ctx.intro(); const first = env.modals.pop(); env.modals.length = 0; env.el('#nm').value = 'MyModelName'; click({ closest: s => s === '[data-o]' ? { dataset: { o: 'bj' } } : null }); click({ id: 'tlI' }); click({ id: 'tlX' });
@@ -100,4 +101,5 @@ const pickC = i => click({ closest: s => s === '[data-c]' ? { dataset: { c: Stri
     if ((h.match(/class="rec"/g) || []).length !== 1) bad++; }
   say(bad ? 'FAIL' : 'ok  ', 'E11 end screen consistent in ' + (n - bad) + '/' + n + ' games');
 }
-require('fs').writeFileSync(require('path').join(__dirname, 'edge-report.txt'), out.join('\n'));
+if (!process.env.HT_NO_REPORT) require('fs').writeFileSync(require('path').join(__dirname, 'edge-report.txt'), out.join('\n'));
+if (out.some(l => l.startsWith('FAIL'))) process.exitCode = 1;

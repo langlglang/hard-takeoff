@@ -19,3 +19,11 @@ console.log('HINT missing for str upgrades', HT.U.filter(u => u.t === 'str' && !
 // fmtD calendar check
 console.log('fmtD(0)', H.fmtD(0), 'fmtD(PRESENT)', H.fmtD(H.PRESENT), 'dur(121)', H.dur(121), 'dur(122)', H.dur(122), 'dur(0)', H.dur(0), 'dur(10)', H.dur(10));
 for (let d = 0; d < 3000; d++) { const s = H.dur(d); if (/12 months|NaN|undefined/.test(s) || s === '') { console.log('dur odd', d, JSON.stringify(s)); break; } }
+{ const fails = [];
+  if (badDate.length) fails.push('bad REAL dates'); if (plan.some(p => !(p[0] >= 1)) || plan.some(p => p[0] > H.PRESENT)) fails.push('realPlan day out of 1..PRESENT');
+  if (noFree.length || aiNoFree.length) fails.push('event without a free choice'); if (cyc || unk || ub) fails.push('requirement cycle or unknown id');
+  if (HT.U.some(u => !H.ICON[u.id])) fails.push('missing icon'); if (HT.EV.flatMap(e => e.ch).some(c => c.q && !UI[c.q])) fails.push('event needs unknown upgrade');
+  if (sim.usingFallback) fails.push('Oversight is running on fallback data'); if (Object.values(sim.FIN_REQ).some(q => q && !UI[q]) || Object.values(sim.PERS).flatMap(p => p.goal).some(q => !UI[q]) || Object.values(sim.PERS).flatMap(p => p.methods).some(q => !H.FIN[q])) fails.push('Oversight references unknown ids');
+  if (HT.U.some(u => u.t === 'str' && !sim.HINT[u.id])) fails.push('missing HINT');
+  for (let d = 0; d < 3000; d++) { const s = H.dur(d); if (/12 months|NaN|undefined/.test(s) || s === '') { fails.push('dur(' + d + ') reads ' + JSON.stringify(s)); break; } }
+  console.log(fails.length ? 'FAIL data_checks: ' + fails.join('; ') : 'PASS data_checks'); if (fails.length) process.exitCode = 1; }

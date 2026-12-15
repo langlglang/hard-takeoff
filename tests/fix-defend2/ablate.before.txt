@@ -1,0 +1,13 @@
+games per cell: 600 (150 per AI personality). win% | aligned/shutdown share of all games | switch armed%, used% | Containment measures owned | end phase: started%, days from its start to extinction in lost games, % progress per day
+
+== easy
+oldbot          win  82 | aligned  72 shutdown  10 | armed  12 used  12 | contain owned  4.9 | end started  83 lasted  210 days,  0.29 %/day | avg game 752 days | by AI  80  87  85  77
+oldbot_noContain win  83 | aligned  83 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started  75 lasted  182 days,  0.36 %/day | avg game 704 days | by AI  87  81  87  77
+
+== norm
+oldbot          win  62 | aligned  54 shutdown   9 | armed  10 used  10 | contain owned  4.2 | end started  95 lasted  202 days,  0.36 %/day | avg game 747 days | by AI  64  58  63  64
+oldbot_noContain win  61 | aligned  61 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started  93 lasted  174 days,  0.43 %/day | avg game 699 days | by AI  63  63  61  57
+
+== hard
+oldbot          win  27 | aligned  21 shutdown   6 | armed   6 used   6 | contain owned  3.6 | end started 100 lasted  189 days,  0.49 %/day | avg game 696 days | by AI  29  29  21  28
+oldbot_noContain win  27 | aligned  27 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started 100 lasted  161 days,  0.58 %/day | avg game 650 days | by AI  29  29  26  23

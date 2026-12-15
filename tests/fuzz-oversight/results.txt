@@ -1,92 +1,101 @@
-games 756 steps 498809 seconds 186.9
+games 1056 steps 772576 seconds 169.0
 
 outcomes (policy: aligned/shutdown/extinct/defunded/timeout, avg day, avg measures owned)
-easy/nothing             0/0/10/2/0         821   0.0
-easy/nothing_first       0/0/6/6/0          823   0.0
-easy/ignore_events       0/0/12/0/0         864   0.0
-easy/taps_only           0/0/12/0/0         814   0.0
-easy/random              0/0/0/12/0         137   3.2
-easy/balanced            11/0/0/1/0         712  38.2
-easy/tree_detect         0/0/12/0/0         844  14.0
-easy/tree_align          6/0/4/2/0          750  14.0
-easy/tree_govern         0/0/8/4/0          985  14.0
-easy/tree_contain        0/0/0/12/0         363  11.7
-easy/spam_actions        0/0/0/12/0         531   0.0
-easy/restrict_toggle     0/0/0/12/0         128   5.8
-easy/audit_spam          6/0/6/0/0          949  53.4
-easy/fire_always         1/10/1/0/0         819  55.1
-easy/fire_no_hunt        9/0/3/0/0         1287  56.0
-easy/force_all           0/0/0/12/0         157  10.3
-easy/buy_cheapest        7/0/4/1/0         1075  53.3
-easy/align_rush          11/0/1/0/0         691  35.8
-easy/hostile             0/0/0/12/0         784  32.5
-easy/cheat_rich          4/8/0/0/0          261  56.0
-easy/cheat_spam          0/0/7/5/0          722   0.0
-norm/nothing             0/0/10/2/0         747   0.0
-norm/nothing_first       0/0/6/6/0          764   0.0
-norm/ignore_events       0/0/12/0/0         805   0.0
-norm/taps_only           0/0/12/0/0         773   0.0
-norm/random              0/0/0/12/0         147   3.8
-norm/balanced            11/0/1/0/0         802  32.6
-norm/tree_detect         0/0/12/0/0         796  14.0
-norm/tree_align          4/0/6/2/0          826  14.0
-norm/tree_govern         0/0/8/4/0          875  14.0
-norm/tree_contain        0/0/0/12/0         257   9.5
-norm/spam_actions        0/0/1/11/0         557   0.0
-norm/restrict_toggle     0/0/0/12/0         128   6.5
-norm/audit_spam          0/0/12/0/0         825  25.5
-norm/fire_always         0/7/5/0/0          848  52.4
-norm/fire_no_hunt        4/0/8/0/0         1235  55.5
-norm/force_all           0/0/0/12/0         174  11.4
-norm/buy_cheapest        5/0/5/2/0         1045  52.2
-norm/align_rush          10/0/2/0/0         751  35.3
-norm/hostile             0/0/2/10/0         730  28.8
-norm/cheat_rich          8/4/0/0/0          270  56.0
-norm/cheat_spam          0/0/3/9/0          249   0.0
-hard/nothing             0/0/11/1/0         697   0.0
-hard/nothing_first       0/0/6/6/0          671   0.0
-hard/ignore_events       0/0/12/0/0         760   0.0
-hard/taps_only           0/0/12/0/0         718   0.0
-hard/random              0/0/0/12/0         183   4.6
-hard/balanced            3/0/9/0/0          809  28.3
-hard/tree_detect         0/0/12/0/0         737  14.0
-hard/tree_align          0/0/10/2/0         872  13.9
-hard/tree_govern         0/0/9/3/0          815  13.8
-hard/tree_contain        0/0/1/11/0         347  10.3
-hard/spam_actions        0/0/3/9/0          590   0.0
-hard/restrict_toggle     0/0/0/12/0         137   6.3
-hard/audit_spam          0/0/12/0/0         758  13.7
-hard/fire_always         0/3/9/0/0          796  44.6
-hard/fire_no_hunt        0/0/12/0/0        1017  51.9
-hard/force_all           0/0/0/12/0         172  10.8
-hard/buy_cheapest        0/0/11/1/0         925  50.2
-hard/align_rush          7/0/5/0/0          808  37.9
-hard/hostile             0/0/3/9/0          676  24.7
-hard/cheat_rich          12/0/0/0/0         273  56.0
-hard/cheat_spam          0/0/0/12/0           1   0.0
+easy/nothing             0/0/16/0/0         556   0.0
+easy/nothing_first       0/0/16/0/0         558   0.0
+easy/ignore_events       0/0/16/0/0         563   0.0
+easy/taps_only           0/0/16/0/0         521   0.0
+easy/random              0/0/11/5/0         556  12.8
+easy/balanced            15/0/1/0/0         712  38.7
+easy/tree_detect         0/0/16/0/0         575  14.0
+easy/tree_align          0/0/16/0/0         589  14.0
+easy/tree_govern         0/0/16/0/0         867  14.0
+easy/tree_contain        0/0/4/12/0         595  12.9
+easy/spam_actions        0/0/16/0/0         551   0.0
+easy/restrict_toggle     0/0/16/0/0         558  18.3
+easy/audit_spam          15/0/1/0/0         741  55.3
+easy/fire_always         1/8/7/0/0          741  53.6
+easy/fire_no_hunt        9/0/7/0/0          840  55.6
+easy/force_all           0/0/15/1/0         696  26.2
+easy/buy_cheapest        4/0/12/0/0         848  53.8
+easy/align_rush          0/0/16/0/0         599  38.4
+easy/hostile             1/0/15/0/0         763  32.4
+easy/cheat_rich          0/16/0/0/0         198  56.0
+easy/cheat_stall         0/0/0/16/0        3000   0.0
+easy/cheat_spam          0/0/16/0/0        1066   0.0
+norm/nothing             0/0/15/1/0         519   0.0
+norm/nothing_first       0/0/16/0/0         540   0.0
+norm/ignore_events       0/0/16/0/0         548   0.0
+norm/taps_only           0/0/16/0/0         507   0.0
+norm/random              0/0/7/9/0          505  11.7
+norm/balanced            10/0/6/0/0         704  36.7
+norm/tree_detect         0/0/16/0/0         556  14.0
+norm/tree_align          0/0/15/1/0         565  13.9
+norm/tree_govern         0/0/16/0/0         807  13.9
+norm/tree_contain        0/0/9/7/0          624  12.8
+norm/spam_actions        0/0/14/2/0         527   0.0
+norm/restrict_toggle     0/0/16/0/0         563  18.3
+norm/audit_spam          9/0/7/0/0          742  46.3
+norm/fire_always         1/4/11/0/0         715  48.8
+norm/fire_no_hunt        4/0/12/0/0         717  51.7
+norm/force_all           0/0/14/2/0         641  24.1
+norm/buy_cheapest        2/0/14/0/0         755  47.8
+norm/align_rush          0/0/16/0/0         548  33.3
+norm/hostile             0/0/16/0/0         687  28.3
+norm/cheat_rich          0/16/0/0/0         201  56.0
+norm/cheat_stall         0/0/0/16/0        3000   0.0
+norm/cheat_spam          0/0/16/0/0        1032   0.0
+hard/nothing             0/0/16/0/0         509   0.0
+hard/nothing_first       0/0/16/0/0         514   0.0
+hard/ignore_events       0/0/16/0/0         510   0.0
+hard/taps_only           0/0/16/0/0         485   0.0
+hard/random              0/0/9/7/0          484  10.9
+hard/balanced            5/0/11/0/0         648  30.3
+hard/tree_detect         0/0/16/0/0         522  14.0
+hard/tree_align          0/0/16/0/0         535  13.7
+hard/tree_govern         0/0/16/0/0         751  14.0
+hard/tree_contain        0/0/9/7/0          564  12.4
+hard/spam_actions        0/0/15/1/0         497   0.0
+hard/restrict_toggle     0/0/16/0/0         513  16.3
+hard/audit_spam          1/0/15/0/0         671  35.8
+hard/fire_always         1/1/14/0/0         683  43.3
+hard/fire_no_hunt        0/0/16/0/0         580  43.5
+hard/force_all           0/0/15/1/0         609  23.0
+hard/buy_cheapest        0/0/16/0/0         655  44.6
+hard/align_rush          0/0/16/0/0         506  28.8
+hard/hostile             0/0/16/0/0         617  25.4
+hard/cheat_rich          0/16/0/0/0         201  56.0
+hard/cheat_stall         0/0/0/16/0        3000   0.0
+hard/cheat_spam          0/0/16/0/0         935   0.0
 
-kinds { extinct: 328, defunded: 286, aligned: 125, shutdown: 35 } 
-fire { sab: 20, part: 29, full: 34, refused: 128855 } takedown ok/fail 986 724 dc killed copy 50 backdoor games 36 rollouts 251 fins { nuke: 124, war: 88, robots: 114, grid: 124, crash: 4 }
+kinds { extinct: 822, defunded: 107, aligned: 78, shutdown: 67 } 
+fire { sab: 4, part: 17, full: 65, refused: 175761 } takedown ok/fail 1448 883 dc killed copy 240 backdoor games 3 rollouts 206 fins {
+  crash: 160,
+  war: 148,
+  swarm: 86,
+  nuke: 142,
+  robots: 133,
+  slow: 19,
+  plague: 69,
+  grid: 122,
+  nano: 66,
+  mind: 26
+}
 acts {
-  audit: 15818,
-  robots: 349,
-  restrict: 64494,
-  dc: 1188,
-  'restrict:lift': 64217,
-  takedown: 1710
-} forced { robots: 268, restrict: 11690, dc: 463, takedown: 66 }
+  audit: 18882,
+  robots: 920,
+  dc: 4019,
+  restrict: 267785,
+  'restrict:lift': 267154,
+  takedown: 2331
+} forced { robots: 755, dc: 2595, restrict: 81517, takedown: 53 }
 measures bought at least once (any): 56 / 56; by legal players: 56 / 56; max owned in one legal game: 56
 never bought by a legal player: (none)
 events shown: 27 / 27 ; choices taken: 85 / 86 ; never taken: weights_copy#0
-illegal probes 2773455 after-over probes 6192 texts checked 316609 align choices ignored during rollout 115
+illegal probes 5161866 after-over probes 9666 texts checked 813569 align choices ignored during rollout 57
+games ended by the day-3000 cap (cheat policies only are expected): {"cheat_stall":48} | longest legal game: 1181 days
 static: {"strNoHint":[]}
-fx differential (which outputs moved): {"evidence":["A","C","S","M","Al","race","cp","comp","cps","aiOwn","fin","caught"],"align":["A","C","S","M","Al","race","cp","comp","day","cps","aiOwn","fin","caught","over"],"switch":["O"],"slowAdopt":["A","C","S","M","Al","race","cp","comp","cps","aiOwn","fin","caught"],"slowControl":["A","C","S","M","Al","race","cp","comp","cps","aiOwn","fin","caught"],"mandate":["M","cp"],"budget":["cp"],"antiDeception":["A","C","S","M","Al","race","cp","comp","fin","caught"],"antiExfil":["A","C","S","M","Al","race","cp","comp","cps","aiOwn","fin","caught"],"antiPhysical":["A","C","S","M","cp","comp","fin"],"race":["A","C","S","M","Al","race","cp","comp","cps","aiOwn","fin","caught"],"comply":["A","C","S","M","Al","race","cp","comp","cps","aiOwn","fin"]}
-determinism: {"same":6,"restore":6,"restoreDetail":" balanced:aligned@818/aligned@818 random:defunded@115/defunded@115 spam_actions:defunded@522/defunded@522 fire_always:shutdown@858/shutdown@858 cheat_rich:aligned@282/aligned@282 force_all:defunded@160/defunded@160"}
+fx differential (which outputs moved): {"evidence":["A","C","S","M","Al","race","cp","comp","day","caught"],"align":["A","C","S","M","Al","race","cp","comp","day"],"switch":["A","C","S","M","Al","O","race","cp","comp","day"],"slowAdopt":["A","C","S","M","Al","race","cp","comp","day","cps","fin","caught","over"],"slowControl":["A","C","S","M","Al","race","cp","comp","day"],"mandate":["M","cp"],"budget":["A","C","S","M","Al","race","cp","comp","day","cps"],"antiDeception":["A","C","S","M","Al","race","cp","comp","day","caught"],"antiExfil":["A","C","S","M","Al","race","cp","comp","day","cps","fin","caught","over"],"antiPhysical":["A","C","S","M","Al","race","cp","comp","day"],"race":["A","C","S","M","Al","race","cp","comp","day"],"comply":["A","C","S","M","Al","race","cp","comp","day"]}
+determinism: {"same":6,"restore":6,"restoreDetail":" balanced:extinct@600/extinct@600 random:defunded@386/defunded@386 spam_actions:extinct@529/extinct@529 fire_always:shutdown@889/shutdown@889 cheat_rich:shutdown@199/shutdown@199 force_all:extinct@604/extinct@604"}
 
-VIOLATIONS: 6 kinds
-- buy threw on junk id | count 93627 in 704 games | first: {"policy":"nothing","diff":"easy","seed":1,"pers":"loud","day":6,"detail":"__proto__: Cannot read properties of undefined (reading 'filter')"}
-- state changed after game over: tap fund ring | count 774 in 756 games | first: {"policy":"nothing","diff":"easy","seed":1,"pers":"loud","day":706,"detail":" cp:364.20824616509094->366.20824616509094"}
-- state changed after game over: tap incident ring | count 774 in 756 games | first: {"policy":"nothing","diff":"easy","seed":1,"pers":"loud","day":706,"detail":" S:78.2790728320346->78.50333328244083 def.M:73.26365339343756->74.46365339343757 def.aud:[0,0,0,0,0,0,0,0,0,0,0]->[736,0,0,0,0,0,0,0,0,0,0] def.mg:46.58784446041504->47.787844460415045 def.inc:{\"t\":0,\"x\":16}->{\"t\":1,\"x\":16} def.peakE:78.385677353235->78.50333328244083"}
-- state changed after game over: choose | count 774 in 756 games | first: {"policy":"nothing","diff":"easy","seed":1,"pers":"loud","day":706,"detail":" cp:364.20824616509094->266.20824616509094 S:78.2790728320346->89.7347812029731 O:0->38 A:[1,1,1,1,1,0.9991983858239267,1,1,1,1,1]->[0.6347973724887199,0.6347973724887199,0.6347973724887199,0. C:[0.9993335658275783,0.9969437021912116,0.9976097503275326,0.->[0.4745204487822981,0.4745204487822981,0.47"}
-- positive alignment choice lowered alignment | count 1 in 1 games | first: {"policy":"tree_align","diff":"norm","seed":4,"pers":"swarm","day":404,"detail":"align_faking#2 99.95407607836434->99.5"}
-- choice effect moved the wrong way | count 1 in 1 games | first: {"policy":"tree_align","diff":"norm","seed":4,"pers":"swarm","day":404,"detail":"align_faking#2 align +9: 99.95407607836434->99.5"}
+VIOLATIONS: 0 kinds

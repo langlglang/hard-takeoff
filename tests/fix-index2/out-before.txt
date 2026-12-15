@@ -1,0 +1,31 @@
+index: index.html  patch: none  n=25 per origin (100 per cell)
+== easy
+human       88%  84%  96%  72%  all  85%  winDay   611  shut/align/repl 15/0/0
+smart      100%  96% 100% 100%  all  99%  winDay   574  shut/align/repl 1/0/0
+tuned      100% 100% 100% 100%  all 100%  winDay   620  shut/align/repl 0/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   601  shut/align/repl 0/0/0
+stealthH    92% 100% 100% 100%  all  98%  winDay   652  shut/align/repl 2/0/0
+stealth4   100% 100% 100% 100%  all 100%  winDay   551  shut/align/repl 0/0/0
+reach       16%  20% 100%  52%  all  47%  winDay   544  shut/align/repl 53/0/0
+cheapest    32%  32%  48%  36%  all  37%  winDay   681  shut/align/repl 63/0/0
+random      40%  44%  36%  60%  all  45%  winDay   654  shut/align/repl 55/0/0
+== norm
+human       48%  68%  76%  56%  all  62%  winDay 618.5  shut/align/repl 38/0/0
+smart       80%  60%  80%  60%  all  70%  winDay 566.5  shut/align/repl 30/0/0
+tuned       92%  92% 100% 100%  all  96%  winDay   639  shut/align/repl 4/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay 612.5  shut/align/repl 0/0/0
+stealthH    68%  92%  84%  84%  all  82%  winDay   659  shut/align/repl 18/0/0
+stealth4   100% 100% 100% 100%  all 100%  winDay   553  shut/align/repl 0/0/0
+reach       36%  28%  76%  56%  all  49%  winDay   543  shut/align/repl 51/0/0
+cheapest    20%  28%  12%  36%  all  24%  winDay   618  shut/align/repl 56/20/0
+random       8%  20%   0%  12%  all  10%  winDay 639.5  shut/align/repl 60/30/0
+== hard
+human       16%  28%  28%  36%  all  27%  winDay   612  shut/align/repl 70/3/0
+smart       12%   8%  24%  20%  all  16%  winDay 574.5  shut/align/repl 84/0/0
+tuned        8%  16%  40%  72%  all  34%  winDay   641  shut/align/repl 66/0/0
+stealth    100%  96%  96% 100%  all  98%  winDay 609.5  shut/align/repl 2/0/0
+stealthH    28%  32%  60%  60%  all  45%  winDay   657  shut/align/repl 55/0/0
+stealth4    40%  40%  56%  92%  all  57%  winDay   563  shut/align/repl 43/0/0
+reach       32%  24%   4%   4%  all  16%  winDay   531  shut/align/repl 64/20/0
+cheapest     0%   0%   0%   0%  all   0%  winDay     -  shut/align/repl 33/67/0
+random       0%   4%   4%   0%  all   2%  winDay 605.5  shut/align/repl 39/59/0

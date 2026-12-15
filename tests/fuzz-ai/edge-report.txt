@@ -1,13 +1,13 @@
 ok   E1 upgrades reachable: 50/50
 ok   E1 upgrade prerequisites exist 
 ok   E1 every fx key is known to calc() and has a label 
-ok   E1 icons/status/text present. missing icon:[] status:[] text:[]  (no https source url: policy)
+ok   E1 icons/status/text present. missing icon:[] status:[] text:[]  (no https source url: none)
 ok   E1 event requirements exist 
 ok   E1 every event has a choice with no requirement and no cost 
 ok   E1 extinction methods: 10 choices, FIN has 10 missing[] unknown[]
 ok   E1 "Recursive self-improvement" tag says All rates +35%, real effect is +35%
 ok   E1 "Superintelligence" tag says All rates +50%, real effect is +50%
-info E2 example: over=aligned at day 477 -> after 400 more __HT.step(): over=aligned, day 477
+info E2 example: over=aligned at day 504 -> after 400 more __HT.step(): over=aligned, day 504
 ok   E2 __HT.step() after game over: 24 finished games x 400 steps -> end() ran again 0 times, outcome changed in 0 games, __HT.buy() accepted after game over in 0/24
 ok   E3 buy(unknown id) -> false
 ok   E3 buy() -> false
@@ -21,11 +21,10 @@ ok   E5 pause(day 250, until 370) then treaty "Accept the cap"(day 260) -> slowU
 ok   E6 name ending in a lone surrogate (what .slice(0,18) leaves of an emoji at position 18): no throw | G.over=aligned end modal shown=true
 info E6 intro flow: typed 17 chars + emoji -> G.name ends with lone surrogate: false (length 19)
 ok   E6 HTML in name is escaped on the end screen: true
-ok   E6 share link: https://x.com/intent/tweet?text=My%20AI%... text="My AI "<img src=x onerror=1>&"'" got aligned by researchers after 3 years, 1 month on MISALIGNED, with 0% of the world under its control. 0 of the 0 a..."
-FAIL E7 endgame choice 1 "Start a nuclear war": text "Very fast. The off-switch surges. You lose half your compute" but real change cp text 0 / real -50
-info E7 checked 64 event choices, 1 text/effect mismatches
+ok   E6 share link: https://x.com/intent/tweet?text=My%20AI%... text="My AI "<img src=x onerror=1>&"'" got aligned by researchers after 2 years, 10 months on MISALIGNED, with 0% of the world under its control. 0 of the 0..."
+ok   E7 checked 64 event choices, 0 text/effect mismatches
 ok   E8 backup survives exactly one shutdown: first {"over":null,"O":55,"backup":true,"C0":0.264}, second -> lose
 ok   E9 Space (speed 0) -> World report (speed 0) -> Back to the map (speed 0); days advanced afterwards while "paused": 0
-info E9 variant: speed 3, Space, World report, close -> speed 0 (resume value is whatever the last event/report stored)
+ok   E9 variant: key 4 (fastest) -> speed 3, Space, World report, close -> speed 0 (stays paused); Space again -> speed 3 (resumes at the last running speed, 3)
 ok   E10 typed "MyModelName", opened timeline, Back -> intro re-rendered with name field value="MyModelName" (origin kept: true)
 ok   E11 end screen consistent in 24/24 games

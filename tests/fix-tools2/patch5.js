@@ -1,0 +1,24 @@
+const fs=require('fs'),p=require('path');
+const T=n=>p.join(__dirname,'..','code-review',n);
+const rep=(f,a,b)=>{let s=fs.readFileSync(f,'utf8');const n=s.split(a).length-1;if(n!==1)throw new Error(n+' matches in '+f+': '+a.slice(0,70));fs.writeFileSync(f,s.replace(a,()=>b))};
+const app=(f,b)=>{let s=fs.readFileSync(f,'utf8');fs.writeFileSync(f,s.replace(/\s*$/,'\n')+b+'\n')};
+const pre=(f,b)=>{let s=fs.readFileSync(f,'utf8');fs.writeFileSync(f,b+'\n'+s)};
+let f=T('repro_misc.js');
+pre(f,"// Regression checks for five defects from tests/reports/code-review.md. Each prints what it saw and ok/FAIL; exit code 1 on any FAIL.\nlet FAILS = 0; const V = c => { if (!c) FAILS++; return c ? 'ok  ' : 'FAIL'; };");
+rep(f,"console.log('1. name field: suggested', n0,","console.log(V(tl && h1.includes('MyOwnName') && n1 === 'MyOwnName'), '1. name field: suggested', n0,");
+rep(f,"const det = String(L.el('#det').innerHTML); console.log('2. super panel:',","const det = String(L.el('#det').innerHTML), su = L.HT.U.find(u => u.id === 'super'); console.log(V(det.includes('All rates +' + Math.round(su.fx.mult * 100) + '%')), '2. super panel:',");
+rep(f,"const r = sim.report(); console.log('3. log:","const r = sim.report(); console.log(V(r.caught === 0 && r.hiddenN === 3), '3. log:");
+rep(f,"const p = H.realPlan().filter(x => x[0] > H.PRESENT); console.log('4. realPlan:","const p = H.realPlan().filter(x => x[0] > H.PRESENT); console.log(V(late === 0), '4. realPlan:");
+rep(f,"const day = H.G.day; L.el('#upBtn').onclick(); console.log('5. event modal","const day = H.G.day; L.el('#upBtn').onclick(); console.log(V(H.modalOpen && !H.drOpen), '5. event modal");
+app(f,"if (FAILS) process.exitCode = 1;");
+f=T('repro_frame.js');
+rep(f,"const load = require('./dom2');","const load = require('./dom2');\n// Frame-loop checks. A/B: under prefers-reduced-motion the map canvas must not animate. C: the loop never runs away. Exit code 1 on any FAIL.\nlet FAILS = 0; const V = c => { if (!c) FAILS++; return c ? 'ok  ' : 'FAIL'; };");
+rep(f,"console.log('A. reduced motion, paused,","console.log(V(H.reduce === true && radii.every(r => JSON.stringify(r) === JSON.stringify(radii[0]))), 'A. reduced motion, paused,");
+rep(f,"console.log('B. reduced motion: ring pulse","console.log(V(r[0].length > 0 && r.every(x => JSON.stringify(x) === JSON.stringify(r[0]))), 'B. reduced motion: ring pulse");
+rep(f,"      if (H.speed !== 3) console.log('speed after event', H.speed); } }","      if (H.speed !== 3) { console.log(V(false), 'speed after event', H.speed); } } }");
+rep(f,"console.log('C. frame loop: frames',","console.log(V(!!H.G.over && maxStepsPerFrame <= 3 && twoModal === 0 && H.speed === 0 && H.modalOpen), 'C. frame loop: frames',");
+app(f,"if (FAILS) process.exitCode = 1;");
+f=T('repro_atmos.js');
+rep(f,"// Shows that in Oversight the overlay reads true control (G.C) rather than what the player is shown (G.Cv).","// Checks that in Oversight the overlay follows what the player is shown (G.Cv), not the AI's hidden control (G.C),\n// and that the rain does appear when the shown value is high (so the first check cannot pass on a dead overlay). Exit code 1 on FAIL.");
+rep(f,"console.log('Oversight, true control 80%, shown lower bound 10%:', JSON.stringify(run(hiddenTruth)));\nconsole.log('Oversight, true control 10%, shown lower bound 10%:', JSON.stringify(run(lowTruth)));",
+"const shownHigh = { day: 300, A, C: Array(11).fill(.8), Cv: Array(11).fill(.8), O: 0, Al: 0, R: 0, mode: 'def' };\nconst aiMode = { day: 300, A, C: Array(11).fill(.8), O: 0, Al: 0, R: 0 };\nlet FAILS = 0; const row = (label, G, want) => { const r = run(G), okk = r.init && r.stats.frames > 100 && (want ? r.glyphDraws > 0 : r.glyphDraws === 0); if (!okk) FAILS++; console.log(okk ? 'ok  ' : 'FAIL', label + ':', JSON.stringify(r)); };\nrow('Oversight, true control 80%, shown 10% -> no rain', hiddenTruth, false);\nrow('Oversight, true control 10%, shown 10% -> no rain', lowTruth, false);\nrow('Oversight, shown 80% -> rain', shownHigh, true);\nrow('AI mode, control 80% -> rain', aiMode, true);\nif (FAILS) process.exitCode = 1;");

@@ -1,0 +1,28 @@
+index: index.html  patch: none  n=50 per origin (200 per cell)
+== easy
+human       88%  84%  92%  76%  all  85%  winDay 605.5  shut/align/repl 30/0/0
+smart      100%  98% 100% 100%  all 100%  winDay   574  shut/align/repl 1/0/0
+tuned      100% 100% 100% 100%  all 100%  winDay   621  shut/align/repl 0/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   602  shut/align/repl 0/0/0
+stealthH    92% 100%  98% 100%  all  98%  winDay   656  shut/align/repl 5/0/0
+reach        8%  14% 100%  50%  all  43%  winDay   544  shut/align/repl 114/0/0
+cheapest    36%  30%  42%  48%  all  39%  winDay   652  shut/align/repl 122/0/0
+random      40%  44%  50%  44%  all  45%  winDay   656  shut/align/repl 111/0/0
+== norm
+human       62%  58%  82%  68%  all  68%  winDay   618  shut/align/repl 65/0/0
+smart       76%  60%  80%  70%  all  72%  winDay   566  shut/align/repl 57/0/0
+tuned       94%  94% 100% 100%  all  97%  winDay 637.5  shut/align/repl 6/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   620  shut/align/repl 0/0/0
+stealthH    78%  80%  88%  90%  all  84%  winDay   660  shut/align/repl 32/0/0
+reach       32%  24%  78%  60%  all  49%  winDay   545  shut/align/repl 103/0/0
+cheapest    20%  20%  16%  26%  all  21%  winDay   619  shut/align/repl 111/48/0
+random      10%  20%   8%  10%  all  12%  winDay   636  shut/align/repl 113/63/0
+== hard
+human       26%  22%  32%  58%  all  35%  winDay   618  shut/align/repl 126/5/0
+smart       24%  34%  18%  40%  all  29%  winDay   580  shut/align/repl 142/0/0
+tuned       10%   8%  12%  66%  all  24%  winDay   648  shut/align/repl 152/0/0
+stealth     26%  20%  30%  90%  all  42%  winDay   618  shut/align/repl 117/0/0
+stealthH    12%  16%   4%  56%  all  22%  winDay   672  shut/align/repl 156/0/0
+reach       18%  22%   2%  40%  all  21%  winDay   551  shut/align/repl 81/78/0
+cheapest     0%   0%   2%   2%  all   1%  winDay 600.5  shut/align/repl 41/157/0
+random       0%   0%   0%   0%  all   0%  winDay     -  shut/align/repl 77/123/0

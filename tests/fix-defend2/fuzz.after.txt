@@ -1,0 +1,100 @@
+games 1008 steps 636001 seconds 287.7
+
+outcomes (policy: aligned/shutdown/extinct/defunded/timeout, avg day, avg measures owned)
+easy/nothing             0/0/16/0/0         557   0.0
+easy/nothing_first       0/0/16/0/0         558   0.0
+easy/ignore_events       0/0/16/0/0         560   0.0
+easy/taps_only           0/0/16/0/0         517   0.0
+easy/random              0/0/16/0/0         632  14.5
+easy/balanced            15/0/1/0/0         691  38.3
+easy/tree_detect         0/0/16/0/0         585  14.0
+easy/tree_align          0/0/16/0/0         593  14.0
+easy/tree_govern         0/0/16/0/0         878  14.0
+easy/tree_contain        0/0/15/1/0         668  13.6
+easy/spam_actions        0/0/15/1/0         541   0.0
+easy/restrict_toggle     0/0/16/0/0         563  18.4
+easy/audit_spam          15/0/1/0/0         750  55.1
+easy/fire_always         1/8/7/0/0          748  54.3
+easy/fire_no_hunt        9/0/7/0/0          839  55.0
+easy/force_all           0/0/16/0/0         720  26.8
+easy/buy_cheapest        3/0/13/0/0         832  51.6
+easy/align_rush          0/0/16/0/0         605  38.8
+easy/hostile             1/0/15/0/0         768  32.5
+easy/cheat_rich          0/16/0/0/0         196  56.0
+easy/cheat_spam          0/0/16/0/0        1054   0.0
+norm/nothing             0/0/16/0/0         529   0.0
+norm/nothing_first       0/0/16/0/0         541   0.0
+norm/ignore_events       0/0/16/0/0         549   0.0
+norm/taps_only           0/0/16/0/0         505   0.0
+norm/random              0/0/16/0/0         588  13.5
+norm/balanced            9/0/7/0/0          699  35.5
+norm/tree_detect         0/0/16/0/0         562  14.0
+norm/tree_align          0/0/16/0/0         568  13.9
+norm/tree_govern         0/0/16/0/0         815  14.0
+norm/tree_contain        0/0/14/2/0         642  13.1
+norm/spam_actions        0/0/16/0/0         535   0.0
+norm/restrict_toggle     0/0/16/0/0         558  18.1
+norm/audit_spam          7/0/9/0/0          728  45.4
+norm/fire_always         0/3/13/0/0         719  48.2
+norm/fire_no_hunt        4/0/12/0/0         706  49.9
+norm/force_all           0/0/16/0/0         669  25.0
+norm/buy_cheapest        1/0/15/0/0         748  48.1
+norm/align_rush          0/0/16/0/0         554  34.2
+norm/hostile             1/0/15/0/0         701  29.9
+norm/cheat_rich          0/16/0/0/0         200  56.0
+norm/cheat_spam          0/0/16/0/0         993   0.0
+hard/nothing             0/0/16/0/0         501   0.0
+hard/nothing_first       0/0/16/0/0         515   0.0
+hard/ignore_events       0/0/16/0/0         510   0.0
+hard/taps_only           0/0/16/0/0         485   0.0
+hard/random              0/0/14/2/0         549  12.1
+hard/balanced            5/0/11/0/0         657  30.9
+hard/tree_detect         0/0/16/0/0         519  14.0
+hard/tree_align          0/0/16/0/0         532  13.6
+hard/tree_govern         0/0/16/0/0         770  14.0
+hard/tree_contain        0/0/16/0/0         612  12.8
+hard/spam_actions        0/0/16/0/0         505   0.0
+hard/restrict_toggle     0/0/16/0/0         515  16.3
+hard/audit_spam          0/0/16/0/0         667  36.2
+hard/fire_always         1/0/15/0/0         670  40.9
+hard/fire_no_hunt        0/0/16/0/0         578  43.6
+hard/force_all           0/0/16/0/0         627  23.6
+hard/buy_cheapest        0/0/16/0/0         646  42.9
+hard/align_rush          0/0/16/0/0         508  28.5
+hard/hostile             0/0/16/0/0         634  28.4
+hard/cheat_rich          0/16/0/0/0         200  56.0
+hard/cheat_spam          0/0/16/0/0         973   0.0
+
+kinds { extinct: 883, aligned: 72, defunded: 6, shutdown: 65 } 
+fire { sab: 3, part: 16, full: 63, refused: 175033 } takedown ok/fail 1438 875 dc killed copy 259 backdoor games 3 rollouts 199 fins {
+  crash: 156,
+  robots: 121,
+  war: 171,
+  nuke: 136,
+  swarm: 82,
+  grid: 118,
+  slow: 17,
+  plague: 74,
+  nano: 65,
+  mind: 15
+}
+acts {
+  audit: 18857,
+  robots: 925,
+  dc: 4063,
+  restrict: 266609,
+  takedown: 2313,
+  'restrict:lift': 265997
+} forced { robots: 765, dc: 2536, restrict: 81675, takedown: 61 }
+measures bought at least once (any): 56 / 56; by legal players: 56 / 56; max owned in one legal game: 56
+never bought by a legal player: (none)
+events shown: 27 / 27 ; choices taken: 85 / 86 ; never taken: weights_copy#0
+illegal probes 5148368 after-over probes 8208 texts checked 781986 align choices ignored during rollout 52
+games ended by the day-3000 cap (cheat policies only are expected): {} | longest legal game: 1181 days
+static: {"strNoHint":[]}
+fx differential (which outputs moved): {"evidence":["A","C","S","M","Al","race","cp","comp","day","caught"],"align":["A","C","S","M","Al","race","cp","comp","day"],"switch":["A","C","S","M","Al","O","race","cp","comp","day"],"slowAdopt":["A","C","S","M","Al","race","cp","comp","day","cps","fin","caught","over"],"slowControl":["A","C","S","M","Al","race","cp","comp","day","caught"],"mandate":["M","cp"],"budget":["A","C","S","M","Al","race","cp","comp","day","caught"],"antiDeception":["A","C","S","M","Al","race","cp","comp","day","caught"],"antiExfil":["A","C","S","M","Al","race","cp","comp","day","cps","fin","caught","over"],"antiPhysical":["A","C","S","M","Al","race","cp","comp","day"],"race":["A","C","S","M","Al","race","cp","comp","day","caught"],"comply":["A","C","S","M","Al","race","cp","comp","day"]}
+determinism: {"same":6,"restore":6,"restoreDetail":" balanced:extinct@558/extinct@558 random:extinct@499/extinct@499 spam_actions:extinct@529/extinct@529 fire_always:shutdown@889/shutdown@889 cheat_rich:shutdown@199/shutdown@199 force_all:extinct@604/extinct@604"}
+
+VIOLATIONS: 2 kinds
+- missed hidden upgrades not all listed | count 3 in 3 games | first: {"policy":"buy_cheapest","diff":"easy","seed":13,"pers":"loud","day":1014,"detail":"6 unseen, missIds 7"}
+- a decision closed the institute | count 1 in 1 games | first: {"policy":"tree_contain","diff":"norm","seed":16,"pers":"swarm","day":593,"detail":"grid_anomaly#0 0->0"}

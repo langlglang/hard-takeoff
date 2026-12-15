@@ -66,7 +66,7 @@
     cv.width = Math.max(1, Math.round(w * dpr));
     cv.height = Math.max(1, Math.round(h * dpr));
     var ctx = cv.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // null when the browser refuses a 2D context: the card still plays
     return { ctx: ctx, w: w, h: h };
   }
   function fillDots(ctx, list, r, color, alpha) {
@@ -182,12 +182,14 @@
         function finish(reason) {
           if (done) return;
           done = true;
-          if (raf) cancelAnimationFrame(raf);
-          clearTimeout(timer);
-          window.removeEventListener('keydown', onKey, true);
-          window.removeEventListener('resize', onResize);
-          ov.removeEventListener('click', onClick);
-          if (ov.parentNode) ov.parentNode.removeChild(ov);
+          // Each step stands alone: a failure in one must not leave the overlay up or the promise pending.
+          try { if (raf) cancelAnimationFrame(raf); } catch (e) { /* ignore */ }
+          raf = 0;
+          try { clearTimeout(timer); } catch (e) { /* ignore */ }
+          try { window.removeEventListener('keydown', onKey, true); } catch (e) { /* ignore */ }
+          try { window.removeEventListener('resize', onResize); } catch (e) { /* ignore */ }
+          try { ov.removeEventListener('click', onClick); } catch (e) { /* ignore */ }
+          try { if (ov.parentNode) ov.parentNode.removeChild(ov); } catch (e) { /* ignore */ }
           if (current === handle) current = null;
           try {
             if (prevFocus && prevFocus !== document.body && document.contains(prevFocus) && typeof prevFocus.focus === 'function') prevFocus.focus({ preventScroll: true });
@@ -218,11 +220,14 @@
           try {
             if (isReduced) ov.style.opacity = Math.min(seg(t, 0, 120), 1 - seg(t, DUR.reduced - 150, DUR.reduced));
             else seq.frame(t);
-          } catch (e) { finish('done'); return; }
-          raf = requestAnimationFrame(tick);
+            raf = requestAnimationFrame(tick);
+          } catch (e) { finish('done'); }
         }
 
         current = handle;
+        // The fallback timer goes first: rAF stalls in background tabs, and nothing below may leave
+        // the sequence without a way to end.
+        timer = setTimeout(function () { finish('done'); }, total + 400);
         ov.addEventListener('click', onClick);
         window.addEventListener('keydown', onKey, true);
         window.addEventListener('resize', onResize);
@@ -232,11 +237,9 @@
         if (isReduced) { showFinal(); ov.style.opacity = 0; }
         else seq.frame(0);
         raf = requestAnimationFrame(tick);
-        // rAF stalls in background tabs; make sure the promise still settles.
-        timer = setTimeout(function () { finish('done'); }, total + 400);
       } catch (err) {
         if (current && current.finish) { try { current.finish('done'); } catch (e) { /* ignore */ } }
-        if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+        try { if (ov && ov.parentNode) ov.parentNode.removeChild(ov); } catch (e) { /* ignore */ }
         resolve('done');
       }
     });

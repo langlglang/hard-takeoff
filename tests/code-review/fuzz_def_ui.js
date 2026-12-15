@@ -37,3 +37,4 @@ for (let g = 1; g <= N; g++) {
   if (L.errors.length) { stats.errors += L.errors.length; console.log('timeout errors', L.errors.map(e => e.message)); L.errors.length = 0; }
 }
 console.log(JSON.stringify(stats));
+if (stats.stuck || stats.errors || stats.ends.NONE || !stats.frames) process.exitCode = 1;

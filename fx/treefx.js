@@ -289,7 +289,9 @@
   });
 
   var onVisibility = safe(function () {
-    if (!document.hidden && tkPending && !open) startDecode();
+    /* rAF stops in a hidden tab: put the real headline back now instead of leaving it half scrambled */
+    if (document.hidden) { if (tkAnim) cancelDecode(true); return; }
+    if (tkPending && !open) startDecode();
   });
 
   /* ================= lifecycle ================= */

@@ -79,7 +79,8 @@
 
   function resume() {
     try {
-      if (ctx && ctx.state === 'suspended' && !hidden && ctx.resume) {
+      // 'interrupted' is what iOS Safari reports after a call or a switch to another app
+      if (ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted') && !hidden && ctx.resume) {
         var p = ctx.resume();
         if (p && p.catch) p.catch(noop);
       }
@@ -171,8 +172,10 @@
     var rec = { osc: osc, g: g, sting: !!o.sting };
     live.add(rec);
     osc.onended = function () { release(rec); };
-    osc.start(t);
-    osc.stop(t + a + h + o.tc * 7 + 0.02);      // -60 dB by then: no click
+    try {
+      osc.start(t);
+      osc.stop(t + a + h + o.tc * 7 + 0.02);    // -60 dB by then: no click
+    } catch (e) { release(rec); throw e; }      // a voice that never starts never ends: do not keep it
   }
 
   // ---------------------------------------------------------------- bed
@@ -526,7 +529,12 @@
     clearTimeout(idleTimer);
     idleTimer = setTimeout(function () {
       idleTimer = null;
-      try { if (ownCtx && ctx && !bed && ctx.suspend) { var p = ctx.suspend(); if (p && p.catch) p.catch(noop); } } catch (e) {}
+      try {
+        if (ownCtx && ctx && !bed) {
+          if (live.size) killVoices(true);       // the tail is below -60 dB; on a frozen clock it would never end
+          if (ctx.suspend) { var p = ctx.suspend(); if (p && p.catch) p.catch(noop); }
+        }
+      } catch (e) {}
     }, 9000);
   }
 
@@ -545,7 +553,8 @@
         if (p && p.then) {
           p.then(function () {
             try {
-              if (ctx !== c || !core || hidden || Date.now() - asked > STING_LATE_MS) return;
+              if (ctx !== c || !core || hidden) return;
+              if (Date.now() - asked > STING_LATE_MS) { parkAfterSting(); return; }   // too late to make sense; let the idle timer park the context again
               playSting(kind);
             } catch (e) {}
           }, noop);

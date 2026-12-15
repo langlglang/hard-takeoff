@@ -126,28 +126,32 @@
       var seq;
       try { seq = build(ov); }
       catch (e) { if (ov.parentNode) ov.parentNode.removeChild(ov); resolve('done'); return; }
-      var skipBtn = el('button', 'htc-skip', 'Skip');
-      skipBtn.type = 'button';
-      skipBtn.setAttribute('aria-label', 'Skip sequence');
-      ov.appendChild(skipBtn);
-
-      var prevFocus = document.activeElement;
+      var prevFocus = null, skipBtn = null;
       var start = now(), raf = 0, timer = 0, done = false;
       var total = isReduced ? DUR.reduced : seq.dur;
+      try {
+        skipBtn = el('button', 'htc-skip', 'Skip');
+        skipBtn.type = 'button';
+        skipBtn.setAttribute('aria-label', 'Skip sequence');
+        ov.appendChild(skipBtn);
+        prevFocus = document.activeElement;
+      } catch (e) { if (ov.parentNode) ov.parentNode.removeChild(ov); resolve('done'); return; }
 
       function finish(reason) {
         if (done) return;
         done = true;
-        if (raf) cancelAnimationFrame(raf);
-        clearTimeout(timer);
-        window.removeEventListener('keydown', onKey, true);
-        window.removeEventListener('resize', onResize);
-        ov.removeEventListener('click', onClick);
-        if (ov.parentNode) ov.parentNode.removeChild(ov);
+        // Each step stands alone: a failure in one must not leave the overlay up or the promise pending.
+        try { if (raf) cancelAnimationFrame(raf); } catch (e) { /* ignore */ }
+        raf = 0;
+        try { clearTimeout(timer); } catch (e) { /* ignore */ }
+        try { window.removeEventListener('keydown', onKey, true); } catch (e) { /* ignore */ }
+        try { window.removeEventListener('resize', onResize); } catch (e) { /* ignore */ }
+        try { ov.removeEventListener('click', onClick); } catch (e) { /* ignore */ }
+        try { if (ov.parentNode) ov.parentNode.removeChild(ov); } catch (e) { /* ignore */ }
         if (current === handle) current = null;
-        if (prevFocus && prevFocus !== document.body && document.contains(prevFocus) && typeof prevFocus.focus === 'function') {
-          try { prevFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
-        }
+        try {
+          if (prevFocus && prevFocus !== document.body && document.contains(prevFocus) && typeof prevFocus.focus === 'function') prevFocus.focus({ preventScroll: true });
+        } catch (e) { /* ignore */ }
         resolve(reason || 'done');
       }
       function onClick(e) {
@@ -174,25 +178,25 @@
         try {
           if (isReduced) ov.style.opacity = Math.min(seg(t, 0, 120), 1 - seg(t, 160, DUR.reduced));
           else seq.frame(t);
-        } catch (e) { finish('done'); return; }
-        raf = requestAnimationFrame(tick);
+          raf = requestAnimationFrame(tick);
+        } catch (e) { finish('done'); }
       }
 
       var handle = { finish: finish };
       current = handle;
-      ov.addEventListener('click', onClick);
-      window.addEventListener('keydown', onKey, true);
-      window.addEventListener('resize', onResize);
-      try { skipBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
-
       try {
+        // The fallback timer goes first: rAF stalls in background tabs, and nothing below may leave
+        // the sequence without a way to end.
+        timer = setTimeout(function () { finish('done'); }, total + 400);
+        ov.addEventListener('click', onClick);
+        window.addEventListener('keydown', onKey, true);
+        window.addEventListener('resize', onResize);
+        try { skipBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
         if (seq.resize) seq.resize();
         if (isReduced) { showFinal(); ov.style.opacity = 0; }
         else seq.frame(0);
-      } catch (e) { finish('done'); return; }
-      raf = requestAnimationFrame(tick);
-      // rAF stalls in background tabs; make sure the promise still settles.
-      timer = setTimeout(function () { finish('done'); }, total + 400);
+        raf = requestAnimationFrame(tick);
+      } catch (e) { finish('done'); }
     });
   }
 
@@ -452,12 +456,12 @@
   api.shake = function (intensity) {
     return new Promise(function (resolve) {
       var body = document.body;
-      if (!body || reduced()) { resolve(); return; }
+      try { if (!body || reduced()) { resolve(); return; } } catch (e) { resolve(); return; }
       var k = Number(intensity);
       if (!isFinite(k) || k <= 0) k = 1;
       k = Math.min(3, Math.max(0.25, k));
       clearTimeout(shakeTimer);
-      if (shakeResolve) shakeResolve();
+      if (shakeResolve) { var prev = shakeResolve; shakeResolve = null; prev(); }
       body.classList.remove('htc-shake');
       void body.offsetWidth; // restart the animation
       body.style.setProperty('--htc-shake', (6 * k).toFixed(1) + 'px');
@@ -465,10 +469,12 @@
       body.classList.add('htc-shake');
       shakeResolve = resolve;
       shakeTimer = setTimeout(function () {
-        body.classList.remove('htc-shake');
-        body.style.removeProperty('--htc-shake');
-        body.style.removeProperty('--htc-shake-ms');
-        shakeResolve = null;
+        shakeTimer = 0; shakeResolve = null;
+        try {
+          body.classList.remove('htc-shake');
+          body.style.removeProperty('--htc-shake');
+          body.style.removeProperty('--htc-shake-ms');
+        } catch (e) { /* ignore */ }
         resolve();
       }, DUR.shake + 30);
     });
@@ -477,26 +483,34 @@
   api.flash = function (color) {
     return new Promise(function (resolve) {
       if (!document.body) { resolve(); return; }
-      var f = el('div', 'htc-flash');
-      f.setAttribute('aria-hidden', 'true');
-      if (color) f.style.color = String(color); // invalid values are ignored by the browser -> falls back to --red
-      document.body.appendChild(f);
-      var start = now(), peak = reduced() ? 0.5 : 1, raf = 0, timer = 0, done = false;
+      var f = null, start = now(), peak = 1, raf = 0, timer = 0, done = false;
       function end() {
         if (done) return; done = true;
-        if (raf) cancelAnimationFrame(raf);
-        clearTimeout(timer);
-        if (f.parentNode) f.parentNode.removeChild(f);
+        try { if (raf) cancelAnimationFrame(raf); } catch (e) { /* ignore */ }
+        raf = 0;
+        try { clearTimeout(timer); } catch (e) { /* ignore */ }
+        try { if (f && f.parentNode) f.parentNode.removeChild(f); } catch (e) { /* ignore */ }
         resolve();
       }
       function tick() {
-        var t = now() - start;
-        if (t >= DUR.flash) { end(); return; }
-        f.style.opacity = (peak * Math.min(seg(t, 0, 50), 1 - seg(t, 50, DUR.flash))).toFixed(3);
-        raf = requestAnimationFrame(tick);
+        raf = 0;
+        if (done) return;
+        try {
+          var t = now() - start;
+          if (t >= DUR.flash) { end(); return; }
+          f.style.opacity = (peak * Math.min(seg(t, 0, 50), 1 - seg(t, 50, DUR.flash))).toFixed(3);
+          raf = requestAnimationFrame(tick);
+        } catch (e) { end(); }
       }
-      raf = requestAnimationFrame(tick);
-      timer = setTimeout(end, DUR.flash + 300);
+      try {
+        peak = reduced() ? 0.5 : 1;
+        f = el('div', 'htc-flash');
+        f.setAttribute('aria-hidden', 'true');
+        try { if (color) f.style.color = String(color); } catch (e) { /* unprintable colour: keep --red */ }
+        document.body.appendChild(f);
+        timer = setTimeout(end, DUR.flash + 300); // rAF stalls in background tabs
+        raf = requestAnimationFrame(tick);
+      } catch (e) { end(); }
     });
   };
 

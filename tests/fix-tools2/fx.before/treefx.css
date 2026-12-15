@@ -1,0 +1,35 @@
+/* HTTreeFx — add-on effects for the upgrades tree, detail panel and news ticker.
+   Every selector here is an htfx-* class added by treefx.js, so nothing applies
+   until HTTreeFx.init() runs. Only opacity / transform / stroke-dashoffset animate. */
+
+/* ---- wires: energy pulses (owned -> owned) and charging dash (-> affordable) ---- */
+.htfx-w{fill:none!important;pointer-events:none;stroke-linecap:round!important}
+.htfx-pulse{stroke:#fff1ec!important;stroke-width:3.5!important;opacity:.95;animation:htfx-flow 2.2s linear infinite}
+.htfx-charge{stroke:var(--soft,#ff9f85)!important;stroke-width:3!important;opacity:.8;animation:htfx-charge 1.8s linear infinite}
+@keyframes htfx-flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes htfx-charge{from{stroke-dashoffset:0}to{stroke-dashoffset:-10}}
+
+/* ---- affordable nodes: breathing glow ring (own element; opacity + transform only) ---- */
+.htfx-nd{position:relative}
+.htfx-ring{position:absolute;inset:-8px;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 1.5px var(--soft,#ff9f85),0 0 18px 3px var(--glow,rgba(255,61,36,.5));
+  opacity:.3;animation:htfx-breathe 2.4s ease-in-out infinite;will-change:opacity,transform}
+@keyframes htfx-breathe{0%,100%{opacity:.22;transform:scale(.95)}50%{opacity:.9;transform:scale(1.07)}}
+
+/* ---- node tilt / parallax (vars set by JS on hover-capable pointers) + press-down ---- */
+.htfx-t .htfx-nd{
+  transform:perspective(340px) rotateX(var(--htfx-rx,0deg)) rotateY(var(--htfx-ry,0deg)) scale(var(--htfx-s,1));
+  transition:transform .12s ease-out}
+.htfx-t .htfx-nd>svg{transform:translate(var(--htfx-px,0px),var(--htfx-py,0px));transition:transform .12s ease-out}
+.htfx-t:active{--htfx-s:.93}
+.htfx-t.htfx-hover{--htfx-s:1.04}
+.htfx-t.htfx-hover:active{--htfx-s:.95}
+
+/* ---- ticker: no layout change while decoding, just a cooler tint on unresolved text ---- */
+.htfx-decoding{font-variant-ligatures:none}
+
+/* ---- reduced motion: everything off (JS also refuses to run) ---- */
+@media (prefers-reduced-motion:reduce){
+  .htfx-w,.htfx-ring{display:none!important}
+  .htfx-t .htfx-nd,.htfx-t .htfx-nd>svg{transform:none!important;transition:none!important}
+}

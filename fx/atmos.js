@@ -202,7 +202,7 @@
     var G = null, i, a = 0, p = 0, w;
     try { G = window.__HT && window.__HT.G; } catch (e) { G = null; }
     hasGame = !!G;
-    if (!G) { adoption = 0; threatIdx = -1; threatAmt = 0; for (i = 0; i < NREG; i++) ctl[i] = 0; return; }
+    if (!G) { adoption = 0; satN = 0; threatIdx = -1; threatAmt = 0; for (i = 0; i < NREG; i++) ctl[i] = 0; return; }   // start screen: satellites fade out with the rest
     // Oversight mode hides the AI's true control: G.Cv is the estimate the map shows, so the
     // data rain must follow it too or it gives the hidden value away. AI mode has no Cv.
     var A = G.A, C = G.Cv || G.C;

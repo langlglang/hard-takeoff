@@ -1,0 +1,34 @@
+games per cell: 600 (150 per AI personality). win% | aligned/shutdown share of all games | switch armed%, used% | Containment measures owned | end phase: started%, days from its start to extinction in lost games, % progress per day
+
+== easy
+sensible        win  89 | aligned  81 shutdown   7 | armed  12 used  12 | contain owned  8.0 | end started  85 lasted  215 days,  0.26 %/day | avg game 731 days | by AI  87  91  92  83
+noContain       win  73 | aligned  73 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started  78 lasted  145 days,  0.47 %/day | avg game 670 days | by AI  73  72  69  76
+noAlign         win  73 | aligned   0 shutdown  73 | armed  70 used  73 | contain owned 14.0 | end started  96 lasted  407 days,  0.16 %/day | avg game 1019 days | by AI  67  78  63  82
+noDetect        win  68 | aligned  34 shutdown  35 | armed  42 used  59 | contain owned 12.3 | end started  97 lasted  240 days,  0.27 %/day | avg game 812 days | by AI  77  46  91  59
+noGovern        win  48 | aligned  46 shutdown   2 | armed   4 used   4 | contain owned  7.5 | end started 100 lasted  199 days,  0.41 %/day | avg game 732 days | by AI  46  54  49  41
+noAlignContain  win   0 | aligned   0 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started 100 lasted  189 days,  0.55 %/day | avg game 929 days | by AI   0   0   0   0
+containfirst    win  87 | aligned  10 shutdown  78 | armed  78 used  79 | contain owned 13.8 | end started 100 lasted  285 days,  0.22 %/day | avg game 811 days | by AI  77  83  97  92
+switchrush      win  21 | aligned   2 shutdown  20 | armed  19 used  23 | contain owned 11.2 | end started 100 lasted  214 days,  0.45 %/day | avg game 726 days | by AI  11  16  16  43
+nofire          win  89 | aligned  89 shutdown   0 | armed  12 used   0 | contain owned  8.1 | end started  85 lasted  215 days,  0.27 %/day | avg game 734 days | by AI  87  91  92  83
+
+== norm
+sensible        win  64 | aligned  60 shutdown   4 | armed   8 used   8 | contain owned  7.5 | end started  98 lasted  211 days,  0.33 %/day | avg game 728 days | by AI  63  60  71  62
+noContain       win  49 | aligned  49 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started  92 lasted  140 days,  0.58 %/day | avg game 651 days | by AI  50  47  43  56
+noAlign         win  44 | aligned   0 shutdown  44 | armed  43 used  44 | contain owned 13.9 | end started 100 lasted  374 days,  0.22 %/day | avg game 982 days | by AI  40  48  35  55
+noDetect        win  42 | aligned  22 shutdown  19 | armed  24 used  39 | contain owned 10.7 | end started 100 lasted  224 days,  0.37 %/day | avg game 774 days | by AI  53  24  63  27
+noGovern        win  26 | aligned  25 shutdown   1 | armed   2 used   2 | contain owned  6.7 | end started 100 lasted  183 days,  0.51 %/day | avg game 693 days | by AI  21  31  26  25
+noAlignContain  win   0 | aligned   0 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started 100 lasted  180 days,  0.58 %/day | avg game 831 days | by AI   0   0   0   0
+containfirst    win  65 | aligned   3 shutdown  62 | armed  63 used  62 | contain owned 13.5 | end started 100 lasted  288 days,  0.26 %/day | avg game 810 days | by AI  49  62  75  72
+switchrush      win   8 | aligned   1 shutdown   7 | armed   7 used   9 | contain owned 10.7 | end started 100 lasted  207 days,  0.49 %/day | avg game 694 days | by AI   5   8   5  15
+nofire          win  64 | aligned  64 shutdown   0 | armed   8 used   0 | contain owned  7.5 | end started  98 lasted  213 days,  0.34 %/day | avg game 730 days | by AI  63  60  70  61
+
+== hard
+sensible        win  31 | aligned  28 shutdown   2 | armed   5 used   5 | contain owned  6.9 | end started 100 lasted  196 days,  0.46 %/day | avg game 685 days | by AI  29  36  27  30
+noContain       win  13 | aligned  13 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started 100 lasted  132 days,  0.75 %/day | avg game 595 days | by AI  13  19   9  12
+noAlign         win  14 | aligned   0 shutdown  14 | armed  14 used  14 | contain owned 13.5 | end started 100 lasted  338 days,  0.30 %/day | avg game 874 days | by AI  11  22   6  17
+noDetect        win  15 | aligned   8 shutdown   7 | armed   9 used  15 | contain owned  8.3 | end started 100 lasted  194 days,  0.51 %/day | avg game 690 days | by AI  17   8  28   8
+noGovern        win   5 | aligned   5 shutdown   0 | armed   0 used   0 | contain owned  5.9 | end started 100 lasted  168 days,  0.64 %/day | avg game 619 days | by AI   5   7   1   5
+noAlignContain  win   0 | aligned   0 shutdown   0 | armed   0 used   0 | contain owned  0.0 | end started 100 lasted  161 days,  0.65 %/day | avg game 696 days | by AI   0   0   0   0
+containfirst    win  35 | aligned   1 shutdown  34 | armed  34 used  34 | contain owned 12.8 | end started 100 lasted  278 days,  0.32 %/day | avg game 769 days | by AI  21  34  42  41
+switchrush      win   1 | aligned   0 shutdown   1 | armed   1 used   1 | contain owned 10.1 | end started 100 lasted  188 days,  0.56 %/day | avg game 632 days | by AI   0   1   0   3
+nofire          win  30 | aligned  30 shutdown   0 | armed   5 used   0 | contain owned  7.0 | end started 100 lasted  198 days,  0.46 %/day | avg game 685 days | by AI  29  35  27  29

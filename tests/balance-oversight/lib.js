@@ -9,7 +9,7 @@ function makeEnv(cfg) {
   cfg = cfg || {};
   const L = loadCore(1), H = L.core;
   L.load('data.js');
-  let src = fs.readFileSync(path.join(ROOT, 'defend', 'sim.js'), 'utf8');
+  let src = fs.readFileSync(process.env.SIMJS || path.join(ROOT, 'defend', 'sim.js'), 'utf8');   // SIMJS=path runs an older copy of the rules for before/after tables
   for (const [a, b] of cfg.patch || []) { if (!src.includes(a)) throw new Error('patch target not found: ' + a); src = src.split(a).join(b); }
   vm.runInContext(src, L.ctx, { filename: 'sim.js' });
   const DEFSim = L.win.DEFSim, DATA = Object.assign({}, L.win.DEFDATA);
@@ -52,6 +52,7 @@ function makeEnv(cfg) {
         if (g.over) return; }
       const w = Object.assign({}, o.w); if (o.adapt) { if (D.M < 45) w.mandate = 2.5; if (g.S < 30) w.evidence = 1.8;
         if (g.day > 200) { if (g.Al >= g.O) w.align *= 2; else w.switch *= 2; } }
+      if (o.finLean !== false && D.fin) { w.antiPhysical *= 2.5; w.antiExfil *= 1.5; w.slowControl *= 1.5; }   // once the end has begun, a sensible player buys time
       const m = pickMeasure(sim, g, w, o.force, o);
       if (!o.force) { const m2 = pickMeasure(sim, g, w, true, o); if (m2 && m2 !== m) { st.gateDays++; if (g.cp >= m2.cost) st.gateAffordDays++; st.gated[m2.id] = (st.gated[m2.id] || 0) + 1; } }
       if (m && g.cp >= m.cost) { const q = sim.quote(m.id); if (sim.buy(m.id)) { st.buys.push([g.day, m.id]); if (q.force) st.forcedBuys++; } } } };
@@ -62,7 +63,7 @@ function makeEnv(cfg) {
     sensible: sensible(),
     // ring sensitivity
     taps0: sensible({ tap: 0 }), taps25: sensible({ tap: .25 }), taps50: sensible({ tap: .5 }), taps100: sensible({ tap: 1 }),
-    fundonly: sensible({ tapFund: .75, tapInc: 0 }), inconly: sensible({ tapFund: 0, tapInc: .75 }),
+    fundonly: sensible({ tapFund: .75, tapInc: 0 }), inconly: sensible({ tapFund: 0, tapInc: .75 }), fund100: sensible({ tapFund: 1, tapInc: 0 }), inc100: sensible({ tapFund: 0, tapInc: 1 }),
     // regional actions
     noregion: sensible({ acts: {} }), tdonly: sensible({ acts: { takedown: 1 } }), noaudit: sensible({ acts: { takedown: 1, dc: 1, robots: 1, restrict: 1 } }),
     notakedown: sensible({ acts: { audit: 1, dc: 1, robots: 1, restrict: 1 } }),
@@ -75,7 +76,7 @@ function makeEnv(cfg) {
     // evidence gating
     forcer: sensible({ force: true }),
     // off-switch path
-    nofire: sensible({ fire: false }),
+    nofire: sensible({ fire: false }), oldbot: sensible({ finLean: false }), oldbot_noContain: sensible({ finLean: false, trees: without('contain') }), noAlignContain: sensible({ trees: ['detect', 'govern'] }),
     // event judgement
     evrandom: sensible({ ev: evRand }), evfirst: sensible({ ev: evFirst }), evpopular: sensible({ ev: evPopular }),
     // tree ablations

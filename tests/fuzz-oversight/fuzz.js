@@ -14,6 +14,19 @@ const ONLY = argv.includes('--only') ? argv[argv.indexOf('--only') + 1] : null;
 const JSONOUT = argv.includes('--json') ? argv[argv.indexOf('--json') + 1] : null;
 const N = H.REG.length, EPS = 1e-9;
 const KINDS = ['aligned', 'shutdown', 'extinct', 'defunded'];
+/* The rules this harness checks the engine against. They are written out here as plain numbers, not read from sim.T,
+   so a change to a rule in defend/sim.js has to be made here too, on purpose.
+   R1 off-switch: fires only when built (100%), with evidence >= 50% and mandate >= 30%, lab still running; costs 10 mandate.
+   R2 sabotage: if the model rewrote its shutdown script unseen, the switch does nothing and falls back to 40% built.
+   R3 "caught": a hidden ability counts as caught only if detection saw it (at once or later). One you learn of because it
+      sabotaged you (failed switch, poisoned fix) was missed, not caught.
+   R4 decisions: evidence gains shrink by (1 - evidence/125); alignment changes are ignored once the fix is rolling out, and a gain
+      cannot push alignment past 99.5; a mandate cost can never close the institute: it takes you no lower than 1, or if you are
+      already under 2, half of what is left (so it always costs something).
+   R6 rings: a funding ring is worth 1 or 2 budget when tapped; left alone, 80% of it still arrives (tapping is a small bonus).
+      An incident ring left alone costs at most 0.02 mandate and no budget; tapping one never lowers evidence or mandate.
+   R5 every game ends: on day 3000 at the latest governments wind the institute up (ending "defunded", def.timeUp set). */
+const RULE = { swE: 50, swM: 30, swCost: 10, swSab: 40, maxDay: 3000, ringKeep: .8, incMiss: .02 };
 
 /* ---------- violation log ---------- */
 const V = {};
@@ -24,7 +37,7 @@ function bad(key, detail) {
   if (!v.first) v.first = Object.assign({}, CUR, { day: g ? g.day : -1, detail: typeof detail === 'string' ? detail : JSON.stringify(detail) });
 }
 const COV = { meas: {}, measLegit: {}, events: {}, choices: {}, choiceDisabledSeen: {}, acts: {}, actsForced: {}, fire: { sab: 0, part: 0, full: 0, refused: 0 }, kinds: {}, backdoor: 0, rollouts: 0, fins: {}, copiesSeeded: 0, takedownOk: 0, takedownFail: 0, dcCopy: 0,
-  steps: 0, games: 0, maxOwnLegit: 0, illegalProbes: 0, afterOverProbes: 0, texts: 0, alignIgnoredRollout: 0, alignClampDown: 0 };
+  steps: 0, games: 0, maxOwnLegit: 0, illegalProbes: 0, afterOverProbes: 0, texts: 0, alignIgnoredRollout: 0, alignClampDown: 0, capped: {}, maxDayLegit: 0 };
 
 /* ---------- invariants ---------- */
 const SKIP = { news: 1, hist: 1, rq: 1 };
@@ -97,7 +110,7 @@ function mkGame(policy, diff, seed, opts) {
   const P = POL[policy];
   const sim = DEFSim.create(H, DATA, {
     ring(b) { if (!b || (b.kind !== 'fund' && b.kind !== 'inc') || !(b.k >= 0 && b.k < N) || b.k !== (b.k | 0)) bad('malformed ring', JSON.stringify(b));
-      if (b.kind === 'fund' && !(b.v >= 1 && b.v === (b.v | 0))) bad('fund ring value invalid', JSON.stringify(b));
+      if (b.kind === 'fund' && !(b.v === 1 || b.v === 2)) bad('fund ring value invalid', JSON.stringify(b));
       ctx.rings.push(b); },
     event(e) { const g = H.G;
       if (ctx.evEmitted[e.id]) bad('event shown twice', e.id); ctx.evEmitted[e.id] = 1; COV.events[e.id] = (COV.events[e.id] || 0) + 1;
@@ -163,13 +176,13 @@ function doAct(ctx, i, id) {
 }
 function doFire(ctx) {
   const sim = ctx.sim, g = H.G, D = g.def, f = sim.fireInfo(), M0 = D.M, n0 = D.fires;
-  const should = g.O >= 100 && g.S >= 60 && D.M >= 30 && D.lab !== false && !g.over;
+  const should = g.O >= 100 && g.S >= RULE.swE && D.M >= RULE.swM && D.lab !== false && !g.over;   // R1
   if (f.ok !== should) bad('fireInfo.ok disagrees with requirements', JSON.stringify({ O: g.O, S: g.S, M: D.M, lab: D.lab }));
   const s0 = f.ok ? null : snap(), r = sim.fire();
   if (!f.ok) { COV.fire.refused++; COV.illegalProbes++; if (r) bad('off-switch fired without requirements', JSON.stringify({ O: g.O, S: g.S, M: D.M, lab: D.lab })); else if (snap() !== s0) bad('refused fire changed state', ''); return null; }
   if (!r) { bad('fire refused though ok', ''); return null; }
-  if (D.fires !== n0 + 1 || Math.abs(D.M - (M0 - 10)) > 1e-6) bad('fire bookkeeping wrong', 'M ' + M0 + '->' + D.M);
-  if (r.ok === false) { COV.fire.sab++; txt(r.msg, 'fire'); if (g.O !== 70 || D.lab === false) bad('sabotaged fire state wrong', ''); }
+  if (D.fires !== n0 + 1 || Math.abs(D.M - (M0 - RULE.swCost)) > 1e-6) bad('fire bookkeeping wrong', 'M ' + M0 + '->' + D.M);
+  if (r.ok === false) { COV.fire.sab++; txt(r.msg, 'fire'); if (g.O !== RULE.swSab || D.lab === false || D.armed) bad('sabotaged fire state wrong', 'O=' + g.O + ' lab=' + D.lab + ' armed=' + D.armed); }   // R2
   else if (r.part) { COV.fire.part++; txt(r.msg, 'fire'); if (D.lab !== false || !sim.copies() || g.over) bad('partial fire state wrong', ''); }
   else { COV.fire.full++; if (g.over !== 'shutdown') bad('full fire did not end game', String(g.over)); }
   inv(sim, 'after fire');
@@ -179,7 +192,7 @@ const world = a => H.world(a);
 function doChoose(ctx, e, i) {
   const sim = ctx.sim, g = H.G, D = g.def, c = e.choices[i], ok = c ? sim.choiceOk(c) : null, en = !!(c && ok.tree && ok.cost);
   if (c && c.needsTree) { const n = sim.MEAS.filter(m => m.tree === c.needsTree && D.own[m.id]).length; if (ok.tree !== (n >= 3)) bad('needsTree gate wrong', e.id); }
-  const p = { cp: g.cp, M: D.M, S: g.S, Al: g.Al, O: g.O, race: D.race, wA: world(g.A), wC: world(g.C), roll: D.roll }, s0 = en ? null : snap();
+  const p = { cp: g.cp, M: D.M, S: g.S, Al: g.Al, O: g.O, race: D.race, wA: world(g.A), wC: world(g.C), roll: D.roll }, s0 = en ? null : snap(), pfx = en && sim.choiceFx ? sim.choiceFx(c) : null;
   const r = sim.choose(e, i);
   if (!en) { COV.illegalProbes++; if (r) bad('disabled choice accepted', e.id + '#' + i); else if (snap() !== s0) bad('refused choice changed state', e.id + '#' + i); return false; }
   if (!r) { bad('enabled choice refused', e.id + '#' + i); return false; }
@@ -190,6 +203,18 @@ function doChoose(ctx, e, i) {
   const dir = (name, before, after, d, lo, hi) => { if (!d) return; if (d > 0 && after < before - 1e-12) bad('choice effect moved the wrong way', tag + name + ' +' + d + ': ' + before + '->' + after);
     else if (d < 0 && after > before + 1e-12) bad('choice effect moved the wrong way', tag + name + ' ' + d + ': ' + before + '->' + after);
     else if (after === before && !((d > 0 && before >= hi - 1e-9) || (d < 0 && before <= lo + 1e-9))) bad('choice effect had no effect', tag + name + ' ' + d + ' at ' + before); };
+  const cl = (v, a, b) => v < a ? a : v > b ? b : v;
+  // what the rules say the meter must read afterwards (R4), to the last digit
+  const exact = (name, after, want) => { if (Math.abs(after - want) > 1e-9) bad('choice effect wrong amount', tag + name + ': got ' + after + ' expected ' + want); };
+  if (f.mandate) exact('mandate', D.M, f.mandate > 0 ? Math.min(100, p.M + f.mandate) : p.M - Math.min(-f.mandate, Math.max(p.M - 1, p.M / 2)));
+  if (f.evidence) exact('evidence', g.S, cl(p.S + (f.evidence > 0 ? f.evidence * (1 - p.S / 125) : f.evidence), 0, 100));
+  if (f.switch) exact('switch', g.O, cl(p.O + f.switch, 0, 100));
+  if (f.race) exact('race', D.race, cl(p.race + f.race, 0, 100));
+  if (f.align) exact('align', g.Al, p.roll != null ? p.Al : cl(p.Al + f.align, 0, Math.max(p.Al, 99.5)));
+  if (f.mandate < 0 && p.M > 0 && D.M <= 0) bad('a decision closed the institute', tag + p.M + '->' + D.M);
+  // the button label (sim.choiceFx, read before choosing) must promise exactly what then happened
+  if (pfx) { for (const [k, b4, now] of [['mandate', p.M, D.M], ['evidence', p.S, g.S], ['switch', p.O, g.O], ['race', p.race, D.race], ['align', p.Al, g.Al]]) { const said = pfx[k] || 0, did = now - b4, capped = (said > 0 && now >= (k === 'align' ? 99.5 : 100) - 1e-9) || (said < 0 && now <= 1e-9);
+      if (Math.abs(said - did) > 1e-9 && !capped) bad('decision label promised something else', tag + k + ': label ' + said + ' actual ' + did); } }
   dir('mandate', p.M, D.M, f.mandate, 0, 100); dir('evidence', p.S, g.S, f.evidence, 0, 100); dir('switch', p.O, g.O, f.switch, 0, 100); dir('race', p.race, D.race, f.race, 0, 100);
   if (f.align) { if (p.roll != null) { COV.alignIgnoredRollout++; } else { if (f.align > 0 && g.Al < p.Al - 1e-12) { COV.alignClampDown++; bad('positive alignment choice lowered alignment', tag + p.Al + '->' + g.Al); } dir('align', p.Al, g.Al, f.align, 0, 99.5); } }
   if (f.aiAdopt) dir('aiAdopt', p.wA, world(g.A), f.aiAdopt, 0, 1);
@@ -203,7 +228,10 @@ function doTap(ctx, b) { const sim = ctx.sim, g = H.G, cp0 = g.cp, S0 = g.S, M0 
   if (b.kind === 'fund') { if (Math.abs(g.cp - cp0 - b.v) > 1e-9) bad('fund tap wrong amount', ''); }
   else { if (g.S < S0 - 1e-12 || g.def.M < M0 - 1e-12) bad('incident tap lowered a meter', ''); }
   inv(sim, 'after tap'); }
-function doExpire(ctx, b) { const sim = ctx.sim, r = sim.expire(b); if (b.kind === 'inc') { if (!r) bad('incident expire returned nothing', ''); else txt(r.msg, 'expire'); } else if (r) bad('fund expire returned something', ''); inv(sim, 'after expire'); }
+function doExpire(ctx, b) { const sim = ctx.sim, g = H.G, cp0 = g.cp, M0 = g.def.M, r = sim.expire(b);
+  if (b.kind === 'inc') { if (!r) bad('incident expire returned nothing', ''); else txt(r.msg, 'expire'); if (Math.abs(g.cp - cp0) > 1e-12 || g.def.M > M0 + 1e-12 || M0 - g.def.M > RULE.incMiss + 1e-9) bad('missed incident cost wrong', M0 + '->' + g.def.M); }
+  else { if (r) bad('fund expire returned something', ''); if (Math.abs(g.cp - cp0 - RULE.ringKeep * b.v) > 1e-9 || g.def.M !== M0) bad('untapped funding ring paid the wrong amount', cp0 + '->' + g.cp + ' v=' + b.v); }   // R6
+  inv(sim, 'after expire'); if (g.def.M <= 0 && !g.over) bad('mandate 0 after a missed incident but game not over', ''); }
 
 // illegal operations that must be refused and leave the state untouched
 function probe(ctx) {
@@ -231,7 +259,7 @@ function afterOver(ctx) {
   tryOp('buy', () => { for (const m of sim.MEAS) sim.buy(m.id); });
   tryOp('act', () => { for (let i = 0; i < N; i++) for (const id of ['audit', 'restrict', 'robots', 'dc', 'takedown']) sim.act(i, id); });
   tryOp('fire', () => sim.fire());
-  tryOp('expire', () => sim.expire({ kind: 'inc', k: 0 }));
+  tryOp('expire', () => sim.expire({ kind: 'inc', k: 0 })); tryOp('expire fund ring', () => sim.expire({ kind: 'fund', k: 0, v: 2 }));
   tryOp('tap fund ring', () => sim.tap({ kind: 'fund', k: 0, v: 2 }));
   tryOp('tap incident ring', () => sim.tap({ kind: 'inc', k: 0 }));
   tryOp('choose', () => { for (const e of sim.EVENTS) for (let i = 0; i < e.choices.length; i++) sim.choose(e, i); });
@@ -246,12 +274,15 @@ function checkReport(ctx) {
   for (const m of R.miss) { txt(m.t, 'report.miss.t'); txt(m.s, 'report.miss.s'); if (/^\.?$/.test(m.s.trim())) bad('empty "what you missed" line', m.t + ' | ' + m.s); }
   const unseen = D.log.filter(l => !l.s && H.UI[l.id].t === 'str').length, hiddenN = D.log.filter(l => H.UI[l.id].t === 'str').length;
   if (!win && !R.miss.length) bad('loss with empty "what you missed"', g.over);
-  if (!win && unseen && R.missIds.length !== unseen) bad('missed hidden upgrades not all listed', unseen + ' unseen, missIds ' + R.missIds.length);
-  if (!win && unseen && R.miss.length + R.missMore < unseen) bad('miss list shorter than unseen', '');
-  if (R.caught > R.hiddenN || R.hiddenN !== hiddenN || R.caught !== hiddenN - unseen - 0 && R.caught !== D.log.filter(l => H.UI[l.id].t === 'str' && l.s).length) bad('caught/hidden counts wrong', R.caught + '/' + R.hiddenN);
+  const sab3 = D.log.filter(l => l.s === 3).length;   // R3: what sabotaged you is listed as missed too
+  if (!win && unseen && R.missIds.length !== unseen + sab3) bad('missed hidden upgrades not all listed', unseen + ' unseen + ' + sab3 + ' found out by sabotage, missIds ' + R.missIds.length);
+  if (!win && unseen && R.miss.length + R.missMore < unseen + sab3) bad('miss list shorter than unseen', '');
+  const caughtN = D.log.filter(l => H.UI[l.id].t === 'str' && (l.s === 1 || l.s === 2)).length, sabN = D.log.filter(l => H.UI[l.id].t === 'str' && l.s === 3).length;   // R3
+  if (R.caught > R.hiddenN || R.hiddenN !== hiddenN || R.caught !== caughtN || caughtN + sabN + unseen !== hiddenN) bad('caught/hidden counts wrong', R.caught + '/' + R.hiddenN + ' (caught ' + caughtN + ', sabotage ' + sabN + ', unseen ' + unseen + ')');
   if (R.miss.length > 7) bad('miss list longer than 7', '');
   if (g.over === 'extinct' && (!R.method || !D.fin || D.fin.p < 100 - 1e-9)) bad('extinct without finished method', JSON.stringify(D.fin));
-  if (g.over === 'defunded' && D.M > 1e-9) bad('defunded with mandate left', '' + D.M);
+  if (g.over === 'defunded' && D.M > 1e-9 && !D.timeUp) bad('defunded with mandate left', '' + D.M);
+  if (D.timeUp && (g.over !== 'defunded' || g.day !== RULE.maxDay)) bad('time-up flag set wrongly', g.over + ' day ' + g.day);   // R5
   if (g.over === 'aligned' && !(D.roll >= 100)) bad('aligned without full rollout', '' + D.roll);
   if (g.over === 'shutdown' && (D.lab !== false || sim.copies())) bad('shutdown with lab on or copies left', '');
   if (R.est.lo > R.wC + 1e-9 || R.est.hi < R.wC - 1e-9) bad('report estimate excludes truth', '');
@@ -315,6 +346,8 @@ const POL = {
   // CHEAT (not a legal player): unlimited budget and mandate floor, to reach every measure and deep late-game states
   cheat_rich: { cheat: true, tap: 1, ev: evRandom, step(ctx) { const g = H.G, sim = ctx.sim; g.cp = Math.max(g.cp, 500); g.def.M = Math.max(g.def.M, 70); let m; let guard = 0; while (!g.over && (m = cheapest(sim)) && guard++ < 60) { g.def.M = Math.max(g.def.M, 70); doBuy(ctx, m.id); }
     if (!g.over) doFire(ctx); if (!g.over) takedowns(ctx); if (!g.over && g.day % 7 === 0) for (let i = 0; i < N && !g.over; i++) doAct(ctx, i, 'audit'); } },
+  // CHEAT: holds the game in a stalemate for ever (mandate topped up, the end phase and both cures reset every day). Only the day cap (R5) can end it.
+  cheat_stall: { cheat: true, tap: .5, ev: evRandom, step(ctx) { const g = H.G, D = g.def; D.M = Math.max(D.M, 60); if (D.fin) D.fin.p = 0; g.Al = Math.min(g.Al, 50); g.O = Math.min(g.O, 50); } },
   // CHEAT: unlimited budget, buys nothing that helps win; spams every action to stress regional state for a long time
   cheat_spam: { cheat: true, tap: 1, ev: evRandom, step(ctx) { const g = H.G; g.cp = Math.max(g.cp, 500); g.def.M = Math.max(g.def.M, 50); for (let i = 0; i < N && !g.over; i++) for (const id of ['takedown', 'audit', 'robots', 'dc', 'restrict']) { if (g.over) break; g.def.M = Math.max(g.def.M, 50); doAct(ctx, i, id); } if (!g.over) doFire(ctx); } }
 };
@@ -329,27 +362,29 @@ function play(policy, diff, seed, opts) {
   if (g.def.M !== sim.DIFF[diff].m || g.def.race !== sim.DIFF[diff].race || g.cp !== sim.T.startCp) bad('new game start values wrong', '');
   let lastDay = 0;
   try {
-    while (!g.over && g.day < 4000) {
+    while (!g.over && g.day < RULE.maxDay + 50) {
       const d0 = g.day; ctx.pending = null; ctx.rings = [];
       sim.step(); COV.steps++;
       if (!g.over && g.day !== d0 + 1) bad('day did not advance by one', d0 + '->' + g.day);
       inv(sim, 'after step'); if (g.day % 25 === 0) invQuotes(sim, 'after step');
       if (g.over) break;
-      for (const b of ctx.rings) { if (rnd() < P.tap) doTap(ctx, b); else doExpire(ctx, b); }
+      for (const b of ctx.rings) { if (g.over) break; if (rnd() < P.tap) doTap(ctx, b); else doExpire(ctx, b); }
+      if (g.over) break;   // a missed incident can take the last of the mandate
       if (ctx.pending) { const e = ctx.pending, i = P.ev(ctx, e); if (i >= 0) doChoose(ctx, e, i); if (g.over) break; }
       P.step(ctx); if (g.over) break;
       if (policy !== 'hostile' && rnd() < .01) probe(ctx);
       if (opts.hook) { opts.hook(ctx); g = H.G; }
     }
   } catch (e) { bad('EXCEPTION', e.stack.split('\n').slice(0, 4).join(' | ')); }
-  if (!g.over) bad('game did not terminate in 4000 days', JSON.stringify({ M: g.def.M, S: g.S, Al: g.Al, O: g.O, wC: H.world(g.C), fin: g.def.fin, roll: g.def.roll, lab: g.def.lab, copies: sim.copies() }));
+  if (g.def.timeUp) { COV.capped[policy] = (COV.capped[policy] || 0) + 1; if (!ctx.cheat) bad('a legal player ran into the day cap', policy + ' ' + diff + ' ' + seed); }
+  if (!g.over) bad('game did not terminate by day ' + RULE.maxDay, JSON.stringify({ M: g.def.M, S: g.S, Al: g.Al, O: g.O, wC: H.world(g.C), fin: g.def.fin, roll: g.def.roll, lab: g.def.lab, copies: sim.copies() }));
   else {
     if (ctx.ends.length !== 1) bad('end callback fired ' + ctx.ends.length + ' times', ctx.ends.join(','));
     inv(sim, 'at end'); checkReport(ctx); afterOver(ctx);
     if (g.def.log.some(l => l.id === 'backdoor' && l.s === 3)) COV.backdoor++;
   }
   COV.games++; COV.kinds[g.over || 'timeout'] = (COV.kinds[g.over || 'timeout'] || 0) + 1;
-  const nOwn = Object.keys(g.def.own).length; if (!ctx.cheat) COV.maxOwnLegit = Math.max(COV.maxOwnLegit, nOwn);
+  const nOwn = Object.keys(g.def.own).length; if (!ctx.cheat) { COV.maxOwnLegit = Math.max(COV.maxOwnLegit, nOwn); COV.maxDayLegit = Math.max(COV.maxDayLegit, g.day); }
   return { over: g.over || 'timeout', day: g.day, pers: g.def.pers, own: nOwn, ctx };
 }
 
@@ -426,6 +461,7 @@ if (require.main === module) {
     for (let s = 1; s <= SEEDS; s++) { const r = play(p, diff, s, { pers: PERS_KEYS[(s - 1) % 4] }); c[r.over] = (c[r.over] || 0) + 1; c.n++; c.days += r.day; c.own += r.own; }
     table[diff + '/' + p] = c; }
   const games = COV.games, det = ONLY ? null : determinism();
+  if (!ONLY) { CUR = { policy: 'cheat_stall', diff: '-', seed: 0, pers: '-' }; const st2 = ['easy', 'norm', 'hard'].reduce((t, d) => t + table[d + '/cheat_stall'].n, 0); if ((COV.capped.cheat_stall || 0) !== st2) bad('the day cap did not end every stalled game', (COV.capped.cheat_stall || 0) + ' of ' + st2); }
   console.log('games', games, 'steps', COV.steps, 'seconds', ((Date.now() - t0) / 1000).toFixed(1));
   console.log('\noutcomes (policy: aligned/shutdown/extinct/defunded/timeout, avg day, avg measures owned)');
   for (const k in table) { const c = table[k]; console.log(k.padEnd(24), [c.aligned || 0, c.shutdown || 0, c.extinct || 0, c.defunded || 0, c.timeout || 0].join('/').padEnd(16), String(Math.round(c.days / c.n)).padStart(5), (c.own / c.n).toFixed(1).padStart(5)); }
@@ -436,6 +472,7 @@ if (require.main === module) {
   const allCh = []; DATA.events.forEach(e => e.choices.forEach((c, i) => allCh.push(e.id + '#' + i)));
   console.log('events shown:', Object.keys(COV.events).length, '/', DATA.events.length, '; choices taken:', Object.keys(COV.choices).length, '/', allCh.length, '; never taken:', allCh.filter(k => !COV.choices[k]).join(' ') || '(none)');
   console.log('illegal probes', COV.illegalProbes, 'after-over probes', COV.afterOverProbes, 'texts checked', COV.texts, 'align choices ignored during rollout', COV.alignIgnoredRollout);
+  console.log('games ended by the day-' + RULE.maxDay + ' cap (cheat policies only are expected):', JSON.stringify(COV.capped), '| longest legal game:', COV.maxDayLegit, 'days');
   console.log('static:', JSON.stringify(st)); console.log('fx differential (which outputs moved):', JSON.stringify(fxd)); console.log('determinism:', JSON.stringify(det));
   const keys = Object.keys(V).sort((a, b) => V[b].n - V[a].n);
   console.log('\nVIOLATIONS: ' + keys.length + ' kinds');

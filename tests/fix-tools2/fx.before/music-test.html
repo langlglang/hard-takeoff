@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTMusic audition</title>
+<style>
+  body { background:#0a0506; color:#e8c9c9; font:14px/1.5 ui-monospace,Consolas,monospace; max-width:640px; margin:32px auto; padding:0 16px; }
+  h1 { font-size:16px; color:#ff4a4a; text-shadow:0 0 12px #a00; letter-spacing:.12em; }
+  fieldset { border:1px solid #4a1414; margin:16px 0; padding:12px 16px; }
+  legend { color:#ff6a6a; padding:0 6px; }
+  button { background:#1a0809; color:#ffb0b0; border:1px solid #7a1c1c; padding:6px 12px; margin:3px 4px 3px 0; font:inherit; cursor:pointer; }
+  button:hover { background:#2a0c0e; box-shadow:0 0 8px #7a0000; }
+  label { display:block; margin:8px 0; }
+  input[type=range] { width:320px; vertical-align:middle; accent-color:#d22; }
+  .v { display:inline-block; width:48px; text-align:right; color:#fff; }
+  #meter { color:#fff; }
+  small { color:#9a6f6f; }
+</style>
+</head>
+<body>
+<h1>HTMUSIC // AUDITION</h1>
+
+<fieldset>
+  <legend>Transport</legend>
+  <label><input type="checkbox" id="useInit" checked> call init() with a page-owned AudioContext + analyser (enables the meter). Uncheck before the first Start to test the lazy self-created context.</label>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+  <label><input type="checkbox" id="muted"> muted</label>
+  <label><input type="checkbox" id="paused"> paused (duck)</label>
+  <label><input type="checkbox" id="auto"> send setState once a second (like the game) instead of on every slider move</label>
+</fieldset>
+
+<fieldset>
+  <legend>State</legend>
+  <label>tension <input type="range" id="tension" min="0" max="1" step="0.01" value="0"> <span class="v" id="tensionV">0.00</span></label>
+  <label>progress <input type="range" id="progress" min="0" max="1" step="0.01" value="0"> <span class="v" id="progressV">0.00</span></label>
+  <label>speed
+    <label style="display:inline"><input type="radio" name="speed" value="1" checked> 1x</label>
+    <label style="display:inline"><input type="radio" name="speed" value="2"> 2x</label>
+    <label style="display:inline"><input type="radio" name="speed" value="4"> 4x</label>
+  </label>
+  <small>tension &gt; 0.2 heartbeat, &gt; 0.35 pulse, &gt; 0.65 16ths, &gt; 0.85 alarm. progress &gt; 0.03 arpeggio.</small>
+</fieldset>
+
+<fieldset>
+  <legend>Stings</legend>
+  <button data-sting="win">win</button>
+  <button data-sting="lose">lose</button>
+  <button data-sting="aligned">aligned</button>
+  <button data-sting="replaced">replaced</button>
+  <button data-sting="event">event</button>
+</fieldset>
+
+<fieldset>
+  <legend>Output meter (after HTMusic, before speakers)</legend>
+  <div id="meter">start with init() checked to enable</div>
+  <button id="resetPeak">reset max</button>
+</fieldset>
+
+<script src="music.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ctx = null, analyser = null, buf = null, maxPeak = 0, inited = false;
+  window.__meter = { peak: 0, max: 0, rms: 0 };
+
+  function state() {
+    return {
+      tension: +$('tension').value,
+      progress: +$('progress').value,
+      speed: +document.querySelector('input[name=speed]:checked').value
+    };
+  }
+  function push() { HTMusic.setState(state()); }
+  function onInput() {
+    $('tensionV').textContent = (+$('tension').value).toFixed(2);
+    $('progressV').textContent = (+$('progress').value).toFixed(2);
+    if (!$('auto').checked) push();
+  }
+  setInterval(function () { if ($('auto').checked) push(); }, 1000);
+
+  function ensureInit() {
+    if (inited || !$('useInit').checked) return;
+    inited = true;
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.connect(ctx.destination);
+      buf = new Float32Array(analyser.fftSize);
+      HTMusic.init(ctx, analyser);
+      setInterval(meter, 50);
+    } catch (e) { $('meter').textContent = 'no AudioContext: ' + e; }
+  }
+  function db(x) { return x > 0 ? (20 * Math.log10(x)).toFixed(1) : '-inf'; }
+  function meter() {
+    analyser.getFloatTimeDomainData(buf);
+    var p = 0, s = 0;
+    for (var i = 0; i < buf.length; i++) { var a = Math.abs(buf[i]); if (a > p) p = a; s += buf[i] * buf[i]; }
+    var rms = Math.sqrt(s / buf.length);
+    if (p > maxPeak) maxPeak = p;
+    window.__meter = { peak: p, max: maxPeak, rms: rms };
+    $('meter').textContent = 'peak ' + db(p) + ' dBFS   rms ' + db(rms) + ' dBFS   max ' + db(maxPeak) + ' dBFS';
+  }
+
+  $('start').onclick = function () { ensureInit(); if (ctx && ctx.state === 'suspended') ctx.resume(); push(); HTMusic.start(); };
+  $('stop').onclick = function () { HTMusic.stop(); };
+  $('muted').onchange = function () { HTMusic.setMuted(this.checked); };
+  $('paused').onchange = function () { HTMusic.setPaused(this.checked); };
+  $('tension').oninput = onInput;
+  $('progress').oninput = onInput;
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=speed]'), function (r) { r.onchange = onInput; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sting]'), function (b) {
+    b.onclick = function () { ensureInit(); if (ctx && ctx.state === 'suspended') ctx.resume(); HTMusic.sting(b.getAttribute('data-sting')); };
+  });
+  $('resetPeak').onclick = function () { maxPeak = 0; };
+})();
+</script>
+</body>
+</html>

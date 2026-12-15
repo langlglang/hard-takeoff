@@ -1,744 +1,760 @@
 {
- "games": 756,
- "steps": 498809,
+ "games": 1056,
+ "steps": 772576,
  "table": {
   "easy/nothing": {
-   "n": 12,
-   "days": 9849,
+   "n": 16,
+   "days": 8897,
    "own": 0,
-   "extinct": 10,
-   "defunded": 2
+   "extinct": 16
   },
   "easy/nothing_first": {
-   "n": 12,
-   "days": 9878,
+   "n": 16,
+   "days": 8930,
    "own": 0,
-   "extinct": 6,
-   "defunded": 6
+   "extinct": 16
   },
   "easy/ignore_events": {
-   "n": 12,
-   "days": 10365,
+   "n": 16,
+   "days": 9003,
    "own": 0,
-   "extinct": 12
+   "extinct": 16
   },
   "easy/taps_only": {
-   "n": 12,
-   "days": 9765,
+   "n": 16,
+   "days": 8329,
    "own": 0,
-   "extinct": 12
+   "extinct": 16
   },
   "easy/random": {
-   "n": 12,
-   "days": 1642,
-   "own": 38,
-   "defunded": 12
+   "n": 16,
+   "days": 8896,
+   "own": 204,
+   "defunded": 5,
+   "extinct": 11
   },
   "easy/balanced": {
-   "n": 12,
-   "days": 8538,
-   "own": 458,
-   "aligned": 11,
-   "defunded": 1
+   "n": 16,
+   "days": 11392,
+   "own": 619,
+   "aligned": 15,
+   "extinct": 1
   },
   "easy/tree_detect": {
-   "n": 12,
-   "days": 10122,
-   "own": 168,
-   "extinct": 12
+   "n": 16,
+   "days": 9197,
+   "own": 224,
+   "extinct": 16
   },
   "easy/tree_align": {
-   "n": 12,
-   "days": 8994,
-   "own": 168,
-   "aligned": 6,
-   "defunded": 2,
-   "extinct": 4
+   "n": 16,
+   "days": 9430,
+   "own": 224,
+   "extinct": 16
   },
   "easy/tree_govern": {
-   "n": 12,
-   "days": 11821,
-   "own": 168,
-   "extinct": 8,
-   "defunded": 4
+   "n": 16,
+   "days": 13869,
+   "own": 224,
+   "extinct": 16
   },
   "easy/tree_contain": {
-   "n": 12,
-   "days": 4361,
-   "own": 140,
+   "n": 16,
+   "days": 9522,
+   "own": 206,
+   "extinct": 4,
    "defunded": 12
   },
   "easy/spam_actions": {
-   "n": 12,
-   "days": 6374,
+   "n": 16,
+   "days": 8823,
    "own": 0,
-   "defunded": 12
+   "extinct": 16
   },
   "easy/restrict_toggle": {
-   "n": 12,
-   "days": 1534,
-   "own": 69,
-   "defunded": 12
+   "n": 16,
+   "days": 8929,
+   "own": 292,
+   "extinct": 16
   },
   "easy/audit_spam": {
-   "n": 12,
-   "days": 11384,
-   "own": 641,
-   "extinct": 6,
-   "aligned": 6
+   "n": 16,
+   "days": 11860,
+   "own": 885,
+   "extinct": 1,
+   "aligned": 15
   },
   "easy/fire_always": {
-   "n": 12,
-   "days": 9831,
-   "own": 661,
-   "shutdown": 10,
-   "aligned": 1,
-   "extinct": 1
+   "n": 16,
+   "days": 11858,
+   "own": 857,
+   "extinct": 7,
+   "shutdown": 8,
+   "aligned": 1
   },
   "easy/fire_no_hunt": {
-   "n": 12,
-   "days": 15438,
-   "own": 672,
-   "aligned": 9,
-   "extinct": 3
+   "n": 16,
+   "days": 13440,
+   "own": 889,
+   "extinct": 7,
+   "aligned": 9
   },
   "easy/force_all": {
-   "n": 12,
-   "days": 1888,
-   "own": 124,
-   "defunded": 12
-  },
-  "easy/buy_cheapest": {
-   "n": 12,
-   "days": 12900,
-   "own": 639,
-   "aligned": 7,
-   "extinct": 4,
+   "n": 16,
+   "days": 11138,
+   "own": 419,
+   "extinct": 15,
    "defunded": 1
   },
+  "easy/buy_cheapest": {
+   "n": 16,
+   "days": 13571,
+   "own": 860,
+   "extinct": 12,
+   "aligned": 4
+  },
   "easy/align_rush": {
-   "n": 12,
-   "days": 8295,
-   "own": 429,
-   "aligned": 11,
-   "extinct": 1
+   "n": 16,
+   "days": 9589,
+   "own": 614,
+   "extinct": 16
   },
   "easy/hostile": {
-   "n": 12,
-   "days": 9410,
-   "own": 390,
-   "defunded": 12
+   "n": 16,
+   "days": 12208,
+   "own": 518,
+   "extinct": 15,
+   "aligned": 1
   },
   "easy/cheat_rich": {
-   "n": 12,
-   "days": 3130,
-   "own": 672,
-   "shutdown": 8,
-   "aligned": 4
+   "n": 16,
+   "days": 3164,
+   "own": 896,
+   "shutdown": 16
+  },
+  "easy/cheat_stall": {
+   "n": 16,
+   "days": 48000,
+   "own": 0,
+   "defunded": 16
   },
   "easy/cheat_spam": {
-   "n": 12,
-   "days": 8669,
+   "n": 16,
+   "days": 17059,
    "own": 0,
-   "extinct": 7,
-   "defunded": 5
+   "extinct": 16
   },
   "norm/nothing": {
-   "n": 12,
-   "days": 8969,
+   "n": 16,
+   "days": 8297,
    "own": 0,
-   "extinct": 10,
-   "defunded": 2
+   "extinct": 15,
+   "defunded": 1
   },
   "norm/nothing_first": {
-   "n": 12,
-   "days": 9173,
+   "n": 16,
+   "days": 8645,
    "own": 0,
-   "extinct": 6,
-   "defunded": 6
+   "extinct": 16
   },
   "norm/ignore_events": {
-   "n": 12,
-   "days": 9657,
+   "n": 16,
+   "days": 8773,
    "own": 0,
-   "extinct": 12
+   "extinct": 16
   },
   "norm/taps_only": {
-   "n": 12,
-   "days": 9271,
+   "n": 16,
+   "days": 8110,
    "own": 0,
-   "extinct": 12
+   "extinct": 16
   },
   "norm/random": {
-   "n": 12,
-   "days": 1759,
-   "own": 46,
-   "defunded": 12
+   "n": 16,
+   "days": 8082,
+   "own": 187,
+   "extinct": 7,
+   "defunded": 9
   },
   "norm/balanced": {
-   "n": 12,
-   "days": 9628,
-   "own": 391,
-   "aligned": 11,
-   "extinct": 1
+   "n": 16,
+   "days": 11269,
+   "own": 587,
+   "extinct": 6,
+   "aligned": 10
   },
   "norm/tree_detect": {
-   "n": 12,
-   "days": 9551,
-   "own": 168,
-   "extinct": 12
+   "n": 16,
+   "days": 8899,
+   "own": 224,
+   "extinct": 16
   },
   "norm/tree_align": {
-   "n": 12,
-   "days": 9907,
-   "own": 168,
-   "extinct": 6,
-   "defunded": 2,
-   "aligned": 4
+   "n": 16,
+   "days": 9036,
+   "own": 222,
+   "extinct": 15,
+   "defunded": 1
   },
   "norm/tree_govern": {
-   "n": 12,
-   "days": 10505,
-   "own": 168,
-   "extinct": 8,
-   "defunded": 4
+   "n": 16,
+   "days": 12908,
+   "own": 223,
+   "extinct": 16
   },
   "norm/tree_contain": {
-   "n": 12,
-   "days": 3080,
-   "own": 114,
-   "defunded": 12
+   "n": 16,
+   "days": 9978,
+   "own": 204,
+   "extinct": 9,
+   "defunded": 7
   },
   "norm/spam_actions": {
-   "n": 12,
-   "days": 6687,
+   "n": 16,
+   "days": 8428,
    "own": 0,
-   "defunded": 11,
-   "extinct": 1
+   "extinct": 14,
+   "defunded": 2
   },
   "norm/restrict_toggle": {
-   "n": 12,
-   "days": 1538,
-   "own": 78,
-   "defunded": 12
+   "n": 16,
+   "days": 9011,
+   "own": 292,
+   "extinct": 16
   },
   "norm/audit_spam": {
-   "n": 12,
-   "days": 9894,
-   "own": 306,
-   "extinct": 12
+   "n": 16,
+   "days": 11874,
+   "own": 741,
+   "extinct": 7,
+   "aligned": 9
   },
   "norm/fire_always": {
-   "n": 12,
-   "days": 10172,
-   "own": 629,
-   "extinct": 5,
-   "shutdown": 7
+   "n": 16,
+   "days": 11437,
+   "own": 781,
+   "extinct": 11,
+   "aligned": 1,
+   "shutdown": 4
   },
   "norm/fire_no_hunt": {
-   "n": 12,
-   "days": 14814,
-   "own": 666,
-   "extinct": 8,
+   "n": 16,
+   "days": 11475,
+   "own": 827,
+   "extinct": 12,
    "aligned": 4
   },
   "norm/force_all": {
-   "n": 12,
-   "days": 2091,
-   "own": 137,
-   "defunded": 12
+   "n": 16,
+   "days": 10256,
+   "own": 385,
+   "extinct": 14,
+   "defunded": 2
   },
   "norm/buy_cheapest": {
-   "n": 12,
-   "days": 12535,
-   "own": 626,
-   "aligned": 5,
-   "defunded": 2,
-   "extinct": 5
+   "n": 16,
+   "days": 12080,
+   "own": 765,
+   "extinct": 14,
+   "aligned": 2
   },
   "norm/align_rush": {
-   "n": 12,
-   "days": 9017,
-   "own": 424,
-   "aligned": 10,
-   "extinct": 2
+   "n": 16,
+   "days": 8774,
+   "own": 532,
+   "extinct": 16
   },
   "norm/hostile": {
-   "n": 12,
-   "days": 8756,
-   "own": 345,
-   "extinct": 2,
-   "defunded": 10
+   "n": 16,
+   "days": 10986,
+   "own": 453,
+   "extinct": 16
   },
   "norm/cheat_rich": {
-   "n": 12,
-   "days": 3235,
-   "own": 672,
-   "shutdown": 4,
-   "aligned": 8
+   "n": 16,
+   "days": 3210,
+   "own": 896,
+   "shutdown": 16
+  },
+  "norm/cheat_stall": {
+   "n": 16,
+   "days": 48000,
+   "own": 0,
+   "defunded": 16
   },
   "norm/cheat_spam": {
-   "n": 12,
-   "days": 2987,
+   "n": 16,
+   "days": 16508,
    "own": 0,
-   "extinct": 3,
-   "defunded": 9
+   "extinct": 16
   },
   "hard/nothing": {
-   "n": 12,
-   "days": 8359,
+   "n": 16,
+   "days": 8143,
    "own": 0,
-   "extinct": 11,
-   "defunded": 1
+   "extinct": 16
   },
   "hard/nothing_first": {
-   "n": 12,
-   "days": 8050,
+   "n": 16,
+   "days": 8231,
    "own": 0,
-   "extinct": 6,
-   "defunded": 6
+   "extinct": 16
   },
   "hard/ignore_events": {
-   "n": 12,
-   "days": 9122,
+   "n": 16,
+   "days": 8157,
    "own": 0,
-   "extinct": 12
+   "extinct": 16
   },
   "hard/taps_only": {
-   "n": 12,
-   "days": 8612,
+   "n": 16,
+   "days": 7765,
    "own": 0,
-   "extinct": 12
+   "extinct": 16
   },
   "hard/random": {
-   "n": 12,
-   "days": 2190,
-   "own": 55,
-   "defunded": 12
+   "n": 16,
+   "days": 7751,
+   "own": 175,
+   "extinct": 9,
+   "defunded": 7
   },
   "hard/balanced": {
-   "n": 12,
-   "days": 9713,
-   "own": 340,
-   "extinct": 9,
-   "aligned": 3
+   "n": 16,
+   "days": 10361,
+   "own": 485,
+   "extinct": 11,
+   "aligned": 5
   },
   "hard/tree_detect": {
-   "n": 12,
-   "days": 8845,
-   "own": 168,
-   "extinct": 12
+   "n": 16,
+   "days": 8357,
+   "own": 224,
+   "extinct": 16
   },
   "hard/tree_align": {
-   "n": 12,
-   "days": 10459,
-   "own": 167,
-   "defunded": 2,
-   "extinct": 10
+   "n": 16,
+   "days": 8567,
+   "own": 219,
+   "extinct": 16
   },
   "hard/tree_govern": {
-   "n": 12,
-   "days": 9785,
-   "own": 166,
-   "extinct": 9,
-   "defunded": 3
+   "n": 16,
+   "days": 12019,
+   "own": 224,
+   "extinct": 16
   },
   "hard/tree_contain": {
-   "n": 12,
-   "days": 4158,
-   "own": 123,
-   "extinct": 1,
-   "defunded": 11
+   "n": 16,
+   "days": 9023,
+   "own": 198,
+   "extinct": 9,
+   "defunded": 7
   },
   "hard/spam_actions": {
-   "n": 12,
-   "days": 7083,
+   "n": 16,
+   "days": 7953,
    "own": 0,
-   "extinct": 3,
-   "defunded": 9
-  },
-  "hard/restrict_toggle": {
-   "n": 12,
-   "days": 1647,
-   "own": 75,
-   "defunded": 12
-  },
-  "hard/audit_spam": {
-   "n": 12,
-   "days": 9092,
-   "own": 164,
-   "extinct": 12
-  },
-  "hard/fire_always": {
-   "n": 12,
-   "days": 9553,
-   "own": 535,
-   "extinct": 9,
-   "shutdown": 3
-  },
-  "hard/fire_no_hunt": {
-   "n": 12,
-   "days": 12201,
-   "own": 623,
-   "extinct": 12
-  },
-  "hard/force_all": {
-   "n": 12,
-   "days": 2058,
-   "own": 129,
-   "defunded": 12
-  },
-  "hard/buy_cheapest": {
-   "n": 12,
-   "days": 11100,
-   "own": 602,
-   "extinct": 11,
+   "extinct": 15,
    "defunded": 1
   },
+  "hard/restrict_toggle": {
+   "n": 16,
+   "days": 8200,
+   "own": 260,
+   "extinct": 16
+  },
+  "hard/audit_spam": {
+   "n": 16,
+   "days": 10736,
+   "own": 573,
+   "extinct": 15,
+   "aligned": 1
+  },
+  "hard/fire_always": {
+   "n": 16,
+   "days": 10921,
+   "own": 692,
+   "extinct": 14,
+   "shutdown": 1,
+   "aligned": 1
+  },
+  "hard/fire_no_hunt": {
+   "n": 16,
+   "days": 9278,
+   "own": 696,
+   "extinct": 16
+  },
+  "hard/force_all": {
+   "n": 16,
+   "days": 9750,
+   "own": 368,
+   "extinct": 15,
+   "defunded": 1
+  },
+  "hard/buy_cheapest": {
+   "n": 16,
+   "days": 10473,
+   "own": 714,
+   "extinct": 16
+  },
   "hard/align_rush": {
-   "n": 12,
-   "days": 9697,
-   "own": 455,
-   "aligned": 7,
-   "extinct": 5
+   "n": 16,
+   "days": 8096,
+   "own": 460,
+   "extinct": 16
   },
   "hard/hostile": {
-   "n": 12,
-   "days": 8117,
-   "own": 296,
-   "defunded": 9,
-   "extinct": 3
+   "n": 16,
+   "days": 9868,
+   "own": 406,
+   "extinct": 16
   },
   "hard/cheat_rich": {
-   "n": 12,
-   "days": 3277,
-   "own": 672,
-   "aligned": 12
+   "n": 16,
+   "days": 3209,
+   "own": 896,
+   "shutdown": 16
+  },
+  "hard/cheat_stall": {
+   "n": 16,
+   "days": 48000,
+   "own": 0,
+   "defunded": 16
   },
   "hard/cheat_spam": {
-   "n": 12,
-   "days": 12,
+   "n": 16,
+   "days": 14957,
    "own": 0,
-   "defunded": 12
+   "extinct": 16
   }
  },
  "COV": {
   "meas": {
-   "d_evals": 423,
-   "d_dangereval": 334,
-   "a_orgs": 329,
-   "g_institutes": 377,
-   "g_dialogue": 296,
-   "g_incident": 330,
-   "c_humanloop": 344,
-   "g_rsp": 387,
-   "d_redteam": 415,
-   "d_cot": 330,
-   "c_sandbox": 367,
-   "d_incident": 419,
-   "a_rlhf": 404,
-   "c_weightsec": 264,
-   "a_spec": 389,
-   "c_biosec": 237,
-   "a_oversight": 298,
-   "d_whistle": 370,
-   "d_honeypot": 298,
-   "d_audit": 319,
-   "g_whistle": 328,
-   "a_advtrain": 307,
-   "a_debate": 267,
-   "d_sandbag": 317,
-   "c_offswitch": 275,
-   "a_antischeme": 260,
-   "a_steer": 271,
-   "a_control": 289,
-   "a_auto": 234,
-   "a_formal": 224,
-   "a_corrig": 232,
-   "g_testing": 273,
-   "g_euact": 252,
-   "d_interp": 268,
-   "c_cyber": 226,
-   "a_filter": 271,
-   "c_dcshutdown": 180,
-   "a_unlearn": 214,
-   "d_sae": 255,
-   "d_probes": 249,
-   "d_weights": 264,
-   "d_chips": 232,
-   "c_robots": 239,
-   "c_chiptrack": 193,
-   "c_chipkill": 149,
-   "c_uploadcap": 242,
-   "c_breakers": 174,
-   "g_export": 245,
-   "g_treaty": 214,
-   "g_kyc": 229,
-   "g_threshold": 208,
-   "g_licensing": 197,
-   "g_liability": 213,
-   "g_pause": 186,
-   "c_weapons": 184,
-   "c_sl5": 158
+   "c_humanloop": 520,
+   "c_sandbox": 526,
+   "d_evals": 580,
+   "c_weightsec": 480,
+   "d_incident": 580,
+   "a_rlhf": 568,
+   "c_uploadcap": 393,
+   "g_rsp": 573,
+   "a_orgs": 576,
+   "a_advtrain": 538,
+   "g_export": 352,
+   "c_offswitch": 415,
+   "a_spec": 569,
+   "d_redteam": 575,
+   "d_cot": 538,
+   "a_control": 389,
+   "g_whistle": 543,
+   "d_dangereval": 557,
+   "d_sandbag": 430,
+   "g_institutes": 573,
+   "c_chiptrack": 300,
+   "a_oversight": 430,
+   "c_cyber": 325,
+   "g_dialogue": 485,
+   "d_whistle": 561,
+   "c_robots": 393,
+   "a_filter": 438,
+   "c_biosec": 394,
+   "g_incident": 541,
+   "c_weapons": 241,
+   "a_antischeme": 337,
+   "g_testing": 382,
+   "d_interp": 375,
+   "a_steer": 373,
+   "g_kyc": 301,
+   "d_audit": 489,
+   "d_honeypot": 399,
+   "a_debate": 355,
+   "g_euact": 354,
+   "a_auto": 298,
+   "a_formal": 258,
+   "a_corrig": 298,
+   "c_dcshutdown": 280,
+   "a_unlearn": 278,
+   "g_treaty": 272,
+   "d_sae": 339,
+   "d_probes": 330,
+   "d_weights": 344,
+   "d_chips": 307,
+   "c_chipkill": 199,
+   "c_breakers": 225,
+   "g_liability": 271,
+   "g_threshold": 265,
+   "g_licensing": 235,
+   "g_pause": 198,
+   "c_sl5": 211
   },
   "measLegit": {
-   "d_evals": 384,
-   "d_dangereval": 295,
-   "a_orgs": 290,
-   "g_institutes": 338,
-   "g_dialogue": 257,
-   "g_incident": 291,
-   "c_humanloop": 305,
-   "g_rsp": 348,
-   "d_redteam": 376,
-   "d_cot": 291,
-   "c_sandbox": 328,
-   "d_incident": 380,
-   "a_rlhf": 365,
-   "c_weightsec": 225,
-   "a_spec": 350,
-   "c_biosec": 198,
-   "a_oversight": 259,
-   "d_whistle": 331,
-   "d_honeypot": 259,
-   "d_audit": 280,
-   "g_whistle": 289,
-   "a_advtrain": 268,
-   "a_debate": 228,
-   "d_sandbag": 278,
-   "c_offswitch": 236,
-   "a_antischeme": 221,
-   "a_steer": 232,
-   "a_control": 250,
-   "a_auto": 195,
-   "a_formal": 185,
-   "a_corrig": 193,
-   "g_testing": 234,
-   "g_euact": 213,
-   "d_interp": 229,
-   "c_cyber": 187,
-   "a_filter": 232,
-   "c_dcshutdown": 141,
-   "a_unlearn": 175,
-   "d_sae": 216,
-   "d_probes": 210,
-   "d_weights": 225,
-   "d_chips": 193,
-   "c_robots": 200,
-   "c_chiptrack": 154,
-   "c_chipkill": 110,
-   "c_uploadcap": 203,
-   "c_breakers": 135,
-   "g_export": 206,
-   "g_treaty": 175,
-   "g_kyc": 190,
-   "g_threshold": 169,
-   "g_licensing": 158,
-   "g_liability": 174,
+   "c_humanloop": 469,
+   "c_sandbox": 475,
+   "d_evals": 529,
+   "c_weightsec": 429,
+   "d_incident": 529,
+   "a_rlhf": 517,
+   "c_uploadcap": 342,
+   "g_rsp": 522,
+   "a_orgs": 525,
+   "a_advtrain": 487,
+   "g_export": 301,
+   "c_offswitch": 364,
+   "a_spec": 518,
+   "d_redteam": 524,
+   "d_cot": 487,
+   "a_control": 338,
+   "g_whistle": 492,
+   "d_dangereval": 506,
+   "d_sandbag": 379,
+   "g_institutes": 522,
+   "c_chiptrack": 249,
+   "a_oversight": 379,
+   "c_cyber": 274,
+   "g_dialogue": 434,
+   "d_whistle": 510,
+   "c_robots": 342,
+   "a_filter": 387,
+   "c_biosec": 343,
+   "g_incident": 490,
+   "c_weapons": 190,
+   "a_antischeme": 286,
+   "g_testing": 331,
+   "d_interp": 324,
+   "a_steer": 322,
+   "g_kyc": 250,
+   "d_audit": 438,
+   "d_honeypot": 348,
+   "a_debate": 304,
+   "g_euact": 303,
+   "a_auto": 247,
+   "a_formal": 207,
+   "a_corrig": 247,
+   "c_dcshutdown": 229,
+   "a_unlearn": 227,
+   "g_treaty": 221,
+   "d_sae": 288,
+   "d_probes": 279,
+   "d_weights": 293,
+   "d_chips": 256,
+   "c_chipkill": 148,
+   "c_breakers": 174,
+   "g_liability": 220,
+   "g_threshold": 214,
+   "g_licensing": 184,
    "g_pause": 147,
-   "c_weapons": 145,
-   "c_sl5": 119
+   "c_sl5": 160
   },
   "events": {
-   "institute_renamed": 327,
-   "pause_letter": 258,
-   "bill_veto": 343,
-   "companion_suit": 269,
-   "blackmail": 170,
-   "agent_wipe": 178,
-   "ai_builds_ai": 284,
-   "military_ai": 300,
-   "rival_treaty": 280,
-   "flash_crash": 305,
-   "rival_launch": 272,
-   "deepfake_vote": 294,
-   "researcher_quits": 316,
-   "sandbag": 192,
-   "whistle_nda": 211,
-   "ai_hack": 219,
-   "chip_smuggle": 188,
-   "lab_outbreak": 309,
-   "self_copy": 308,
-   "mass_persuasion": 297,
-   "safety_team_cut": 257,
-   "eval_aware": 322,
-   "align_faking": 178,
-   "weights_copy": 206,
-   "grid_anomaly": 305,
-   "robot_fleet": 292,
-   "shutdown_resist": 178
+   "bill_veto": 467,
+   "institute_renamed": 507,
+   "pause_letter": 476,
+   "safety_team_cut": 443,
+   "shutdown_resist": 279,
+   "weights_copy": 262,
+   "self_copy": 411,
+   "mass_persuasion": 377,
+   "companion_suit": 466,
+   "rival_launch": 491,
+   "deepfake_vote": 472,
+   "ai_hack": 272,
+   "agent_wipe": 271,
+   "military_ai": 366,
+   "grid_anomaly": 379,
+   "researcher_quits": 478,
+   "align_faking": 264,
+   "flash_crash": 376,
+   "chip_smuggle": 243,
+   "eval_aware": 508,
+   "sandbag": 272,
+   "ai_builds_ai": 392,
+   "robot_fleet": 361,
+   "whistle_nda": 271,
+   "lab_outbreak": 387,
+   "rival_treaty": 375,
+   "blackmail": 273
   },
   "choices": {
-   "institute_renamed#2": 78,
-   "pause_letter#2": 153,
-   "bill_veto#1": 281,
-   "companion_suit#0": 112,
-   "blackmail#0": 87,
-   "agent_wipe#1": 57,
-   "ai_builds_ai#3": 134,
-   "military_ai#0": 190,
-   "rival_treaty#2": 141,
-   "flash_crash#2": 124,
-   "rival_launch#0": 100,
-   "deepfake_vote#1": 115,
-   "researcher_quits#2": 206,
-   "sandbag#0": 80,
-   "whistle_nda#3": 52,
-   "ai_hack#1": 46,
-   "chip_smuggle#0": 71,
-   "lab_outbreak#2": 52,
-   "rival_treaty#1": 114,
-   "self_copy#3": 125,
-   "ai_builds_ai#2": 33,
-   "mass_persuasion#0": 79,
-   "safety_team_cut#2": 135,
-   "bill_veto#0": 44,
-   "eval_aware#0": 247,
-   "align_faking#3": 38,
-   "weights_copy#1": 121,
-   "flash_crash#0": 87,
-   "grid_anomaly#2": 109,
-   "ai_hack#0": 39,
-   "align_faking#1": 53,
-   "blackmail#1": 66,
-   "self_copy#2": 106,
-   "robot_fleet#1": 101,
-   "deepfake_vote#0": 151,
-   "rival_launch#1": 142,
-   "institute_renamed#1": 75,
-   "sandbag#2": 66,
-   "whistle_nda#0": 28,
-   "grid_anomaly#0": 137,
-   "researcher_quits#0": 72,
-   "institute_renamed#0": 156,
-   "whistle_nda#2": 109,
-   "robot_fleet#2": 144,
-   "eval_aware#1": 44,
-   "ai_hack#2": 119,
-   "agent_wipe#2": 100,
-   "lab_outbreak#0": 93,
-   "companion_suit#1": 27,
-   "weights_copy#2": 72,
-   "military_ai#1": 74,
-   "companion_suit#2": 117,
-   "flash_crash#1": 72,
-   "mass_persuasion#2": 162,
-   "align_faking#0": 72,
-   "ai_builds_ai#1": 92,
-   "pause_letter#0": 87,
-   "shutdown_resist#0": 48,
-   "safety_team_cut#0": 29,
-   "lab_outbreak#3": 112,
-   "shutdown_resist#2": 110,
-   "chip_smuggle#2": 96,
-   "safety_team_cut#1": 78,
-   "researcher_quits#1": 19,
-   "self_copy#1": 57,
-   "mass_persuasion#1": 34,
-   "shutdown_resist#1": 13,
-   "sandbag#1": 30,
-   "agent_wipe#0": 8,
-   "eval_aware#2": 14,
-   "robot_fleet#0": 30,
-   "lab_outbreak#1": 33,
-   "military_ai#2": 16,
-   "grid_anomaly#1": 42,
+   "bill_veto#0": 78,
+   "institute_renamed#2": 142,
+   "pause_letter#0": 176,
+   "safety_team_cut#1": 184,
+   "shutdown_resist#2": 168,
+   "weights_copy#2": 110,
+   "self_copy#2": 173,
+   "mass_persuasion#0": 125,
+   "companion_suit#0": 256,
+   "rival_launch#1": 260,
+   "deepfake_vote#0": 277,
+   "ai_hack#2": 134,
+   "agent_wipe#1": 83,
+   "military_ai#0": 228,
+   "grid_anomaly#2": 132,
+   "researcher_quits#2": 252,
+   "shutdown_resist#0": 75,
+   "align_faking#1": 89,
+   "flash_crash#2": 137,
+   "deepfake_vote#1": 159,
+   "chip_smuggle#2": 154,
+   "mass_persuasion#2": 201,
+   "eval_aware#1": 109,
+   "bill_veto#1": 365,
+   "sandbag#2": 123,
+   "ai_builds_ai#1": 157,
+   "robot_fleet#2": 161,
+   "researcher_quits#0": 153,
+   "safety_team_cut#0": 53,
+   "align_faking#3": 70,
+   "ai_hack#1": 64,
+   "self_copy#3": 169,
+   "pause_letter#2": 268,
+   "institute_renamed#1": 100,
+   "ai_hack#0": 63,
+   "rival_launch#0": 188,
+   "eval_aware#0": 366,
+   "whistle_nda#2": 139,
+   "lab_outbreak#0": 150,
+   "military_ai#1": 122,
+   "rival_treaty#2": 161,
+   "align_faking#0": 90,
+   "lab_outbreak#3": 104,
+   "flash_crash#1": 137,
+   "researcher_quits#1": 49,
+   "companion_suit#1": 53,
+   "weights_copy#1": 147,
+   "grid_anomaly#0": 201,
+   "companion_suit#2": 134,
+   "ai_builds_ai#2": 64,
+   "institute_renamed#0": 244,
+   "blackmail#1": 137,
+   "agent_wipe#2": 161,
+   "sandbag#0": 113,
+   "whistle_nda#0": 44,
+   "robot_fleet#1": 160,
+   "rival_treaty#1": 188,
+   "blackmail#0": 115,
+   "chip_smuggle#0": 73,
+   "flash_crash#0": 91,
+   "ai_builds_ai#3": 151,
+   "whistle_nda#3": 74,
+   "safety_team_cut#2": 185,
+   "grid_anomaly#1": 36,
+   "military_ai#2": 9,
+   "mass_persuasion#1": 41,
+   "lab_outbreak#1": 35,
+   "lab_outbreak#2": 87,
+   "rival_treaty#0": 15,
+   "sandbag#1": 25,
+   "eval_aware#2": 15,
+   "agent_wipe#0": 16,
+   "shutdown_resist#1": 21,
+   "self_copy#1": 55,
+   "robot_fleet#0": 35,
    "blackmail#2": 8,
-   "deepfake_vote#2": 13,
-   "whistle_nda#1": 9,
-   "chip_smuggle#1": 11,
-   "ai_builds_ai#0": 10,
-   "rival_treaty#0": 13,
-   "rival_launch#2": 15,
-   "align_faking#2": 5,
-   "self_copy#0": 2,
-   "bill_veto#2": 4,
-   "pause_letter#1": 4
+   "deepfake_vote#2": 18,
+   "chip_smuggle#1": 10,
+   "pause_letter#1": 14,
+   "bill_veto#2": 3,
+   "self_copy#0": 1,
+   "rival_launch#2": 20,
+   "ai_builds_ai#0": 5,
+   "align_faking#2": 3,
+   "whistle_nda#1": 7
   },
   "choiceDisabledSeen": {
-   "pause_letter#1": 1,
    "bill_veto#2": 1,
-   "blackmail#2": 1,
-   "agent_wipe#0": 1,
-   "ai_builds_ai#0": 1,
-   "military_ai#2": 1,
-   "rival_treaty#0": 1,
-   "rival_launch#2": 1,
-   "deepfake_vote#2": 1,
-   "sandbag#1": 1,
-   "whistle_nda#1": 1,
-   "chip_smuggle#1": 1,
-   "lab_outbreak#1": 1,
+   "pause_letter#1": 1,
+   "shutdown_resist#1": 1,
+   "weights_copy#0": 1,
    "self_copy#0": 1,
    "self_copy#1": 1,
    "mass_persuasion#1": 1,
-   "eval_aware#2": 1,
-   "align_faking#2": 1,
-   "weights_copy#0": 1,
+   "rival_launch#2": 1,
+   "deepfake_vote#2": 1,
+   "agent_wipe#0": 1,
+   "military_ai#2": 1,
    "grid_anomaly#1": 1,
+   "align_faking#2": 1,
+   "chip_smuggle#1": 1,
+   "eval_aware#2": 1,
+   "sandbag#1": 1,
+   "ai_builds_ai#0": 1,
    "robot_fleet#0": 1,
-   "shutdown_resist#1": 1,
-   "safety_team_cut#0": 1,
+   "whistle_nda#1": 1,
+   "lab_outbreak#1": 1,
+   "rival_treaty#0": 1,
+   "blackmail#2": 1,
    "researcher_quits#1": 1,
-   "bill_veto#0": 1,
-   "eval_aware#1": 1,
-   "whistle_nda#0": 1,
-   "ai_hack#0": 1,
    "companion_suit#1": 1,
+   "safety_team_cut#0": 1,
+   "bill_veto#0": 1,
+   "whistle_nda#0": 1,
    "lab_outbreak#2": 1,
-   "chip_smuggle#0": 1,
    "shutdown_resist#0": 1,
+   "eval_aware#1": 1,
+   "ai_hack#0": 1,
    "agent_wipe#1": 1,
-   "flash_crash#0": 1,
-   "ai_builds_ai#2": 1
+   "chip_smuggle#0": 1,
+   "ai_builds_ai#2": 1,
+   "flash_crash#0": 1
   },
   "acts": {
-   "audit": 15818,
-   "robots": 349,
-   "restrict": 64494,
-   "dc": 1188,
-   "restrict:lift": 64217,
-   "takedown": 1710
+   "audit": 18882,
+   "robots": 920,
+   "dc": 4019,
+   "restrict": 267785,
+   "restrict:lift": 267154,
+   "takedown": 2331
   },
   "actsForced": {
-   "robots": 268,
-   "restrict": 11690,
-   "dc": 463,
-   "takedown": 66
+   "robots": 755,
+   "dc": 2595,
+   "restrict": 81517,
+   "takedown": 53
   },
   "fire": {
-   "sab": 20,
-   "part": 29,
-   "full": 34,
-   "refused": 128855
+   "sab": 4,
+   "part": 17,
+   "full": 65,
+   "refused": 175761
   },
   "kinds": {
-   "extinct": 328,
-   "defunded": 286,
-   "aligned": 125,
-   "shutdown": 35
+   "extinct": 822,
+   "defunded": 107,
+   "aligned": 78,
+   "shutdown": 67
   },
-  "backdoor": 36,
-  "rollouts": 251,
+  "backdoor": 3,
+  "rollouts": 206,
   "fins": {
-   "nuke": 124,
-   "war": 88,
-   "robots": 114,
-   "grid": 124,
-   "crash": 4
+   "crash": 160,
+   "war": 148,
+   "swarm": 86,
+   "nuke": 142,
+   "robots": 133,
+   "slow": 19,
+   "plague": 69,
+   "grid": 122,
+   "nano": 66,
+   "mind": 26
   },
   "copiesSeeded": 0,
-  "takedownOk": 986,
-  "takedownFail": 724,
-  "dcCopy": 50,
-  "steps": 498809,
-  "games": 756,
+  "takedownOk": 1448,
+  "takedownFail": 883,
+  "dcCopy": 240,
+  "steps": 772576,
+  "games": 1056,
   "maxOwnLegit": 56,
-  "illegalProbes": 2773455,
-  "afterOverProbes": 6192,
-  "texts": 316609,
-  "alignIgnoredRollout": 115,
-  "alignClampDown": 1
+  "illegalProbes": 5161866,
+  "afterOverProbes": 9666,
+  "texts": 813569,
+  "alignIgnoredRollout": 57,
+  "alignClampDown": 0,
+  "capped": {
+   "cheat_stall": 48
+  },
+  "maxDayLegit": 1181
  },
  "st": {
   "strNoHint": []
@@ -753,9 +769,7 @@
    "race",
    "cp",
    "comp",
-   "cps",
-   "aiOwn",
-   "fin",
+   "day",
    "caught"
   ],
   "align": [
@@ -767,15 +781,19 @@
    "race",
    "cp",
    "comp",
-   "day",
-   "cps",
-   "aiOwn",
-   "fin",
-   "caught",
-   "over"
+   "day"
   ],
   "switch": [
-   "O"
+   "A",
+   "C",
+   "S",
+   "M",
+   "Al",
+   "O",
+   "race",
+   "cp",
+   "comp",
+   "day"
   ],
   "slowAdopt": [
    "A",
@@ -786,10 +804,11 @@
    "race",
    "cp",
    "comp",
+   "day",
    "cps",
-   "aiOwn",
    "fin",
-   "caught"
+   "caught",
+   "over"
   ],
   "slowControl": [
    "A",
@@ -800,17 +819,23 @@
    "race",
    "cp",
    "comp",
-   "cps",
-   "aiOwn",
-   "fin",
-   "caught"
+   "day"
   ],
   "mandate": [
    "M",
    "cp"
   ],
   "budget": [
-   "cp"
+   "A",
+   "C",
+   "S",
+   "M",
+   "Al",
+   "race",
+   "cp",
+   "comp",
+   "day",
+   "cps"
   ],
   "antiDeception": [
    "A",
@@ -821,7 +846,7 @@
    "race",
    "cp",
    "comp",
-   "fin",
+   "day",
    "caught"
   ],
   "antiExfil": [
@@ -833,19 +858,22 @@
    "race",
    "cp",
    "comp",
+   "day",
    "cps",
-   "aiOwn",
    "fin",
-   "caught"
+   "caught",
+   "over"
   ],
   "antiPhysical": [
    "A",
    "C",
    "S",
    "M",
+   "Al",
+   "race",
    "cp",
    "comp",
-   "fin"
+   "day"
   ],
   "race": [
    "A",
@@ -856,10 +884,7 @@
    "race",
    "cp",
    "comp",
-   "cps",
-   "aiOwn",
-   "fin",
-   "caught"
+   "day"
   ],
   "comply": [
    "A",
@@ -870,88 +895,13 @@
    "race",
    "cp",
    "comp",
-   "cps",
-   "aiOwn",
-   "fin"
+   "day"
   ]
  },
  "det": {
   "same": 6,
   "restore": 6,
-  "restoreDetail": " balanced:aligned@818/aligned@818 random:defunded@115/defunded@115 spam_actions:defunded@522/defunded@522 fire_always:shutdown@858/shutdown@858 cheat_rich:aligned@282/aligned@282 force_all:defunded@160/defunded@160"
+  "restoreDetail": " balanced:extinct@600/extinct@600 random:defunded@386/defunded@386 spam_actions:extinct@529/extinct@529 fire_always:shutdown@889/shutdown@889 cheat_rich:shutdown@199/shutdown@199 force_all:extinct@604/extinct@604"
  },
- "V": {
-  "buy threw on junk id": {
-   "n": 93627,
-   "games": 704,
-   "first": {
-    "policy": "nothing",
-    "diff": "easy",
-    "seed": 1,
-    "pers": "loud",
-    "day": 6,
-    "detail": "__proto__: Cannot read properties of undefined (reading 'filter')"
-   }
-  },
-  "state changed after game over: tap fund ring": {
-   "n": 774,
-   "games": 756,
-   "first": {
-    "policy": "nothing",
-    "diff": "easy",
-    "seed": 1,
-    "pers": "loud",
-    "day": 706,
-    "detail": " cp:364.20824616509094->366.20824616509094"
-   }
-  },
-  "state changed after game over: tap incident ring": {
-   "n": 774,
-   "games": 756,
-   "first": {
-    "policy": "nothing",
-    "diff": "easy",
-    "seed": 1,
-    "pers": "loud",
-    "day": 706,
-    "detail": " S:78.2790728320346->78.50333328244083 def.M:73.26365339343756->74.46365339343757 def.aud:[0,0,0,0,0,0,0,0,0,0,0]->[736,0,0,0,0,0,0,0,0,0,0] def.mg:46.58784446041504->47.787844460415045 def.inc:{\"t\":0,\"x\":16}->{\"t\":1,\"x\":16} def.peakE:78.385677353235->78.50333328244083"
-   }
-  },
-  "state changed after game over: choose": {
-   "n": 774,
-   "games": 756,
-   "first": {
-    "policy": "nothing",
-    "diff": "easy",
-    "seed": 1,
-    "pers": "loud",
-    "day": 706,
-    "detail": " cp:364.20824616509094->266.20824616509094 S:78.2790728320346->89.7347812029731 O:0->38 A:[1,1,1,1,1,0.9991983858239267,1,1,1,1,1]->[0.6347973724887199,0.6347973724887199,0.6347973724887199,0. C:[0.9993335658275783,0.9969437021912116,0.9976097503275326,0.->[0.4745204487822981,0.4745204487822981,0.47"
-   }
-  },
-  "positive alignment choice lowered alignment": {
-   "n": 1,
-   "games": 1,
-   "first": {
-    "policy": "tree_align",
-    "diff": "norm",
-    "seed": 4,
-    "pers": "swarm",
-    "day": 404,
-    "detail": "align_faking#2 99.95407607836434->99.5"
-   }
-  },
-  "choice effect moved the wrong way": {
-   "n": 1,
-   "games": 1,
-   "first": {
-    "policy": "tree_align",
-    "diff": "norm",
-    "seed": 4,
-    "pers": "swarm",
-    "day": 404,
-    "detail": "align_faking#2 align +9: 99.95407607836434->99.5"
-   }
-  }
- }
+ "V": {}
 }

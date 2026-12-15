@@ -2,7 +2,8 @@
 // intro modal -> "Start training run" click -> frame(now) with fake time -> keydown / pointerdown / button handlers
 // -> event modal clicks -> end modal -> "Play again". One page session plays many games back to back.
 // Usage: node tests/fuzz-ai/monkey.js [games=150] [seed=1]
-const { makeEnv, deepBad, KINDS } = require('./harness');
+const { makeEnv, deepBad, KINDS, speedKeys } = require('./harness');
+const SK = speedKeys();
 const N = +process.argv[2] || 150, SEED = +process.argv[3] || 1;
 const env = makeEnv(SEED), { HT, core, ctx } = env, rnd = env.rnd, U = HT.U, REG = HT.REG;
 const V = {}; let gameNo = 0;
@@ -40,10 +41,19 @@ function oneGame() {
   modc(tgt({ id: 'go' }));
   const G = HT.G; if (!G) { viol('no game after Start'); return; }
   if (G.origin !== o || G.diff !== d) viol('setup not applied: wanted ' + o + '/' + d + ' got ' + G.origin + '/' + G.diff);
-  if (G.name !== name) viol('name not applied');
+  // The game cleans what was typed (control characters out, markup characters out, at most 18 characters), and the exact rules have
+  // changed more than once. So: a plain name must be applied exactly; any other name may only LOSE characters, never gain or reorder
+  // them; and whatever comes out must be non-empty, at most 18 characters, with no control characters (HTML in a name is checked on the end screen by edge.js E6).
+  const plain = /^[\p{L}\p{N} .-]{1,18}$/u.test(name) && name === name.trim(), sub = (a, b) => { let i = 0; for (const ch of b) if (ch === a[i]) i++; return i === a.length; };
+  if (plain ? G.name !== name : !sub(Array.from(G.name), Array.from(name))) viol('name not applied: typed ' + JSON.stringify(name) + ', game has ' + JSON.stringify(G.name));
+  if (!G.name || Array.from(G.name).length > 18 || /[\u0000-\u001f]/.test(G.name)) viol('unsafe or over-long model name: ' + JSON.stringify(G.name));
   if (core.speed !== 1 || core.modalOpen) viol('game did not start running');
   if (bubbles().length) viol('rings left over from previous game');
-  const mem = { day: 0, fin: -1 }; let frames = 0, expSpeed = 1, lastSp = 1, ends = 0, evOpen = null, worldOpen = false, userPaused = false;
+  const mem = { day: 0, fin: -1 }; // Model of the speed controls (index.html "speed & input"): lastSp is the last RUNNING speed, whichever control set it
+  // (Start sets 1; the three speed buttons set 1-3; a number key sets the speed whose button carries that key, see speedKeys();
+  // any other digit does nothing). Space pauses, or resumes at lastSp. The pause button, a decision and
+  // the World report never change lastSp; a decision and the World report put back exactly the speed they found, 0 included.
+  let frames = 0, expSpeed = 1, lastSp = 1, ends = 0, evOpen = null;
   const style = rnd(); // how active this user is
   while (!G.over && frames < 40000) {
     frames++;
@@ -62,7 +72,7 @@ function oneGame() {
     if (evOpen) {
       { const dd = G.day; tick(120); if (G.day !== dd) viol('time ran while a decision was open'); } // a real click is always at least one frame later
       // while the decision is open, keys must do nothing
-      const sp = core.speed, dr = core.drOpen; key(' '); key('2'); key('u'); if (core.speed !== sp || core.drOpen !== dr) viol('keys act while a decision modal is open');
+      const sp = core.speed, dr = core.drOpen; key(' '); key(SK.keyOf[2] || '2'); key('u'); if (core.speed !== sp || core.drOpen !== dr) viol('keys act while a decision modal is open');
       env.el('#wBtn').onclick(); if (env.modals.length) { viol('world report opened over a decision'); env.modals.length = 0; }
       const en = evOpen.filter(b => !b.dis); if (!en.length) { viol('event with no enabled choice'); return; }
       // a click on a disabled choice must be ignored
@@ -74,9 +84,10 @@ function oneGame() {
     if (core.speed !== expSpeed) { viol('speed drifted: is ' + core.speed + ' expected ' + expSpeed); expSpeed = core.speed; }
     // --- random user actions ---
     const r = rnd();
-    if (r < .03 * style) { key(' '); stats.keys++; if (expSpeed) { lastSp = expSpeed; expSpeed = 0; } else expSpeed = lastSp; }
-    else if (r < .05 * style) { const k = 1 + (rnd() * 3 | 0); rnd() < .5 ? key(String(k)) : env.qsa['.spd button'][k].onclick(); stats.keys++; expSpeed = k; }
-    else if (r < .055 * style) { env.qsa['.spd button'][0].onclick(); stats.keys++; if (expSpeed) lastSp = lastSp; expSpeed = 0; }
+    if (r < .03 * style) { key(' '); stats.keys++; expSpeed = expSpeed ? 0 : lastSp; if (core.speed !== expSpeed) { viol('Space gave speed ' + core.speed + ', expected ' + expSpeed + ' (last running speed ' + lastSp + ')'); expSpeed = core.speed; } }
+    else if (r < .05 * style) { const k = 1 + (rnd() * 3 | 0); rnd() < .5 && SK.keyOf[k] ? key(SK.keyOf[k]) : env.qsa['.spd button'][k].onclick(); stats.keys++; expSpeed = lastSp = k; if (core.speed !== k) { viol('speed key/button ' + k + ' gave speed ' + core.speed); expSpeed = core.speed; } }
+    else if (r < .055 * style) { env.qsa['.spd button'][0].onclick(); stats.keys++; expSpeed = 0; if (core.speed !== 0) { viol('pause button gave speed ' + core.speed); expSpeed = core.speed; } }
+    else if (r < .06 * style && SK.dead.length) { const dk = SK.dead[rnd() * SK.dead.length | 0]; key(dk); stats.keys++; if (core.speed !== expSpeed) { viol('digit ' + dk + ' has no speed button but changed speed to ' + core.speed); expSpeed = core.speed; if (expSpeed) lastSp = expSpeed; } }
     else if (r < .09) { // open drawer, look around, buy, close
       key('u'); stats.drawer++; if (!core.drOpen) viol('drawer did not open');
       for (let k = 0; k < 4; k++) { const tb = env.qsa['.tabs button'][rnd() * 4 | 0]; tb.onclick(); const lst = U.filter(x => x.t === tb.dataset.t), u = lst[rnd() * lst.length | 0]; fire('#grid:click', { target: { closest: s => s === '[data-u]' ? { dataset: { u: u.id } } : null } });
@@ -99,7 +110,7 @@ function oneGame() {
   if (!G.over) { viol('game not over after 40000 frames'); return; }
   if (ends !== 1) viol('end modal shown ' + ends + ' times'); if (core.speed !== 0) viol('speed not 0 after game over'); if (bubbles().length) viol('rings remain after game over');
   // post-game: nothing may change the finished game
-  const snap = JSON.stringify(G); key(' '); key('3'); key('u'); env.el('#hold').onclick(); env.el('#wBtn').onclick(); env.el('#upBtn').onclick(); for (let i = 0; i < 20; i++) tick(250);
+  const snap = JSON.stringify(G); key(' '); key(SK.keyOf[3] || '3'); key('u'); env.el('#hold').onclick(); env.el('#wBtn').onclick(); env.el('#upBtn').onclick(); for (let i = 0; i < 20; i++) tick(250);
   if (JSON.stringify(G) !== snap) { const a = JSON.parse(snap), b = JSON.parse(JSON.stringify(G)); viol('finished game state changed by post-game input: ' + Object.keys(b).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).join(',')); } if (core.drOpen) viol('drawer opened after game over'); if (env.modals.length) { viol('modal opened after game over'); env.modals.length = 0; }
   if (rnd() < .5) { modc(tgt({ id: 'tlE' })); stats.timeline++; env.modals.splice(0); modc(tgt({ id: 'tlX' })); const e2 = env.modals.splice(0); if (!/Play again/.test(e2[0] || '')) viol('end modal not restored after timeline'); if (JSON.stringify(G) !== snap) viol('state changed by end-timeline detour'); }
   stats.games++; stats.frames += frames; stats.maxFrames = Math.max(stats.maxFrames, frames); stats.over[G.over] = (stats.over[G.over] || 0) + 1; stats.days += G.day;
@@ -109,3 +120,4 @@ for (let i = 0; i < 20; i++) tick(100); // idle on the intro screen first
 const T0 = Date.now(); for (let g = 0; g < N; g++) { oneGame(); if (process.env.PROG) console.error(g, Date.now() - T0, stats.frames); }
 console.log('monkey games: ' + stats.games + ', frames: ' + stats.frames + ', days: ' + stats.days + ', outcomes: ' + JSON.stringify(stats.over) + ', buys ' + stats.buys + ', ring taps ' + stats.taps + ', key presses ' + stats.keys + ', drawer opens ' + stats.drawer + ', world reports ' + stats.world + ', decisions ' + stats.events + ', timeline detours ' + stats.timeline);
 console.log('VIOLATIONS (' + Object.keys(V).length + ' kinds):'); for (const k in V) console.log('  x' + V[k].n + ': ' + V[k].ex);
+if (Object.keys(V).length || stats.games !== N) process.exitCode = 1;

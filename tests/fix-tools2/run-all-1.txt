@@ -1,0 +1,98 @@
+run-all: 47 checks, 8 at a time, node v24.18.1
+
+PASS code-review/data_checks                0.3s  
+PASS fuzz-ai/repro-speed                    0.4s  key 3 -> 1 | Space -> 0 | Space -> 1 | button 1x -> 1 | pause button -> 0 | Space -> 1 (expected 1)
+PASS code-review/repro_ui                   0.4s  
+PASS code-review/repro_misc                 1.3s  
+PASS code-review/fuzz_ai                    2.3s  games 24 steps 11430 events resolved 330 ends {"aligned":6,"lose":16,"win":2} avg day 476 max day 654
+PASS code-review/repro_atmos                0.5s  
+PASS code-review/repro_frame                1.5s  
+PASS fix-data/cinema_check                  0.4s  
+PASS fix-data/music_check                   0.2s  
+PASS code-review/fuzz_def                   4.4s  games 48 steps 32275 ends {"extinct":32,"shutdown":8,"aligned":7,"defunded":1} events with no usable choic
+PASS code-review/fuzz_def_ui                4.5s  {"ends":{"extinct":4},"events":26,"stuck":0,"frames":2534,"acts":94,"buys":203,"fires":0,"errors":0,"twoSte
+PASS state-save/t_misc                      0.6s  
+PASS state-save/smoke                       2.1s  
+PASS fuzz-ai/methods                        7.6s  games 30, violations 0
+WARN state-save/t_pause                     3.5s  open question, not a defect: the upgrades drawer stops the clock but the music is not ducked (tests/reports/state-save.md calls it intentional)
+PASS state-save/t_lifecycle                 4.6s  ends {"ai:lose":2,"def:extinct":2} max day 750 music start calls 4 music stop calls 5
+PASS fuzz-oversight/repro                   0.4s  
+PASS fuzz-oversight/fallback                5.6s  missing, empty, partial and hostile data all play
+PASS fuzz-ai/fuzz                          14.2s  games: 56  steps: 30662  time: 13.8s
+FAIL browser-oversight/share-and-tree       1.6s  output is not JSON: Unexpected non-whitespace character after JSON at position 432 (line 15 column 1)
+PASS defend/balance                         3.8s  21 policy x difficulty cells, 2 games each: every game ended, rows add up
+PASS balance-oversight/run                  2.4s  
+FAIL fuzz-ai/edge                          19.7s  exit code 1: FAIL E9 variant: speed 3, Space, World report, close -> speed 1 (stays paused); Space again -> speed 0 (resumes at the last running speed, 3)
+WARN data-integrity/validate                0.4s  2 data lint error(s): DEF.measures: duplicate url "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-cal | DEF.measures: duplicate url "https://www.rand.org/pubs/research_reports/RRA2849-1.html" x2
+PASS data-integrity/plan                    1.4s  
+PASS code-review/fx_lifecycle              21.9s  fx_lifecycle: 117 passed, 0 failed
+PASS fix-defend/check                      13.6s  
+PASS fix-index/bal                          8.4s  
+PASS balance-ai/rings                      12.4s  
+FAIL fuzz-ai/monkey                        40.2s  exit code 1: x1: name not applied [game 2, day 0]
+FAIL fuzz-oversight/fuzz                   35.3s  2 kinds of violation, first: - choice effect wrong amount | count 28 in 9 games | first: {"policy":"tree_contain","diff":"easy","seed":1,"pers":"loud","day":564,"detail":"grid_anomaly#0 man
+WARN state-save/t_resume                   43.5s  AI save -> restore continues identically in only 0/16 games (seed 1 err null/null differing keys: own lossyJSON=false)
+PASS syntax: node --check                        15/15 files parse (index.html inline script, defend/*.js, fx/*.js, browser-side test helpers)
+
+-------------------- WARN (3) --------------------
+WARN state-save/t_pause: open question, not a defect: the upgrades drawer stops the clock but the music is not ducked (tests/reports/state-save.md calls it intentional)
+     rerun: node tests/state-save/t_pause.js
+WARN state-save/t_resume: AI save -> restore continues identically in only 0/16 games (seed 1 err null/null differing keys: own lossyJSON=false)
+     rerun: node tests/state-save/t_resume.js
+WARN data-integrity/validate: 2 data lint error(s): DEF.measures: duplicate url "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-cal | DEF.measures: duplicate url "https://www.rand.org/pubs/research_reports/RRA2849-1.html" x2
+     rerun: node tests/data-integrity/validate.js
+
+-------------------- FAIL (4) --------------------
+FAIL fuzz-ai/edge: exit code 1: FAIL E9 variant: speed 3, Space, World report, close -> speed 1 (stays paused); Space again -> speed 0 (resumes at the last running speed, 3)
+     rerun: node tests/fuzz-ai/edge.js
+     | ok   E5 day 250 endorse pause -> slowUntil 370; day 301 "Wait for the repair ships" -> slowUntil 370
+     | ok   E5 pause(day 250, until 370) then treaty "Accept the cap"(day 260) -> slowUntil 370
+     | ok   E6 name ending in a lone surrogate (what .slice(0,18) leaves of an emoji at position 18): no throw | G.over=aligned end modal shown=true
+     | info E6 intro flow: typed 17 chars + emoji -> G.name ends with lone surrogate: false (length 19)
+     | ok   E6 HTML in name is escaped on the end screen: true
+     | ok   E6 share link: https://x.com/intent/tweet?text=My%20AI%... text="My AI "<img src=x onerror=1>&"'" got aligned by researchers after 2 years, 10 months on MISALIGNED, with 0% of the world under its control. 0 of the 0
+     | ok   E7 checked 64 event choices, 0 text/effect mismatches
+     | ok   E8 backup survives exactly one shutdown: first {"over":null,"O":55,"backup":true,"C0":0.264}, second -> lose
+     | ok   E9 Space (speed 0) -> World report (speed 0) -> Back to the map (speed 0); days advanced afterwards while "paused": 0
+     | FAIL E9 variant: speed 3, Space, World report, close -> speed 1 (stays paused); Space again -> speed 0 (resumes at the last running speed, 3)
+     | ok   E10 typed "MyModelName", opened timeline, Back -> intro re-rendered with name field value="MyModelName" (origin kept: true)
+     | ok   E11 end screen consistent in 24/24 games
+FAIL fuzz-ai/monkey: exit code 1: x1: name not applied [game 2, day 0]
+     rerun: node tests/fuzz-ai/monkey.js 6 1
+     | monkey games: 6, frames: 8104, days: 3507, outcomes: {"win":2,"lose":2,"aligned":2}, buys 242, ring taps 339, key presses 301, drawer opens 425, world reports 85, decisions 101, timeline detours 6
+     | VIOLATIONS (3 kinds):
+     |   x12: speed key/button 3 gave speed 1 [game 1, day 25]
+     |   x16: Space gave speed 1, expected 3 (last running speed 3) [game 1, day 28]
+     |   x1: name not applied [game 2, day 0]
+FAIL fuzz-oversight/fuzz: 2 kinds of violation, first: - choice effect wrong amount | count 28 in 9 games | first: {"policy":"tree_contain","diff":"easy","seed":1,"pers":"loud","day":564,"detail":"grid_anomaly#0 man
+     rerun: node tests/fuzz-oversight/fuzz.js 1
+     | measures bought at least once (any): 56 / 56; by legal players: 56 / 56; max owned in one legal game: 56
+     | never bought by a legal player: (none)
+     | events shown: 27 / 27 ; choices taken: 71 / 86 ; never taken: pause_letter#1 eval_aware#2 safety_team_cut#0 bill_veto#2 align_faking#2 weights_copy#0 blackmail#2 ai_hack#1 agent_wipe#0 whistle_nda#0 military_ai#2 lab_out
+     | illegal probes 381425 after-over probes 648 texts checked 46831 align choices ignored during rollout 0
+     | games ended by the day-3000 cap (cheat policies only are expected): {} | longest legal game: 919 days
+     | static: {"strNoHint":[]}
+     | fx differential (which outputs moved): {"evidence":["A","C","S","M","Al","race","cp","comp","day","caught"],"align":["A","C","S","M","Al","race","cp","comp","day"],"switch":["A","C","S","M","Al","O","race","cp","comp","d
+     | determinism: {"same":6,"restore":6,"restoreDetail":" balanced:extinct@598/extinct@598 random:extinct@500/extinct@500 spam_actions:extinct@593/extinct@593 fire_always:shutdown@919/shutdown@919 cheat_rich:shutdown@203/shut
+     | 
+     | VIOLATIONS: 2 kinds
+     | - choice effect wrong amount | count 28 in 9 games | first: {"policy":"tree_contain","diff":"easy","seed":1,"pers":"loud","day":564,"detail":"grid_anomaly#0 mandate: got 0.018011807807133164 expected 0.009005903903566582
+     | - choice effect had no effect | count 20 in 7 games | first: {"policy":"tree_contain","diff":"easy","seed":1,"pers":"loud","day":564,"detail":"grid_anomaly#0 mandate -11 at 0.018011807807133164"}
+FAIL browser-oversight/share-and-tree: output is not JSON: Unexpected non-whitespace character after JSON at position 432 (line 15 column 1)
+     rerun: node tests/browser-oversight/share-and-tree-checks.js 10
+     |   "links": 13,
+     |   "drawn": 8,
+     |   "hidden": 5,
+     |   "lockedNodesWithNoWire": [
+     |    "Tested Off-Switch",
+     |    "Utility Cyber Defence",
+     |    "Chip Usage Reports",
+     |    "Air-Gapped Vault"
+     |   ],
+     |   "crossTreeReqs": 0
+     |  }
+     | }
+
+============================================================
+FAILED: 40 passed, 3 warned, 4 failed  (47 checks, 49s)
+Not covered by any node check: real audio output, real animation and layout in a browser. Run with --list to see what is skipped and why.

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DEFCinema test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070a;--panel:#0d1319;--p2:#131c25;--ink:#e8f1f7;--mute:#8195a6;--line:#223240;--edge:#34495b;--land:#263642;--red:#ff3d24;--soft:#ff9f85;--blue:#46c2ff;--bland:#1c4a66}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;
+  background-image:radial-gradient(var(--land) 1.5px,transparent 1.6px);background-size:14px 14px}
+main{max-width:640px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:20px}
+h1{margin:0;font:700 28px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em}
+h2{margin:0 0 8px;font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--edge);background:var(--p2);color:var(--ink);
+  font:600 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input[type=text],select{min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+#log{margin:0;min-height:7.5em;max-height:14em;overflow:auto;font:500 13px/1.5 "IBM Plex Mono",monospace;color:var(--mute);white-space:pre-wrap}
+</style>
+<link rel="stylesheet" href="defcinema.css">
+</head>
+<body>
+<main>
+  <h1>DEFCinema test</h1>
+
+  <section>
+    <h2>Sample data</h2>
+    <div class="fields">
+      <label>Institute name <input type="text" id="name" value="Meridian Safety Institute"></label>
+      <label>Time <input type="text" id="time" value="4 years, 2 months"></label>
+      <label>Method (lose) <input type="text" id="method" value="engineered pandemic"></label>
+      <label>Motion
+        <select id="motion">
+          <option value="os">Follow OS setting</option>
+          <option value="full">Force full motion</option>
+          <option value="reduced">Force reduced motion</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sequences</h2>
+    <div class="btns">
+      <button data-run="boot">Boot</button>
+      <button data-run="win-aligned">Win: aligned</button>
+      <button data-run="win-shutdown">Win: shutdown</button>
+      <button data-run="lose-extinct">Lose: extinct</button>
+      <button data-run="lose-defunded">Lose: defunded</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Edge cases</h2>
+    <div class="btns">
+      <button data-run="overlap">Boot, then win after 1s (interrupt)</button>
+      <button data-run="skip">Lose, then skip() after 1.5s</button>
+      <button data-run="bad">Bad input (no args, long name)</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Log</h2>
+    <pre id="log" aria-live="polite"></pre>
+  </section>
+</main>
+
+<script src="defcinema.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var logEl = $('log');
+  function log(s) { logEl.textContent += s + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+  function run(label, p) {
+    var t0 = performance.now();
+    log('> ' + label);
+    p.then(function (r) {
+      log('  ' + label + ' -> ' + r + ' after ' + Math.round(performance.now() - t0) + ' ms; overlays left: ' + document.querySelectorAll('.dfc').length);
+    });
+  }
+  function info(kind) { return { kind: kind, name: $('name').value, method: $('method').value, time: $('time').value }; }
+
+  $('motion').addEventListener('change', function () {
+    DEFCinema.reducedMotion = this.value === 'os' ? null : this.value === 'reduced';
+  });
+
+  var actions = {
+    'boot': function () { run('boot', DEFCinema.boot($('name').value)); },
+    'win-aligned': function () { run('win aligned', DEFCinema.win(info('aligned'))); },
+    'win-shutdown': function () { run('win shutdown', DEFCinema.win(info('shutdown'))); },
+    'lose-extinct': function () { run('lose extinct', DEFCinema.lose(info('extinct'))); },
+    'lose-defunded': function () { run('lose defunded', DEFCinema.lose(info('defunded'))); },
+    'overlap': function () {
+      run('boot (to be interrupted)', DEFCinema.boot($('name').value));
+      setTimeout(function () { run('win aligned', DEFCinema.win(info('aligned'))); }, 1000);
+    },
+    'skip': function () {
+      run('lose extinct (to be skipped)', DEFCinema.lose(info('extinct')));
+      setTimeout(function () { log('  skip() returned ' + DEFCinema.skip()); }, 1500);
+    },
+    'bad': function () {
+      run('lose()', DEFCinema.lose());
+      run('win(null)', DEFCinema.win(null));
+      run('boot(long name)', DEFCinema.boot('The International Institute for the Verification of Advanced Machine Intelligence Alignment <b>x</b>'));
+    }
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-run]') : null;
+    if (b && actions[b.dataset.run]) actions[b.dataset.run]();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+=================== tests/state-save/smoke.js
+exit 0  3.7s  lines 13
+loadError null
+modalOpen true G null rafs 1 listeners 23 timers 0
+<h1>MIS<i>/</i><br>ALIGNED</h1><div class="opts mm" id="mm"><button class="opt" data-m="ai" aria-pressed="true"><b>Play 
+G TESTER 0 speed 1 modal false
+day after 10s@1x 29 rafs 1 modal false [
+  [ 'HTMusic', 'stop' ],
+  [ 'HTMusic', 'setPaused', false ],
+  [ 'HTMusic', 'setMuted', false ],
+  [ 'HTMusic', 'start' ],
+  [ 'HTMusic', 'setState', '{"tension":0,"progress":0,"speed":1}' ],
+...
+  [ 'HTMusic', 'setState', '{"tension":0,"progress":0,"speed":1}' ],
+  [ 'HTMusic', 'setState', '{"tension":0,"progress":0,"speed":1}' ]
+]
+
+=================== tests/state-save/t_misc.js
+exit 0  1.1s  lines 6
+speed 3 -> pause button -> Space resumes at 3 (3 expected)
+speed 3 -> Space -> Space resumes at 3
+before end: tk color "" tks hidden false href https://example.org/x
+new game day 0 ticker: "Q finishes training. Nobody outside the " | source link hidden: true href https://example.org/x | sel -1 | tab/pick cap null
+new game after a blue last headline: ticker colour ""
+
+=================== tests/state-save/t_pause.js
+exit 0  6.8s  lines 53
+ok   AI space pauses -> 0
+ok   AI paused: no days pass -> 0
+ok   AI world report opens -> true
+ok   AI paused -> world report -> close: still paused -> 0
+ok   AI days passed after closing report while "paused" -> 0
+ok   AI speed 3 -> report -> close keeps 3 -> 3
+ok   AI drawer open -> true
+ok   AI drawer open: no days pass -> 0
+ok   AI drawer open: speed kept -> 2
+FAIL AI drawer open: music told paused? -> false (want true)
+...
+ok   mute ls=absent: button says muted, music muted after Start -> [true,true]
+ok   mute key garbage -> unmuted, no crash -> [false,false]
+1 FAIL of 51
+
+=================== tests/state-save/t_resume.js
+exit 0  60.2s  lines 46
+A AI round-trip identical continuation: 0/16 seed 1 err null/null differing keys: own lossyJSON=false
+A DEF round-trip identical continuation: 20/20 
+B AI fields: 30 | fine: 0 | falls back to intro: v,name,origin,diff,day,cp,S,O,own,A,C,L,seen,ms,news
+B AI PAGE DEAD AT LOAD (start() throws): 0 
+B AI crash while playing: 0 
+B AI NaN/undefined in state or end screen: 15 oOn; over; backup; slowUntil; peakS; started; Al; R; ri; fi; hist; rq; hold; acMsg; pend
+B DEF fields: 62 | fine: 57 | falls back to intro: origin,A,C,def,def.pers
+B DEF PAGE DEAD AT LOAD (start() throws): 0 
+B DEF crash while playing: 0 
+B DEF NaN/undefined in state or end screen: 0 
+...
+E AI finished game restore: over aligned | end screen true | cinema calls 0 | speed 0
+E DEF finished game restore: over extinct | end screen true | cinema calls 0
+E snapshot hook registered function | snapshot keys G | localStorage ops in a whole session: get ht-mute
+
+=================== tests/state-save/t_lifecycle.js 3
+exit 0  17.7s  lines 10
+base {"listeners":23,"timers":0,"rafs":1,"created":1,"bodyDef":false,"B":0,"ARCS":0,"FL":0,"PT":0,"RINGS":0,"speed":1,"DEF":false,"sel":-1,"hist":0,"news":0,"modal":true,"dr":false}
+labels at load {"brand":"MIS<i>/</i>ALIGNED","up":"Upgrades <span id=\"upN\"></span>","hold":false,"dfire":false,"info":"","tks":true,"drLab":"Upgrades"}
+{"c":0,"aiDay":333,"aiOver":"lose","defDay":758,"defOver":"extinct","listeners":23,"timers":9,"rafs":1,"created":46,"B":0,"ARCS":3,"FL":1,"PT":3,"RINGS":0,"sel":-1,"speedIntro":0,"histAI":66,"histDef":151,"tkCol":"var(--blue)","tks":true,"i
+{"c":1,"aiDay":687,"aiOver":"lose","defDay":694,"defOver":"extinct","listeners":23,"timers":1,"rafs":1,"created":84,"B":0,"ARCS":5,"FL":0,"PT":0,"RINGS":0,"sel":-1,"speedIntro":0,"histAI":137,"histDef":138,"tkCol":"var(--blue)","tks":true,"
+{"c":1,"aiDay":687,"aiOver":"lose","defDay":694,"defOver":"extinct","listeners":23,"timers":1,"rafs":1,"created":84,"B":0,"ARCS":5,"FL":0,"PT":0,"RINGS":0,"sel":-1,"speedIntro":0,"histAI":137,"histDef":138,"tkCol":"var(--blue)","tks":true,"
+{"c":2,"aiDay":405,"aiOver":"lose","defDay":678,"defOver":"extinct","listeners":23,"timers":8,"rafs":1,"created":122,"B":0,"ARCS":5,"FL":1,"PT":2,"RINGS":0,"sel":-1,"speedIntro":0,"histAI":81,"histDef":135,"tkCol":"var(--blue)","tks":true,"
+ends {"ai:lose":3,"def:extinct":3} max day 758 music start calls 6 music stop calls 7 intervals 0 ms 16774
+listeners first/last 23 23 | pending timers last 8 | rafs 1 | created elements 46 122
+no problems
+
+=================== tests/state-save/t_growth.js
+exit null signal SIGTERM  90.0s  lines 1
+
+=================== tests/fuzz-oversight/fuzz.js 1
+exit 0  15.3s  lines 90
+games 63 steps 43638 seconds 15.2
+
+outcomes (policy: aligned/shutdown/extinct/defunded/timeout, avg day, avg measures owned)
+easy/nothing             0/0/1/0/0          459   0.0
+easy/nothing_first       0/0/1/0/0          470   0.0
+easy/ignore_events       0/0/1/0/0          486   0.0
+easy/taps_only           0/0/1/0/0          462   0.0
+easy/random              0/0/1/0/0          512  16.0
+easy/balanced            1/0/0/0/0          654  37.0
+easy/tree_detect         0/0/1/0/0          501  14.0
+...
+VIOLATIONS: 2 kinds
+- choice effect wrong amount | count 28 in 9 games | first: {"policy":"tree_contain","diff":"easy","seed":1,"pers":"loud","day":564,"detail":"grid_anomaly#0 mandate: got 0.018011807807133164 expected 0.009005903903566582"}
+- choice effect had no effect | count 20 in 7 games | first: {"policy":"tree_contain","diff":"easy","seed":1,"pers":"loud","day":564,"detail":"grid_anomaly#0 mandate -11 at 0.018011807807133164"}
+
+=================== tests/fuzz-oversight/fallback.js
+exit 0  1.9s  lines 5
+none       measures 16 events 4 fallback true games 30 steps 15694 {"aligned":30} stuck 0 events with no enabled choice 0 errors {}
+empty      measures 16 events 4 fallback true games 30 steps 15694 {"aligned":30} stuck 0 events with no enabled choice 0 errors {}
+onlyDetect measures 26 events 4 fallback true games 30 steps 18741 {"aligned":30} stuck 0 events with no enabled choice 0 errors {}
+hostile    measures 57 events 29 fallback false games 30 steps 27209 {"aligned":27,"extinct":3} stuck 0 events with no enabled choice 0 errors {}
+
+=================== tests/fuzz-oversight/repro.js
+exit 0  0.2s  lines 14
+R1 align 99.9 +3 (deepfake_vote#1) -> 99.9 ok=false
+   days spent in (99.5,100) with the whole align tree owned: 2
+   days spent in (99.5,100) with no align measures: 51
+R2 choose("institute_renamed",0) accepted 0 times in a row, never shown by the engine; budget 6 -> 6  evSeen: {}
+R3 over=extinct day 480; after tap(fund): cp 176.15 -> 176.15 ; tap(inc): S 41.95 -> 41.95 M 47.79 -> 47.79 ; choose returned false world adoption 0.976 -> 0.976 ; buy: false act: null fire: null ends 1
+R4 buy(__proto__) -> false ; quote -> {"ok":false}
+R4 buy(constructor) -> false ; quote -> {"ok":false}
+R4 buy(toString) -> false ; quote -> {"ok":false}
+R4 buy(nope) -> false ; quote -> {"ok":false}
+R5 align_faking#0 says Evidence +9; at 0% it adds 0.00
+...
+R5 align_faking#0 says Evidence +9; at 30% it adds 0.00
+R5 align_faking#0 says Evidence +9; at 60% it adds 0.00
+R5 align_faking#0 says Evidence +9; at 90% it adds 0.00
+
+=================== tests/data-integrity/validate.js
+exit 0  0.1s  lines 73
+measures per tree detect:14 align:14 govern:14 contain:14 statuses {"now":30,"lab":15,"proposed":11}
+event stages {"early":9,"mid":9,"late":9}
+[CHK] REAL: #114 date 2024-12 but text mentions only 2016: GM said it would stop funding Cruise’s robotaxi business, which had lost more than $10 billion since 2016.
+[CHK] REAL: #130 date 2025-03 but text mentions only 2019: METR reported that the length of tasks AI agents could complete had doubled about every seven months since 201
+[CHK] REAL: #141 date 2025-06 but text mentions only 2023: A Guardian survey of 131 UK universities found nearly 7,000 proven cases of AI cheating in 2023-24: 5.1 per 1,
+[CHK] REAL: #154 date 2025-08 but text mentions only 2024: Finland charged officers of the tanker Eagle S, accused of dragging its anchor 90 km and cutting five Baltic c
+[CHK] REAL: #154 date 2025-08 but text says 2024-12: Finland charged officers of the tanker Eagle S, accused of dragging its anchor 90 km and cutting five Baltic c
+[CHK] REAL: #189 date 2026-02 but text mentions only 2025: OpenAI retired GPT-4o from ChatGPT, saying 0.1% of users still chose it daily; it had restored it in 2025 afte
+[CHK] REAL: #205 date 2026-04 but text mentions only 2025: The FBI’s annual crime report counted AI-enabled scams for the first time: 22,364 complaints and $893 million 
+[CHK] REAL: #208 date 2026-04 but url path dated 2026-09: https://techcrunch.com/2026/09/17/waymo-restarts-san-antonio-service-five-months-after-flooding-troubles/
+...
+[WARN] U: world has no SRC entry
+
+TOTAL 68 ERR 2
+
+=================== tests/data-integrity/plan.js 10
+exit 0  0.6s  lines 6
+eligible 256 months 49 slots per game 94 months with >2 entries 43 max in a month 13
+last planned day 491 PRESENT 492 plan entries after PRESENT 0 first [ 1, 6 ]
+games 10 headlines 940 shown a month EARLY 0 (0.0%) max 0 months; LATE 10 max 1
+
+duplicate pair both shown in the same game: 5 times over 10 games × 8 pairs
+
+=================== tests/data-integrity/textscan.js
+exit 0  0.1s  lines 119
+straight apostrophe strings: 133 curly: 29
+straight double-quote strings: 10 curly double: 19 single-quote-as-quote: 9
+Sept: 12 Sep(t)ember: 13 Jun/Jul/Mar/Apr/Oct/Nov/Dec/Jan/Feb abbreviations: 53 full months: 78
+D Month YYYY: 33 Month D, YYYY: 9
+   US-date: DEFm.d_incident.fact
+   US-date: DEFm.d_dangereval.fact
+   US-date: DEFm.d_whistle.fact
+   US-date: DEFm.d_audit.fact
+   US-date: DEFm.d_weights.fact
+   US-date: DEFm.d_interp.fact
+...
+UNBALANCED-CURLY | UI:defend/defend.js#130 | I ran AI safety on MISALIGNED and lost. “
+UNBALANCED-CURLY | UI:defend/defend.js#131 | ” ended humanity through 
+items 2303 unique words 3775
+
+=================== tests/fix-defend/check.js 6
+exit 0  6.2s  lines 20
+ok   share text within 280 over 6 end screens (max) -> 273
+ok   no AI-voice text in "What you missed" or the post -> 0
+ok   end screens render with no undefined/NaN and no "0 of 0" copy -> 0
+     endings {"extinct":5,"aligned":1} | end screens with a missed list 6 | longest post: I ran AI safety on MISALIGNED and lost. “Nimbus” ended humanity through nuclear war after 5 years, 8 months. What I missed: poisoned its successor, co
+ok   forcing a measure that costs the whole mandate is refused -> 1
+ok   buy() on a fatal measure changes nothing
+ok   a regional action that costs the whole mandate is refused -> 33
+ok   choose() refuses a decision that is not pending
+ok   a decision is pending and shown -> shutdown_resist
+ok   a decision can be answered once only -> [true,false]
+...
+ok   and leaves no NaN/undefined in state or on the end screen -> clean
+ok   damaged saves either play cleanly or fall back to the start screen (9 cases) -> clean
+all passed
+
+=================== tests/browser-oversight/share-and-tree-checks.js 10
+exit 0  0.4s  lines 60
+{
+ "games": 10,
+ "kinds": {
+  "extinct": 8,
+  "aligned": 2
+ },
+ "maxLen": 283,
+ "maxTweet": "I ran AI safety on MISALIGNED and lost. “Sable” ended humanity through humans turned against each other after 7 years, 11 months. What I missed: resist shutdown, poison your successor and 5 more. 30 of the 55 measures I used a
+ "over280": 2,
+ "zeroOfZero": 5,
+...
+  "crossTreeReqs": 0
+ }
+}
+
+=================== defend/balance.js 2
+exit 0  1.1s  lines 29
+data: 56 measures, 27 events | games per cell: 2
+
+== easy
+nothing     win   0%  aligned   0  shutdown   0  extinct   2  defunded   0   avg day 556  by AI type: builder 0/1 sleeper 0/1
+balanced    win 100%  aligned   0  shutdown   2  extinct   0  defunded   0   avg day 774  by AI type: builder 1/1 sleeper 1/1
+notaps      win 100%  aligned   2  shutdown   0  extinct   0  defunded   0   avg day 719  by AI type: builder 1/1 sleeper 1/1
+alignrush   win   0%  aligned   0  shutdown   0  extinct   2  defunded   0   avg day 585  by AI type: builder 0/1 sleeper 0/1
+switchrush  win  50%  aligned   0  shutdown   1  extinct   1  defunded   0   avg day 748  by AI type: builder 1/1 sleeper 0/1
+harsh       win   0%  aligned   0  shutdown   0  extinct   2  defunded   0   avg day 670  by AI type: builder 0/1 sleeper 0/1
+random      win   0%  aligned   0  shutdown   0  extinct   2  defunded   0   avg day 763  by AI type: builder 0/1 sleeper 0/1
+...
+switchrush  win  50%  aligned   0  shutdown   1  extinct   1  defunded   0   avg day 705  by AI type: builder 1/1 sleeper 0/1
+harsh       win   0%  aligned   0  shutdown   0  extinct   1  defunded   1   avg day 538  by AI type: builder 0/1 sleeper 0/1
+random      win   0%  aligned   0  shutdown   0  extinct   2  defunded   0   avg day 605  by AI type: builder 0/1 sleeper 0/1
+
+=================== tests/fix-index/bal.js 1
+exit 0  3.6s  lines 22
+== easy (n=1 per origin)
+human        0% 100% 100% 100%  all  75%  winDay   615  s/a/r 1/0/0      war:3 mind:1
+smart      100% 100% 100% 100%  all 100%  winDay   566  s/a/r 0/0/0      plague:2 war:2
+tuned      100% 100% 100% 100%  all 100%  winDay 612.5  s/a/r 0/0/0      war:3 robots:1
+reach        0%   0% 100%   0%  all  25%  winDay   534  s/a/r 3/0/0      nano:2 plague:1 war:1
+cheapest     0%   0%   0% 100%  all  25%  winDay   729  s/a/r 3/0/0      slow:3 grid:1
+random     100%   0% 100% 100%  all  75%  winDay   656  s/a/r 1/0/0      war:2 slow:1
+== norm (n=1 per origin)
+human      100% 100%   0% 100%  all  75%  winDay   597  s/a/r 1/0/0      war:2 nano:1 swarm:1
+smart      100%   0% 100% 100%  all  75%  winDay   571  s/a/r 1/0/0      nano:2 war:2
+...
+reach        0%   0%   0%   0%  all   0%  winDay     -  s/a/r 4/0/0      nano:3 war:1
+cheapest     0%   0%   0%   0%  all   0%  winDay     -  s/a/r 1/3/0      crash:1 slow:1
+random       0%   0%   0%   0%  all   0%  winDay     -  s/a/r 1/3/0      
+
+=================== tests/fix-data/scan.js
+exit 0  0.1s  lines 77
+shortmon | cap.json [cot].f | 12 Sept | OpenAI’s o1-preview (12 Sept 2024) was built to spend more time thinking before it answers, and began a wave of “reasoning models” from every major lab.
+shortmon | cap.json [cot].s | Sept 2024 | OpenAI, Sept 2024
+shortmon | cap.json [code].f | Feb 2025 | Anthropic said that as of May 2026 Claude wrote more than 80% of the code merged into its own codebase, up from low single digits before Feb 2025. That is the company’s own unaudited figure.
+shortmon | cap.json [multi].f | Dec 2024 | In Dec 2024 OpenAI added live video to ChatGPT’s voice mode, so it can talk about what your phone camera sees. Google’s Gemini Live gained camera and screen sharing in 2025.
+shortmon | cap.json [multi].s | Dec 2024 | TechCrunch, Dec 2024
+shortmon | cap.json [agent].f | 22 Oct | Anthropic released “computer use” on 22 Oct 2024, letting Claude move a cursor, click and type. OpenAI’s Operator followed in Jan 2025 and was folded into ChatGPT as an agent mode in July 2025.
+shortmon | cap.json [agent].s | Oct 2024 | Anthropic, Oct 2024
+shortmon | cap.json [long].f | 20 Nov | METR’s 20 Nov 2026 update: the length of task AI agents can finish alone is doubling about every 3.6 months, with top public models at up to roughly 27 hours on its newer test tasks. METR calls the es
+shortmon | cap.json [long].s | Nov 2026 | METR, Nov 2026
+shortmon | cap.json [cyber].f | Nov 2026 | Google’s threat team said in Nov 2026 it had, for the first time, seen attackers use AI frameworks to find and exploit software flaws with no human in the loop. Fully AI-run intrusions from start t
+...
+us | timeline_a.json [10].s | Center | Center for AI Safety
+us | timeline_a.json [14].text | Prizes | Nobel Prizes in physics and chemistry went to AI work: Hopfield and Hinton for neural networks, Hassabis and Jumper for AlphaFold.
+us | timeline_a.json [14].s | Prize | Nobel Prize
+
+=================== tests/balance-oversight/run.js --cfg tests/balance-oversight/cfg/base.json --pol sensible --n 2 --jobs 2
+exit 0  1.0s  lines 11
+cfg tests/balance-oversight/cfg/base.json | games per cell 2 | total 24 | 1s
+
+== easy   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible       100  50 100 100 |  88 |  50 |  63/ 25/ 13/  0 |  727 (771) | 40.3 | 0.0 | aud 33.1 tak 12.4 dc 3.0 rob 3.4 res 1.0 
+
+== norm   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        50 100 100 100 |  88 |  50 |  75/ 13/ 13/  0 |  734 (782) | 37.4 | 0.0 | aud 34.0 tak 13.8 res 2.0 rob 4.5 dc 2.9 
+
+== hard   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        50  50  50  50 |  50 |   0 |  38/ 13/ 50/  0 |  744 (813) | 34.9 | 0.0 | aud 34.9 res 0.8 tak 15.8 dc 3.0 rob 4.8 
+...
+
+== hard   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        50  50  50  50 |  50 |   0 |  38/ 13/ 50/  0 |  744 (813) | 34.9 | 0.0 | aud 34.9 res 0.8 tak 15.8 dc 3.0 rob 4.8 
+

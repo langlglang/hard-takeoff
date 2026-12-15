@@ -1,5 +1,8 @@
 // Fuzz the AI mode: many scripted "users" x 4 origins x 3 difficulties, invariants asserted after every step.
 // Usage: node tests/fuzz-ai/fuzz.js [seedsPerCell=5] [methodSeeds=2]
+//   HT_FUZZ_CELLS=n  quick mode: each policy plays only n of the 12 origin x difficulty cells (rotating, so all cells still get played)
+//   HT_NO_REPORT=1   do not rewrite fuzz-report.txt / fuzz-results.json
+// Exit code 1 if any invariant was violated.
 const { makeEnv, playGame } = require('./harness');
 const fs = require('fs'), path = require('path');
 const SEEDS = +process.argv[2] || 5, MSEEDS = +process.argv[3] || 2;
@@ -38,7 +41,9 @@ const MP = METHODS.map(m => { const need = (HT.EV[0].ch.find(c => new RegExp("m:
 
 const ORIG = Object.keys(core.ORIG), DIFF = Object.keys(core.DIFF);
 const res = [], t0 = Date.now(); let seedN = 1000;
-const run = (pol, n) => { for (const o of ORIG) for (const d of DIFF) for (let k = 0; k < n; k++) { const r = playGame(env, { origin: o, diff: d, policy: pol, seed: ++seedN * 7919 + 13 }); r.method = pol.method; delete r.G; delete r.endHtml; res.push(r); } };
+const CELLS = ORIG.flatMap(o => DIFF.map(d => [o, d])), QUICK = +process.env.HT_FUZZ_CELLS || 0; let rot = 0;
+const run = (pol, n) => { const cells = QUICK ? Array.from({ length: Math.min(QUICK, CELLS.length) }, () => CELLS[rot++ % CELLS.length]) : CELLS;
+  for (const [o, d] of cells) for (let k = 0; k < n; k++) { const r = playGame(env, { origin: o, diff: d, policy: pol, seed: ++seedN * 7919 + 13 }); r.method = pol.method; delete r.G; delete r.endHtml; res.push(r); } };
 P.forEach(p => run(p, SEEDS)); MP.forEach(p => run(p, MSEEDS));
 
 /* ---- report ---- */
@@ -59,5 +64,6 @@ const evc = {}; HT.EV.forEach(e => evc[e.id] = 0); res.forEach(r => r.events.for
 say('\nEVENTS seen (games): ' + Object.entries(evc).map(([k, v]) => k + ' ' + v).join(', '));
 const uc = {}; U.forEach(u => uc[u.id] = 0); res.forEach(r => r.bought.forEach(e => uc[e]++));
 say('UPGRADES never bought: ' + (Object.entries(uc).filter(([k, v]) => !v).map(x => x[0]).join(', ') || 'none') + '   (least bought: ' + Object.entries(uc).sort((a, b) => a[1] - b[1]).slice(0, 4).map(x => x.join(' ')).join(', ') + ')');
-fs.writeFileSync(path.join(__dirname, 'fuzz-results.json'), JSON.stringify(res.map(r => ({ pol: r.pol, origin: r.origin, diff: r.diff, seed: r.seed, over: r.over, day: r.day, finM: r.finM, wA: +r.wA.toFixed(3), wC: +r.wC.toFixed(3), viol: r.viol, events: r.events, nBought: r.bought.length }))));
-fs.writeFileSync(path.join(__dirname, 'fuzz-report.txt'), out.join('\n'));
+if (!process.env.HT_NO_REPORT) fs.writeFileSync(path.join(__dirname, 'fuzz-results.json'), JSON.stringify(res.map(r => ({ pol: r.pol, origin: r.origin, diff: r.diff, seed: r.seed, over: r.over, day: r.day, finM: r.finM, wA: +r.wA.toFixed(3), wC: +r.wC.toFixed(3), viol: r.viol, events: r.events, nBought: r.bought.length }))));
+if (!process.env.HT_NO_REPORT) fs.writeFileSync(path.join(__dirname, 'fuzz-report.txt'), out.join('\n'));
+if (Object.keys(vg).length || !res.length) process.exitCode = 1;

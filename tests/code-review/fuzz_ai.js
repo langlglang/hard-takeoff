@@ -40,3 +40,4 @@ for (let g = 1; g <= N; g++) {
 console.log('games', N, 'steps', steps, 'events resolved', evs, 'ends', JSON.stringify(ends), 'avg day', Math.round(days / N), 'max day', maxDay);
 console.log('region-days with A above access():', aboveAcc, '| days with O>0 while off-switch idle:', idleO);
 console.log('invariant violations:', Object.keys(bad).length ? JSON.stringify(bad, null, 1) : 'none');
+if (Object.keys(bad).length || ends.TIMEOUT || stuckEv || aboveAcc) process.exitCode = 1;

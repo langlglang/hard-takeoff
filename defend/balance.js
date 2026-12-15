@@ -34,9 +34,10 @@ const POL = {
       if (g.over) return; }
     const w = Object.assign({}, W_BAL); if (D.M < 45) w.mandate = 2.5; if (g.S < 30) w.evidence = 1.8;
     if (g.day > 200) { if (g.Al >= g.O) w.align *= 2; else w.switch *= 2; }   // after the opening, lean into whichever cure is further along
+    if (D.fin) { w.antiPhysical *= 2.5; w.antiExfil *= 1.5; w.slowControl *= 1.5; }   // once the end has begun, buy time with containment
     const m = pickMeasure(sim, g, w, false); if (m && g.cp >= m.cost) sim.buy(m.id); } },
   // same player who never taps a ring
-  notaps: null,
+  notaps: null, alltaps: null,
   // only alignment research plus cheap detection
   alignrush: { tap: .75, ev: (sim, e) => evChoice(sim, e, valBal), step(sim, g) { const m = pickMeasure(sim, g, { align: 2, antiDeception: .8, evidence: .5, budget: 1 }, false, ['align', 'detect']); if (m && g.cp >= m.cost) sim.buy(m.id); } },
   // builds the off-switch as fast as possible, with enough detection to be allowed to use it
@@ -53,6 +54,8 @@ const POL = {
     if (rnd() < .1) { const c = sim.MEAS.filter(m => sim.quote(m.id).ok); if (c.length) sim.buy(c[rnd() * c.length | 0].id); } } }
 };
 POL.notaps = Object.assign({}, POL.balanced, { tap: 0 });
+// and one who taps every ring: the gap between notaps and alltaps is how much the rings decide
+POL.alltaps = Object.assign({}, POL.balanced, { tap: 1 });
 
 function play(policy, diff, seed, trace, pers) {
   L.ctx.reseed(seed * 7919 + 13);

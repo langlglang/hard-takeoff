@@ -1,0 +1,6 @@
+monkey games: 25, frames: 26243, days: 13100, outcomes: {"win":5,"aligned":10,"lose":9,"replaced":1}, buys 831, ring taps 1134, key presses 606, drawer opens 1652, world reports 277, decisions 376, timeline detours 17
+VIOLATIONS (0 kinds):
+exit 0
+monkey games: 25, frames: 27255, days: 14349, outcomes: {"lose":10,"aligned":6,"win":8,"replaced":1}, buys 972, ring taps 1296, key presses 706, drawer opens 1789, world reports 266, decisions 412, timeline detours 24
+VIOLATIONS (0 kinds):
+exit 0

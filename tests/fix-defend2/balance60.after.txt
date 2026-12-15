@@ -1,0 +1,31 @@
+data: 56 measures, 27 events | games per cell: 60
+
+== easy
+nothing     win   0%  aligned   0  shutdown   0  extinct  60  defunded   0   avg day 523  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+balanced    win  93%  aligned  50  shutdown   6  extinct   4  defunded   0   avg day 729  by AI type: builder 14/14 loud 13/15 sleeper 16/16 swarm 13/15
+notaps      win  83%  aligned  45  shutdown   5  extinct  10  defunded   0   avg day 722  by AI type: builder 12/14 loud 11/15 sleeper 14/16 swarm 13/15
+alltaps     win  92%  aligned  50  shutdown   5  extinct   5  defunded   0   avg day 726  by AI type: builder 14/14 loud 13/15 sleeper 15/16 swarm 13/15
+alignrush   win   0%  aligned   0  shutdown   0  extinct  60  defunded   0   avg day 560  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+switchrush  win  47%  aligned   2  shutdown  26  extinct  32  defunded   0   avg day 722  by AI type: builder 8/14 loud 4/15 sleeper 5/16 swarm 11/15
+harsh       win   0%  aligned   0  shutdown   0  extinct   2  defunded  58   avg day 522  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+random      win   0%  aligned   0  shutdown   0  extinct  59  defunded   1   avg day 671  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+
+== norm
+nothing     win   0%  aligned   0  shutdown   0  extinct  59  defunded   1   avg day 506  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+balanced    win  70%  aligned  39  shutdown   3  extinct  18  defunded   0   avg day 738  by AI type: builder 11/14 loud 11/15 sleeper 11/16 swarm 9/15
+notaps      win  65%  aligned  34  shutdown   5  extinct  21  defunded   0   avg day 737  by AI type: builder 11/14 loud 12/15 sleeper 8/16 swarm 8/15
+alltaps     win  72%  aligned  42  shutdown   1  extinct  17  defunded   0   avg day 737  by AI type: builder 12/14 loud 10/15 sleeper 12/16 swarm 9/15
+alignrush   win   0%  aligned   0  shutdown   0  extinct  60  defunded   0   avg day 526  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+switchrush  win  28%  aligned   4  shutdown  13  extinct  43  defunded   0   avg day 704  by AI type: builder 3/14 loud 1/15 sleeper 4/16 swarm 9/15
+harsh       win   0%  aligned   0  shutdown   0  extinct   3  defunded  57   avg day 495  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+random      win   2%  aligned   1  shutdown   0  extinct  56  defunded   3   avg day 615  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 1/15
+
+== hard
+nothing     win   0%  aligned   0  shutdown   0  extinct  60  defunded   0   avg day 479  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+balanced    win  27%  aligned  15  shutdown   1  extinct  44  defunded   0   avg day 681  by AI type: builder 4/14 loud 5/15 sleeper 3/16 swarm 4/15
+notaps      win  25%  aligned  15  shutdown   0  extinct  45  defunded   0   avg day 685  by AI type: builder 3/14 loud 3/15 sleeper 4/16 swarm 5/15
+alltaps     win  33%  aligned  18  shutdown   2  extinct  40  defunded   0   avg day 695  by AI type: builder 6/14 loud 5/15 sleeper 3/16 swarm 6/15
+alignrush   win   0%  aligned   0  shutdown   0  extinct  60  defunded   0   avg day 487  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+switchrush  win   8%  aligned   1  shutdown   4  extinct  55  defunded   0   avg day 634  by AI type: builder 1/14 loud 0/15 sleeper 1/16 swarm 3/15
+harsh       win   0%  aligned   0  shutdown   0  extinct   3  defunded  57   avg day 476  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15
+random      win   0%  aligned   0  shutdown   0  extinct  57  defunded   3   avg day 559  by AI type: builder 0/14 loud 0/15 sleeper 0/16 swarm 0/15

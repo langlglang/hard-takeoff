@@ -107,7 +107,7 @@
       '<p class="mute">Every measure you can take is real or seriously proposed, and each comes with a source. You will not know which kind of AI you are facing until the end.</p>' +
       '<div class="f"><b style="font-size:14px">How fast is the race between labs?</b></div><div class="opts three" id="dd">' + Object.entries(sim.DIFF).map(([k, o]) => '<button class="opt" data-d="' + k + '" aria-pressed="' + (setup.d === k) + '"><b>' + o.n + '</b><span>' + o.d + '</span></button>').join('') + '</div>' +
       '<div class="row"><button class="primary" id="dgo">Open the institute</button><button class="ghost" id="tlI">How we got here</button></div>' +
-      '<p class="mute">Tap blue rings for funding and red rings to investigate incidents. Tap a region to act there. Space pauses, U opens measures, F collects a ring.</p>', '#dgo');
+      '<p class="mute">Tap blue rings for a little extra funding and red rings to investigate incidents. Tap a region to act there. Space pauses, U opens measures, F collects a ring.</p>', '#dgo');
     $('#modc').onclick = e => { const d = e.target.closest('[data-d]');
       if (e.target.closest('[data-m="ai"]')) { skin(false); return H.intro(); }
       if (d) { setup.d = d.dataset.d; $$('#dd .opt').forEach(b => b.setAttribute('aria-pressed', b === d)); }
@@ -162,7 +162,7 @@
     if (D.cp[i] === 2) t.push('<span class="chip c-now">Rogue copy</span>'); if (g.day < D.aud[i]) t.push('<span class="chip c-early">Audited</span>');
     return t.join(' '); }
   function info(i) { const el = $('#info'), g = H.G;
-    if (i < 0 || !g) { if (infoSel !== -1) { infoSel = -1; infoRefs = null; el.textContent = 'Tap a region to see it and act there. Blue rings are funding. Red rings are incidents.'; } return; }
+    if (i < 0 || !g) { if (infoSel !== -1) { infoSel = -1; infoRefs = null; el.textContent = 'Tap a region to see it and act there. Blue rings are extra funding. Red rings are incidents.'; } return; }
     const R = H.REG[i], e = sim.est(i), c = sim.comp(i);
     if (infoSel !== i || !infoRefs) { infoSel = i;
       el.innerHTML = '<b>' + H.esc(R.name) + '</b><span id="iSt"></span><div class="rb"><span>Adoption</span><div class="bar soft"><i style="transition:none"></i></div><span class="num"></span></div><div class="rb"><span>Control</span><div class="bar"><i style="transition:none"></i></div><span class="num"></span></div><div class="rb"><span>Compliance</span><div class="bar blu"><i style="transition:none"></i></div><span class="num"></span></div><button class="ghost" id="iAct">Act here</button>';
@@ -313,6 +313,7 @@
     const line = kind === 'aligned' ? 'It took <em>' + dur + '</em>. Researchers found how to fix the model’s goals, and the fix reached every server before it could act.'
       : kind === 'shutdown' ? 'It took <em>' + dur + '</em>. You had the proof, the mandate and a working switch, and no copy of it was left running.'
       : kind === 'extinct' ? 'After <em>' + dur + '</em>, it ended with ' + R.method + '. Alignment research had reached ' + Math.floor(R.Al) + '% and the off-switch ' + Math.floor(R.O) + '%.'
+      : R.timeUp ? 'After <em>' + dur + '</em> the model was neither fixed nor switched off, and governments stopped paying for the watch. ' + nm + ' controlled ' + pc(R.wC) + ' of the world. Nobody is watching it now.'
       : 'After <em>' + dur + '</em> your mandate ran out and governments pulled your funding. ' + nm + ' already controlled ' + pc(R.wC) + ' of the world. Nobody is watching it now.';
     // the post: built from parts, and the optional parts are dropped until it fits X's 280 characters (a link counts as 23)
     const missN = R.missNames || [], nM = R.mine.length;
