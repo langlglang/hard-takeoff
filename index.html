@@ -31,6 +31,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ticker{display:flex;gap:10px;align-items:baseline;font-size:15px;overflow:hidden;white-space:nowrap;background:#080c11;border-bottom:1px solid var(--line);padding:7px max(16px,env(safe-area-inset-left,0px))}
 #tkd{color:var(--mute);font-size:13px;flex:none}
 #tk{overflow:hidden;text-overflow:ellipsis}
+#tkm{display:none;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.ticker.mq #tkm{display:block}.ticker.mq #tk,.ticker.mq #tkd,.ticker.mq #tks{display:none}
+#tkt{display:inline-flex;white-space:nowrap;will-change:transform}
+.tki{flex:none;padding-right:64px}.tki.b{color:var(--blue)}
+.tki .num{color:var(--mute);font-size:13px;margin-right:9px}
+.tki a.src{font-size:13px;padding:12px 4px;margin:-12px 0 -12px 8px}
 .nl{background:var(--red);color:#fff;border-radius:3px;padding:0 8px;font-size:13px;flex:none;box-shadow:0 0 12px var(--glow)}
 #mapw{position:relative;display:flex;align-items:center;justify-content:center;padding:0 8px;overflow:hidden;box-shadow:inset 0 0 140px #000}
 #mapw::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px)}
@@ -381,7 +387,7 @@ a.src{display:inline-block;padding:11px 0;margin:-5px 0}
   </div>
   <button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="sw" d="M16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/><path class="sx" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></svg></button>
  </header>
- <div class="ticker"><b class="nl">News</b><span id="tkd" class="num"></span><span id="tk">A new model finishes training.</span><a id="tks" class="src" target="_blank" rel="noopener" hidden><span class="lw">Real event · source</span><span class="ln">Source</span></a></div>
+ <div class="ticker"><b class="nl">News</b><span id="tkd" class="num"></span><span id="tk">A new model finishes training.</span><span id="tkm"><span id="tkt"></span></span><a id="tks" class="src" target="_blank" rel="noopener" hidden><span class="lw">Real event · source</span><span class="ln">Source</span></a></div>
  <main id="mapw"><div id="scr"><canvas id="cv" aria-label="World map showing where the AI has spread"></canvas></div><div id="info">Tap a region for details. Tap red rings to collect compute.</div><div id="toast" aria-live="polite"></div></main>
  <div class="foot">
  <button id="upBtn" class="primary">Upgrades <span id="upN" class="num"></span></button>
@@ -749,7 +755,19 @@ FUT.forEach(f=>f[0]=Math.round(PRESENT+3+(f[0]-50)*.42));
 function realPlan(){const by={};REAL.forEach((r,i)=>{if(r.date>='2022-11'&&okUrl(r.url))(by[r.date]=by[r.date]||[]).push(i)});const out=[];for(const d in by){const [y,m]=d.split('-').map(Number),base=((y-2022)*12+m-11)*30.44/DS,a=by[d].sort(()=>Math.random()-.5).slice(0,2);a.forEach((i,j)=>out.push([Math.min(PRESENT-1,Math.max(1,Math.round(base-10+(j+.5)*10/a.length))),i]))}return out.sort((a,b)=>a[0]-b[0])}
 function tkSrc(u){const a=$('#tks');if(u&&okUrl(u)){a.href=u;a.hidden=false}else{a.hidden=true;a.removeAttribute('href')}}
 const FILL=['Startup pivots to “AI for pivoting”.','Op-ed: “It’s just autocomplete”, written with autocomplete.','Lab spokesperson: “We take safety extremely seriously.”','Teacher assigns essay on not using AI, receives 30 identical essays.','New benchmark saturated before its paper clears peer review.','Data center opens next to data center that opened last week.','Man thanks chatbot in wedding speech. Bride “mostly fine with it”.','Customer-service hold music replaced by an AI that agrees with you.','Venture firm raises fund to invest in funds that invest in AI.','Poll: people trust the AI more than each other.','Senator asks model to explain itself. It does. Senator unsatisfied.','Electricity prices rise near new server farms.','Graduates ask: what are entry-level jobs?'];
-function news(t,k,u){G.news.unshift({d:G.day,t,k:k||'',u:u||''});G.news.length=Math.min(G.news.length,40);$('#tk').textContent=t;$('#tk').style.color=k==='b'?'var(--blue)':'';$('#tkd').textContent=fmtD(G.day);tkSrc(k==='r'?u:'')}
+// The news line scrolls right to left and loops over the last few headlines, so each one stays readable. With reduced motion it stays a still line.
+const TK={x:0,last:0,raf:0,hold:false,sp:58,max:5};
+function tkItem(n){const s=document.createElement('span');s.className='tki'+(n.k==='b'?' b':'');const d=document.createElement('span');d.className='num';d.textContent=fmtD(n.d);const x=document.createElement('span');x.textContent=n.t;s.append(d,x);if(n.k==='r'&&okUrl(n.u)){const a=document.createElement('a');a.className='src';a.target='_blank';a.rel='noopener';a.href=n.u;a.textContent='Source';s.append(a)}return s}
+function tkSet(){$('#tkt').style.transform='translate3d('+Math.round(TK.x)+'px,0,0)'}
+function tkStep(ts){TK.raf=0;const v=$('#tkm'),t=$('#tkt');if(reduce||!t.children.length){v.parentNode.classList.remove('mq');return}
+ const dt=Math.min(50,ts-(TK.last||ts));TK.last=ts;if(!TK.hold){TK.x-=TK.sp*dt/1000;if(TK.x+t.scrollWidth<0)TK.x=v.clientWidth;tkSet()}TK.raf=requestAnimationFrame(tkStep)}
+function tkPush(n,fresh){const v=$('#tkm'),t=$('#tkt');if(!t||!t.append||!document.createElement)return;if(fresh){t.textContent='';TK.x=0}
+ const el=tkItem(n);t.append(el);v.parentNode.classList.toggle('mq',!reduce);
+ while(t.children.length>TK.max){const W=v.clientWidth,kids=[...t.children],off=kids.find(c=>c!==el&&c.offsetLeft+c.offsetWidth+TK.x<=0);if(off){TK.x+=off.offsetWidth;off.remove()}else{(kids.find(c=>c!==el&&c.offsetLeft+TK.x>=W)||kids[0]).remove()}}
+ tkSet();if(!reduce&&!TK.raf){TK.last=0;TK.raf=requestAnimationFrame(tkStep)}}
+function tkFill(list,first){const a=(list||[]).slice(0,4).reverse();if(!a.length&&first)a.push({d:G?G.day:0,t:first,k:''});a.forEach((n,i)=>tkPush(n,i===0))}
+(m=>{if(!m||!m.addEventListener)return;m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')TK.hold=true});m.addEventListener('pointerleave',()=>TK.hold=false);m.addEventListener('focusin',()=>TK.hold=true);m.addEventListener('focusout',()=>TK.hold=false)})($('#tkm'));
+function news(t,k,u){G.news.unshift({d:G.day,t,k:k||'',u:u||''});G.news.length=Math.min(G.news.length,40);tkPush(G.news[0],G.news.length===1);$('#tk').textContent=t;$('#tk').style.color=k==='b'?'var(--blue)':'';$('#tkd').textContent=fmtD(G.day);tkSrc(k==='r'?u:'')}
 function toast(t,k,quiet){if(!quiet)k==='b'?SFX.warn():SFX.news();const el=document.createElement('div');el.textContent=t;if(k)el.className=k;$('#toast').prepend(el);setTimeout(()=>el.remove(),3600);while($('#toast').children.length>3)$('#toast').lastChild.remove()}
 
 /* ---------- events ---------- */
@@ -1069,7 +1087,7 @@ function start(data){let g=null;try{g=data&&data.G}catch(e){}
   if(g.mode==='def'||(g.mode==null&&g.def&&typeof g.def==='object'&&!Array.isArray(g.def))){G=g;if(FXM('HTDefend','resume'))return;G=null;DEF=null;return intro()}
   if(!okSave(g)){G=null;return intro()}
   G=g;ST=calc();requestAnimationFrame(center);B=[];const n0=G.news[0];
-  $('#tk').textContent=n0?n0.t:G.name+' finishes training. Nobody outside the lab has heard of it yet.';$('#tk').style.color=n0&&n0.k==='b'?'var(--blue)':'';tkSrc(n0&&n0.k==='r'?n0.u:'');$('#tkd').textContent=fmtD(G.day);hud();
+  $('#tk').textContent=n0?n0.t:G.name+' finishes training. Nobody outside the lab has heard of it yet.';$('#tk').style.color=n0&&n0.k==='b'?'var(--blue)':'';tkSrc(n0&&n0.k==='r'?n0.u:'');$('#tkd').textContent=fmtD(G.day);tkFill(G.news,$('#tk').textContent);hud();
   if(G.over){const w=G.over;G.over=null;noFx=true;try{end(w)}finally{noFx=false}}
   else if(G.pend){const e=EV.find(x=>x.id===G.pend);if(e)showEvent(e);else G.pend=null}
  }catch(e){try{console.error(e)}catch(x){}G=null;DEF=null;try{closeModal()}catch(x){}intro()}}
@@ -1082,7 +1100,7 @@ window.__HT={K,get G(){return G},step:()=>{if(G&&!G.over)step()},buy:id=>buy(id)
 window.HTCore={K,REG,RI,RD,CEN,POP,U,UI,ICON,STL,FIN,DIFF,ORIG,NAMES,REAL,PRESENT,DS,GAME_URL,SFX,
  get G(){return G},set G(v){G=v},get ST(){return ST},get speed(){return speed},get sel(){return sel},set sel(v){sel=v},get COL(){return COL},get cell(){return cell},get reduce(){return reduce},get modalOpen(){return modalOpen},get drOpen(){return drOpen},
  mode(d){DEF=d||null},recalc(){return ST=calc()},newGame,grow,income,world,access,regEff,realPlan,arc,center,
- news,toast,modal,closeModal,setSpeed,openDr,closeDr,intro,showTimeline,fmtD,dur,pct,esc,clamp,okUrl,kick,burst,shock,holdFor,cleanName,
+ news,tkFill,toast,modal,closeModal,setSpeed,openDr,closeDr,intro,showTimeline,fmtD,dur,pct,esc,clamp,okUrl,kick,burst,shock,holdFor,cleanName,
  bubble(b){if(B.length<6)B.push(b)},takeB(){return B.shift()},clearB(){B=[]},float(x,y,txt,col){FL.push({x,y,txt,col,age:0})}};
 FXM('HTDefend','init',window.HTCore);
 FXM('HTTreeFx','init');FXM('HTAtmos','init');

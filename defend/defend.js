@@ -129,7 +129,7 @@
   /* Pick up a saved game. Returns false (and leaves the page on the start screen) if the save cannot be played. */
   function resume() { const g = H.G; if (!g || typeof g !== 'object' || !g.def || !sim) return false;
     try { if (sim.attach(g) === false) { H.G = null; return false; }
-      enter(); H.clearB(); $('#tk').textContent = g.news[0] && g.news[0].t ? g.news[0].t : ''; $('#tkd').textContent = H.fmtD(g.day); hud();
+      enter(); H.clearB(); $('#tk').textContent = g.news[0] && g.news[0].t ? g.news[0].t : ''; $('#tkd').textContent = H.fmtD(g.day); if (H.tkFill) H.tkFill(g.news); hud();
       if (g.over) showEnd(g.over, true); else { const e = sim.pending(); if (e) showEvent(e, true); }
       return true; }
     catch (e) { try { exit(); } catch (e2) {} H.G = null; return false; } }
