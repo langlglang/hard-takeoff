@@ -268,7 +268,8 @@
     sheet('<p class="mute">' + H.fmtD(g.day) + ' · Decision</p><h2>' + H.esc(e.title) + '</h2><p class="lead">' + H.esc(e.body) + '</p>' +
       (e.fact ? '<div class="irl"><span><span class="chip c-now">Real world</span></span><p>' + H.esc(e.fact) + '</p>' + (H.okUrl(e.url) ? '<a class="src" href="' + H.esc(e.url) + '" target="_blank" rel="noopener">Read the source: ' + H.esc(e.source) + '</a>' : '<small>Source: ' + H.esc(e.source) + '</small>') + '</div>' : '') +
       '<div class="ch">' + e.choices.map((c, i) => { const ok = sim.choiceOk(c);
-        return '<button data-c="' + i + '"' + (ok.tree && ok.cost ? '' : ' disabled') + '><b>' + H.esc(c.label) + '</b><span>' + (ok.tree ? H.esc(c.desc) : 'Needs 3 ' + sim.TREE_N[c.needsTree] + ' measures. You have ' + sim.ownIn(c.needsTree) + '.') + (ok.tree && !ok.cost ? ' (not enough budget)' : '') + '</span><span class="efx">' + efx(c) + '</span></button>'; }).join('') + '</div>');
+        return '<button data-c="' + i + '"' + (ok.tree && ok.cost ? '' : ' disabled') + '><b>' + H.esc(c.label) + '</b><span>' + (ok.tree ? H.esc(c.desc) : 'Needs 3 ' + sim.TREE_N[c.needsTree] + ' measures. You have ' + sim.ownIn(c.needsTree) + '.') + (ok.tree && !ok.cost ? ' (not enough budget)' : '') + '</span><span class="efx">' + efx(c) + '</span></button>'; }).join('') + '</div>' +
+      (e.choices.some(c => (c.fx || {}).aiControl) ? '<p class="mute">A change to AI control lasts: the model stays held back, or keeps its head start, for a few months before it fades.</p>' : ''));
     if (!quiet) H.SFX.event();
     $('#modc').onclick = ev => { const b = ev.target.closest('[data-c]'); if (!b || b.disabled) return; if (!sim.choose(e, +b.dataset.c)) return; $('#modc').onclick = null; H.SFX.choose(); if (H.G.over) { H.closeModal(); return; } shut(true); hud(); };
   }
@@ -280,6 +281,7 @@
       (note ? '<p class="dnote">' + H.esc(note) + '</p>' : '') +
       '<div class="rec">' + row(f.armed, 'Off-switch built') + row(f.E, 'Proof: evidence at ' + f.needE + '% or more (now ' + Math.round(g.S) + '%)') + row(f.M, 'Authority: mandate at ' + f.needM + '% or more (now ' + Math.round(D.M) + '%)') + '</div>' +
       '<p>' + (f.known ? '<b>' + f.known + (f.known > 1 ? ' known rogue copies' : ' known rogue copy') + ' will survive this.</b> You can take them down region by region, before or after.' : 'No rogue copies are known. That does not mean there are none.') + ' Using the switch costs ' + f.cost + ' mandate.</p>' +
+      '<p><b>Throw it now:</b> the lab’s model stops and loses most of its hold on the world. But a model that has not learned to accept correction fights back: with alignment at ' + Math.round(g.Al) + '%, each escape attempt it makes as the power goes has about a ' + Math.round(f.slip * 100) + '% chance of leaving a new copy behind. <b>Wait:</b> more alignment and tighter weight security mean a cleaner shutdown, but the model keeps spreading, and it knows the switch is built, so it keeps trying to copy itself out and to tamper with it.</p>' +
       '<div class="row"><button class="primary" id="fGo"' + (f.ok ? '' : ' disabled') + '>Throw the switch</button><button class="ghost" id="fX">Not yet</button></div>', f.ok ? '#fGo' : '#fX');
     $('#modc').onclick = ev => { if (ev.target.id === 'fX') return shut(true);
       if (ev.target.id !== 'fGo') return; const r = sim.fire(); if (!r) return; $('#modc').onclick = null; fx('HTCinema', 'shake', 1); if (r.ok) flash('dwin'); H.SFX.lose('lose');

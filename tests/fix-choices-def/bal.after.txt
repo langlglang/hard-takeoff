@@ -1,0 +1,19 @@
+cfg (shipped game) | games per cell 400 | total 19200 | 79s
+
+== easy   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        93  89  93  88 |  90 |   6 |  79/ 11/ 10/  0 |  721 (722) | 38.2 | 0.0 | aud 33.6 tak 14.8 dc 2.7 res 2.4 rob 4.2 
+evrandom        93  85  96  84 |  90 |  12 |  83/  7/ 11/  0 |  737 (734) | 37.6 | 0.0 | aud 33.2 tak 14.8 dc 2.3 res 1.6 rob 3.3 
+evpopular       88  91  98  87 |  91 |  11 |  88/  2/  9/  0 |  725 (723) | 38.4 | 0.0 | tak 13.5 aud 33.2 res 5.4 dc 7.8 rob 4.7 
+evfirst         94  88  97  82 |  90 |  16 |  85/  5/ 10/  0 |  765 (758) | 37.3 | 0.0 | aud 34.3 tak 16.6 res 1.4 dc 1.0 rob 2.4 
+
+== norm   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        68  65  70  64 |  67 |   6 |  61/  6/ 33/  0 |  719 (724) | 36.0 | 0.0 | aud 32.0 res 2.1 tak 14.3 dc 2.6 rob 4.1 
+evrandom        70  57  75  63 |  66 |  18 |  63/  4/ 34/  0 |  737 (741) | 35.2 | 0.0 | aud 31.8 tak 14.6 dc 2.2 res 1.1 rob 3.1 
+evpopular       57  69  77  63 |  67 |  20 |  65/  2/ 33/  0 |  724 (731) | 35.7 | 0.0 | aud 31.0 res 4.4 tak 13.9 dc 7.5 rob 4.8 
+evfirst         75  59  78  57 |  67 |  22 |  64/  3/ 33/  0 |  771 (771) | 34.7 | 0.0 | aud 33.2 tak 16.6 res 1.0 dc 0.9 rob 2.0 
+
+== hard   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        30  25  27  25 |  27 |   5 |  24/  2/ 73/  0 |  666 (656) | 32.0 | 0.0 | tak 13.3 res 1.8 aud 25.7 rob 3.6 dc 2.0 
+evrandom        33  23  33  26 |  29 |  10 |  27/  2/ 71/  0 |  686 (677) | 31.6 | 0.0 | aud 26.1 tak 13.3 dc 1.6 rob 2.6 res 0.8 
+evpopular       28  27  38  30 |  31 |  12 |  30/  1/ 69/  0 |  665 (648) | 31.6 | 0.0 | aud 24.0 tak 13.0 res 3.4 dc 5.8 rob 4.4 
+evfirst         33  25  33  21 |  28 |  13 |  28/  0/ 72/  0 |  718 (708) | 31.2 | 0.0 | aud 27.7 tak 14.8 res 0.8 dc 0.8 rob 1.6 

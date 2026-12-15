@@ -1,0 +1,7 @@
+index: tests\fix-choices-ai\abl\whistle.html  patch: none  n=50 per origin (200 per cell)
+== norm
+human       48%  56%  80%  50%  all  59%  winDay   610  shut/align/repl 83/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   590  shut/align/repl 0/0/0
+== hard
+human       20%   8%  18%  40%  all  22%  winDay   605  shut/align/repl 156/1/0
+stealth     24%  24%  40%  92%  all  45%  winDay   606  shut/align/repl 110/0/0

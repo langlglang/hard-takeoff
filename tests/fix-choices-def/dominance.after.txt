@@ -1,0 +1,17 @@
+== shipped decisions: 27 decisions
+   test states: 266; world adoption 0.00 to 1.00, world control 0.000 to 0.858
+warn eval_aware#1 "Ask for a launch delay": never the top pick under a profile (closest: 0.0 behind)
+warn rival_launch#0 "Insist on full checks": never the top pick under a profile (closest: 0.9 behind)
+warn companion_suit#1 "Fund an independent harm study": never the top pick under a profile (closest: 0.5 behind)
+warn institute_renamed#2 "Rename, keep the work quietly": never the top pick under a profile (closest: 0.9 behind)
+warn align_faking#1 "Share it privately with the lab": never the top pick under a profile (closest: 1.3 behind)
+warn ai_hack#2 "Blame the rival state loudly": never the top pick under a profile (closest: 0.3 behind)
+warn lab_outbreak#1 "Audit the lab’s AI records": never the top pick under a profile (closest: 0.2 behind)
+warn self_copy#1 "Trace every copy, then strike": never the top pick under a profile (closest: 0.0 behind)
+== built-in fallback decisions (sim.js): 4 decisions
+   test states: 266; world adoption 0.00 to 1.00, world control 0.000 to 0.858
+warn f_pause#1 "Back a narrower pause on the riskiest work": never the top pick under a profile (closest: 0.5 behind)
+
+decisions 31, choices 98, pairs 108, choice applications 8224
+dominated pairs: 0 | choices with no upside somewhere: 0 | with no downside somewhere: 0 | decisions with one obvious answer: 0
+0 failures, 9 warnings

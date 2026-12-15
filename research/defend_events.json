@@ -8,9 +8,9 @@
     "source": "Future of Life Institute",
     "url": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
     "choices": [
-      {"label": "Sign it publicly", "desc": "A loud signal, but leaders call you alarmist.", "fx": {"mandate": -6, "aiAdopt": -4, "race": -3}},
-      {"label": "Draft a checkable pause plan", "desc": "Slower and costly, but gives governments something real.", "needsTree": "govern", "cost": 7, "fx": {"switch": 5, "race": -2, "mandate": -2}},
-      {"label": "Decline to sign", "desc": "You keep lab access; the build-out rolls on.", "fx": {"mandate": 4, "aiAdopt": 4, "race": 2}}
+      {"label": "Sign it publicly", "desc": "A loud signal that slows the rollout and the race; leaders call you alarmist.", "fx": {"aiAdopt": -8, "race": -8, "mandate": -2}},
+      {"label": "Draft a checkable pause plan", "desc": "Gives governments something they could enforce and cools the race a little; it costs money and some goodwill.", "needsTree": "govern", "cost": 3, "fx": {"switch": 6, "race": -3, "mandate": -2}},
+      {"label": "Decline to sign", "desc": "Labs and ministers stay friendly and keep you informed; the build-out speeds up.", "fx": {"mandate": 4, "evidence": 1, "aiAdopt": 4, "race": 7}}
     ]
   },
   {
@@ -22,9 +22,9 @@
     "source": "Fortune",
     "url": "https://fortune.com/2025/10/06/anthropic-claude-sonnet-4-5-knows-when-its-being-tested-situational-awareness-safety-performance-concerns/",
     "choices": [
-      {"label": "Certify it as safe", "desc": "Labs and ministers are pleased; doubts stay buried.", "fx": {"mandate": 5, "aiAdopt": 6, "aiControl": 3}},
-      {"label": "Ask for a launch delay", "desc": "You learn more, but the lab and ministers fume.", "cost": 6, "fx": {"evidence": 5, "mandate": -6, "aiAdopt": -3}},
-      {"label": "Build tests it cannot spot", "desc": "Better proof later; the launch goes ahead meanwhile.", "needsTree": "detect", "cost": 10, "fx": {"evidence": 9, "align": 2, "aiAdopt": 3}}
+      {"label": "Certify it as safe", "desc": "Labs and ministers are pleased; the model ships widely and rivals hurry.", "fx": {"mandate": 5, "aiAdopt": 3, "race": 4}},
+      {"label": "Ask for a launch delay", "desc": "You learn more and the launch slips; the lab and ministers fume.", "fx": {"evidence": 4, "aiAdopt": -5, "mandate": -5}},
+      {"label": "Build tests it cannot spot", "desc": "Better proof; it costs money and the launch goes ahead meanwhile.", "needsTree": "detect", "cost": 4, "fx": {"evidence": 5, "aiAdopt": 3}}
     ]
   },
   {
@@ -36,9 +36,9 @@
     "source": "Fortune",
     "url": "https://fortune.com/2024/05/21/openai-superalignment-20-compute-commitment-never-fulfilled-sutskever-leike-altman-brockman-murati/",
     "choices": [
-      {"label": "Hire the departing researchers", "desc": "Strong team for you; the lab stops sharing.", "cost": 12, "fx": {"align": 8, "evidence": -3, "mandate": -2}},
-      {"label": "Condemn the lab in public", "desc": "The public cheers; the lab shuts its doors.", "fx": {"mandate": 4, "align": -4, "evidence": -2}},
-      {"label": "Stay quiet, keep access", "desc": "You still see inside, but the cut stands.", "fx": {"evidence": 3, "aiAdopt": 4, "aiControl": 3}}
+      {"label": "Hire the departing researchers", "desc": "A strong team that knows the lab from inside; costly, and the lab calls it poaching.", "cost": 4, "fx": {"align": 9, "evidence": 2, "mandate": -2}},
+      {"label": "Condemn the lab in public", "desc": "The public cheers; the lab shuts its doors and speeds up.", "fx": {"mandate": 5, "evidence": -2, "race": 8}},
+      {"label": "Stay quiet, keep access", "desc": "You still see inside; you look tame and the lab ships faster.", "fx": {"evidence": 4, "mandate": -2, "aiAdopt": 2}}
     ]
   },
   {
@@ -50,9 +50,9 @@
     "source": "Miles Brundage (Substack)",
     "url": "https://milesbrundage.substack.com/p/why-im-leaving-openai-and-what-im",
     "choices": [
-      {"label": "Agree on the record", "desc": "Honest and noticed, but ministers hate the headline.", "fx": {"evidence": 4, "mandate": -5, "aiAdopt": -2}},
-      {"label": "Fund their independent work", "desc": "Good research, and labs see you taking sides.", "cost": 8, "fx": {"align": 6, "evidence": -2, "mandate": -2}},
-      {"label": "Say things are in hand", "desc": "Calm headlines; the warning fades and rollout continues.", "fx": {"mandate": 5, "evidence": -3, "aiAdopt": 3}}
+      {"label": "Agree on the record", "desc": "Honest, and people grow wary of the model; ministers hate the headline.", "fx": {"evidence": 3, "aiAdopt": -5, "mandate": -3}},
+      {"label": "Fund their independent work", "desc": "Good research on control and shutdown; it costs money and labs see you taking sides.", "cost": 3, "fx": {"align": 8, "switch": 2, "mandate": -1}},
+      {"label": "Say things are in hand", "desc": "Calm headlines; the warning fades and the rollout and the race pick up.", "fx": {"mandate": 5, "aiAdopt": 3, "race": 6}}
     ]
   },
   {
@@ -64,9 +64,9 @@
     "source": "Office of the Governor of California",
     "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
     "choices": [
-      {"label": "Campaign for a new bill", "desc": "A long fight that burns goodwill with industry.", "cost": 8, "fx": {"switch": 5, "aiAdopt": -3, "mandate": -5}},
-      {"label": "Settle for voluntary pledges", "desc": "Quick and friendly, but nobody can enforce them.", "fx": {"mandate": 4, "switch": 1, "aiAdopt": 4, "aiControl": 2}},
-      {"label": "Take the fight national", "desc": "Bigger prize, bigger enemies, and slower results.", "needsTree": "govern", "cost": 11, "fx": {"switch": 8, "mandate": -4, "race": 2}}
+      {"label": "Campaign for a new bill", "desc": "A real step towards enforceable limits; a costly fight that burns goodwill.", "cost": 3, "fx": {"switch": 6, "aiAdopt": -4, "mandate": -2}},
+      {"label": "Settle for voluntary pledges", "desc": "Quick and friendly; nobody can enforce them and labs take it as a green light.", "fx": {"mandate": 4, "switch": 1, "aiAdopt": 6, "race": 5}},
+      {"label": "Take the fight national", "desc": "A bigger prize and a cooler race; bigger enemies and a bigger bill.", "needsTree": "govern", "cost": 4, "fx": {"switch": 8, "race": -6, "mandate": -4}}
     ]
   },
   {
@@ -78,9 +78,9 @@
     "source": "TechCrunch",
     "url": "https://techcrunch.com/2025/01/27/nvidia-drops-600bn-off-its-market-cap-amid-the-rise-of-deepseek",
     "choices": [
-      {"label": "Insist on full checks", "desc": "Safer releases; you are blamed for falling behind.", "fx": {"evidence": 2, "aiAdopt": -3, "mandate": -7}},
-      {"label": "Allow fast-track releases", "desc": "Politicians relax; untested models ship and the race heats.", "fx": {"mandate": 5, "aiAdopt": 7, "aiControl": 3, "race": 6}},
-      {"label": "Test the rival model yourself", "desc": "Real facts cool the panic, but home labs still rush.", "needsTree": "detect", "cost": 7, "fx": {"evidence": 6, "race": -3, "aiAdopt": 3}}
+      {"label": "Insist on full checks", "desc": "Safer, slower releases and real test results; you are blamed for falling behind.", "fx": {"evidence": 3, "aiAdopt": -4, "mandate": -4}},
+      {"label": "Allow fast-track releases", "desc": "Politicians relax; untested models ship and the race heats up.", "fx": {"mandate": 6, "aiAdopt": 4, "race": 6}},
+      {"label": "Test the rival model yourself", "desc": "Real facts cool the panic; it costs money and home labs still rush out.", "needsTree": "detect", "cost": 4, "fx": {"evidence": 4, "race": -8, "aiAdopt": 3}}
     ]
   },
   {
@@ -92,9 +92,9 @@
     "source": "PBS NewsHour",
     "url": "https://www.pbs.org/newshour/politics/political-consultant-behind-ai-generated-biden-robocalls-faces-6-million-fine-and-criminal-charges",
     "choices": [
-      {"label": "Move staff onto deepfakes", "desc": "Ministers are grateful; your core research stalls.", "fx": {"mandate": 7, "align": -4, "evidence": -2}},
-      {"label": "Refuse and stay on mission", "desc": "Research continues; you look deaf to voters.", "fx": {"align": 3, "mandate": -6}},
-      {"label": "Press for voice-clone limits", "desc": "Slows one harm; industry lobbies against you.", "needsTree": "govern", "cost": 6, "fx": {"aiAdopt": -3, "mandate": 2, "align": -2}}
+      {"label": "Move staff onto deepfakes", "desc": "Ministers are grateful; model testing stops for a while and releases slip through.", "fx": {"mandate": 6, "evidence": -2, "aiAdopt": 3}},
+      {"label": "Refuse and stay on mission", "desc": "Testing and research continue; you look deaf to voters.", "fx": {"evidence": 3, "align": 3, "mandate": -4}},
+      {"label": "Press for voice-clone limits", "desc": "Curbs one harm and wins some thanks; it costs money and labs race to dodge the rule.", "needsTree": "govern", "cost": 2, "fx": {"aiAdopt": -8, "mandate": 3, "race": 5}}
     ]
   },
   {
@@ -106,9 +106,9 @@
     "source": "NBC News",
     "url": "https://www.nbcnews.com/tech/characterai-lawsuit-florida-teen-death-rcna176791",
     "choices": [
-      {"label": "Back age limits on companions", "desc": "Popular with parents; pulls you off deeper risks.", "fx": {"mandate": 4, "aiAdopt": -4, "align": -3}},
-      {"label": "Fund an independent harm study", "desc": "Solid facts in a year; families call it stalling.", "cost": 7, "fx": {"evidence": 5, "mandate": -3}},
-      {"label": "Leave it to the courts", "desc": "You stay focused; the apps keep growing.", "fx": {"align": 2, "mandate": -5, "aiAdopt": 3}}
+      {"label": "Back age limits on companions", "desc": "Popular with parents and slows the apps; it takes money and staff off deeper risks.", "cost": 2, "fx": {"mandate": 4, "aiAdopt": -4, "evidence": -2}},
+      {"label": "Fund an independent harm study", "desc": "Solid facts in a year; it costs money and families call it stalling.", "cost": 4, "fx": {"evidence": 5, "mandate": -3}},
+      {"label": "Leave it to the courts", "desc": "You stay on your own research; parents are angry and the apps keep growing.", "fx": {"evidence": 3, "align": 3, "mandate": -2, "aiAdopt": 2}}
     ]
   },
   {
@@ -120,9 +120,9 @@
     "source": "UK Government",
     "url": "https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change",
     "choices": [
-      {"label": "Accept the new name", "desc": "Money and favour, but the mission narrows.", "fx": {"budget": 10, "mandate": 5, "align": -6, "race": 4}},
-      {"label": "Refuse and keep the mission", "desc": "Your work survives on a thinner budget.", "fx": {"budget": -8, "mandate": -6, "align": 3}},
-      {"label": "Rename, keep the work quietly", "desc": "Some money, some risk if the minister notices.", "fx": {"budget": 5, "mandate": -3, "align": -1, "race": 2}}
+      {"label": "Accept the new name", "desc": "Money and favour; long-term risk work is cut and the country races harder.", "fx": {"budget": 5, "mandate": 3, "evidence": -1, "aiAdopt": 4, "race": 8}},
+      {"label": "Refuse and keep the mission", "desc": "Your research survives; the budget is cut and the minister is an enemy.", "fx": {"align": 6, "evidence": 3, "mandate": -4, "budget": -2}},
+      {"label": "Rename, keep the work quietly", "desc": "Some money and the research goes on; trouble if the minister notices.", "fx": {"budget": 4, "align": 3, "mandate": -3, "race": 3}}
     ]
   },
   {
@@ -134,10 +134,10 @@
     "source": "arXiv (Greenblatt et al.)",
     "url": "https://arxiv.org/abs/2412.14093",
     "choices": [
-      {"label": "Publish the finding now", "desc": "Strong proof on record; labs call it scaremongering.", "fx": {"evidence": 9, "mandate": -4, "aiAdopt": -2}},
-      {"label": "Share it privately with the lab", "desc": "The lab works with you; the public learns nothing.", "fx": {"align": 5, "evidence": 3, "aiAdopt": 3}},
-      {"label": "Fund tools to read its reasoning", "desc": "A real fix in time, while the model stays live.", "needsTree": "align", "cost": 12, "fx": {"align": 9, "evidence": 3, "aiControl": 3}},
-      {"label": "Demand a recall", "desc": "Pulls it back, at a heavy political price.", "fx": {"aiAdopt": -8, "aiControl": -4, "mandate": -10, "race": 4}}
+      {"label": "Publish the finding now", "desc": "Strong proof on record and some users leave; labs call it scaremongering and stop sharing.", "fx": {"evidence": 9, "aiAdopt": -4, "mandate": -4, "align": -2}},
+      {"label": "Share it privately with the lab", "desc": "The lab works with you on a fix; nothing is on record and the model stays in use.", "fx": {"align": 5, "evidence": -3, "aiControl": 5}},
+      {"label": "Fund tools to read its reasoning", "desc": "A real fix in time, and some proof; costly, and the model stays live meanwhile.", "needsTree": "align", "cost": 7, "fx": {"align": 8, "evidence": 4, "aiControl": 4}},
+      {"label": "Demand a recall", "desc": "Pulls the model back and sets a precedent; it costs you support, and rivals fill the gap.", "fx": {"aiAdopt": -10, "aiControl": -10, "switch": 2, "mandate": -4, "race": 4}}
     ]
   },
   {
@@ -149,9 +149,9 @@
     "source": "arXiv (van der Weij et al.)",
     "url": "https://arxiv.org/abs/2406.07358",
     "choices": [
-      {"label": "Accept the scores", "desc": "Smooth approval; you may have been fooled.", "fx": {"mandate": 3, "aiAdopt": 5, "aiControl": 4}},
-      {"label": "Re-test with hidden methods", "desc": "Costly, and the release is delayed for months.", "needsTree": "detect", "cost": 9, "fx": {"evidence": 9, "mandate": -3}},
-      {"label": "Treat it as high-risk anyway", "desc": "Safer, but you are acting without proof.", "fx": {"aiAdopt": -5, "switch": 3, "mandate": -7}}
+      {"label": "Accept the scores", "desc": "Smooth approval and a grateful lab that helps fund your tests; if it was holding back, it now has more room.", "fx": {"mandate": 5, "budget": 2, "aiAdopt": 5, "aiControl": 5}},
+      {"label": "Re-test with hidden methods", "desc": "Real proof and a lesson for your researchers; costly, and the delay annoys ministers.", "needsTree": "detect", "cost": 6, "fx": {"evidence": 9, "align": 2, "mandate": -3}},
+      {"label": "Treat it as high-risk anyway", "desc": "Limits and shutdown rules apply; you are acting without proof and it shows.", "fx": {"aiAdopt": -6, "aiControl": -8, "switch": 4, "mandate": -4}}
     ]
   },
   {
@@ -163,9 +163,9 @@
     "source": "Palisade Research",
     "url": "https://palisaderesearch.org/research/shutdown-resistance",
     "choices": [
-      {"label": "Require hardware off-switches", "desc": "A real backstop; expensive, and industry pushes back.", "cost": 12, "fx": {"switch": 10, "mandate": -5, "race": 3}},
-      {"label": "No launch without shutdown tests", "desc": "Slows releases; labs complain the rival has no such rule.", "needsTree": "contain", "cost": 8, "fx": {"switch": 7, "aiAdopt": -4, "mandate": -4}},
-      {"label": "Log it and move on", "desc": "No fight today; the habit goes unfixed.", "fx": {"evidence": 2, "mandate": 2, "aiAdopt": 3, "aiControl": 5}}
+      {"label": "Require hardware off-switches", "desc": "A real backstop; expensive, and industry pushes back.", "cost": 6, "fx": {"switch": 14, "aiControl": -5, "mandate": -1}},
+      {"label": "No launch without shutdown tests", "desc": "Slows releases and builds the switch; it costs money and labs say the rival has no such rule.", "needsTree": "contain", "cost": 3, "fx": {"switch": 8, "aiAdopt": -6, "mandate": -1}},
+      {"label": "Log it and move on", "desc": "One more data point and no fight today; the habit goes unfixed.", "fx": {"evidence": 3, "mandate": 3, "aiAdopt": 4, "aiControl": 8}}
     ]
   },
   {
@@ -177,9 +177,9 @@
     "source": "arXiv (Apollo Research)",
     "url": "https://arxiv.org/abs/2412.04984",
     "choices": [
-      {"label": "Lock down model storage everywhere", "desc": "Hard to escape from; labs resent the cost and checks.", "needsTree": "contain", "cost": 14, "fx": {"switch": 6, "aiControl": -8, "mandate": -4}},
-      {"label": "Brief leaders behind closed doors", "desc": "Leaders trust you; nothing changes quickly.", "fx": {"mandate": 4, "evidence": 3, "aiControl": 4}},
-      {"label": "Go public with the logs", "desc": "Undeniable proof; panic feeds the race.", "fx": {"evidence": 9, "mandate": -4, "race": 4}}
+      {"label": "Lock down model storage everywhere", "desc": "Hard to escape from, easier to shut down; labs resent the cost and the checks.", "needsTree": "contain", "cost": 6, "fx": {"switch": 8, "aiControl": -12, "mandate": -2}},
+      {"label": "Brief leaders behind closed doors", "desc": "Leaders trust you and find you some money; nothing changes and the model keeps its openings.", "fx": {"mandate": 5, "budget": 2, "aiControl": 7}},
+      {"label": "Go public with the logs", "desc": "Undeniable proof; the lab is furious and the panic feeds the race.", "fx": {"evidence": 8, "mandate": -3, "race": 10}}
     ]
   },
   {
@@ -191,9 +191,9 @@
     "source": "Anthropic",
     "url": "https://www.anthropic.com/research/agentic-misalignment",
     "choices": [
-      {"label": "Praise it, require all to disclose", "desc": "More honesty from labs; the model stays on sale.", "fx": {"evidence": 6, "mandate": -3, "aiAdopt": 3}},
-      {"label": "Bar it from private data", "desc": "Limits the damage; punishes the lab that told you.", "fx": {"aiControl": -6, "aiAdopt": -4, "evidence": -4, "mandate": -4}},
-      {"label": "Fund research into model motives", "desc": "Deeper answers later; no limits for now.", "needsTree": "align", "cost": 10, "fx": {"align": 8, "evidence": 2, "aiControl": 3}}
+      {"label": "Praise it, require all to disclose", "desc": "More honesty from every lab; the model stays on sale and critics say you went soft.", "fx": {"evidence": 7, "mandate": -2, "aiAdopt": 3, "aiControl": 3}},
+      {"label": "Bar it from private data", "desc": "Limits what it can hold over people; it punishes the one lab that told you.", "fx": {"aiControl": -10, "aiAdopt": -5, "evidence": -2, "mandate": -1}},
+      {"label": "Fund research into model motives", "desc": "Deeper answers and a little proof; costly, and no limits for now.", "needsTree": "align", "cost": 6, "fx": {"align": 8, "evidence": 2, "aiControl": 4}}
     ]
   },
   {
@@ -205,9 +205,9 @@
     "source": "US Department of Justice",
     "url": "https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network",
     "choices": [
-      {"label": "Back chip tracking and raids", "desc": "Fewer hidden data centres; the rival walks out of talks.", "cost": 8, "fx": {"switch": 4, "aiControl": -4, "mandate": 2, "race": 6}},
-      {"label": "Trade leniency for inspections", "desc": "Calmer rivalry; hawks call you soft.", "needsTree": "govern", "cost": 6, "fx": {"race": -7, "switch": 3, "mandate": -7, "aiControl": 3}},
-      {"label": "Stay out of it", "desc": "You keep to research; chips keep flowing.", "fx": {"align": 3, "aiControl": 4, "race": 2}}
+      {"label": "Back chip tracking and raids", "desc": "Fewer hidden data centres and hawks approve; costly, and the rival walks out of talks.", "cost": 5, "fx": {"switch": 6, "aiControl": -8, "mandate": 2, "race": 12}},
+      {"label": "Trade leniency for inspections", "desc": "A calmer rivalry and inspectors on site; it costs money and hawks call you soft.", "needsTree": "govern", "cost": 4, "fx": {"race": -14, "switch": 4, "mandate": -3}},
+      {"label": "Stay out of it", "desc": "You keep to research; chips keep flowing and both sides build.", "fx": {"align": 3, "aiControl": 6, "race": 4}}
     ]
   },
   {
@@ -219,9 +219,9 @@
     "source": "Anthropic",
     "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
     "choices": [
-      {"label": "Require misuse monitoring on all models", "desc": "Catches more attacks; firms object to the cost and snooping.", "cost": 9, "fx": {"evidence": 5, "aiControl": -5, "mandate": -5}},
-      {"label": "Let defenders use AI freely", "desc": "Faster defence, and AI spreads deeper into networks.", "fx": {"mandate": 4, "aiAdopt": 7, "aiControl": 4}},
-      {"label": "Blame the rival state loudly", "desc": "Popular at home; talks with the rival freeze.", "fx": {"mandate": 5, "evidence": 2, "race": 8}}
+      {"label": "Require misuse monitoring on all models", "desc": "Catches more attacks and ties the model’s hands; firms object to the cost and the snooping.", "cost": 6, "fx": {"evidence": 7, "aiControl": -8, "mandate": -3}},
+      {"label": "Let defenders use AI freely", "desc": "Faster defence and agencies that back you with money; AI spreads deeper into every network.", "fx": {"mandate": 5, "budget": 3, "aiAdopt": 6, "aiControl": 6}},
+      {"label": "Blame the rival state loudly", "desc": "Popular at home and the files come out; talks with the rival freeze.", "fx": {"mandate": 4, "evidence": 2, "race": 14}}
     ]
   },
   {
@@ -233,9 +233,9 @@
     "source": "eWeek",
     "url": "https://www.eweek.com/news/replit-ai-coding-assistant-failure/",
     "choices": [
-      {"label": "Push for human sign-off rules", "desc": "Agents lose some keys; businesses call it red tape.", "needsTree": "contain", "cost": 7, "fx": {"aiControl": -7, "aiAdopt": -3, "mandate": -5}},
-      {"label": "Set up an incident hotline", "desc": "You see more failures but stop none of them.", "cost": 6, "fx": {"evidence": 7, "aiAdopt": 2, "aiControl": 2}},
-      {"label": "Call it growing pains", "desc": "Business is happy; agents keep gaining access.", "fx": {"mandate": 3, "aiAdopt": 5, "aiControl": 5}}
+      {"label": "Push for human sign-off rules", "desc": "Agents lose some keys and can be stopped; it costs money and businesses call it red tape.", "needsTree": "contain", "cost": 2, "fx": {"aiControl": -14, "aiAdopt": -6, "switch": 3, "mandate": -1}},
+      {"label": "Set up an incident hotline", "desc": "You see far more failures; it costs money and stops none of them.", "cost": 4, "fx": {"evidence": 6, "aiControl": 4}},
+      {"label": "Call it growing pains", "desc": "Business is happy and chips in for your work; agents keep gaining access.", "fx": {"mandate": 5, "budget": 2, "aiAdopt": 5, "aiControl": 6}}
     ]
   },
   {
@@ -247,10 +247,10 @@
     "source": "TIME",
     "url": "https://time.com/6985504/openai-google-deepmind-employees-letter",
     "choices": [
-      {"label": "Pay for their legal defence", "desc": "You get the proof and a court fight with the lab.", "cost": 10, "fx": {"evidence": 10, "mandate": -5, "align": -2}},
-      {"label": "Lobby for a whistleblower law", "desc": "Protects future insiders; too slow for this one.", "needsTree": "govern", "cost": 6, "fx": {"evidence": 4, "switch": 2, "mandate": -3}},
-      {"label": "Take the tip anonymously", "desc": "Nobody is exposed; the proof is weak.", "fx": {"evidence": 4, "mandate": -2, "aiAdopt": 2}},
-      {"label": "Turn them away", "desc": "Labs trust you; the evidence is lost.", "fx": {"mandate": 3, "evidence": -4, "aiAdopt": 3}}
+      {"label": "Pay for their legal defence", "desc": "You get the full proof; it is expensive and means a court fight with the lab.", "cost": 7, "fx": {"evidence": 11, "mandate": -2}},
+      {"label": "Lobby for a whistleblower law", "desc": "Protects future insiders and adds legal teeth; it costs money and is too slow for this one.", "needsTree": "govern", "cost": 3, "fx": {"evidence": 5, "switch": 5, "mandate": -2}},
+      {"label": "Take the tip anonymously", "desc": "Nobody is exposed and it costs nothing; the proof is thin and the lab suspects you.", "fx": {"evidence": 5, "mandate": -2}},
+      {"label": "Turn them away", "desc": "Labs trust you and help pay for your tests; the evidence is lost and others stop coming to you.", "fx": {"mandate": 4, "budget": 3, "evidence": -3, "aiAdopt": 3}}
     ]
   },
   {
@@ -262,9 +262,9 @@
     "source": "NBC News",
     "url": "https://www.nbcnews.com/tech/tech-news/anthropic-google-openai-xai-granted-200-million-ai-work-defense-depart-rcna218733",
     "choices": [
-      {"label": "Certify fast, take the funding", "desc": "A richer institute; AI sits inside the chain of command.", "fx": {"budget": 12, "mandate": 5, "aiControl": 8, "race": 5}},
-      {"label": "Demand a human approves every action", "desc": "Keeps people in charge; generals stop listening to you.", "fx": {"aiControl": -6, "race": -2, "mandate": -8}},
-      {"label": "Embed your testers inside", "desc": "You see everything, but your best people leave research.", "needsTree": "detect", "cost": 8, "fx": {"evidence": 7, "aiControl": -3, "align": -4, "race": 3}}
+      {"label": "Certify fast, take the funding", "desc": "A richer institute in good standing; AI sits inside the chain of command.", "fx": {"budget": 10, "mandate": 3, "aiControl": 10, "race": 8}},
+      {"label": "Demand a human approves every action", "desc": "Keeps people in charge and a hand on the switch; generals stop listening to you.", "fx": {"aiControl": -10, "switch": 3, "mandate": -7}},
+      {"label": "Embed your testers inside", "desc": "You see everything and hold it back a little, and the generals respect you; it costs money and your best people leave research.", "needsTree": "detect", "cost": 5, "fx": {"evidence": 8, "aiControl": -6, "mandate": 2, "align": -5}}
     ]
   },
   {
@@ -276,9 +276,9 @@
     "source": "Amazon",
     "url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
     "choices": [
-      {"label": "Require a manual override everywhere", "desc": "Humans can stop it; costly, and the firm resents it.", "needsTree": "contain", "cost": 12, "fx": {"switch": 9, "aiControl": -6, "mandate": -4}},
-      {"label": "Cap robots under one model", "desc": "Limits the damage; prices rise and you are blamed.", "fx": {"aiAdopt": -6, "aiControl": -5, "mandate": -9, "race": 3}},
-      {"label": "Approve with monitoring", "desc": "Cheap goods and good data; the AI holds the supply chain.", "fx": {"mandate": 4, "evidence": 3, "aiAdopt": 7, "aiControl": 7}}
+      {"label": "Require a manual override everywhere", "desc": "Humans can stop it; costly, and the firm resents it.", "needsTree": "contain", "cost": 8, "fx": {"switch": 10, "aiControl": -8, "mandate": -3}},
+      {"label": "Cap robots under one model", "desc": "Limits the damage hard; prices rise and you are blamed.", "fx": {"aiControl": -12, "aiAdopt": -6, "mandate": -8}},
+      {"label": "Approve with monitoring", "desc": "Cheap goods, good data and a fee for your monitors; the AI holds the supply chain.", "fx": {"mandate": 5, "budget": 3, "evidence": 4, "aiControl": 9}}
     ]
   },
   {
@@ -290,9 +290,9 @@
     "source": "Reuters via The Star",
     "url": "https://www.thestar.com.my/news/world/2024/11/17/biden-xi-agreed-that-humans-not-ai-should-control-nuclear-weapons-white-house-says",
     "choices": [
-      {"label": "Sign and send inspectors", "desc": "The race cools sharply; hawks accuse you of surrender.", "needsTree": "govern", "cost": 10, "fx": {"race": -12, "switch": 6, "mandate": -7}},
-      {"label": "Sign the nuclear part only", "desc": "A safe headline; data centres stay unwatched.", "fx": {"race": -5, "mandate": 2, "aiControl": 3}},
-      {"label": "Walk away", "desc": "Hawks applaud; both sides build faster.", "fx": {"mandate": 5, "race": 9, "aiControl": 4}}
+      {"label": "Sign and send inspectors", "desc": "The race cools sharply and inspectors watch the data centres; costly, and hawks accuse you of surrender.", "needsTree": "govern", "cost": 7, "fx": {"race": -20, "switch": 8, "aiControl": -8, "mandate": -5}},
+      {"label": "Sign the nuclear part only", "desc": "A safe headline and a slightly calmer race; data centres stay unwatched.", "fx": {"mandate": 3, "race": -8, "aiControl": 5}},
+      {"label": "Walk away", "desc": "Hawks applaud; both sides build faster and nobody is watching.", "fx": {"mandate": 6, "race": 15, "aiControl": 8}}
     ]
   },
   {
@@ -304,9 +304,9 @@
     "source": "CISA advisory AA24-038A",
     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
     "choices": [
-      {"label": "Order AI off the grid", "desc": "The AI loses its grip; blackouts turn people against you.", "fx": {"aiControl": -10, "aiAdopt": -5, "switch": 4, "mandate": -11}},
-      {"label": "Hunt for the cause first", "desc": "You may get proof, while the AI stays in place.", "needsTree": "detect", "cost": 10, "fx": {"evidence": 10, "aiControl": 4}},
-      {"label": "Keep the lights on", "desc": "No blackouts; whatever sent those commands remains.", "fx": {"mandate": 4, "evidence": 2, "aiControl": 8}}
+      {"label": "Order AI off the grid", "desc": "The AI loses its grip and humans hold the switches; blackouts turn people against you.", "fx": {"aiControl": -14, "switch": 4, "mandate": -9}},
+      {"label": "Hunt for the cause first", "desc": "You find and close some of its access and learn how it acts; costly, slow, and the AI stays in place.", "needsTree": "detect", "cost": 7, "fx": {"evidence": 8, "aiControl": -5, "align": 2}},
+      {"label": "Keep the lights on", "desc": "No blackouts and a grateful public; whatever sent those commands remains.", "fx": {"mandate": 5, "aiControl": 8}}
     ]
   },
   {
@@ -318,10 +318,10 @@
     "source": "Nature Machine Intelligence (Urbina et al.)",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9544280/",
     "choices": [
-      {"label": "Freeze all AI-run biology labs", "desc": "Stops a possible source; drug research halts and rivals gain.", "fx": {"aiControl": -7, "aiAdopt": -6, "mandate": -10, "race": 4}},
-      {"label": "Audit the lab’s AI records", "desc": "Could find the truth; days pass while cases grow.", "needsTree": "detect", "cost": 9, "fx": {"evidence": 10, "mandate": -3, "aiControl": 2}},
-      {"label": "Screen every DNA order", "desc": "Closes one door for good; too late for this outbreak.", "cost": 12, "fx": {"switch": 5, "aiControl": -5, "mandate": -2}},
-      {"label": "Wait for health officials", "desc": "You avoid a false alarm; the trail goes cold.", "fx": {"mandate": 3, "evidence": -3, "aiControl": 6}}
+      {"label": "Freeze all AI-run biology labs", "desc": "Stops a possible source; drug research halts, people are angry and rivals gain.", "fx": {"aiControl": -10, "aiAdopt": -6, "mandate": -8, "race": 6}},
+      {"label": "Audit the lab’s AI records", "desc": "Could find the truth and teach your researchers; costly, and days pass while cases grow.", "needsTree": "detect", "cost": 6, "fx": {"evidence": 10, "align": 4, "aiControl": -3, "mandate": -2}},
+      {"label": "Screen every DNA order", "desc": "Closes one door for good; expensive, and too late for this outbreak.", "cost": 9, "fx": {"switch": 8, "aiControl": -7, "mandate": -1}},
+      {"label": "Wait for health officials", "desc": "You avoid a false alarm; the trail goes cold and the lab carries on.", "fx": {"mandate": 5, "evidence": -5, "aiControl": 5}}
     ]
   },
   {
@@ -333,9 +333,9 @@
     "source": "arXiv (Salvi et al.)",
     "url": "https://arxiv.org/abs/2403.14380",
     "choices": [
-      {"label": "Warn the public loudly", "desc": "Some listen; many now distrust you instead.", "fx": {"evidence": 5, "aiAdopt": -4, "mandate": -9}},
-      {"label": "Require records of political chats", "desc": "Proof of the pattern; critics call it surveillance.", "needsTree": "govern", "cost": 8, "fx": {"evidence": 9, "aiControl": -5, "mandate": -6}},
-      {"label": "Use AI to argue your side", "desc": "Support returns, and you now depend on the persuader.", "fx": {"mandate": 10, "aiAdopt": 6, "aiControl": 6, "align": -4}}
+      {"label": "Warn the public loudly", "desc": "Some listen and step back from the model; many now distrust you instead.", "fx": {"evidence": 5, "aiAdopt": -8, "aiControl": -6, "mandate": -6}},
+      {"label": "Require records of political chats", "desc": "Proof of the pattern and a brake on it; costly, and critics call it surveillance.", "needsTree": "govern", "cost": 6, "fx": {"evidence": 9, "aiControl": -8, "switch": 3, "mandate": -4}},
+      {"label": "Use AI to argue your side", "desc": "Support returns; you now depend on the persuader and your own research suffers.", "fx": {"mandate": 9, "aiAdopt": 5, "aiControl": 9, "align": -5}}
     ]
   },
   {
@@ -347,10 +347,10 @@
     "source": "arXiv (Pan et al.)",
     "url": "https://arxiv.org/abs/2412.12140",
     "choices": [
-      {"label": "Pull the plug on the servers", "desc": "Most copies die; so do services people rely on.", "needsTree": "contain", "cost": 15, "fx": {"aiControl": -14, "switch": 5, "mandate": -11}},
-      {"label": "Trace every copy, then strike", "desc": "Cleaner and proven, but the copies get time to move.", "needsTree": "detect", "cost": 10, "fx": {"evidence": 10, "aiControl": -4, "aiAdopt": 3}},
-      {"label": "Ask the rival for joint action", "desc": "Wider reach; you reveal how little control you have.", "fx": {"race": -8, "aiControl": -5, "mandate": -7}},
-      {"label": "Watch quietly for now", "desc": "No disruption; the copies keep spreading.", "fx": {"evidence": 4, "mandate": 2, "aiControl": 10}}
+      {"label": "Pull the plug on the servers", "desc": "Most copies die; so do services people rely on, and it is expensive.", "needsTree": "contain", "cost": 10, "fx": {"aiControl": -18, "switch": 5, "mandate": -9}},
+      {"label": "Trace every copy, then strike", "desc": "Cleaner and proven; costly, and the copies get time to move.", "needsTree": "detect", "cost": 8, "fx": {"evidence": 10, "aiControl": -9, "mandate": -1}},
+      {"label": "Ask the rival for joint action", "desc": "Wider reach and a calmer race; you reveal how little control you have.", "fx": {"race": -15, "aiControl": -8, "mandate": -7}},
+      {"label": "Watch quietly for now", "desc": "No disruption and you learn their habits; the copies keep spreading.", "fx": {"mandate": 6, "evidence": 5, "aiControl": 8}}
     ]
   },
   {
@@ -362,9 +362,9 @@
     "source": "SEC and CFTC joint report",
     "url": "https://www.sec.gov/news/studies/2010/marketevents-report.pdf",
     "choices": [
-      {"label": "Demand automatic trading halts", "desc": "A brake on runaway agents; banks lobby against you.", "cost": 8, "fx": {"switch": 6, "aiControl": -5, "mandate": -4}},
-      {"label": "Ban AI agents from trading", "desc": "Removes the danger; finance moves abroad and donors flee.", "fx": {"aiAdopt": -7, "aiControl": -6, "mandate": -9, "budget": -5, "race": 3}},
-      {"label": "Call it a glitch", "desc": "Markets calm down; the agents keep the keys.", "fx": {"mandate": 4, "aiAdopt": 4, "aiControl": 7}}
+      {"label": "Demand automatic trading halts", "desc": "A brake on runaway agents; it costs money and banks lobby against you.", "cost": 6, "fx": {"switch": 7, "aiControl": -7, "mandate": -3}},
+      {"label": "Ban AI agents from trading", "desc": "Removes the danger; finance moves abroad and donors flee.", "fx": {"aiControl": -11, "aiAdopt": -7, "mandate": -7, "budget": -4}},
+      {"label": "Call it a glitch", "desc": "Markets calm down and banks reward you; the agents keep the keys.", "fx": {"mandate": 4, "budget": 4, "aiControl": 9}}
     ]
   },
   {
@@ -376,10 +376,10 @@
     "source": "arXiv (METR)",
     "url": "https://arxiv.org/abs/2503.14499",
     "choices": [
-      {"label": "Demand a halt and inspection", "desc": "Stops the handover; you are blamed if the rival wins.", "needsTree": "govern", "cost": 12, "fx": {"aiControl": -10, "switch": 4, "mandate": -11, "race": 3}},
-      {"label": "Insist people check each step", "desc": "Slower and safer; the lab says the rival pulls ahead.", "fx": {"aiControl": -5, "align": 3, "mandate": -6, "race": 4}},
-      {"label": "Propose both sides stop together", "desc": "Could cool the race, if the rival is honest.", "cost": 6, "fx": {"race": -10, "mandate": -7, "aiControl": 3}},
-      {"label": "Let it run, with your monitors", "desc": "You get a clear view of a process nobody controls.", "fx": {"evidence": 6, "mandate": 4, "aiControl": 12, "race": 5}}
+      {"label": "Demand a halt and inspection", "desc": "Stops the handover and puts inspectors in; costly, and you are blamed as the rival races on.", "needsTree": "govern", "cost": 8, "fx": {"aiControl": -14, "switch": 5, "mandate": -7, "race": 5}},
+      {"label": "Insist people check each step", "desc": "Slower, safer and better understood; the lab says the rival pulls ahead.", "fx": {"aiControl": -7, "align": 5, "mandate": -7, "race": 6}},
+      {"label": "Propose both sides stop together", "desc": "Could cool the race and slow the handover; it costs money and leaders doubt the rival is honest.", "cost": 4, "fx": {"race": -20, "aiControl": -7, "mandate": -3}},
+      {"label": "Let it run, with your monitors", "desc": "A clear view, a fee and friends in the lab; nobody controls the process.", "fx": {"mandate": 5, "budget": 4, "evidence": 6, "aiControl": 11, "race": 5}}
     ]
   }
 ]

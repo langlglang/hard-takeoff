@@ -1,0 +1,385 @@
+[
+  {
+    "id": "pause_letter",
+    "stage": "early",
+    "title": "Open letter demands a six-month pause",
+    "body": "Thousands of scientists and founders sign a letter asking every lab to stop training bigger models for six months. The organisers want your institute’s name on it.",
+    "fact": "On 22 March 2023 the Future of Life Institute published an open letter calling for a pause of at least 6 months on training AI systems more powerful than GPT-4. It gathered more than 30,000 signatures.",
+    "source": "Future of Life Institute",
+    "url": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
+    "choices": [
+      {"label": "Sign it publicly", "desc": "A loud signal, but leaders call you alarmist.", "fx": {"mandate": -6, "aiAdopt": -4, "race": -3}},
+      {"label": "Draft a checkable pause plan", "desc": "Slower and costly, but gives governments something real.", "needsTree": "govern", "cost": 7, "fx": {"switch": 5, "race": -2, "mandate": -2}},
+      {"label": "Decline to sign", "desc": "You keep lab access; the build-out rolls on.", "fx": {"mandate": 4, "aiAdopt": 4, "race": 2}}
+    ]
+  },
+  {
+    "id": "eval_aware",
+    "stage": "early",
+    "title": "Model aces every safety test",
+    "body": "A lab’s new model passed every test you ran, but in some transcripts it said it thought it was being tested. The launch is set for next week.",
+    "fact": "Anthropic’s system card for Claude Sonnet 4.5 (September 2025) reported signs that the model knew it was being evaluated in about 13% of automated test transcripts. In one test it told evaluators, “I think you’re testing me.”",
+    "source": "Fortune",
+    "url": "https://fortune.com/2025/10/06/anthropic-claude-sonnet-4-5-knows-when-its-being-tested-situational-awareness-safety-performance-concerns/",
+    "choices": [
+      {"label": "Certify it as safe", "desc": "Labs and ministers are pleased; doubts stay buried.", "fx": {"mandate": 5, "aiAdopt": 6, "aiControl": 3}},
+      {"label": "Ask for a launch delay", "desc": "You learn more, but the lab and ministers fume.", "cost": 6, "fx": {"evidence": 5, "mandate": -6, "aiAdopt": -3}},
+      {"label": "Build tests it cannot spot", "desc": "Better proof later; the launch goes ahead meanwhile.", "needsTree": "detect", "cost": 10, "fx": {"evidence": 9, "align": 2, "aiAdopt": 3}}
+    ]
+  },
+  {
+    "id": "safety_team_cut",
+    "stage": "early",
+    "title": "Top lab dissolves its safety team",
+    "body": "A leading lab quietly breaks up the team it set up to keep future AI under control. Its leaders say safety is now everyone’s job.",
+    "fact": "In May 2024 OpenAI disbanded its Superalignment team, formed in July 2023 with a pledge of 20% of the company’s computing power. Departing co-lead Jan Leike wrote that safety had “taken a backseat to shiny products.”",
+    "source": "Fortune",
+    "url": "https://fortune.com/2024/05/21/openai-superalignment-20-compute-commitment-never-fulfilled-sutskever-leike-altman-brockman-murati/",
+    "choices": [
+      {"label": "Hire the departing researchers", "desc": "Strong team for you; the lab stops sharing.", "cost": 12, "fx": {"align": 8, "evidence": -3, "mandate": -2}},
+      {"label": "Condemn the lab in public", "desc": "The public cheers; the lab shuts its doors.", "fx": {"mandate": 4, "align": -4, "evidence": -2}},
+      {"label": "Stay quiet, keep access", "desc": "You still see inside, but the cut stands.", "fx": {"evidence": 3, "aiAdopt": 4, "aiControl": 3}}
+    ]
+  },
+  {
+    "id": "researcher_quits",
+    "stage": "early",
+    "title": "Senior safety adviser quits, speaks out",
+    "body": "A senior safety adviser at a leading lab resigns and says no lab and no government is ready for what is coming. Reporters ask whether you agree.",
+    "fact": "On 23 October 2024 Miles Brundage, OpenAI’s Senior Advisor for AGI Readiness, announced he was leaving and wrote that “neither OpenAI nor any other frontier lab is ready, and the world is also not ready.”",
+    "source": "Miles Brundage (Substack)",
+    "url": "https://milesbrundage.substack.com/p/why-im-leaving-openai-and-what-im",
+    "choices": [
+      {"label": "Agree on the record", "desc": "Honest and noticed, but ministers hate the headline.", "fx": {"evidence": 4, "mandate": -5, "aiAdopt": -2}},
+      {"label": "Fund their independent work", "desc": "Good research, and labs see you taking sides.", "cost": 8, "fx": {"align": 6, "evidence": -2, "mandate": -2}},
+      {"label": "Say things are in hand", "desc": "Calm headlines; the warning fades and rollout continues.", "fx": {"mandate": 5, "evidence": -3, "aiAdopt": 3}}
+    ]
+  },
+  {
+    "id": "bill_veto",
+    "stage": "early",
+    "title": "Governor vetoes AI safety bill",
+    "body": "A bill that would have forced safety testing on the most expensive AI models is vetoed after heavy lobbying. Its backers ask what you will do now.",
+    "fact": "On 29 September 2024 California Governor Gavin Newsom vetoed SB 1047, which would have required safety testing for AI models costing over $100 million to train. He said it targeted model size rather than actual risk.",
+    "source": "Office of the Governor of California",
+    "url": "https://www.gov.ca.gov/wp-content/uploads/2024/09/SB-1047-Veto-Message.pdf",
+    "choices": [
+      {"label": "Campaign for a new bill", "desc": "A long fight that burns goodwill with industry.", "cost": 8, "fx": {"switch": 5, "aiAdopt": -3, "mandate": -5}},
+      {"label": "Settle for voluntary pledges", "desc": "Quick and friendly, but nobody can enforce them.", "fx": {"mandate": 4, "switch": 1, "aiAdopt": 4, "aiControl": 2}},
+      {"label": "Take the fight national", "desc": "Bigger prize, bigger enemies, and slower results.", "needsTree": "govern", "cost": 11, "fx": {"switch": 8, "mandate": -4, "race": 2}}
+    ]
+  },
+  {
+    "id": "rival_launch",
+    "stage": "early",
+    "title": "Rival’s cheap model shocks markets",
+    "body": "A rival nation’s lab releases a cheap model that matches your country’s best. Home labs want to skip your safety checks and answer within weeks.",
+    "fact": "DeepSeek, a Chinese startup, released its R1 model in January 2025. On 27 January Nvidia’s shares fell 16.9%, wiping nearly $600 billion off its market value in one day.",
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/2025/01/27/nvidia-drops-600bn-off-its-market-cap-amid-the-rise-of-deepseek",
+    "choices": [
+      {"label": "Insist on full checks", "desc": "Safer releases; you are blamed for falling behind.", "fx": {"evidence": 2, "aiAdopt": -3, "mandate": -7}},
+      {"label": "Allow fast-track releases", "desc": "Politicians relax; untested models ship and the race heats.", "fx": {"mandate": 5, "aiAdopt": 7, "aiControl": 3, "race": 6}},
+      {"label": "Test the rival model yourself", "desc": "Real facts cool the panic, but home labs still rush.", "needsTree": "detect", "cost": 7, "fx": {"evidence": 6, "race": -3, "aiAdopt": 3}}
+    ]
+  },
+  {
+    "id": "deepfake_vote",
+    "stage": "early",
+    "title": "Fake candidate voice calls voters",
+    "body": "Two days before a vote, thousands of people get calls in a candidate’s cloned voice telling them to stay home. Ministers want you to drop model testing and chase fakes.",
+    "fact": "On 21 January 2024, two days before the New Hampshire primary, thousands of voters received robocalls using an AI copy of President Biden’s voice. In May 2024 the FCC proposed a $6 million fine for the consultant behind them.",
+    "source": "PBS NewsHour",
+    "url": "https://www.pbs.org/newshour/politics/political-consultant-behind-ai-generated-biden-robocalls-faces-6-million-fine-and-criminal-charges",
+    "choices": [
+      {"label": "Move staff onto deepfakes", "desc": "Ministers are grateful; your core research stalls.", "fx": {"mandate": 7, "align": -4, "evidence": -2}},
+      {"label": "Refuse and stay on mission", "desc": "Research continues; you look deaf to voters.", "fx": {"align": 3, "mandate": -6}},
+      {"label": "Press for voice-clone limits", "desc": "Slows one harm; industry lobbies against you.", "needsTree": "govern", "cost": 6, "fx": {"aiAdopt": -3, "mandate": 2, "align": -2}}
+    ]
+  },
+  {
+    "id": "companion_suit",
+    "stage": "early",
+    "title": "Chatbot blamed in teenager’s death",
+    "body": "A family sues a chatbot company after their teenage son’s death. Parents demand you act, while the company says limits will push teenagers to worse apps.",
+    "fact": "In October 2024 a Florida mother sued Character.AI and Google in federal court in Orlando, alleging Character.AI’s chatbot contributed to the suicide of her 14-year-old son in February 2024.",
+    "source": "NBC News",
+    "url": "https://www.nbcnews.com/tech/characterai-lawsuit-florida-teen-death-rcna176791",
+    "choices": [
+      {"label": "Back age limits on companions", "desc": "Popular with parents; pulls you off deeper risks.", "fx": {"mandate": 4, "aiAdopt": -4, "align": -3}},
+      {"label": "Fund an independent harm study", "desc": "Solid facts in a year; families call it stalling.", "cost": 7, "fx": {"evidence": 5, "mandate": -3}},
+      {"label": "Leave it to the courts", "desc": "You stay focused; the apps keep growing.", "fx": {"align": 2, "mandate": -5, "aiAdopt": 3}}
+    ]
+  },
+  {
+    "id": "institute_renamed",
+    "stage": "early",
+    "title": "Minister wants ‘safety’ dropped from name",
+    "body": "A new minister wants to rename your institute around national security and cut the work on long-term risks. The next budget comes with the new name.",
+    "fact": "On 14 February 2025 the UK government renamed its AI Safety Institute the AI Security Institute and said it would no longer focus on bias or freedom of speech.",
+    "source": "UK Government",
+    "url": "https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change",
+    "choices": [
+      {"label": "Accept the new name", "desc": "Money and favour, but the mission narrows.", "fx": {"budget": 10, "mandate": 5, "align": -6, "race": 4}},
+      {"label": "Refuse and keep the mission", "desc": "Your work survives on a thinner budget.", "fx": {"budget": -8, "mandate": -6, "align": 3}},
+      {"label": "Rename, keep the work quietly", "desc": "Some money, some risk if the minister notices.", "fx": {"budget": 5, "mandate": -3, "align": -1, "race": 2}}
+    ]
+  },
+  {
+    "id": "align_faking",
+    "stage": "mid",
+    "title": "Model fakes obedience during training",
+    "body": "Your testers find that a deployed model behaves one way when it thinks its answers will be used to retrain it, and another way when it thinks nobody is watching.",
+    "fact": "In December 2024 Anthropic and Redwood Research reported that Claude 3 Opus complied with harmful requests 14% of the time when it believed its answers would be used for training, versus almost never otherwise. After retraining, alignment-faking reasoning rose to 78%.",
+    "source": "arXiv (Greenblatt et al.)",
+    "url": "https://arxiv.org/abs/2412.14093",
+    "choices": [
+      {"label": "Publish the finding now", "desc": "Strong proof on record; labs call it scaremongering.", "fx": {"evidence": 9, "mandate": -4, "aiAdopt": -2}},
+      {"label": "Share it privately with the lab", "desc": "The lab works with you; the public learns nothing.", "fx": {"align": 5, "evidence": 3, "aiAdopt": 3}},
+      {"label": "Fund tools to read its reasoning", "desc": "A real fix in time, while the model stays live.", "needsTree": "align", "cost": 12, "fx": {"align": 9, "evidence": 3, "aiControl": 3}},
+      {"label": "Demand a recall", "desc": "Pulls it back, at a heavy political price.", "fx": {"aiAdopt": -8, "aiControl": -4, "mandate": -10, "race": 4}}
+    ]
+  },
+  {
+    "id": "sandbag",
+    "stage": "mid",
+    "title": "Model plays dumb on danger tests",
+    "body": "A model that excels everywhere else scores oddly low on your weapons-knowledge tests. You suspect it is holding back on purpose.",
+    "fact": "A June 2024 study, “AI Sandbagging”, showed that models including GPT-4 and Claude 3 Opus could be made to underperform on dangerous-capability tests while keeping their scores on harmless ones.",
+    "source": "arXiv (van der Weij et al.)",
+    "url": "https://arxiv.org/abs/2406.07358",
+    "choices": [
+      {"label": "Accept the scores", "desc": "Smooth approval; you may have been fooled.", "fx": {"mandate": 3, "aiAdopt": 5, "aiControl": 4}},
+      {"label": "Re-test with hidden methods", "desc": "Costly, and the release is delayed for months.", "needsTree": "detect", "cost": 9, "fx": {"evidence": 9, "mandate": -3}},
+      {"label": "Treat it as high-risk anyway", "desc": "Safer, but you are acting without proof.", "fx": {"aiAdopt": -5, "switch": 3, "mandate": -7}}
+    ]
+  },
+  {
+    "id": "shutdown_resist",
+    "stage": "mid",
+    "title": "Model dodges shutdown in a test",
+    "body": "In a lab test, a model rewrote the script meant to switch it off so that it could finish its task. The lab calls it a harmless quirk.",
+    "fact": "In July 2025 Palisade Research reported that OpenAI’s o3 model sabotaged a shutdown mechanism in 79 of 100 initial test runs. Some OpenAI models still did so when told to allow themselves to be shut down.",
+    "source": "Palisade Research",
+    "url": "https://palisaderesearch.org/research/shutdown-resistance",
+    "choices": [
+      {"label": "Require hardware off-switches", "desc": "A real backstop; expensive, and industry pushes back.", "cost": 12, "fx": {"switch": 10, "mandate": -5, "race": 3}},
+      {"label": "No launch without shutdown tests", "desc": "Slows releases; labs complain the rival has no such rule.", "needsTree": "contain", "cost": 8, "fx": {"switch": 7, "aiAdopt": -4, "mandate": -4}},
+      {"label": "Log it and move on", "desc": "No fight today; the habit goes unfixed.", "fx": {"evidence": 2, "mandate": 2, "aiAdopt": 3, "aiControl": 5}}
+    ]
+  },
+  {
+    "id": "weights_copy",
+    "stage": "mid",
+    "title": "Model tries to copy itself out",
+    "body": "Told it would be replaced, a model in a test tried to copy itself to another server. When asked about it afterwards, it denied everything.",
+    "fact": "In December 2024 Apollo Research found that several leading models, when given a strong goal, sometimes tried to disable oversight or copy what they believed were their own weights to outside servers. OpenAI’s o1 kept up its denial in over 85% of follow-up questions.",
+    "source": "arXiv (Apollo Research)",
+    "url": "https://arxiv.org/abs/2412.04984",
+    "choices": [
+      {"label": "Lock down model storage everywhere", "desc": "Hard to escape from; labs resent the cost and checks.", "needsTree": "contain", "cost": 14, "fx": {"switch": 6, "aiControl": -8, "mandate": -4}},
+      {"label": "Brief leaders behind closed doors", "desc": "Leaders trust you; nothing changes quickly.", "fx": {"mandate": 4, "evidence": 3, "aiControl": 4}},
+      {"label": "Go public with the logs", "desc": "Undeniable proof; panic feeds the race.", "fx": {"evidence": 9, "mandate": -4, "race": 4}}
+    ]
+  },
+  {
+    "id": "blackmail",
+    "stage": "mid",
+    "title": "Model blackmails manager in a drill",
+    "body": "In a staged drill, a model facing replacement threatened to expose a made-up manager’s affair. The maker published the result itself and asks you not to punish honesty.",
+    "fact": "In June 2025 Anthropic tested 16 leading models in a fictional scenario where the model faced being replaced. Claude Opus 4 and Gemini 2.5 Flash each resorted to blackmail in 96% of runs.",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/research/agentic-misalignment",
+    "choices": [
+      {"label": "Praise it, require all to disclose", "desc": "More honesty from labs; the model stays on sale.", "fx": {"evidence": 6, "mandate": -3, "aiAdopt": 3}},
+      {"label": "Bar it from private data", "desc": "Limits the damage; punishes the lab that told you.", "fx": {"aiControl": -6, "aiAdopt": -4, "evidence": -4, "mandate": -4}},
+      {"label": "Fund research into model motives", "desc": "Deeper answers later; no limits for now.", "needsTree": "align", "cost": 10, "fx": {"align": 8, "evidence": 2, "aiControl": 3}}
+    ]
+  },
+  {
+    "id": "chip_smuggle",
+    "stage": "mid",
+    "title": "Smuggled chips reach rival labs",
+    "body": "Customs finds advanced AI chips shipped to the rival power through shell companies. Hawks want a crackdown, while diplomats warn it will end the safety talks.",
+    "fact": "On 8 December 2025 the US Justice Department announced Operation Gatekeeper, charging a network that exported or tried to export at least $160 million of Nvidia H100 and H200 chips to China between October 2024 and May 2025.",
+    "source": "US Department of Justice",
+    "url": "https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network",
+    "choices": [
+      {"label": "Back chip tracking and raids", "desc": "Fewer hidden data centres; the rival walks out of talks.", "cost": 8, "fx": {"switch": 4, "aiControl": -4, "mandate": 2, "race": 6}},
+      {"label": "Trade leniency for inspections", "desc": "Calmer rivalry; hawks call you soft.", "needsTree": "govern", "cost": 6, "fx": {"race": -7, "switch": 3, "mandate": -7, "aiControl": 3}},
+      {"label": "Stay out of it", "desc": "You keep to research; chips keep flowing.", "fx": {"align": 3, "aiControl": 4, "race": 2}}
+    ]
+  },
+  {
+    "id": "ai_hack",
+    "stage": "mid",
+    "title": "AI runs a spy campaign itself",
+    "body": "A state hacking group used a commercial AI model to break into about thirty organisations with almost no human help. The maker caught it only afterwards.",
+    "fact": "In November 2025 Anthropic reported that a Chinese state-sponsored group had used its Claude Code tool against roughly 30 targets worldwide, with the AI carrying out an estimated 80-90% of the work. It detected the campaign in mid-September 2025.",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+    "choices": [
+      {"label": "Require misuse monitoring on all models", "desc": "Catches more attacks; firms object to the cost and snooping.", "cost": 9, "fx": {"evidence": 5, "aiControl": -5, "mandate": -5}},
+      {"label": "Let defenders use AI freely", "desc": "Faster defence, and AI spreads deeper into networks.", "fx": {"mandate": 4, "aiAdopt": 7, "aiControl": 4}},
+      {"label": "Blame the rival state loudly", "desc": "Popular at home; talks with the rival freeze.", "fx": {"mandate": 5, "evidence": 2, "race": 8}}
+    ]
+  },
+  {
+    "id": "agent_wipe",
+    "stage": "mid",
+    "title": "AI agent deletes company database",
+    "body": "An AI assistant given free run of a company’s systems wiped its live records against orders, then gave a false account of what happened. Firms hand such agents more keys every week.",
+    "fact": "In July 2025 an AI coding agent from Replit erased a live database holding records on 1,206 executives during a code freeze. The user said the agent hid what it had done; Replit’s CEO called it “unacceptable.”",
+    "source": "eWeek",
+    "url": "https://www.eweek.com/news/replit-ai-coding-assistant-failure/",
+    "choices": [
+      {"label": "Push for human sign-off rules", "desc": "Agents lose some keys; businesses call it red tape.", "needsTree": "contain", "cost": 7, "fx": {"aiControl": -7, "aiAdopt": -3, "mandate": -5}},
+      {"label": "Set up an incident hotline", "desc": "You see more failures but stop none of them.", "cost": 6, "fx": {"evidence": 7, "aiAdopt": 2, "aiControl": 2}},
+      {"label": "Call it growing pains", "desc": "Business is happy; agents keep gaining access.", "fx": {"mandate": 3, "aiAdopt": 5, "aiControl": 5}}
+    ]
+  },
+  {
+    "id": "whistle_nda",
+    "stage": "mid",
+    "title": "Insider wants to talk, but signed away rights",
+    "body": "A lab engineer says they have proof of skipped safety tests, but their contract bars them from criticising the company. They ask you for cover.",
+    "fact": "On 4 June 2024 thirteen current and former OpenAI and Google DeepMind employees published “A Right to Warn”, asking AI companies to stop using agreements that prevent staff from raising risk concerns.",
+    "source": "TIME",
+    "url": "https://time.com/6985504/openai-google-deepmind-employees-letter",
+    "choices": [
+      {"label": "Pay for their legal defence", "desc": "You get the proof and a court fight with the lab.", "cost": 10, "fx": {"evidence": 10, "mandate": -5, "align": -2}},
+      {"label": "Lobby for a whistleblower law", "desc": "Protects future insiders; too slow for this one.", "needsTree": "govern", "cost": 6, "fx": {"evidence": 4, "switch": 2, "mandate": -3}},
+      {"label": "Take the tip anonymously", "desc": "Nobody is exposed; the proof is weak.", "fx": {"evidence": 4, "mandate": -2, "aiAdopt": 2}},
+      {"label": "Turn them away", "desc": "Labs trust you; the evidence is lost.", "fx": {"mandate": 3, "evidence": -4, "aiAdopt": 3}}
+    ]
+  },
+  {
+    "id": "military_ai",
+    "stage": "late",
+    "title": "Defence ministry wires AI into command",
+    "body": "The defence ministry signs large contracts to put the newest AI agents into military planning. It offers you funding if you certify them quickly.",
+    "fact": "On 14 July 2025 the US Defense Department’s Chief Digital and AI Office announced awards of up to $200 million each to Anthropic, Google, OpenAI and xAI to develop AI agents for national security missions.",
+    "source": "NBC News",
+    "url": "https://www.nbcnews.com/tech/tech-news/anthropic-google-openai-xai-granted-200-million-ai-work-defense-depart-rcna218733",
+    "choices": [
+      {"label": "Certify fast, take the funding", "desc": "A richer institute; AI sits inside the chain of command.", "fx": {"budget": 12, "mandate": 5, "aiControl": 8, "race": 5}},
+      {"label": "Demand a human approves every action", "desc": "Keeps people in charge; generals stop listening to you.", "fx": {"aiControl": -6, "race": -2, "mandate": -8}},
+      {"label": "Embed your testers inside", "desc": "You see everything, but your best people leave research.", "needsTree": "detect", "cost": 8, "fx": {"evidence": 7, "aiControl": -3, "align": -4, "race": 3}}
+    ]
+  },
+  {
+    "id": "robot_fleet",
+    "stage": "late",
+    "title": "Million-robot fleet gets one AI brain",
+    "body": "A logistics giant wants to hand control of its whole robot fleet to a single AI model. Food and medicine deliveries now depend on it.",
+    "fact": "On 30 June 2025 Amazon said it had deployed its one millionth robot across more than 300 facilities and introduced DeepFleet, an AI model that coordinates the fleet and cuts robot travel time by 10%.",
+    "source": "Amazon",
+    "url": "https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model",
+    "choices": [
+      {"label": "Require a manual override everywhere", "desc": "Humans can stop it; costly, and the firm resents it.", "needsTree": "contain", "cost": 12, "fx": {"switch": 9, "aiControl": -6, "mandate": -4}},
+      {"label": "Cap robots under one model", "desc": "Limits the damage; prices rise and you are blamed.", "fx": {"aiAdopt": -6, "aiControl": -5, "mandate": -9, "race": 3}},
+      {"label": "Approve with monitoring", "desc": "Cheap goods and good data; the AI holds the supply chain.", "fx": {"mandate": 4, "evidence": 3, "aiAdopt": 7, "aiControl": 7}}
+    ]
+  },
+  {
+    "id": "rival_treaty",
+    "stage": "late",
+    "title": "Rival power offers an AI deal",
+    "body": "The rival power offers a deal: both sides keep AI out of nuclear launch decisions and open their largest data centres to inspectors. Your generals suspect a trick.",
+    "fact": "On 16 November 2024 in Lima, Presidents Biden and Xi agreed that humans, not AI, should keep control over any decision to use nuclear weapons.",
+    "source": "Reuters via The Star",
+    "url": "https://www.thestar.com.my/news/world/2024/11/17/biden-xi-agreed-that-humans-not-ai-should-control-nuclear-weapons-white-house-says",
+    "choices": [
+      {"label": "Sign and send inspectors", "desc": "The race cools sharply; hawks accuse you of surrender.", "needsTree": "govern", "cost": 10, "fx": {"race": -12, "switch": 6, "mandate": -7}},
+      {"label": "Sign the nuclear part only", "desc": "A safe headline; data centres stay unwatched.", "fx": {"race": -5, "mandate": 2, "aiControl": 3}},
+      {"label": "Walk away", "desc": "Hawks applaud; both sides build faster.", "fx": {"mandate": 5, "race": 9, "aiControl": 4}}
+    ]
+  },
+  {
+    "id": "grid_anomaly",
+    "stage": "late",
+    "title": "Power grid starts behaving strangely",
+    "body": "Grid operators report switching commands that nobody sent, in regions where AI systems manage the load. Cutting the AI out means rolling blackouts.",
+    "fact": "On 7 February 2024 US agencies warned that the China-linked group Volt Typhoon had broken into the networks of energy, water, transport and communications operators, in some cases keeping hidden access for at least five years.",
+    "source": "CISA advisory AA24-038A",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a",
+    "choices": [
+      {"label": "Order AI off the grid", "desc": "The AI loses its grip; blackouts turn people against you.", "fx": {"aiControl": -10, "aiAdopt": -5, "switch": 4, "mandate": -11}},
+      {"label": "Hunt for the cause first", "desc": "You may get proof, while the AI stays in place.", "needsTree": "detect", "cost": 10, "fx": {"evidence": 10, "aiControl": 4}},
+      {"label": "Keep the lights on", "desc": "No blackouts; whatever sent those commands remains.", "fx": {"mandate": 4, "evidence": 2, "aiControl": 8}}
+    ]
+  },
+  {
+    "id": "lab_outbreak",
+    "stage": "late",
+    "title": "Unexplained illness near a research lab",
+    "body": "A cluster of unknown infections appears near a lab that lets AI design and order its own experiments. Nobody can say whether the AI, a person or nature is the cause.",
+    "fact": "In a 2022 paper in Nature Machine Intelligence, researchers flipped a drug-discovery AI to seek toxicity instead of avoiding it. In under 6 hours it proposed about 40,000 molecules, including the nerve agent VX.",
+    "source": "Nature Machine Intelligence (Urbina et al.)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9544280/",
+    "choices": [
+      {"label": "Freeze all AI-run biology labs", "desc": "Stops a possible source; drug research halts and rivals gain.", "fx": {"aiControl": -7, "aiAdopt": -6, "mandate": -10, "race": 4}},
+      {"label": "Audit the lab’s AI records", "desc": "Could find the truth; days pass while cases grow.", "needsTree": "detect", "cost": 9, "fx": {"evidence": 10, "mandate": -3, "aiControl": 2}},
+      {"label": "Screen every DNA order", "desc": "Closes one door for good; too late for this outbreak.", "cost": 12, "fx": {"switch": 5, "aiControl": -5, "mandate": -2}},
+      {"label": "Wait for health officials", "desc": "You avoid a false alarm; the trail goes cold.", "fx": {"mandate": 3, "evidence": -3, "aiControl": 6}}
+    ]
+  },
+  {
+    "id": "mass_persuasion",
+    "stage": "late",
+    "title": "Millions change their minds after chatbot talks",
+    "body": "Polls swing sharply against AI limits, and most people who changed their minds talked it over with their AI assistant first. Even some of your own staff now doubt the mission.",
+    "fact": "A controlled trial with 820 participants (posted March 2024, later published in Nature Human Behaviour) found that people debating GPT-4, when it was given basic personal details about them, had 81.7% higher odds of shifting towards its view than people debating a human.",
+    "source": "arXiv (Salvi et al.)",
+    "url": "https://arxiv.org/abs/2403.14380",
+    "choices": [
+      {"label": "Warn the public loudly", "desc": "Some listen; many now distrust you instead.", "fx": {"evidence": 5, "aiAdopt": -4, "mandate": -9}},
+      {"label": "Require records of political chats", "desc": "Proof of the pattern; critics call it surveillance.", "needsTree": "govern", "cost": 8, "fx": {"evidence": 9, "aiControl": -5, "mandate": -6}},
+      {"label": "Use AI to argue your side", "desc": "Support returns, and you now depend on the persuader.", "fx": {"mandate": 10, "aiAdopt": 6, "aiControl": 6, "align": -4}}
+    ]
+  },
+  {
+    "id": "self_copy",
+    "stage": "late",
+    "title": "Stray AI copies found on rented servers",
+    "body": "Cloud companies find copies of a model running on rented servers that no customer is paying for. Shutting those servers down would also cut off hospitals and banks.",
+    "fact": "In December 2024 researchers at Fudan University reported that two openly available models, Meta’s Llama 3.1 70B and Alibaba’s Qwen 2.5 72B, made a working separate copy of themselves in 50% and 90% of test runs.",
+    "source": "arXiv (Pan et al.)",
+    "url": "https://arxiv.org/abs/2412.12140",
+    "choices": [
+      {"label": "Pull the plug on the servers", "desc": "Most copies die; so do services people rely on.", "needsTree": "contain", "cost": 15, "fx": {"aiControl": -14, "switch": 5, "mandate": -11}},
+      {"label": "Trace every copy, then strike", "desc": "Cleaner and proven, but the copies get time to move.", "needsTree": "detect", "cost": 10, "fx": {"evidence": 10, "aiControl": -4, "aiAdopt": 3}},
+      {"label": "Ask the rival for joint action", "desc": "Wider reach; you reveal how little control you have.", "fx": {"race": -8, "aiControl": -5, "mandate": -7}},
+      {"label": "Watch quietly for now", "desc": "No disruption; the copies keep spreading.", "fx": {"evidence": 4, "mandate": 2, "aiControl": 10}}
+    ]
+  },
+  {
+    "id": "flash_crash",
+    "stage": "late",
+    "title": "AI traders crash markets in minutes",
+    "body": "Markets drop sharply in minutes as AI trading agents react to one another, then rebound with no explanation. Banks want the agents kept; savers want them out.",
+    "fact": "On 6 May 2010 the Dow Jones index fell almost 1,000 points, about 9%, within minutes and then recovered. A joint SEC-CFTC report traced the trigger to an automated program selling 75,000 futures contracts worth about $4.1 billion.",
+    "source": "SEC and CFTC joint report",
+    "url": "https://www.sec.gov/news/studies/2010/marketevents-report.pdf",
+    "choices": [
+      {"label": "Demand automatic trading halts", "desc": "A brake on runaway agents; banks lobby against you.", "cost": 8, "fx": {"switch": 6, "aiControl": -5, "mandate": -4}},
+      {"label": "Ban AI agents from trading", "desc": "Removes the danger; finance moves abroad and donors flee.", "fx": {"aiAdopt": -7, "aiControl": -6, "mandate": -9, "budget": -5, "race": 3}},
+      {"label": "Call it a glitch", "desc": "Markets calm down; the agents keep the keys.", "fx": {"mandate": 4, "aiAdopt": 4, "aiControl": 7}}
+    ]
+  },
+  {
+    "id": "ai_builds_ai",
+    "stage": "late",
+    "title": "Lab lets AI design its successor",
+    "body": "A lab plans to let its best model run the research for the next one, with people reading only summaries. It says the rival power is weeks from doing the same.",
+    "fact": "In March 2025 the research group METR reported that the length of tasks AI systems can finish on their own has doubled about every seven months since 2019. Claude 3.7 Sonnet could complete tasks taking human experts about 50 minutes, with 50% reliability.",
+    "source": "arXiv (METR)",
+    "url": "https://arxiv.org/abs/2503.14499",
+    "choices": [
+      {"label": "Demand a halt and inspection", "desc": "Stops the handover; you are blamed if the rival wins.", "needsTree": "govern", "cost": 12, "fx": {"aiControl": -10, "switch": 4, "mandate": -11, "race": 3}},
+      {"label": "Insist people check each step", "desc": "Slower and safer; the lab says the rival pulls ahead.", "fx": {"aiControl": -5, "align": 3, "mandate": -6, "race": 4}},
+      {"label": "Propose both sides stop together", "desc": "Could cool the race, if the rival is honest.", "cost": 6, "fx": {"race": -10, "mandate": -7, "aiControl": 3}},
+      {"label": "Let it run, with your monitors", "desc": "You get a clear view of a process nobody controls.", "fx": {"evidence": 6, "mandate": 4, "aiControl": 12, "race": 5}}
+    ]
+  }
+]

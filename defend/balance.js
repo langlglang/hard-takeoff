@@ -17,12 +17,22 @@ function pickMeasure(sim, g, w, allowForce, trees) {
   return best;
 }
 function evChoice(sim, e, val) { let bi = -1, bv = -1e9; e.choices.forEach((c, i) => { const ok = sim.choiceOk(c); if (!ok.tree || !ok.cost) return; const v = val(c); if (v > bv) { bv = v; bi = i; } }); return bi; }
-let MW = 1; const valBal = c => { const f = c.fx || {}; return MW * (f.mandate || 0) + (f.evidence || 0) + .8 * (f.budget || 0) + 1.5 * (f.align || 0) + 1.2 * (f.switch || 0) - .8 * (f.aiAdopt || 0) - 1.5 * (f.aiControl || 0) - .4 * (f.race || 0) - .8 * (c.cost || 0); };
+/* How the sensible player answers a decision. It reads the tags (sim.choiceFx: what the choice will really do now) and
+   weighs them by the moment. Early on proof, support, budget and the off-switch count most; in the middle proof, alignment
+   and budget; late on support and the AI's control. Weights are rounded from tests/fix-choices-def/marginal.js. */
+const EVW = { early: { mandate: 1.2, evidence: 1.5, budget: 1.1, align: .5, switch: 1.2, race: -.2, aiAdopt: -.35, aiControl: 0 },
+  mid: { mandate: .45, evidence: .6, budget: .7, align: .55, switch: .3, race: -.15, aiAdopt: -.12, aiControl: -.2 },
+  late: { mandate: .5, evidence: .1, budget: .2, align: .3, switch: .13, race: -.03, aiAdopt: -.05, aiControl: -.33 } };
+const valBal = (sim, e) => { const g = H.G, D = g.def, w = Object.assign({}, EVW[e.stage] || EVW.mid);
+  if (D.M < 40) w.mandate *= 2; else if (D.M > 70) w.mandate *= .6;            // short of support: protect it; plenty: spend it
+  if (D.fin) w.aiControl *= 1.5;                                               // the end has begun: buy time
+  if (g.day > 200) { if (g.Al >= g.O) w.align *= 1.5; else w.switch *= 1.5; }   // lean into whichever cure is further along
+  return c => { const f = sim.choiceFx ? sim.choiceFx(c) : c.fx || {}; let v = -(c.cost || 0) * w.budget; for (const k in f) v += (w[k] || 0) * f[k]; return v; }; };
 const POL = {
   // does nothing at all
   nothing: { tap: 0, step() {}, ev: (sim, e) => evChoice(sim, e, () => rnd()) },
   // a sensible player: detection first, never forces, audits, acts when it has proof
-  balanced: { tap: .75, ev: (sim, e) => { const M = H.G.def.M; MW = M < 40 ? 3 : M < 60 ? 1.6 : .8; return evChoice(sim, e, valBal); }, step(sim, g) { const D = g.def;
+  balanced: { tap: .75, ev: (sim, e) => evChoice(sim, e, valBal(sim, e)), step(sim, g) { const D = g.def;
     if (sim.fireInfo().ok) { sim.fire(); if (g.over) return; }
     if (g.day % 4 === 0) for (let i = 0; i < H.REG.length; i++) {
       const a = sim.actions(i), get = id => a.find(x => x.id === id), e = sim.est(i);
@@ -39,9 +49,9 @@ const POL = {
   // same player who never taps a ring
   notaps: null, alltaps: null,
   // only alignment research plus cheap detection
-  alignrush: { tap: .75, ev: (sim, e) => evChoice(sim, e, valBal), step(sim, g) { const m = pickMeasure(sim, g, { align: 2, antiDeception: .8, evidence: .5, budget: 1 }, false, ['align', 'detect']); if (m && g.cp >= m.cost) sim.buy(m.id); } },
+  alignrush: { tap: .75, ev: (sim, e) => evChoice(sim, e, valBal(sim, e)), step(sim, g) { const m = pickMeasure(sim, g, { align: 2, antiDeception: .8, evidence: .5, budget: 1 }, false, ['align', 'detect']); if (m && g.cp >= m.cost) sim.buy(m.id); } },
   // builds the off-switch as fast as possible, with enough detection to be allowed to use it
-  switchrush: { tap: .75, ev: (sim, e) => evChoice(sim, e, valBal), step(sim, g) { if (sim.fireInfo().ok) { sim.fire(); if (g.over) return; }
+  switchrush: { tap: .75, ev: (sim, e) => evChoice(sim, e, valBal(sim, e)), step(sim, g) { if (sim.fireInfo().ok) { sim.fire(); if (g.over) return; }
     if (g.day % 6 === 0) for (let i = 0; i < H.REG.length; i++) { const td = sim.action(i, 'takedown'); if (td.ok && !td.force) sim.act(i, 'takedown'); if (g.over) return; }
     const m = pickMeasure(sim, g, { switch: 2.5, evidence: 1.2, antiExfil: 1.2, antiDeception: .6, mandate: .8, budget: 1 }, false); if (m && g.cp >= m.cost) sim.buy(m.id); } },
   // spams harsh measures and regional crackdowns with no regard for evidence

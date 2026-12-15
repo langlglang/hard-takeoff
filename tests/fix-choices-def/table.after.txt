@@ -1,0 +1,226 @@
+
+early | pause_letter | Open letter demands a six-month pause
+  - Sign it publicly :: UP AI adoption -8, Race -8 :: DOWN Mandate -2
+      A loud signal that slows the rollout and the race; leaders call you alarmist.
+  - Draft a checkable pause plan [govern] :: UP Off-switch +6, Race -3 :: DOWN Budget -3, Mandate -2
+      Gives governments something they could enforce; costs money and some goodwill.
+  - Decline to sign :: UP Mandate +4, Evidence +1 :: DOWN AI adoption +4, Race +7
+      Labs and ministers stay friendly and keep you informed; the build-out speeds up.
+
+early | eval_aware | Model aces every safety test
+  - Certify it as safe :: UP Mandate +5 :: DOWN AI adoption +3, Race +4
+      Labs and ministers are pleased; the model ships widely and rivals hurry.
+  - Ask for a launch delay :: UP Evidence +4, AI adoption -5 :: DOWN Mandate -5
+      You learn more and the launch slips; the lab and ministers fume.
+  - Build tests it cannot spot [detect] :: UP Evidence +5 :: DOWN Budget -4, AI adoption +3
+      Better proof; it costs money and the launch goes ahead meanwhile.
+
+early | safety_team_cut | Top lab dissolves its safety team
+  - Hire the departing researchers :: UP Alignment +9, Evidence +2 :: DOWN Budget -4, Mandate -2
+      A strong team that knows the lab from inside; costly, and the lab calls it poaching.
+  - Condemn the lab in public :: UP Mandate +5 :: DOWN Evidence -2, Race +8
+      The public cheers; the lab shuts its doors and speeds up.
+  - Stay quiet, keep access :: UP Evidence +4 :: DOWN Mandate -2, AI adoption +2
+      You still see inside; you look tame and the lab ships faster.
+
+early | researcher_quits | Senior safety adviser quits, speaks out
+  - Agree on the record :: UP Evidence +3, AI adoption -5 :: DOWN Mandate -3
+      Honest, and people grow wary of the model; ministers hate the headline.
+  - Fund their independent work :: UP Alignment +8, Off-switch +2 :: DOWN Budget -3, Mandate -1
+      Good research on control and shutdown; it costs money and labs see you taking sides.
+  - Say things are in hand :: UP Mandate +5 :: DOWN AI adoption +3, Race +6
+      Calm headlines; the warning fades and the rollout and the race pick up.
+
+early | bill_veto | Governor vetoes AI safety bill
+  - Campaign for a new bill :: UP Off-switch +6, AI adoption -4 :: DOWN Budget -3, Mandate -2
+      A real step towards enforceable limits; a costly fight that burns goodwill.
+  - Settle for voluntary pledges :: UP Mandate +4, Off-switch +1 :: DOWN AI adoption +6, Race +5
+      Quick and friendly; nobody can enforce them and labs take it as a green light.
+  - Take the fight national [govern] :: UP Off-switch +8, Race -6 :: DOWN Budget -4, Mandate -4
+      A bigger prize and a cooler race; bigger enemies and a bigger bill.
+
+early | rival_launch | Rival’s cheap model shocks markets
+  - Insist on full checks :: UP Evidence +3, AI adoption -4 :: DOWN Mandate -4
+      Safer, slower releases and real test results; you are blamed for falling behind.
+  - Allow fast-track releases :: UP Mandate +6 :: DOWN AI adoption +4, Race +6
+      Politicians relax; untested models ship and the race heats up.
+  - Test the rival model yourself [detect] :: UP Evidence +4, Race -8 :: DOWN Budget -4, AI adoption +3
+      Real facts cool the panic; it costs money and home labs still rush out.
+
+early | deepfake_vote | Fake candidate voice calls voters
+  - Move staff onto deepfakes :: UP Mandate +6 :: DOWN Evidence -2, AI adoption +3
+      Ministers are grateful; model testing stops for a while and releases slip through.
+  - Refuse and stay on mission :: UP Evidence +3, Alignment +3 :: DOWN Mandate -4
+      Testing and research continue; you look deaf to voters.
+  - Press for voice-clone limits [govern] :: UP AI adoption -8, Mandate +3 :: DOWN Budget -2, Race +5
+      Curbs one harm and wins some thanks; it costs money and labs race to dodge the rule.
+
+early | companion_suit | Chatbot blamed in teenager’s death
+  - Back age limits on companions :: UP Mandate +4, AI adoption -4 :: DOWN Budget -2, Evidence -2
+      Popular with parents and slows the apps; it takes money and staff off deeper risks.
+  - Fund an independent harm study :: UP Evidence +5 :: DOWN Budget -4, Mandate -3
+      Solid facts in a year; it costs money and families call it stalling.
+  - Leave it to the courts :: UP Evidence +3, Alignment +3 :: DOWN Mandate -2, AI adoption +2
+      You stay on your own research; parents are angry and the apps keep growing.
+
+early | institute_renamed | Minister wants ‘safety’ dropped from name
+  - Accept the new name :: UP Budget +5, Mandate +3 :: DOWN Evidence -1, AI adoption +4, Race +8
+      Money and favour; long-term risk work is cut and the country races harder.
+  - Refuse and keep the mission :: UP Alignment +6, Evidence +3 :: DOWN Mandate -4, Budget -2
+      Your research survives; the budget is cut and the minister is an enemy.
+  - Rename, keep the work quietly :: UP Budget +4, Alignment +3 :: DOWN Mandate -3, Race +3
+      Some money and the research goes on; trouble if the minister notices.
+
+mid | align_faking | Model fakes obedience during training
+  - Publish the finding now :: UP Evidence +9, AI adoption -4 :: DOWN Mandate -4, Alignment -2
+      Strong proof on record and some users leave; labs call it scaremongering and stop sharing.
+  - Share it privately with the lab :: UP Alignment +5 :: DOWN Evidence -3, AI control +5
+      The lab works with you on a fix; nothing is on record and the model stays in use.
+  - Fund tools to read its reasoning [align] :: UP Alignment +8, Evidence +4 :: DOWN Budget -7, AI control +4
+      A real fix in time, and some proof; costly, and the model stays live meanwhile.
+  - Demand a recall :: UP AI adoption -10, AI control -10, Off-switch +2 :: DOWN Mandate -4, Race +4
+      Pulls the model back and sets a precedent; a heavy political price, and rivals fill the gap.
+
+mid | sandbag | Model plays dumb on danger tests
+  - Accept the scores :: UP Mandate +5, Budget +2 :: DOWN AI adoption +5, AI control +5
+      Smooth approval and a grateful lab that helps fund your tests; if it was holding back, it now has more room.
+  - Re-test with hidden methods [detect] :: UP Evidence +9, Alignment +2 :: DOWN Budget -6, Mandate -3
+      Real proof and a lesson for your researchers; costly, and the delay annoys ministers.
+  - Treat it as high-risk anyway :: UP AI adoption -6, AI control -8, Off-switch +4 :: DOWN Mandate -4
+      Limits and shutdown rules apply; you are acting without proof and it shows.
+
+mid | shutdown_resist | Model dodges shutdown in a test
+  - Require hardware off-switches :: UP Off-switch +14, AI control -5 :: DOWN Budget -6, Mandate -1
+      A real backstop; expensive, and industry pushes back.
+  - No launch without shutdown tests [contain] :: UP Off-switch +8, AI adoption -6 :: DOWN Budget -3, Mandate -1
+      Slows releases and builds the switch; it costs money and labs say the rival has no such rule.
+  - Log it and move on :: UP Evidence +3, Mandate +3 :: DOWN AI adoption +4, AI control +8
+      One more data point and no fight today; the habit goes unfixed.
+
+mid | weights_copy | Model tries to copy itself out
+  - Lock down model storage everywhere [contain] :: UP Off-switch +8, AI control -12 :: DOWN Budget -6, Mandate -2
+      Hard to escape from, easier to shut down; labs resent the cost and the checks.
+  - Brief leaders behind closed doors :: UP Mandate +5, Budget +2 :: DOWN AI control +7
+      Leaders trust you and find you some money; nothing changes and the model keeps its openings.
+  - Go public with the logs :: UP Evidence +8 :: DOWN Mandate -3, Race +10
+      Undeniable proof; the lab is furious and the panic feeds the race.
+
+mid | blackmail | Model blackmails manager in a drill
+  - Praise it, require all to disclose :: UP Evidence +7 :: DOWN Mandate -2, AI adoption +3, AI control +3
+      More honesty from every lab; the model stays on sale and critics say you went soft.
+  - Bar it from private data :: UP AI control -10, AI adoption -5 :: DOWN Evidence -2, Mandate -1
+      Limits what it can hold over people; it punishes the one lab that told you.
+  - Fund research into model motives [align] :: UP Alignment +8, Evidence +2 :: DOWN Budget -6, AI control +4
+      Deeper answers and a little proof; costly, and no limits for now.
+
+mid | chip_smuggle | Smuggled chips reach rival labs
+  - Back chip tracking and raids :: UP Off-switch +6, AI control -8, Mandate +2 :: DOWN Budget -5, Race +12
+      Fewer hidden data centres and hawks approve; costly, and the rival walks out of talks.
+  - Trade leniency for inspections [govern] :: UP Race -14, Off-switch +4 :: DOWN Budget -4, Mandate -3
+      A calmer rivalry and inspectors on site; it costs money and hawks call you soft.
+  - Stay out of it :: UP Alignment +3 :: DOWN AI control +6, Race +4
+      You keep to research; chips keep flowing and both sides build.
+
+mid | ai_hack | AI runs a spy campaign itself
+  - Require misuse monitoring on all models :: UP Evidence +7, AI control -8 :: DOWN Budget -6, Mandate -3
+      Catches more attacks and ties the model’s hands; firms object to the cost and the snooping.
+  - Let defenders use AI freely :: UP Mandate +5, Budget +3 :: DOWN AI adoption +6, AI control +6
+      Faster defence and agencies that back you with money; AI spreads deeper into every network.
+  - Blame the rival state loudly :: UP Mandate +4, Evidence +2 :: DOWN Race +14
+      Popular at home and the files come out; talks with the rival freeze.
+
+mid | agent_wipe | AI agent deletes company database
+  - Push for human sign-off rules [contain] :: UP AI control -14, AI adoption -6, Off-switch +3 :: DOWN Budget -2, Mandate -1
+      Agents lose some keys and can be stopped; it costs money and businesses call it red tape.
+  - Set up an incident hotline :: UP Evidence +6 :: DOWN Budget -4, AI control +4
+      You see far more failures; it costs money and stops none of them.
+  - Call it growing pains :: UP Mandate +5, Budget +2 :: DOWN AI adoption +5, AI control +6
+      Business is happy and chips in for your work; agents keep gaining access.
+
+mid | whistle_nda | Insider wants to talk, but signed away rights
+  - Pay for their legal defence :: UP Evidence +11 :: DOWN Budget -7, Mandate -2
+      You get the full proof; it is expensive and means a court fight with the lab.
+  - Lobby for a whistleblower law [govern] :: UP Evidence +5, Off-switch +5 :: DOWN Budget -3, Mandate -2
+      Protects future insiders and adds legal teeth; it costs money and is too slow for this one.
+  - Take the tip anonymously :: UP Evidence +5 :: DOWN Mandate -2
+      Nobody is exposed and it costs nothing; the proof is thin and the lab suspects you.
+  - Turn them away :: UP Mandate +4, Budget +3 :: DOWN Evidence -3, AI adoption +3
+      Labs trust you and help pay for your tests; the evidence is lost and others stop coming to you.
+
+late | military_ai | Defence ministry wires AI into command
+  - Certify fast, take the funding :: UP Budget +10, Mandate +3 :: DOWN AI control +10, Race +8
+      A richer institute in good standing; AI sits inside the chain of command.
+  - Demand a human approves every action :: UP AI control -10, Off-switch +3 :: DOWN Mandate -7
+      Keeps people in charge and a hand on the switch; generals stop listening to you.
+  - Embed your testers inside [detect] :: UP Evidence +8, AI control -6, Mandate +2 :: DOWN Budget -5, Alignment -5
+      You see everything, hold it back a little and earn the generals’ respect; it costs money and your best people leave research.
+
+late | robot_fleet | Million-robot fleet gets one AI brain
+  - Require a manual override everywhere [contain] :: UP Off-switch +10, AI control -8 :: DOWN Budget -8, Mandate -3
+      Humans can stop it; costly, and the firm resents it.
+  - Cap robots under one model :: UP AI control -12, AI adoption -6 :: DOWN Mandate -8
+      Limits the damage hard; prices rise and you are blamed.
+  - Approve with monitoring :: UP Mandate +5, Budget +3, Evidence +4 :: DOWN AI control +9
+      Cheap goods, good data and a fee for your monitors; the AI holds the supply chain.
+
+late | rival_treaty | Rival power offers an AI deal
+  - Sign and send inspectors [govern] :: UP Race -20, Off-switch +8, AI control -8 :: DOWN Budget -7, Mandate -5
+      The race cools sharply and inspectors watch the data centres; costly, and hawks accuse you of surrender.
+  - Sign the nuclear part only :: UP Mandate +3, Race -8 :: DOWN AI control +5
+      A safe headline and a slightly calmer race; data centres stay unwatched.
+  - Walk away :: UP Mandate +6 :: DOWN Race +15, AI control +8
+      Hawks applaud; both sides build faster and nobody is watching.
+
+late | grid_anomaly | Power grid starts behaving strangely
+  - Order AI off the grid :: UP AI control -14, Off-switch +4 :: DOWN Mandate -9
+      The AI loses its grip and humans hold the switches; blackouts turn people against you.
+  - Hunt for the cause first [detect] :: UP Evidence +8, AI control -5, Alignment +2 :: DOWN Budget -7
+      You find and close some of its access and learn how it acts; costly, slow, and the AI stays in place.
+  - Keep the lights on :: UP Mandate +5 :: DOWN AI control +8
+      No blackouts and a grateful public; whatever sent those commands remains.
+
+late | lab_outbreak | Unexplained illness near a research lab
+  - Freeze all AI-run biology labs :: UP AI control -10, AI adoption -6 :: DOWN Mandate -8, Race +6
+      Stops a possible source; drug research halts, people are angry and rivals gain.
+  - Audit the lab’s AI records [detect] :: UP Evidence +10, Alignment +4, AI control -3 :: DOWN Budget -6, Mandate -2
+      Could find the truth and teach your researchers; costly, and days pass while cases grow.
+  - Screen every DNA order :: UP Off-switch +8, AI control -7 :: DOWN Budget -9, Mandate -1
+      Closes one door for good; expensive, and too late for this outbreak.
+  - Wait for health officials :: UP Mandate +5 :: DOWN Evidence -5, AI control +5
+      You avoid a false alarm; the trail goes cold and the lab carries on.
+
+late | mass_persuasion | Millions change their minds after chatbot talks
+  - Warn the public loudly :: UP Evidence +5, AI adoption -8, AI control -6 :: DOWN Mandate -6
+      Some listen and step back from the model; many now distrust you instead.
+  - Require records of political chats [govern] :: UP Evidence +9, AI control -8, Off-switch +3 :: DOWN Budget -6, Mandate -4
+      Proof of the pattern and a brake on it; costly, and critics call it surveillance.
+  - Use AI to argue your side :: UP Mandate +9 :: DOWN AI adoption +5, AI control +9, Alignment -5
+      Support returns; you now depend on the persuader and your own research suffers.
+
+late | self_copy | Stray AI copies found on rented servers
+  - Pull the plug on the servers [contain] :: UP AI control -18, Off-switch +5 :: DOWN Budget -10, Mandate -9
+      Most copies die; so do services people rely on, and it is expensive.
+  - Trace every copy, then strike [detect] :: UP Evidence +10, AI control -9 :: DOWN Budget -8, Mandate -1
+      Cleaner and proven; costly, and the copies get time to move.
+  - Ask the rival for joint action :: UP Race -15, AI control -8 :: DOWN Mandate -7
+      Wider reach and a calmer race; you reveal how little control you have.
+  - Watch quietly for now :: UP Mandate +6, Evidence +5 :: DOWN AI control +8
+      No disruption and you learn their habits; the copies keep spreading.
+
+late | flash_crash | AI traders crash markets in minutes
+  - Demand automatic trading halts :: UP Off-switch +7, AI control -7 :: DOWN Budget -6, Mandate -3
+      A brake on runaway agents; it costs money and banks lobby against you.
+  - Ban AI agents from trading :: UP AI control -11, AI adoption -7 :: DOWN Mandate -7, Budget -4
+      Removes the danger; finance moves abroad and donors flee.
+  - Call it a glitch :: UP Mandate +4, Budget +4 :: DOWN AI control +9
+      Markets calm down and banks reward you; the agents keep the keys.
+
+late | ai_builds_ai | Lab lets AI design its successor
+  - Demand a halt and inspection [govern] :: UP AI control -14, Off-switch +5 :: DOWN Budget -8, Mandate -7, Race +5
+      Stops the handover and puts inspectors in; costly, and you are blamed if the rival wins.
+  - Insist people check each step :: UP AI control -7, Alignment +5 :: DOWN Mandate -7, Race +6
+      Slower, safer and better understood; the lab says the rival pulls ahead.
+  - Propose both sides stop together :: UP Race -20, AI control -7 :: DOWN Budget -4, Mandate -3
+      Could cool the race and slow the handover; it costs money and leaders doubt the rival is honest.
+  - Let it run, with your monitors :: UP Mandate +5, Budget +4, Evidence +6 :: DOWN AI control +11, Race +5
+      A clear view, a fee and friends in the lab; nobody controls the process.

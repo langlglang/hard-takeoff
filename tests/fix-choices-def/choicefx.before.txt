@@ -1,0 +1,30 @@
+diff norm games 16000 win% 50.7
+effect = win% when taken minus win% when another was taken instead (both among games where it was on offer); n = times taken; SE about 100*sqrt(.25/n*2)
+early  pause_letter         -6.6 (n 3374)   -5.1 (n   88)   +6.8 (n 3368)   spread 13.4
+early  eval_aware           +9.1 (n  864)   -9.1 (n  815)   +0.4 (n  110)   spread 18.2
+early  safety_team_cut     -20.3 (n   15)   +2.8 (n 3341)   -2.6 (n 3358)   spread 23.1
+early  researcher_quits     +5.4 (n 3203)   -4.8 (n  297)   -4.9 (n 3231)   spread 10.3
+early  bill_veto            -8.2 (n  450)   +8.0 (n  448)   +4.8 (n   18)   spread 16.1
+early  rival_launch         -5.5 (n 3186)   +4.6 (n 3172)   +6.8 (n  429)   spread 12.3
+early  deepfake_vote       +14.5 (n 3235)  -14.5 (n 3426)   +0.6 (n  151)   spread 29.1
+early  companion_suit      +20.7 (n 3132)   +1.0 (n  416)  -21.0 (n 3087)   spread 41.7
+early  institute_renamed   +23.6 (n 2206)  -24.0 (n 2233)   +0.6 (n 2228)   spread 47.6
+mid    align_faking         +4.4 (n  977)   +3.1 (n  910)   -5.7 (n  146)   -6.8 (n  904)   spread 11.2
+mid    sandbag              +4.6 (n 1348)   -5.3 (n  410)   -3.1 (n 1305)   spread 9.9
+mid    shutdown_resist     -10.3 (n  163)   -2.4 (n  579)   +5.3 (n  609)   spread 15.6
+mid    weights_copy         -8.1 (n   86)   +0.9 (n 1438)   -0.3 (n 1410)   spread 9.0
+mid    blackmail            +5.7 (n 1319)   -5.8 (n 1299)   -0.2 (n  349)   spread 11.5
+mid    chip_smuggle         +1.8 (n  449)   -8.7 (n  613)   +6.5 (n  684)   spread 15.2
+mid    ai_hack              -1.4 (n  425)   -2.6 (n 1272)   +2.9 (n 1297)   spread 5.4
+mid    agent_wipe           -3.6 (n  522)   -0.6 (n  647)   +3.5 (n  651)   spread 7.1
+mid    whistle_nda          -1.4 (n  265)   -7.3 (n  484)   +7.6 (n 1099)   -4.0 (n 1110)   spread 14.9
+late   military_ai          +7.9 (n 3412)   -6.1 (n 3377)   -3.4 (n 1631)   spread 14.0
+late   robot_fleet          -1.4 (n  907)   -5.4 (n 3744)   +5.8 (n 3671)   spread 11.1
+late   rival_treaty         -2.3 (n 1247)   -0.5 (n 3616)   +1.3 (n 3629)   spread 3.6
+late   grid_anomaly         -3.5 (n 3572)   +1.4 (n 1310)   +3.0 (n 3624)   spread 6.5
+late   lab_outbreak         -1.0 (n 3241)   -1.1 (n 1225)   -1.2 (n  659)   +1.6 (n 3223)   spread 2.8
+late   mass_persuasion      -2.6 (n 3463)   -5.0 (n 1494)   +4.9 (n 3352)   spread 9.9
+late   self_copy            -5.4 (n  412)   -4.0 (n 1123)   -0.0 (n 3523)   +2.0 (n 3380)   spread 7.4
+late   flash_crash          -2.3 (n 1623)   -5.2 (n 3418)   +6.4 (n 3344)   spread 11.6
+late   ai_builds_ai         -3.7 (n  703)   -2.2 (n 2971)   -2.9 (n 1785)   +4.7 (n 2995)   spread 8.4
+mean |effect| 5.33 pts; largest spread within a decision 47.6 pts; effects beyond 3 SE: pause_letter#0 -6.6, pause_letter#2 6.8, eval_aware#0 9.1, eval_aware#1 -9.1, researcher_quits#0 5.4, researcher_quits#2 -4.9, rival_launch#0 -5.5, rival_launch#1 4.6, deepfake_vote#0 14.5, deepfake_vote#1 -14.5, companion_suit#0 20.7, companion_suit#2 -21.0, institute_renamed#0 23.6, institute_renamed#1 -24.0, align_faking#3 -6.8, blackmail#0 5.7, blackmail#1 -5.8, chip_smuggle#1 -8.7, whistle_nda#2 7.6, military_ai#0 7.9, military_ai#1 -6.1, robot_fleet#1 -5.4, robot_fleet#2 5.8, grid_anomaly#0 -3.5, mass_persuasion#1 -5.0, mass_persuasion#2 4.9, flash_crash#1 -5.2, flash_crash#2 6.4, ai_builds_ai#3 4.7

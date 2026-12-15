@@ -1,0 +1,77 @@
+== shipped decisions (tests/fix-choices-def/events.before.json): 27 decisions
+   test states: 266; world adoption 0.00 to 1.00, world control 0.000 to 0.858
+FAIL pause_letter: "Decline to sign" is the best pick under every priority profile (even: -5.6 / -3.5 / 2.8; low mandate: -17.2 / -7.4 / 9.9; low budget: -5.6 / -14.8 / 2.8; needs proof: -5.6 / -3.5 / 2.8; chasing a cure: -5.6 / 2.5 / 2.8; AI near the end: -4.3 / -3.5 / 1.2; hot race: -4.2 / -2.6 / 2.0)
+FAIL pause_letter#0 "Sign it publicly": at least 3 win-rate points behind the best pick under every profile (closest: 5.5 behind)
+warn pause_letter#1 "Draft a checkable pause plan": never the top pick under a profile (closest: 0.3 behind)
+FAIL eval_aware#1 "Ask for a launch delay": at least 3 win-rate points behind the best pick under every profile (closest: 6.0 behind)
+FAIL safety_team_cut#0 "Hire the departing researchers": at least 3 win-rate points behind the best pick under every profile (closest: 14.4 behind)
+FAIL researcher_quits#1 "Fund their independent work": at least 3 win-rate points behind the best pick under every profile (closest: 8.0 behind)
+FAIL bill_veto: "Settle for voluntary pledges" is the best pick under every priority profile (even: -7.9 / 4.4 / -7.6; low mandate: -17.5 / 11.4 / -15.3; low budget: -20.8 / 4.4 / -25.2; needs proof: -7.9 / 4.4 / -7.6; chasing a cure: -1.9 / 5.6 / 2.1; AI near the end: -6.9 / 2.8 / -7.6; hot race: -7.9 / 4.4 / -8.4)
+FAIL bill_veto#0 "Campaign for a new bill": at least 3 win-rate points behind the best pick under every profile (closest: 7.5 behind)
+FAIL bill_veto#2 "Take the fight national": at least 3 win-rate points behind the best pick under every profile (closest: 3.5 behind)
+FAIL rival_launch#0 "Insist on full checks": at least 3 win-rate points behind the best pick under every profile (closest: 3.8 behind)
+FAIL deepfake_vote: "Move staff onto deepfakes" is the best pick under every priority profile (even: 5.1 / -6.1 / -3.1; low mandate: 17.5 / -17.6 / 0.5; low budget: 5.1 / -6.1 / -12.7; needs proof: 2.0 / -6.1 / -3.1; chasing a cure: 5.1 / -4.5 / -3.1; AI near the end: 5.1 / -6.1 / -2.1; hot race: 5.1 / -6.1 / -3.1)
+FAIL deepfake_vote#1 "Refuse and stay on mission": at least 3 win-rate points behind the best pick under every profile (closest: 8.1 behind)
+FAIL deepfake_vote#2 "Press for voice-clone limits": at least 3 win-rate points behind the best pick under every profile (closest: 5.1 behind)
+FAIL companion_suit#0 "Back age limits on companions": no downside in 1/96 states, e.g. sleeper day 130, as played
+FAIL companion_suit: "Back age limits on companions" is the best pick under every priority profile (even: 6.0 / -4.0 / -6.5; low mandate: 13.1 / -9.7 / -16.1; low budget: 6.0 / -15.2 / -6.5; needs proof: 6.0 / 3.4 / -6.5; chasing a cure: 6.0 / -4.0 / -5.5; AI near the end: 7.4 / -4.0 / -7.7; hot race: 6.0 / -4.0 / -6.5)
+warn companion_suit#1 "Fund an independent harm study": never the top pick under a profile (closest: 2.7 behind)
+FAIL companion_suit#2 "Leave it to the courts": at least 3 win-rate points behind the best pick under every profile (closest: 11.5 behind)
+FAIL institute_renamed: "Accept the new name" is the best pick under every priority profile (even: 15.8 / -14.7 / 1.1; low mandate: 24.7 / -26.2 / -4.6; low budget: 31.9 / -27.5 / 9.2; needs proof: 15.8 / -14.7 / 1.1; chasing a cure: 15.8 / -13.1 / 1.1; AI near the end: 15.8 / -14.7 / 1.1; hot race: 14.3 / -14.7 / 0.4)
+FAIL institute_renamed#1 "Refuse and keep the mission": at least 3 win-rate points behind the best pick under every profile (closest: 28.9 behind)
+FAIL institute_renamed#2 "Rename, keep the work quietly": at least 3 win-rate points behind the best pick under every profile (closest: 13.9 behind)
+FAIL align_faking#2 "Fund tools to read its reasoning": at least 3 win-rate points behind the best pick under every profile (closest: 4.1 behind)
+FAIL align_faking#3 "Demand a recall": at least 3 win-rate points behind the best pick under every profile (closest: 5.3 behind)
+FAIL shutdown_resist: "Log it and move on" is the best pick under every priority profile (even: -8.2 / -4.8 / 0.7; low mandate: -11.9 / -7.8 / 1.9; low budget: -20.8 / -13.2 / 0.7; needs proof: -8.2 / -4.8 / 1.8; chasing a cure: -5.1 / -2.7 / 0.7; AI near the end: -8.2 / -4.2 / -0.4; hot race: -8.9 / -4.8 / 0.7)
+FAIL shutdown_resist#0 "Require hardware off-switches": at least 3 win-rate points behind the best pick under every profile (closest: 5.8 behind)
+FAIL shutdown_resist#1 "No launch without shutdown tests": at least 3 win-rate points behind the best pick under every profile (closest: 3.4 behind)
+FAIL weights_copy#0 "Lock down model storage everywhere": at least 3 win-rate points behind the best pick under every profile (closest: 9.0 behind)
+warn blackmail#1 "Bar it from private data": never the top pick under a profile (closest: 2.4 behind)
+FAIL chip_smuggle: "Stay out of it" is the best pick under every priority profile (even: -3.5 / -5.8 / 0.8; low mandate: -2.3 / -11.1 / 0.8; low budget: -11.9 / -12.1 / 0.8; needs proof: -3.5 / -5.8 / 0.8; chasing a cure: -2.2 / -4.9 / 2.4; AI near the end: -2.7 / -6.3 / 0.1; hot race: -4.9 / -2.9 / 0.3)
+warn chip_smuggle#0 "Back chip tracking and raids": never the top pick under a profile (closest: 2.8 behind)
+FAIL chip_smuggle#1 "Trade leniency for inspections": at least 3 win-rate points behind the best pick under every profile (closest: 3.1 behind)
+FAIL ai_hack#0 "Require misuse monitoring on all models": at least 3 win-rate points behind the best pick under every profile (closest: 5.3 behind)
+warn agent_wipe#0 "Push for human sign-off rules": never the top pick under a profile (closest: 2.2 behind)
+warn whistle_nda#0 "Pay for their legal defence": never the top pick under a profile (closest: 2.9 behind)
+FAIL whistle_nda#1 "Lobby for a whistleblower law": at least 3 win-rate points behind the best pick under every profile (closest: 3.3 behind)
+warn military_ai#2 "Embed your testers inside": never the top pick under a profile (closest: 1.1 behind)
+warn robot_fleet#1 "Cap robots under one model": never the top pick under a profile (closest: 0.2 behind)
+FAIL rival_treaty#1 "Sign the nuclear part only": no downside in 7/98 states, e.g. loud day 610, as played
+FAIL rival_treaty: "Walk away" is the best pick under every priority profile (even: -4.1 / 0.4 / 1.3; low mandate: -9.0 / 2.1 / 5.7; low budget: -7.4 / 0.4 / 1.3; needs proof: -4.1 / 0.4 / 1.3; chasing a cure: -3.3 / 0.4 / 1.3; AI near the end: -4.1 / -0.7 / -0.1; hot race: -2.9 / 0.9 / 1.0)
+FAIL rival_treaty#0 "Sign and send inspectors": at least 3 win-rate points behind the best pick under every profile (closest: 3.9 behind)
+warn rival_treaty#1 "Sign the nuclear part only": never the top pick under a profile (closest: 0.1 behind)
+FAIL grid_anomaly#1 "Hunt for the cause first": no upside in 7/98 states, e.g. loud day 540, as played
+warn grid_anomaly#1 "Hunt for the cause first": never the top pick under a profile (closest: 2.8 behind)
+FAIL lab_outbreak#1 "Audit the lab’s AI records": no upside in 7/98 states, e.g. loud day 540, as played
+warn lab_outbreak#1 "Audit the lab’s AI records": never the top pick under a profile (closest: 2.4 behind)
+FAIL mass_persuasion: "Use AI to argue your side" is the best pick under every priority profile (even: -3.7 / -2.9 / 2.3; low mandate: -10.0 / -7.1 / 11.0; low budget: -3.7 / -5.5 / 2.3; needs proof: -3.6 / -2.7 / 2.3; chasing a cure: -3.7 / -2.9 / 1.1; AI near the end: -3.2 / -1.4 / 0.1; hot race: -3.7 / -2.9 / 2.3)
+FAIL mass_persuasion#0 "Warn the public loudly": at least 3 win-rate points behind the best pick under every profile (closest: 3.4 behind)
+warn mass_persuasion#1 "Require records of political chats": never the top pick under a profile (closest: 1.5 behind)
+warn flash_crash#1 "Ban AI agents from trading": never the top pick under a profile (closest: 0.4 behind)
+FAIL ai_builds_ai#2 "Propose both sides stop together": no upside in 3/98 states, e.g. loud day 610, as played
+warn ai_builds_ai#0 "Demand a halt and inspection": never the top pick under a profile (closest: 2.4 behind)
+FAIL ai_builds_ai#2 "Propose both sides stop together": at least 3 win-rate points behind the best pick under every profile (closest: 3.6 behind)
+== built-in fallback decisions (sim.js): 4 decisions
+   test states: 266; world adoption 0.00 to 1.00, world control 0.000 to 0.858
+FAIL f_signoff#2 "Check if it knows it is being tested": no red tag (no cost is shown)
+FAIL f_signoff#2 "Check if it knows it is being tested": no downside in 96/96 states, e.g. loud day 60, as played
+FAIL f_signoff: "Check if it knows it is being tested" is at least as good as "Ask for harder tests first" on every meter in 96/96 states, e.g. loud day 60, as played
+FAIL f_signoff: "Check if it knows it is being tested" is the best pick under every priority profile (even: 2.8 / 1.8 / 17.6; low mandate: 11.6 / -4.0 / 17.6; low budget: 2.8 / -3.0 / 17.6; needs proof: 2.8 / 10.6 / 35.3; chasing a cure: 2.8 / 1.8 / 17.6; AI near the end: -0.3 / 1.8 / 17.6; hot race: 2.8 / 1.8 / 17.6)
+FAIL f_signoff#0 "Sign off": at least 3 win-rate points behind the best pick under every profile (closest: 6.0 behind)
+FAIL f_signoff#1 "Ask for harder tests first": at least 3 win-rate points behind the best pick under every profile (closest: 15.9 behind)
+FAIL f_whistle#1 "Ask the lab to hand them over": no red tag (no cost is shown)
+FAIL f_whistle#2 "Decline": no red tag (no cost is shown)
+FAIL f_whistle#1 "Ask the lab to hand them over": no downside in 72/72 states, e.g. loud day 300, as played
+FAIL f_whistle#2 "Decline": no downside in 72/72 states, e.g. loud day 300, as played
+warn f_whistle#2 "Decline": never the top pick under a profile (closest: 1.7 behind)
+FAIL f_waiver#2 "Offer both labs the same rule": no red tag (no cost is shown)
+FAIL f_waiver#2 "Offer both labs the same rule": no downside in 72/72 states, e.g. loud day 300, as played
+FAIL f_waiver: "Offer both labs the same rule" is at least as good as "Refuse" on every meter in 72/72 states, e.g. loud day 300, as played
+FAIL f_waiver: "Offer both labs the same rule" is the best pick under every priority profile (even: 0.0 / -2.1 / 2.9; low mandate: 2.4 / -5.8 / 4.1; low budget: 0.0 / -2.1 / 2.9; needs proof: 0.0 / -2.1 / 2.9; chasing a cure: 0.0 / -2.1 / 2.9; AI near the end: -0.6 / -2.1 / 2.9; hot race: -1.9 / -1.2 / 7.1)
+warn f_waiver#0 "Grant it": never the top pick under a profile (closest: 1.7 behind)
+FAIL f_waiver#1 "Refuse": at least 3 win-rate points behind the best pick under every profile (closest: 5.0 behind)
+warn f_pause#1 "Back a narrower pause on the riskiest work": never the top pick under a profile (closest: 0.7 behind)
+
+decisions 31, choices 98, pairs 108, choice applications 8112
+dominated pairs: 2 | choices with no upside somewhere: 3 | with no downside somewhere: 6 | decisions with one obvious answer: 11
+52 failures, 17 warnings

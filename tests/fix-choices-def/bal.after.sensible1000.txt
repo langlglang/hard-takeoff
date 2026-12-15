@@ -1,0 +1,10 @@
+cfg (shipped game) | games per cell 1000 | total 12000 | 51s
+
+== easy   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        93  88  94  89 |  91 |   5 |  80/ 11/  9/  0 |  719 (720) | 38.1 | 0.0 | aud 33.7 tak 14.7 dc 2.7 res 2.4 rob 4.3 
+
+== norm   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        68  64  71  65 |  67 |   6 |  60/  7/ 33/  0 |  721 (725) | 36.0 | 0.0 | aud 32.2 res 2.1 tak 14.5 dc 2.6 rob 4.1 
+
+== hard   win% by AI type [loud sleeper builder swarm] | all | spread | aligned/shutdown/extinct/defunded | avg day (med) | own | forced | acts
+sensible        29  26  29  28 |  28 |   2 |  25/  2/ 72/  0 |  668 (658) | 32.1 | 0.0 | tak 13.4 res 1.8 aud 25.8 rob 3.7 dc 2.1 

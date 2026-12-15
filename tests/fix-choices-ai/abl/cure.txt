@@ -1,0 +1,7 @@
+index: tests\fix-choices-ai\abl\cure.html  patch: none  n=50 per origin (200 per cell)
+== norm
+human       48%  54%  78%  54%  all  59%  winDay   611  shut/align/repl 83/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   590  shut/align/repl 0/0/0
+== hard
+human       20%  14%  22%  40%  all  24%  winDay   613  shut/align/repl 152/0/0
+stealth     22%  24%  38%  94%  all  45%  winDay   606  shut/align/repl 111/0/0

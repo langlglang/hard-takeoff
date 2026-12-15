@@ -1,0 +1,7 @@
+index: tests\fix-choices-ai\abl\ministry.html  patch: none  n=50 per origin (200 per cell)
+== norm
+human       48%  56%  74%  46%  all  56%  winDay   611  shut/align/repl 88/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   590  shut/align/repl 0/0/0
+== hard
+human       22%  14%  18%  36%  all  23%  winDay   615  shut/align/repl 155/0/0
+stealth     26%  28%  36%  94%  all  46%  winDay 606.5  shut/align/repl 108/0/0

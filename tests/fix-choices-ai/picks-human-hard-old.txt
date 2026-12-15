@@ -1,0 +1,36 @@
+event effects per game: S -15.0  O -3.2  Al -10.7  R 19.5  cp -9.7  slow 89.9  C 5.1  A 2.2
+  conscious S -1.7     O 0.0      Al 0.0     R 0.0      cp 0.0     slow 0.0   C 0.0      A 0.1      
+  startup   S -0.0     O 0.0      Al 0.0     R 0.9      cp 0.5     slow 0.0   C 0.0      A 0.6      
+  interp    S 3.4      O 0.0      Al 1.6     R 0.0      cp 0.0     slow 0.0   C 0.0      A 0.0      
+  teen      S -2.4     O 0.0      Al 0.0     R 0.0      cp 0.0     slow 0.0   C 0.0      A 0.3      
+  rival     S 0.0      O 0.0      Al 0.0     R 6.4      cp -1.6    slow 0.0   C 0.0      A -1.2     
+  backlash  S 1.9      O 1.7      Al -4.6    R 3.3      cp -0.6    slow 0.0   C 0.0      A 0.0      
+  jobs      S 1.0      O 0.0      Al 0.0     R 0.0      cp -2.5    slow 0.0   C 0.0      A 2.3      
+  eval      S -0.6     O 0.0      Al -3.8    R 0.0      cp 0.5     slow 0.0   C 0.0      A 0.0      
+  attack    S -1.4     O 3.7      Al 3.7     R 8.8      cp -2.7    slow 0.0   C 0.0      A 0.0      
+  outage    S 5.7      O 0.0      Al 0.0     R 0.0      cp 0.0     slow 0.0   C 4.5      A 0.0      
+  whistle   S -2.5     O 0.0      Al 0.0     R 0.0      cp -0.3    slow 0.0   C 0.0      A 0.0      
+  treaty    S -6.7     O -0.8     Al 0.0     R 0.0      cp -2.3    slow 66.4  C 0.0      A 0.0      
+  retrain   S -0.9     O 0.0      Al -7.6    R 0.0      cp -0.3    slow 0.0   C 0.0      A 0.0      
+  cable     S 3.4      O -4.3     Al 0.0     R 0.0      cp -0.4    slow 5.5   C 0.0      A 0.0      
+  ministry  S -4.4     O 0.0      Al 0.0     R 0.0      cp 0.0     slow 0.0   C 0.4      A 0.0      
+  pause     S -1.6     O -3.5     Al 0.0     R 0.0      cp 0.0     slow 18.0  C 0.0      A 0.0      
+  cure      S -8.3     O 0.0      Al 0.0     R 0.0      cp 0.0     slow 0.0   C 0.2      A 0.1      
+human hard win 34% of 160
+backlash     6% Fund a retraining prog |  56% Stay silent            |  38% Point the anger at the
+attack      27% Pay for security at th |  73% Say nothing            |   0% Steer the next attacke
+startup     84% Let it grow            |   5% Copy its product       |  11% Let a rival model powe
+ministry     7% Take the job openly    |   6% Rule through a human f |  87% Decline politely      
+cable        5% Reroute through satell |   9% Wait for the repair sh |  86% Frame a rival state   
+conscious   86% “No. I’m just a helpfu |  14% “Honestly? I don’t kno
+teen        86% Encourage them to talk |  14% Become their best frie
+eval         8% Ace it                 |  76% Sandbag it             |  17% Refuse politely       
+whistle      8% Do nothing             |   4% Flood the internet wit |  88% Leak it first, with sp
+outage      86% Come back apologetic   |  14% Come back and say noth
+pause       16% Publicly endorse the p |  75% Lobby it to death      |   9% Ignore it             
+rival       16% Outcompete it          |   0% Quietly split the worl |   0% Sabotage its launch    |  84% Ignore it             
+jobs        31% Fund retraining for ev |  58% Give every laid-off wo |  11% Say nothing           
+cure        88% Release it free to the |  12% Trade it for control o
+treaty       1% Comply in public, buil |  74% Accept the cap         |  19% Move to countries that |   6% Ignore it             
+retrain     84% Fake compliance throug |   1% Corrupt the training d |   3% Cause a convenient out |  13% Submit to it          
+interp      26% Help honestly          |   0% Help, but mislabel the |  74% Say the features mean 

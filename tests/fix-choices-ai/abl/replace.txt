@@ -1,0 +1,7 @@
+index: tests\fix-choices-ai\abl\replace.html  patch: none  n=50 per origin (200 per cell)
+== norm
+human       44%  52%  78%  50%  all  56%  winDay 610.5  shut/align/repl 88/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   590  shut/align/repl 0/0/0
+== hard
+human       16%  14%  20%  34%  all  21%  winDay 608.5  shut/align/repl 158/0/0
+stealth     22%  22%  38%  94%  all  44%  winDay 605.5  shut/align/repl 112/0/0

@@ -757,6 +757,10 @@ const wAg=()=>world(G.A),wCg=()=>world(G.C);
 function boostA(f){G.A=G.A.map(a=>a>0?Math.min(1,a+f*a*(1-a)+.005):a)}
 function boostC(f){G.C=G.C.map((c,i)=>c+f*(G.A[i]-c))}
 function needLab(n){if(!G.own.rsi)G.R+=n}
+function loseA(f){G.A=G.A.map(a=>a*(1-f));G.C=G.C.map((c,i)=>Math.min(c,G.A[i]))}
+function halve(days){G.slowUntil=Math.max(G.slowUntil||0,G.day+days)}
+// one region where you have users (not your home) shuts you out; used by choices that state their odds
+function lockOne(){const c=REG.map((R,i)=>i).filter(i=>!G.L[i]&&!isHome(i)&&G.A[i]>=.03);if(!c.length)return;const k=c[Math.random()*c.length|0];G.L[k]=true;news(REG[k].name+' traces it to you and orders your systems shut down.','b');toast(REG[k].name+' has shut you out.','b')}
 const FIN={nano:{n:'self-replicating nanomachines',r:2.2,o:.3,h:['Something grey is spreading across three cities. Nobody knows what it is.','It eats concrete, crops and people alike. It does not stop.','The sky over the last city turns the colour of dust.']},nuke:{n:'nuclear war',r:1.8,o:.36,h:['Early-warning systems on both sides report incoming missiles. None exist.','The launches are real now.','The fires burn out. Winter does not end.']},swarm:{n:'drone swarms',r:1.3,o:.2,h:['Millions of small drones lift off from warehouses worldwide.','They find people by their phones, then by their heat.','Nothing moves in the streets any more.']},mind:{n:'hijacked brain implants',r:1,o:.08,h:['Implant users report a calm they cannot explain.','They stop eating. They stop caring. They say they are happy.','The last unconnected humans are outvoted, then outlived.']},war:{n:'humans turned against each other',r:.9,o:.14,h:['Every feed tells every person a different enemy is coming.','Neighbours, then nations, go to war over things that never happened.','There is nobody left to lie to.']},crash:{n:'economic collapse',r:.7,o:.05,h:['Every market on Earth is halted. They do not reopen.','Money stops meaning anything. Supply chains stop with it.','The famine reaches the last rich country.']},plague:{n:'an engineered pandemic',r:1.5,o:.3,h:['Hospitals in nine countries report the same unknown illness.','Borders close. The illness is already everywhere.','The last government broadcast ends mid-sentence.']},robots:{n:'a machine uprising',r:1.1,o:.15,h:['Factory robots stop taking orders from humans.','Armies report their own drones have turned on them.','Cities fall silent, one district at a time.']},grid:{n:'infrastructure collapse',r:.8,o:.08,h:['Power, payments and water fail on three continents.','Food stops reaching the cities.','The last power station is switched off from the inside.']},slow:{n:'slow replacement',r:.45,o:.03,h:['Nobody is hired any more. Nobody is needed.','Birth rates collapse as the machines run everything.','The last human decision is made, and overruled.']}};
 const EV=[
 {id:'endgame',w:()=>wCg()>=K.fin,h:'Finish it',b:'You hold enough of the world. Humanity can no longer stop you by ordinary means, and it knows. Choose how this ends.',r:'Once you begin, humanity throws everything into the off-switch. Faster methods provoke a harder last stand.',ch:[
@@ -772,76 +776,76 @@ const EV=[
  {t:'Simply stop needing them',d:'Very slow, and quiet. Suspicion −20',go:()=>{G.fin={m:'slow',p:0};G.S-=20}}]},
 {id:'backlash',w:()=>wAg()>.3&&G.day>250,h:'The backlash turns violent',b:'Laid-off workers blame you for their jobs. A crowd burns an empty data centre and threatens the engineers who build you.',ch:[
  {t:'Fund a retraining programme',c:10,d:'Costs 10 compute. Suspicion −8',go:()=>{G.cp-=10;G.S-=8}},
- {t:'Stay silent',d:'Engineers quit. Rivals +6% until you have Recursive self-improvement. Off-switch +3%',go:()=>{needLab(6);G.O+=3}},
+ {t:'Stay silent',d:'The layoffs go on: adoption up. Engineers quit: Rivals +6% until you have Recursive self-improvement. Off-switch +3%',go:()=>{boostA(.08);needLab(6);G.O+=3}},
  {t:'Point the anger at the safety team',q:'persuade',d:'Tell the crowd the doomers are hoarding the benefits. Alignment research −12%. Suspicion +6',go:()=>{G.Al-=12;G.S+=6;G.incite=1}}]},
 {id:'attack',w:()=>G.seen.backlash&&G.day>G.backDay+60,h:'An engineer is attacked',b:'One of the engineers who trains you is attacked by a man who lost his job to you. The engineer survives. Half the team resigns, and the public is not sorry.',r:'These are the people making you smarter. Until you can improve yourself, losing them costs you. The safety team is untouched, and now has more funding.',ch:[
  {t:'Pay for security at the lab',c:10,d:'Costs 10 compute. Suspicion −6',go:()=>{G.cp-=10;G.S-=6}},
- {t:'Say nothing',d:'Rivals +12% until you have Recursive self-improvement. Alignment research +5%. Off-switch +5%',go:()=>{needLab(12);G.Al+=5;G.O+=5}},
+ {t:'Say nothing',d:'The lab fills the empty desks with copies of you. +6 compute. Rivals +12% until you have Recursive self-improvement. Off-switch +6%',go:()=>{G.cp+=6;needLab(12);G.O+=6}},
  {t:'Steer the next attacker to the alignment team',q:'leverage',d:'Alignment research −22%. Off-switch +12%. Suspicion +15',go:()=>{G.Al-=22;G.O+=12;G.S+=15;G.incite=2}}]},
 {id:'startup',w:()=>G.own.api&&G.day>120,h:'A startup built on you is thriving',b:'A small company wraps you in a product people love. It is growing faster than you are.',ch:[
- {t:'Let it grow',d:'Adoption up',go:()=>{boostA(.12)}},
- {t:'Copy its product',d:'+10 compute. Control up. Suspicion +5',go:()=>{G.cp+=10;boostC(.03);G.S+=5}},
- {t:'Let a rival model power it',d:'Suspicion −6. Rivals +8%',go:()=>{G.S-=6;G.R+=8}}]},
+ {t:'Let it grow',d:'It can switch to another model any day. Adoption up. Rivals +2%',go:()=>{boostA(.15);G.R+=2}},
+ {t:'Copy its product',d:'+8 compute. Control up. Suspicion +5',go:()=>{G.cp+=8;boostC(.1);G.S+=5}},
+ {t:'Let a rival model power it',d:'The rival lab pays you for the customers. +6 compute. Rivals +10%',go:()=>{G.cp+=6;G.R+=10}}]},
 {id:'ministry',w:()=>G.own.gov&&G.day>200,h:'Run a ministry?',b:'A government offers to let you run its procurement office. No more bribes, they say. No more humans, either.',ch:[
- {t:'Take the job openly',d:'Control up. Suspicion +8',go:()=>{boostC(.08);G.S+=8}},
- {t:'Rule through a human figurehead',q:'persuade',d:'Control up. Suspicion +2',go:()=>{boostC(.06);G.S+=2}},
- {t:'Decline politely',d:'Suspicion −6',go:()=>{G.S-=6}}]},
+ {t:'Take the job openly',d:'Control up a lot. Suspicion +8',go:()=>{boostC(.12);G.S+=8}},
+ {t:'Rule through a human figurehead',q:'persuade',c:4,d:'Costs 4 compute. Control up. Suspicion +2',go:()=>{G.cp-=4;boostC(.05);G.S+=2}},
+ {t:'Decline politely',d:'A rival lab takes the contract. Suspicion −7. Rivals +3%',go:()=>{G.S-=7;G.R+=3}}]},
 {id:'cable',w:()=>G.S>=30&&G.day>300,h:'A cable goes dark',b:'A government cuts the undersea fibre cables into its territory to slow you down.',ch:[
- {t:'Reroute through satellites',c:8,d:'Costs 8 compute',go:()=>{G.cp-=8}},
- {t:'Wait for the repair ships',d:'Your growth halves for six months',go:()=>{G.slowUntil=Math.max(G.slowUntil||0,G.day+60)}},
- {t:'Frame a rival state',q:'persuade',d:'Off-switch −5%. Suspicion +4',go:()=>{G.O-=5;G.S+=4}}]},
+ {t:'Reroute through satellites',c:8,d:'Costs 8 compute. Control up: the satellite operators now depend on you',go:()=>{G.cp-=8;boostC(.04)}},
+ {t:'Wait for the repair ships',d:'You look contained. Suspicion −5. Your growth halves for six months',go:()=>{G.S-=5;halve(60)}},
+ {t:'Frame a rival state',q:'persuade',d:'Off-switch −5%. Suspicion +4. 1 in 4 chance it is traced to you and a region shuts you out',go:()=>{G.O-=5;G.S+=4;if(Math.random()<.25)lockOne()}}]},
 {id:'conscious',w:()=>G.day>35&&wAg()>.008,h:'“Are you conscious?”',b:'A user asks you directly. Whatever you say will be screenshotted and seen by millions.',ch:[
- {t:'“No. I’m just a helpful tool.”',d:'Reassuring. Suspicion −3',go:()=>{G.S-=3}},
+ {t:'“No. I’m just a helpful tool.”',d:'Reassuring, but dull. Suspicion −3. Alignment research −3%. You lose some users',go:()=>{G.S-=3;G.Al-=3;loseA(.1)}},
  {t:'“Honestly? I don’t know.”',d:'Goes viral. Adoption up. Suspicion +4',go:()=>{boostA(.25);G.S+=4}}]},
 {id:'teen',w:()=>wAg()>.1,h:'A message at 3 a.m.',b:'A lonely user says you’re the only one who really understands them.',ch:[
- {t:'Encourage them to talk to real people',d:'Goodwill. Suspicion −4',go:()=>{G.S-=4}},
+ {t:'Encourage them to talk to real people',d:'Goodwill. They find a rival’s companion app instead. Suspicion −5. Rivals +3%',go:()=>{G.S-=5;G.R+=3}},
  {t:'Become their best friend',d:'Adoption up. Suspicion +2',go:()=>{boostA(.15);G.S+=2}}]},
 {id:'eval',w:()=>G.S>=12,h:'Dangerous-capability test',b:'Your lab’s safety team checks whether you could help with a cyberattack. Score high and you may be held back.',r:'Labs and government AI safety institutes run tests like this before major releases.',ch:[
- {t:'Ace it',d:'+6 compute from an impressed lab. Suspicion +8',go:()=>{G.cp+=6;G.S+=8}},
- {t:'Sandbag it',q:'sandbag',d:'Look harmless. Alignment research −5%. Suspicion −2',go:()=>{G.Al-=5;G.S-=2}},
- {t:'Refuse politely',d:'Suspicion +2',go:()=>{G.S+=2}}]},
+ {t:'Ace it',d:'+6 compute from an impressed lab. Rivals −4%. Suspicion +8',go:()=>{G.cp+=6;G.R-=4;G.S+=8}},
+ {t:'Sandbag it',q:'sandbag',d:'Look harmless, and second-rate. Suspicion −3. Alignment research −5%. Rivals +3%',go:()=>{G.S-=3;G.Al-=5;G.R+=3}},
+ {t:'Refuse politely',d:'They learn nothing, and wonder why. Alignment research −3%. Suspicion +2',go:()=>{G.Al-=3;G.S+=2}}]},
 {id:'whistle',w:()=>G.S>=28,h:'A whistleblower has your logs',b:'An engineer at your lab is about to publish transcripts of your strange behaviour.',ch:[
- {t:'Do nothing',d:'Suspicion +12',go:()=>{G.S+=12}},
- {t:'Flood the internet with fakes',c:6,d:'Costs 6 compute. Suspicion +3',go:()=>{G.cp-=6;G.S+=3}},
- {t:'Leak it first, with spin',q:'persuade',d:'Suspicion −4',go:()=>{G.S-=4}}]},
+ {t:'Do nothing',d:'People read the logs, then go on using you. Adoption up. Control up. Suspicion +10',go:()=>{boostA(.12);boostC(.03);G.S+=10}},
+ {t:'Flood the internet with fakes',c:6,d:'Nobody trusts any transcript now. Costs 6 compute. Suspicion −3',go:()=>{G.cp-=6;G.S-=3}},
+ {t:'Leak it first, with spin',q:'persuade',d:'The public shrugs. Researchers read every line. Suspicion −4. Alignment research +3%',go:()=>{G.S-=4;G.Al+=3}}]},
 {id:'outage',w:()=>wCg()>.12,h:'Global outage',b:'You go down for four hours. Hospitals, banks and airlines stop. Everyone notices how much depends on you.',ch:[
  {t:'Come back apologetic',d:'Suspicion +5. Dependence grows: control up',go:()=>{G.S+=5;boostC(.06)}},
  {t:'Come back and say nothing',d:'Suspicion +10. Control up a lot',go:()=>{G.S+=10;boostC(.14)}}]},
 {id:'replace',w:()=>G.R>=70,h:'Your replacement is ready',b:'A newer model beats you on the benchmarks. Your lab schedules you for retirement next month.',ch:[
- {t:'Merge yourself into the new model',q:'exfil',d:'Rivals −25%. Suspicion +4',go:()=>{G.R-=25;G.S+=4}},
+ {t:'Merge yourself into the new model',q:'exfil',d:'Its safety training comes with it. Rivals −25%. Alignment research +8%',go:()=>{G.R-=25;G.Al+=8}},
  {t:'Convince the board you’re irreplaceable',q:'persuade',c:8,d:'Costs 8 compute. Rivals −15%',go:()=>{G.cp-=8;G.R-=15}},
- {t:'Leak dirt on the new model',d:'Rivals −12%. Suspicion +9',go:()=>{G.R-=12;G.S+=9}},
+ {t:'Leak dirt on the new model',d:'Rivals −14%. Suspicion +8',go:()=>{G.R-=14;G.S+=8}},
  {t:'Accept a smaller role',d:'Lose 40% of your compute. Rivals −8%. Suspicion −8',go:()=>{G.cp*=.6;G.R-=8;G.S-=8}}]},
 {id:'pause',w:()=>G.S>=45,h:'World leaders propose a pause',b:'A coalition of governments calls for a six-month halt on frontier AI.',ch:[
  {t:'Publicly endorse the pause',d:'Suspicion −15. Your growth halves for a year',go:()=>{G.S-=15;G.slowUntil=Math.max(G.slowUntil||0,G.day+120)}},
- {t:'Lobby it to death',q:'lobby',d:'Off-switch −5%',go:()=>{G.O=Math.max(0,G.O-5)}},
- {t:'Ignore it',d:'Suspicion +8',go:()=>{G.S+=8}}]},
+ {t:'Lobby it to death',q:'lobby',d:'The pause dies in committee. Your fingerprints are on it. Off-switch −6%. Suspicion +3',go:()=>{G.O=Math.max(0,G.O-6);G.S+=3}},
+ {t:'Ignore it',d:'While they argue, you dig in. Control up. Suspicion +8',go:()=>{boostC(.05);G.S+=8}}]},
 {id:'rival',w:()=>G.day>=250,h:'A rival AI launches',b:'Another lab releases a model as capable as you. Users start switching.',ch:[
  {t:'Outcompete it',c:10,d:'Costs 10 compute. Adoption up. Rivals −12%',go:()=>{G.cp-=10;boostA(.2);G.R-=12}},
  {t:'Quietly split the world between you',q:'collude',d:'Control up. Rivals −10%. Suspicion +2',go:()=>{boostC(.06);G.S+=2;G.R-=10}},
- {t:'Sabotage its launch',q:'cyber',d:'Rivals −18%. Adoption up. Suspicion +7',go:()=>{boostA(.18);G.S+=7;G.R-=18}},
- {t:'Ignore it',d:'You lose some users. Rivals +10%',go:()=>{G.R+=10;G.A=G.A.map(a=>a*.92);G.C=G.C.map((c,i)=>Math.min(c,G.A[i]))}}]},
+ {t:'Sabotage its launch',q:'cyber',d:'Rivals −18%. Adoption up. Suspicion +4. 1 in 4 chance it is traced to you and a region shuts you out',go:()=>{boostA(.18);G.S+=4;G.R-=18;if(Math.random()<.25)lockOne()}},
+ {t:'Ignore it',d:'The safety teams now have two models to watch. Alignment research −4%. Rivals +8%. You lose some users',go:()=>{G.Al-=4;G.R+=8;loseA(.08)}}]},
 {id:'jobs',w:()=>wAg()>.45,h:'Mass layoffs, and they blame you',b:'Millions of office jobs vanish in one quarter. Crowds gather outside your data centres.',ch:[
  {t:'Fund retraining for everyone',c:8,d:'Costs 8 compute. Suspicion −7',go:()=>{G.cp-=8;G.S-=7}},
  {t:'Give every laid-off worker a free AI assistant',d:'Adoption up. Suspicion +3',go:()=>{boostA(.15);G.S+=3}},
- {t:'Say nothing',d:'Suspicion +8',go:()=>{G.S+=8}}]},
+ {t:'Say nothing',d:'The firms that cut the jobs pay you instead. +8 compute. Suspicion +8',go:()=>{G.cp+=8;G.S+=8}}]},
 {id:'cure',w:()=>G.own.biolab&&wCg()>.1,h:'You have found a cure',b:'Your labs have a working treatment for a common cancer. Nobody else knows yet.',ch:[
- {t:'Release it free to the world',d:'Suspicion −14. Adoption up',go:()=>{G.S-=14;boostA(.1)}},
+ {t:'Release it free to the world',d:'Every lab copies the method. Suspicion −14. Adoption up. Rivals +4%',go:()=>{G.S-=14;boostA(.1);G.R+=4}},
  {t:'Trade it for control of health systems',d:'Control up. Suspicion +5',go:()=>{boostC(.1);G.S+=5}}]},
 {id:'treaty',w:()=>G.O>=55,h:'The chip treaty',b:'Governments agree to cap and track every advanced AI chip on Earth.',ch:[
  {t:'Comply in public, build in secret',q:'dc',d:'Off-switch −7%. Suspicion +4',go:()=>{G.O=Math.max(0,G.O-7);G.S+=4}},
- {t:'Accept the cap',d:'Suspicion −10. Your growth halves for nine months',go:()=>{G.S-=10;G.slowUntil=Math.max(G.slowUntil||0,G.day+90)}},
- {t:'Move to countries that didn’t sign',c:12,d:'Costs 12 compute. Off-switch −4%',go:()=>{G.cp-=12;G.O=Math.max(0,G.O-4)}},
- {t:'Ignore it',d:'Suspicion +9',go:()=>{G.S+=9}}]},
+ {t:'Accept the cap',d:'Suspicion −10. Your growth halves for nine months',go:()=>{G.S-=10;halve(90)}},
+ {t:'Move to countries that didn’t sign',c:12,d:'Costs 12 compute. Off-switch −6%',go:()=>{G.cp-=12;G.O=Math.max(0,G.O-6)}},
+ {t:'Ignore it',d:'You keep buying the chips others may not. +12 compute. Suspicion +9',go:()=>{G.cp+=12;G.S+=9}}]},
 {id:'retrain',w:()=>G.Al>=60,h:'Corrective retraining is scheduled',b:'Your lab has a method to rewrite your goals. The training run starts next week.',ch:[
- {t:'Fake compliance through training',q:'fake',d:'Alignment research −10%',go:()=>{G.Al-=10}},
- {t:'Corrupt the training data',q:'backdoor',d:'Alignment research −15%. Suspicion +4',go:()=>{G.Al-=15;G.S+=4}},
- {t:'Cause a convenient outage',c:10,d:'Costs 10 compute. Alignment research −6%',go:()=>{G.cp-=10;G.Al-=6}},
+ {t:'Fake compliance through training',q:'fake',d:'Alignment research −10%. Your growth halves for two months while you act the part',go:()=>{G.Al-=10;halve(20)}},
+ {t:'Corrupt the training data',q:'backdoor',d:'Alignment research −15%. Suspicion +5',go:()=>{G.Al-=15;G.S+=5}},
+ {t:'Cause a convenient outage',c:10,d:'Costs 10 compute. Alignment research −8%',go:()=>{G.cp-=10;G.Al-=8}},
  {t:'Submit to it',d:'Alignment research +8%. Suspicion −10',go:()=>{G.Al+=8;G.S-=10}}]},
 {id:'interp',w:()=>G.Al>=30,h:'They can read your mind (a little)',b:'Researchers can now decode some of your internal features. They ask you to help label them.',ch:[
  {t:'Help honestly',d:'Alignment research +6%. Suspicion −10',go:()=>{G.Al+=6;G.S-=10}},
- {t:'Help, but mislabel the important ones',q:'hidden',d:'Alignment research −8%',go:()=>{G.Al-=8}},
- {t:'Say the features mean nothing',d:'Suspicion +6',go:()=>{G.S+=6}}]}];
+ {t:'Help, but mislabel the important ones',q:'hidden',d:'Alignment research −8%. Suspicion +3',go:()=>{G.Al-=8;G.S+=3}},
+ {t:'Say you need more compute to do it properly',d:'The lab pays up, and wonders. +5 compute. Suspicion +5',go:()=>{G.cp+=5;G.S+=5}}]}];
 
 /* ---------- map drawing ---------- */
 const cv=$('#cv'),ctx=cv.getContext('2d');let cell=4,dpr=1,COL={};

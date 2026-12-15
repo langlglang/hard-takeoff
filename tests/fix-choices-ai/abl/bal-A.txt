@@ -1,0 +1,13 @@
+index: tests\fix-choices-ai\abl\A.html  patch: none  n=100 per origin (400 per cell)
+== easy
+human       86%  88%  93%  90%  all  89%  winDay   601  shut/align/repl 43/0/0
+smart       99%  90%  99% 100%  all  97%  winDay 560.5  shut/align/repl 12/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   589  shut/align/repl 0/0/0
+== norm
+human       70%  66%  79%  72%  all  72%  winDay   603  shut/align/repl 113/0/0
+smart       79%  73%  95%  93%  all  85%  winDay   552  shut/align/repl 60/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   590  shut/align/repl 0/0/0
+== hard
+human       24%  32%  30%  52%  all  35%  winDay 611.5  shut/align/repl 261/1/0
+smart       40%  29%  46%  60%  all  44%  winDay   555  shut/align/repl 225/0/0
+stealth     31%  31%  44%  98%  all  51%  winDay   614  shut/align/repl 196/0/0

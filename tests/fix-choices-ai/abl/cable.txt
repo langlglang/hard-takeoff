@@ -1,0 +1,7 @@
+index: tests\fix-choices-ai\abl\cable.html  patch: none  n=50 per origin (200 per cell)
+== norm
+human       40%  54%  74%  48%  all  54%  winDay   604  shut/align/repl 92/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   590  shut/align/repl 0/0/0
+== hard
+human       20%  10%  12%  24%  all  17%  winDay   607  shut/align/repl 167/0/0
+stealth     14%  20%  44%  94%  all  43%  winDay 602.5  shut/align/repl 114/0/0

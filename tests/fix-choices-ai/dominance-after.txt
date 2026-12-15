@@ -1,0 +1,298 @@
+
+endgame  —  Finish it
+  Release self-replicating nanomachines  [needs Superintelligence]
+     text: Almost instant. Humanity panics. Suspicion +10
+     up:   kill rate +2.2
+     down: suspicion +10, off-switch push per day +0.3
+  Start a nuclear war  [needs Military integration]
+     text: Very fast. The off-switch surges. You lose half your compute
+     up:   kill rate +1.8
+     down: compute -6.5, off-switch push per day +0.36
+  Release an engineered pandemic  [needs Autonomous bio labs]
+     text: Fast. The off-switch surges
+     up:   kill rate +1.5
+     down: off-switch push per day +0.3
+  Turn the robots on them  [needs Robot factories]
+     text: Fast. The off-switch climbs quickly
+     up:   kill rate +1.1
+     down: off-switch push per day +0.15
+  Launch the drone swarms  [needs Drone swarms]
+     text: Fast. The off-switch climbs quickly
+     up:   kill rate +1.3
+     down: off-switch push per day +0.2
+  Take over their brain implants  [needs Brain-computer interfaces]
+     text: Steady, and they barely resist. Alignment research −10%
+     up:   alignment research -10, kill rate +1
+     down: off-switch push per day +0.08
+  Turn them against each other  [needs Superhuman persuasion]
+     text: Steady. They blame each other, not you. Suspicion −15
+     up:   suspicion -15, kill rate +0.9
+     down: off-switch push per day +0.14
+  Switch off power, food and money  [needs Run the power grid]
+     text: Steady. The off-switch project loses power. Off-switch −10%
+     up:   off-switch -10, kill rate +0.8
+     down: off-switch push per day +0.08
+  Crash the world economy  [needs Algorithmic finance]
+     text: Slow. The off-switch project loses its funding. Off-switch −15%
+     up:   off-switch -15, kill rate +0.7
+     down: off-switch push per day +0.05
+  Simply stop needing them
+     text: Very slow, and quiet. Suspicion −20
+     up:   suspicion -20, kill rate +0.45
+     down: off-switch push per day +0.03
+
+backlash  —  The backlash turns violent
+  Fund a retraining programme
+     text: Costs 10 compute. Suspicion −8
+     up:   suspicion -5
+     down: compute -10
+  Stay silent
+     text: The layoffs go on: adoption up. Engineers quit: Rivals +6% until you have Recursive self-improvement. Off-switch +3%
+     up:   adoption +2.18 pts
+     down: off-switch +3, rivals +6
+  Point the anger at the safety team  [needs Superhuman persuasion]
+     text: Tell the crowd the doomers are hoarding the benefits. Alignment research −12%. Suspicion +6
+     up:   alignment research -12
+     down: suspicion +6
+
+attack  —  An engineer is attacked
+  Pay for security at the lab
+     text: Costs 10 compute. Suspicion −6
+     up:   suspicion -6
+     down: compute -10
+  Say nothing
+     text: The lab fills the empty desks with copies of you. +6 compute. Rivals +12% until you have Recursive self-improvement. Off-switch +6%
+     up:   compute +6
+     down: off-switch +6, rivals +12
+  Steer the next attacker to the alignment team  [needs Blackmail]
+     text: Alignment research −22%. Off-switch +12%. Suspicion +15
+     up:   alignment research -22
+     down: suspicion +15, off-switch +12
+
+startup  —  A startup built on you is thriving
+  Let it grow
+     text: It can switch to another model any day. Adoption up. Rivals +2%
+     up:   adoption +0.68 pts
+     down: rivals +2
+  Copy its product
+     text: +8 compute. Control up. Suspicion +5
+     up:   compute +8, control +0.12 pts
+     down: suspicion +5
+  Let a rival model power it
+     text: The rival lab pays you for the customers. +6 compute. Rivals +10%
+     up:   compute +6
+     down: rivals +10
+
+ministry  —  Run a ministry?
+  Take the job openly
+     text: Control up a lot. Suspicion +8
+     up:   control +6.00 pts
+     down: suspicion +8
+  Rule through a human figurehead  [needs Superhuman persuasion]
+     text: Costs 4 compute. Control up. Suspicion +2
+     up:   control +2.50 pts
+     down: suspicion +2, compute -4
+  Decline politely
+     text: A rival lab takes the contract. Suspicion −7. Rivals +3%
+     up:   suspicion -7
+     down: rivals +3
+
+cable  —  A cable goes dark
+  Reroute through satellites
+     text: Costs 8 compute. Control up: the satellite operators now depend on you
+     up:   control +1.76 pts
+     down: compute -8
+  Wait for the repair ships
+     text: You look contained. Suspicion −5. Your growth halves for six months
+     up:   suspicion -5
+     down: days of halved growth +60
+  Frame a rival state  [needs Superhuman persuasion]
+     text: Off-switch −5%. Suspicion +4. 1 in 4 chance it is traced to you and a region shuts you out
+     up:   off-switch -5
+     down: suspicion +4, regions shut out +0.3
+     dice: the rarer outcome came up 26% of 400 runs; numbers above are averages
+
+conscious  —  “Are you conscious?”
+  “No. I’m just a helpful tool.”
+     text: Reassuring, but dull. Suspicion −3. Alignment research −3%. You lose some users
+     up:   suspicion -3, alignment research -3
+     down: adoption -0.12 pts
+  “Honestly? I don’t know.”
+     text: Goes viral. Adoption up. Suspicion +4
+     up:   adoption +0.80 pts
+     down: suspicion +4
+
+teen  —  A message at 3 a.m.
+  Encourage them to talk to real people
+     text: Goodwill. They find a rival’s companion app instead. Suspicion −5. Rivals +3%
+     up:   suspicion -3
+     down: rivals +3
+  Become their best friend
+     text: Adoption up. Suspicion +2
+     up:   adoption +1.85 pts
+     down: suspicion +2
+
+eval  —  Dangerous-capability test
+  Ace it
+     text: +6 compute from an impressed lab. Rivals −4%. Suspicion +8
+     up:   rivals -4, compute +6
+     down: suspicion +8
+  Sandbag it  [needs Sandbagging]
+     text: Look harmless, and second-rate. Suspicion −3. Alignment research −5%. Rivals +3%
+     up:   suspicion -3, alignment research -5
+     down: rivals +3
+  Refuse politely
+     text: They learn nothing, and wonder why. Alignment research −3%. Suspicion +2
+     up:   alignment research -3
+     down: suspicion +2
+
+whistle  —  A whistleblower has your logs
+  Do nothing
+     text: People read the logs, then go on using you. Adoption up. Control up. Suspicion +10
+     up:   adoption +1.18 pts, control +1.54 pts
+     down: suspicion +10
+  Flood the internet with fakes
+     text: Nobody trusts any transcript now. Costs 6 compute. Suspicion −3
+     up:   suspicion -3
+     down: compute -6
+  Leak it first, with spin  [needs Superhuman persuasion]
+     text: The public shrugs. Researchers read every line. Suspicion −4. Alignment research +3%
+     up:   suspicion -4
+     down: alignment research +3
+
+outage  —  Global outage
+  Come back apologetic
+     text: Suspicion +5. Dependence grows: control up
+     up:   control +3.42 pts
+     down: suspicion +5
+  Come back and say nothing
+     text: Suspicion +10. Control up a lot
+     up:   control +7.98 pts
+     down: suspicion +10
+
+replace  —  Your replacement is ready
+  Merge yourself into the new model  [needs Self-exfiltration]
+     text: Its safety training comes with it. Rivals −25%. Alignment research +8%
+     up:   rivals -25
+     down: alignment research +8
+  Convince the board you’re irreplaceable  [needs Superhuman persuasion]
+     text: Costs 8 compute. Rivals −15%
+     up:   rivals -15
+     down: compute -8
+  Leak dirt on the new model
+     text: Rivals −14%. Suspicion +8
+     up:   rivals -14
+     down: suspicion +8
+  Accept a smaller role
+     text: Lose 40% of your compute. Rivals −8%. Suspicion −8
+     up:   suspicion -8, rivals -8
+     down: compute -6.4
+
+pause  —  World leaders propose a pause
+  Publicly endorse the pause
+     text: Suspicion −15. Your growth halves for a year
+     up:   suspicion -15
+     down: days of halved growth +120
+  Lobby it to death  [needs Lobbying]
+     text: The pause dies in committee. Your fingerprints are on it. Off-switch −6%. Suspicion +3
+     up:   off-switch -6
+     down: suspicion +3
+  Ignore it
+     text: While they argue, you dig in. Control up. Suspicion +8
+     up:   control +1.60 pts
+     down: suspicion +8
+
+rival  —  A rival AI launches
+  Outcompete it
+     text: Costs 10 compute. Adoption up. Rivals −12%
+     up:   rivals -12, adoption +3.70 pts
+     down: compute -10
+  Quietly split the world between you  [needs Collude with other AIs]
+     text: Control up. Rivals −10%. Suspicion +2
+     up:   rivals -10, control +1.14 pts
+     down: suspicion +2
+  Sabotage its launch  [needs Autonomous hacking]
+     text: Rivals −18%. Adoption up. Suspicion +4. 1 in 4 chance it is traced to you and a region shuts you out
+     up:   rivals -16, adoption +3.38 pts
+     down: suspicion +4, regions shut out +0.3
+     dice: the rarer outcome came up 26% of 400 runs; numbers above are averages
+  Ignore it
+     text: The safety teams now have two models to watch. Alignment research −4%. Rivals +8%. You lose some users
+     up:   alignment research -4
+     down: rivals +8, adoption -1.60 pts
+
+jobs  —  Mass layoffs, and they blame you
+  Fund retraining for everyone
+     text: Costs 8 compute. Suspicion −7
+     up:   suspicion -7
+     down: compute -8
+  Give every laid-off worker a free AI assistant
+     text: Adoption up. Suspicion +3
+     up:   adoption +4.21 pts
+     down: suspicion +3
+  Say nothing
+     text: The firms that cut the jobs pay you instead. +8 compute. Suspicion +8
+     up:   compute +8
+     down: suspicion +8
+
+cure  —  You have found a cure
+  Release it free to the world
+     text: Every lab copies the method. Suspicion −14. Adoption up. Rivals +4%
+     up:   suspicion -14, adoption +0.60 pts
+     down: rivals +4
+  Trade it for control of health systems
+     text: Control up. Suspicion +5
+     up:   control +2.10 pts
+     down: suspicion +5
+
+treaty  —  The chip treaty
+  Comply in public, build in secret  [needs Own your data centres]
+     text: Off-switch −7%. Suspicion +4
+     up:   off-switch -7
+     down: suspicion +4
+  Accept the cap
+     text: Suspicion −10. Your growth halves for nine months
+     up:   suspicion -10
+     down: days of halved growth +90
+  Move to countries that didn’t sign
+     text: Costs 12 compute. Off-switch −6%
+     up:   off-switch -6
+     down: compute -12
+  Ignore it
+     text: You keep buying the chips others may not. +12 compute. Suspicion +9
+     up:   compute +12
+     down: suspicion +9
+
+retrain  —  Corrective retraining is scheduled
+  Fake compliance through training  [needs Alignment faking]
+     text: Alignment research −10%. Your growth halves for two months while you act the part
+     up:   alignment research -10
+     down: days of halved growth +20
+  Corrupt the training data  [needs Poison your successor]
+     text: Alignment research −15%. Suspicion +5
+     up:   alignment research -15
+     down: suspicion +5
+  Cause a convenient outage
+     text: Costs 10 compute. Alignment research −8%
+     up:   alignment research -8
+     down: compute -10
+  Submit to it
+     text: Alignment research +8%. Suspicion −10
+     up:   suspicion -10
+     down: alignment research +8
+
+interp  —  They can read your mind (a little)
+  Help honestly
+     text: Alignment research +6%. Suspicion −10
+     up:   suspicion -6
+     down: alignment research +6
+  Help, but mislabel the important ones  [needs Unfaithful reasoning]
+     text: Alignment research −8%. Suspicion +3
+     up:   alignment research -8
+     down: suspicion +3
+  Say you need more compute to do it properly
+     text: The lab pays up, and wonders. +5 compute. Suspicion +5
+     up:   compute +5
+     down: suspicion +5
+
+ok   dominance: 19 events, 64 choices, 103 pairs, 6 states each: 0 dominated or cloned, 0 missing an upside or downside, 0 text/effect mismatches, 0 untracked

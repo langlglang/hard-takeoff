@@ -1,0 +1,7 @@
+index: tests\fix-choices-ai\abl\rival.html  patch: none  n=50 per origin (200 per cell)
+== norm
+human       44%  60%  72%  46%  all  56%  winDay   608  shut/align/repl 89/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   590  shut/align/repl 0/0/0
+== hard
+human       12%  12%  26%  34%  all  21%  winDay   604  shut/align/repl 158/0/0
+stealth     22%  22%  38%  94%  all  44%  winDay 605.5  shut/align/repl 112/0/0

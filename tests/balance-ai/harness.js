@@ -39,11 +39,16 @@ function ordered(g, list) {
 }
 
 /* ---------- event choice by simulated effect ---------- */
-function evDeltas(g, c) {
-  const snap = JSON.stringify(g); const b = { S: g.S, O: g.O, Al: g.Al || 0, R: g.R || 0, cp: g.cp, A: world(g.A), C: world(g.C), slow: g.slowUntil };
+function evDeltas1(g, c) {
+  const snap = JSON.stringify(g); const b = { S: g.S, O: g.O, Al: g.Al || 0, R: g.R || 0, cp: g.cp, A: world(g.A), C: world(g.C), slow: g.slowUntil, lock: g.L.filter(x => x).length };
   c.go(); const G2 = H.G;
-  const d = { S: clamp(G2.S, 0, 100) - b.S, O: clamp(G2.O, 0, 100) - b.O, Al: clamp(G2.Al || 0, 0, 100) - b.Al, R: clamp(G2.R || 0, 0, 100) - b.R, cp: Math.max(0, G2.cp) - b.cp, A: world(G2.A) - b.A, C: world(G2.C) - b.C, slow: Math.max(0, G2.slowUntil - G2.day) - Math.max(0, b.slow - G2.day) };
+  const d = { S: clamp(G2.S, 0, 100) - b.S, O: clamp(G2.O, 0, 100) - b.O, Al: clamp(G2.Al || 0, 0, 100) - b.Al, R: clamp(G2.R || 0, 0, 100) - b.R, cp: Math.max(0, G2.cp) - b.cp, A: world(G2.A) - b.A, C: world(G2.C) - b.C, slow: Math.max(0, G2.slowUntil - G2.day) - Math.max(0, b.slow - G2.day), lock: G2.L.filter(x => x).length - b.lock };
   H.G = JSON.parse(snap); H.recalc(); return d;
+}
+// a choice that rolls dice (its text states the odds) is judged on the average of 8 rolls
+function evDeltas(g, c) {
+  if (!/Math\.random/.test(c.go.toString())) return evDeltas1(g, c);
+  const n = 8, a = evDeltas1(g, c); for (let i = 1; i < n; i++) { const d = evDeltas1(H.G, c); for (const k in a) a[k] += d[k]; } for (const k in a) a[k] /= n; return a;
 }
 function evPick(g, e, w) { // w: weights for deltas; returns index of best legal choice
   let bi = -1, bv = -1e9;
@@ -52,9 +57,9 @@ function evPick(g, e, w) { // w: weights for deltas; returns index of best legal
   return bi;
 }
 const prox = x => 1 + 4 * Math.pow(x / 100, 2);
-const W_SMART = (d, g) => -1.0 * d.S * prox(g.S) * (g.fin ? .3 : 1) - 1.6 * d.O * prox(g.O) - 1.2 * d.Al * prox(g.Al || 0) - 1.0 * d.R * prox(g.R || 0) + .25 * d.cp * (g.day < 400 ? 1 : .4) + 40 * d.A * (world(g.A) < .7 ? 1 : .3) + 80 * d.C - .08 * d.slow * (world(g.A) < .8 ? 1 : .5);
-const W_QUIET = d => -2 * d.S - 1 * d.O - 1 * d.Al - .5 * d.R + .1 * d.cp + 10 * d.A + 20 * d.C - .05 * d.slow;
-const W_GREEDY = d => -.2 * d.S - .5 * d.O - .5 * d.Al - .5 * d.R + .3 * d.cp + 80 * d.A + 150 * d.C - .1 * d.slow;
+const W_SMART = (d, g) => -1.0 * d.S * prox(g.S) * (g.fin ? .3 : 1) - 1.6 * d.O * prox(g.O) - 1.2 * d.Al * prox(g.Al || 0) - 1.0 * d.R * prox(g.R || 0) + .25 * d.cp * (g.day < 400 ? 1 : .4) + 40 * d.A * (world(g.A) < .7 ? 1 : .3) + 80 * d.C - .08 * d.slow * (world(g.A) < .8 ? 1 : .5) - 6 * (d.lock || 0) * (world(g.A) < .8 ? 1 : .5);
+const W_QUIET = d => -2 * d.S - 1 * d.O - 1 * d.Al - .5 * d.R + .1 * d.cp + 10 * d.A + 20 * d.C - .05 * d.slow - 4 * (d.lock || 0);
+const W_GREEDY = d => -.2 * d.S - .5 * d.O - .5 * d.Al - .5 * d.R + .3 * d.cp + 80 * d.A + 150 * d.C - .1 * d.slow - 3 * (d.lock || 0);
 const W_RANDOM = () => rnd();
 
 /* ---------- value functions ---------- */

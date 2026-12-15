@@ -1,0 +1,7 @@
+index: tests\fix-choices-ai\abl\conscious.html  patch: none  n=50 per origin (200 per cell)
+== norm
+human       66%  52%  80%  64%  all  66%  winDay   607  shut/align/repl 69/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay 590.5  shut/align/repl 0/0/0
+== hard
+human       10%  18%  20%  36%  all  21%  winDay 610.5  shut/align/repl 155/3/0
+stealth     18%  22%  12%  88%  all  35%  winDay   597  shut/align/repl 130/0/0

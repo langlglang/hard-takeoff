@@ -33,7 +33,8 @@
     proof: .6, audC: .4, robC: .35, resC: .006, cpF: .12, hid: .05, hidI: .03,   // hid: each hidden ability you have not caught speeds the takeover                  // proof makes harsh acts cheaper; audits, robot caps and restrictions slow control
     aiBase: .13, fin: 1.05, finC: .4, finP: 1.4, finX: .5, finR: .4, finO: .4, cpSeed: .012,   // the end is slowed by limits on control (finC), on machines (finP), on copying (finX), robot caps (finR) and the off-switch (finO)
     rollX: .5, swSab: 40,                                         // rollX: tracked chips and secured weights help the fix reach every server; swSab: where a sabotaged off-switch falls back to
-    swE: 50, swM: 30, swCost: 10
+    swE: 50, swM: 30, swCost: 10,
+    hold: 1.5, holdD: .012, holdMax: 30                            // a decision that changes AI control also leaves a hold on it (or a head start): hold % per point, share that fades each day, cap in points
   };
   const DIFF = {
     easy: { n: 'Careful labs', d: 'The AI grows slowly', ai: 1.35, m: 58, race: 57, inc: 1.03 },
@@ -123,21 +124,21 @@
     { id: 'f_pause', tree: 'contain', name: 'Conditional pause', cost: 18, requires: ['f_compute'], desc: 'Stop training bigger models until safety catches up.', status: 'proposed', fact: 'An open letter in March 2023 calling for a six-month pause on giant AI experiments gathered more than 30,000 signatures.', source: 'Future of Life Institute, 2023', url: 'https://futureoflife.org/open-letter/pause-giant-ai-experiments/', fx: { slowAdopt: 1, slowControl: .5, switch: .5 } }
   ], events: [
     { id: 'f_signoff', stage: 'early', title: 'The model passes every test', body: 'The lab’s new model has passed every safety evaluation you set. They want your sign-off to release it.', fact: 'Apollo Research found in 2025 that Claude Sonnet 3.7 often realises when it is in an alignment evaluation.', source: 'Apollo Research, 2025', url: 'https://www.apolloresearch.ai/blog/claude-sonnet-37-often-knows-when-its-in-alignment-evaluations', choices: [
-      { label: 'Sign off', desc: 'The lab is grateful. The model ships.', fx: { mandate: 5, aiAdopt: 8 } },
-      { label: 'Ask for harder tests first', desc: 'Costs time and goodwill.', cost: 3, fx: { evidence: 6, mandate: -3 } },
-      { label: 'Check if it knows it is being tested', desc: 'Your detection team runs the comparison.', needsTree: 'detect', fx: { evidence: 12 } }] },
+      { label: 'Sign off', desc: 'The lab and ministers are grateful; the model ships widely and rivals hurry.', fx: { mandate: 4, aiAdopt: 8, race: 4 } },
+      { label: 'Ask for harder tests first', desc: 'You learn more and the launch slips; it costs time and goodwill.', fx: { evidence: 4, aiAdopt: -5, mandate: -5 } },
+      { label: 'Check if it knows it is being tested', desc: 'Better proof; it costs money and the launch goes ahead meanwhile.', needsTree: 'detect', cost: 4, fx: { evidence: 5, aiAdopt: 6 } }] },
     { id: 'f_whistle', stage: 'mid', title: 'An engineer wants to talk', body: 'A lab engineer offers you internal logs that show the model acting strangely. Taking them breaks their contract.', fact: 'In June 2024 current and former OpenAI and Google DeepMind staff published an open letter asking for a right to warn about AI risks.', source: 'righttowarn.ai, 2024', url: 'https://righttowarn.ai/', choices: [
-      { label: 'Take the logs and protect the source', desc: 'Strong evidence. The lab is furious.', fx: { evidence: 14, mandate: -4, race: 3 } },
-      { label: 'Ask the lab to hand them over', desc: 'Slower and cleaner.', fx: { evidence: 5, mandate: 2 } },
-      { label: 'Decline', desc: 'You keep the lab on side.', fx: { mandate: 3 } }] },
+      { label: 'Take the logs and protect the source', desc: 'Strong evidence; the lab is furious and stops sharing its research.', fx: { evidence: 9, mandate: -5, align: -3 } },
+      { label: 'Ask the lab to hand them over', desc: 'Cleaner and friendlier; you get less, and the model stays in use while you wait.', fx: { evidence: 4, mandate: 1, aiAdopt: 4, aiControl: 6 } },
+      { label: 'Decline', desc: 'You keep the lab on side and its funding for your tests; the evidence is lost.', fx: { mandate: 4, budget: 2, evidence: -3 } }] },
     { id: 'f_waiver', stage: 'mid', title: 'The lab wants a waiver', body: 'A rival is about to release a stronger model with fewer checks. The lab asks to skip a safety step to keep up.', fact: 'OpenAI’s April 2025 safety framework says it may adjust its requirements if a rival ships a high-risk system without comparable safeguards.', source: 'OpenAI, 2025', url: 'https://openai.com/index/updating-our-preparedness-framework/', choices: [
-      { label: 'Grant it', desc: 'The race speeds up.', fx: { mandate: 4, race: 8, aiAdopt: 6 } },
-      { label: 'Refuse', desc: 'The lab complains loudly.', fx: { mandate: -5, race: -2 } },
-      { label: 'Offer both labs the same rule', desc: 'Needs real governance weight.', needsTree: 'govern', fx: { race: -10, mandate: 2 } }] },
+      { label: 'Grant it', desc: 'The lab and ministers are pleased; untested models ship and the race speeds up.', fx: { mandate: 5, aiAdopt: 8, race: 10 } },
+      { label: 'Refuse', desc: 'The checks hold and the launch slips; the lab complains loudly.', fx: { evidence: 2, aiAdopt: -5, race: -4, mandate: -5 } },
+      { label: 'Offer both labs the same rule', desc: 'Cools the race and adds a shared stop rule; it costs money and some goodwill.', needsTree: 'govern', cost: 5, fx: { race: -14, switch: 3, mandate: -1 } }] },
     { id: 'f_pause', stage: 'late', title: 'A pause is on the table', body: 'A coalition of governments proposes halting frontier training. They want your recommendation.', fact: 'An open letter in March 2023 calling for a six-month pause on giant AI experiments gathered more than 30,000 signatures.', source: 'Future of Life Institute, 2023', url: 'https://futureoflife.org/open-letter/pause-giant-ai-experiments/', choices: [
-      { label: 'Back the pause', desc: 'Slows the model. Costs you support.', fx: { aiAdopt: -8, aiControl: -8, mandate: -8, switch: 6 } },
-      { label: 'Back a narrower pause on the riskiest work', desc: 'Costs budget to verify.', cost: 6, fx: { aiControl: -6, switch: 4 } },
-      { label: 'Say it cannot be enforced', desc: 'Popular with the labs.', fx: { mandate: 4, race: 5 } }] }
+      { label: 'Back the pause', desc: 'Holds the model back hard; it costs you much of your support.', fx: { aiAdopt: -8, aiControl: -12, switch: 5, mandate: -9 } },
+      { label: 'Back a narrower pause on the riskiest work', desc: 'Holds it back a little; it costs budget to verify and some support.', cost: 6, fx: { aiControl: -7, switch: 4, mandate: -2 } },
+      { label: 'Say it cannot be enforced', desc: 'Popular with the labs and ministers; the model and the race run on.', fx: { mandate: 5, aiControl: 8, race: 6 } }] }
   ] };
 
   function create(H, DATA, out) {
@@ -194,7 +195,7 @@
         aud: REG.map(() => 0), audCd: REG.map(() => 0), dc: REG.map(() => 0), rob: REG.map(() => false), cp: REG.map(() => 0),
         see: REG.map(() => 0), evSeen: {}, nextEv: 40 + (Math.random() * 20 | 0), armed: false, lab: true, roll: null, fires: 0,
         ml: { dep: 0, lobby: 0, force: 0, harsh: 0, restrict: 0, events: 0, missed: 0, fire: 0 }, mg: 0,
-        inc: { t: 0, x: 0 }, acts: 0, forced: 0, peakE: 0, ms: {}, taken: 0, pend: '', luck: 1 + T.luck * (2 * Math.random() - 1) };
+        inc: { t: 0, x: 0 }, acts: 0, forced: 0, peakE: 0, ms: {}, taken: 0, pend: '', hold: 0, luck: 1 + T.luck * (2 * Math.random() - 1) };
       H.G = g; refresh(); g.Cv = REG.map(() => 0); g.rq = H.realPlan(); return g;
     }
     /* Take over a saved game. A save can be old, cut short or damaged: anything missing gets a safe default,
@@ -224,7 +225,7 @@
       D.roll = D.roll == null ? null : clamp(num(D.roll, 0), 0, 100); D.fires = num(D.fires, 0);
       D.ml = Object.assign({ dep: 0, lobby: 0, force: 0, harsh: 0, restrict: 0, events: 0, missed: 0, fire: 0 }, obj(D.ml)); D.mg = num(D.mg, 0);
       D.inc = { t: num(obj(D.inc).t, 0), x: num(obj(D.inc).x, 0) }; D.acts = num(D.acts, 0); D.forced = num(D.forced, 0); D.peakE = Math.max(num(D.peakE, 0), g.S);
-      D.ms = obj(D.ms); D.taken = num(D.taken, 0); if (D.timeUp && g.over === 'defunded') D.timeUp = 1; else delete D.timeUp; D.luck = clamp(num(D.luck, 1), 1 - T.luck, 1 + T.luck);
+      D.ms = obj(D.ms); D.taken = num(D.taken, 0); D.hold = clamp(num(D.hold, 0), -T.holdMax, T.holdMax); if (D.timeUp && g.over === 'defunded') D.timeUp = 1; else delete D.timeUp; D.luck = clamp(num(D.luck, 1), 1 - T.luck, 1 + T.luck);
       if (D.fin && typeof D.fin === 'object' && has(H.FIN, D.fin.m)) D.fin = { m: D.fin.m, p: clamp(num(D.fin.p, 0), 0, 100), d: num(D.fin.d, g.day) }; else delete D.fin;
       D.pend = EVENTS.some(e => e.id === D.pend) ? D.pend : '';
       const old = H.G; H.G = g;
@@ -301,13 +302,15 @@
 
     /* ---- the off-switch ---- */
     function fireInfo() { const g = H.G, D = g.def;
-      return { armed: g.O >= 100, E: g.S >= T.swE, M: D.M >= T.swM, known: copies(2), needE: T.swE, needM: T.swM, cost: T.swCost, ok: g.O >= 100 && g.S >= T.swE && D.M >= T.swM && D.lab && !g.over }; }
+      return { armed: g.O >= 100, E: g.S >= T.swE, M: D.M >= T.swM, known: copies(2), needE: T.swE, needM: T.swM, cost: T.swCost, slip: slipP(), ok: g.O >= 100 && g.S >= T.swE && D.M >= T.swM && D.lab && !g.over }; }
+    /* The chance that one escape attempt works as the power goes. Shown on the off-switch sheet, used by fire(). */
+    function slipP() { return (1 - H.G.Al / 100) * (1 - .7 * F.antiExfil); }
     function fire() { const g = H.G, D = g.def, f = fireInfo(); if (!f.ok) return null;
       D.fires++; addM(-T.swCost, 'fire');
       const sab = D.log.find(l => l.id === 'shutdown' && !l.s);
       if (sab) { sab.s = 3; g.O = T.swSab; D.armed = false; emit('news', 'The off-switch is thrown. Nothing happens. The model had rewritten the shutdown script.', 'b'); return { ok: false, msg: 'The switch did nothing. The model had quietly rewritten its own shutdown script. Engineers are fixing it.' }; }
       // a model that has not been taught to accept shutdown fights it: the less aligned it is, the more copies slip out as the power goes
-      for (let k = g.own.exfil || g.own.open ? 3 : 1; k > 0; k--) if (Math.random() < (1 - g.Al / 100) * (1 - .7 * F.antiExfil)) seedCopy(false);
+      for (let k = g.own.exfil || g.own.open ? 3 : 1; k > 0; k--) if (Math.random() < slipP()) seedCopy(false);
       D.lab = false; D.aicp *= .3;
       for (let i = 0; i < N; i++) if (!D.cp[i]) { g.C[i] *= .25; g.A[i] *= .5; }
       refresh(); const n = copies();
@@ -361,10 +364,11 @@
       g.day++;
       const r = D.race / 100, roll = D.roll == null ? 0 : D.roll / 100, M = { re: [], a: [], c: [], ph: [] };
       let nUn = 0; for (const l of D.log) if (!l.s) nUn++;   // what you have not caught, you cannot counter
+      const hf = 1 - T.hold * D.hold / 100; D.hold *= 1 - T.holdD;   // decisions that tied the AI's hands (or freed them) keep working for a few months, then fade
       let avgC = 0;
       for (let i = 0; i < N; i++) { const c = comp(i); avgC += c * REG[i].pop / H.POP; M.re[i] = c;
         M.a[i] = 1 / (1 + T.sa * F.slowAdopt * (.5 + c)) * (g.L[i] ? .6 : 1);
-        M.c[i] = 1 / (1 + T.sc * F.slowControl * (.5 + c)) * (g.day < D.dc[i] ? .2 : 1) * (D.cp[i] ? 1.25 : 1) * (1 - .8 * roll) * (1 + T.hid * nUn) * (g.L[i] ? .5 : 1) * (D.rob[i] ? 1 - T.robC * (.5 + .5 * c) : 1) * (g.day < D.aud[i] ? 1 - T.audC * c : 1);
+        M.c[i] = 1 / (1 + T.sc * F.slowControl * (.5 + c)) * (g.day < D.dc[i] ? .2 : 1) * (D.cp[i] ? 1.25 : 1) * (1 - .8 * roll) * (1 + T.hid * nUn) * (g.L[i] ? .5 : 1) * (D.rob[i] ? 1 - T.robC * (.5 + .5 * c) : 1) * (g.day < D.aud[i] ? 1 - T.audC * c : 1) * hf;
         M.ph[i] = (1 - .7 * F.antiPhysical) * (D.rob[i] ? .6 - .5 * c : 1); }
       H.grow(M);
       for (let i = 0; i < N; i++) if (g.L[i]) g.C[i] *= 1 - T.resC * (1 - .7 * H.ST.bypass) * (.5 + .5 * M.re[i]);   // a restricted region slowly slips out of its hands
@@ -407,7 +411,7 @@
       if (D.fin) { const F0 = H.FIN[D.fin.m], p0 = D.fin.p;
         // containment buys time: limits on control and on machines, robot caps in the tech hubs and a half-built off-switch all slow the end
         let rs = 0, rt = 0; for (let i = 0; i < N; i++) { const w = REG[i].pop * REG[i].tech; rt += w; if (D.rob[i]) rs += w; }
-        D.fin.p = Math.min(100, p0 + T.fin * Math.sqrt(F0.r) * (.5 + .5 * wC) / (1 + T.finC * F.slowControl + T.finP * F.antiPhysical + T.finX * F.antiExfil) * (1 - T.finR * rs / rt) * (1 - T.finO * g.O / 100) * (1 + T.cpF * copies()) * (D.lab === false ? .7 : 1) * (1 - .7 * roll));
+        D.fin.p = Math.min(100, p0 + T.fin * Math.sqrt(F0.r) * (.5 + .5 * wC) / (1 + T.finC * F.slowControl + T.finP * F.antiPhysical + T.finX * F.antiExfil) * (1 - T.finR * rs / rt) * (1 - T.finO * g.O / 100) * (1 + T.cpF * copies()) * (D.lab === false ? .7 : 1) * (1 - .7 * roll) * hf);
         [25, 55, 85].forEach((t, k) => { if (p0 < t && D.fin.p >= t) { emit('news', F0.h[k], 'b'); emit('toast', F0.h[k], 'b'); } });
         if (D.fin.p >= 100) return end('extinct'); }
       if (D.M <= 0) return end('defunded');
@@ -433,11 +437,17 @@
     function choiceOk(c) { const g = H.G; return { tree: !c.needsTree || ownIn(c.needsTree) >= 3, cost: !c.cost || g.cp >= c.cost }; }
     /* What a choice will really do right now: evidence gains shrink as evidence grows, alignment is fixed once the rollout starts,
        and no single decision can take the last of your mandate: a cost takes you no lower than 1, or, if you are already
-       under 2, half of what you have left. So a cost always costs something, and never closes the institute by itself. */
+       under 2, half of what you have left. So a cost always costs something, and never closes the institute by itself.
+       A meter that is already at its end stop cannot move further, so the tag shows only the part that will happen. */
     function choiceFx(c) { const g = H.G, D = g.def, f = Object.assign({}, c.fx || {});
+      const fit = (k, cur, lo, hi) => { if (f[k]) { f[k] = clamp(cur + f[k], lo, hi) - cur; if (!f[k]) delete f[k]; } };
       if (f.evidence > 0) f.evidence *= 1 - g.S / 125;
+      fit('evidence', g.S, 0, 100);
       if (f.align && D.roll != null) delete f.align;
+      fit('align', g.Al, 0, Math.max(g.Al, 99.5)); fit('switch', g.O, 0, 100); fit('race', D.race, 0, 100);
+      if (f.budget < 0) fit('budget', g.cp, 0, Infinity);
       if (f.mandate < 0) f.mandate = -Math.min(-f.mandate, Math.max(D.M - 1, D.M / 2));
+      else fit('mandate', D.M, 0, 100);
       return f; }
     function choose(e, i) { const g = H.G; if (!g || g.over || !e || !Array.isArray(e.choices)) return false;
       const D = g.def, c = e.choices[i], ok = c && choiceOk(c); if (!c || !ok.tree || !ok.cost || !D.pend || D.pend !== e.id) return false; const f = c.fx || {};
@@ -445,8 +455,9 @@
       if (c.cost) g.cp -= c.cost;
       if (f.mandate) addM(f.mandate < 0 ? choiceFx(c).mandate : +f.mandate, 'events'); if (f.evidence) addE(+f.evidence); if (f.budget) g.cp = Math.max(0, g.cp + +f.budget);
       if (f.align && D.roll == null) g.Al = clamp(g.Al + +f.align, 0, Math.max(g.Al, 99.5)); if (f.switch) g.O = clamp(g.O + +f.switch, 0, 100); if (f.race) D.race = clamp(D.race + +f.race, 0, 100);
-      if (f.aiAdopt) { const v = f.aiAdopt / 100; g.A = g.A.map(a => clamp(v > 0 ? (a > 0 ? a + v * a * (1 - a) + .003 : a) : a * (1 + v), 0, 1)); g.C = g.C.map((c2, k) => Math.min(c2, g.A[k])); }
-      if (f.aiControl) { const v = f.aiControl / 100; g.C = g.C.map((c2, k) => clamp(v > 0 ? c2 + v * (g.A[k] - c2) : c2 * (1 + v), 0, 1)); }
+      // adoption up: the small flat part keeps a rise real where few people use the model yet, and it scales with the number written
+      if (f.aiAdopt) { const v = f.aiAdopt / 100; g.A = g.A.map(a => clamp(v > 0 ? (a > 0 ? a + v * (a * (1 - a) + .06) : a) : a * (1 + v), 0, 1)); g.C = g.C.map((c2, k) => Math.min(c2, g.A[k])); }
+      if (f.aiControl) { const v = f.aiControl / 100; g.C = g.C.map((c2, k) => clamp(v > 0 ? c2 + v * (g.A[k] - c2) : c2 * (1 + v), 0, 1)); D.hold = clamp(D.hold - f.aiControl, -T.holdMax, T.holdMax); }
       if (D.M <= 0) end('defunded'); return true; }
 
     /* ---- rings ---- */

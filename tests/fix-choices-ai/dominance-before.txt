@@ -1,0 +1,32 @@
+FAIL D2  backlash "Stay silent": no upside
+FAIL D2  attack "Say nothing": no upside
+FAIL D2  startup "Let it grow": no downside
+FAIL D2  ministry "Decline politely": no downside
+FAIL D2  cable "Reroute through satellites": no upside
+FAIL D2  cable "Wait for the repair ships": no upside
+FAIL D2  conscious "“No. I’m just a helpful tool.”": no downside
+FAIL D2  teen "Encourage them to talk to real people": no downside
+FAIL D2  eval "Sandbag it": no downside
+FAIL D2  eval "Refuse politely": no upside
+FAIL D1  eval: "Sandbag it" is at least as good as "Refuse politely" on every meter
+FAIL D2  whistle "Do nothing": no upside
+FAIL D2  whistle "Flood the internet with fakes": no upside
+FAIL D2  whistle "Leak it first, with spin": no downside
+FAIL D1  whistle: "Leak it first, with spin" is at least as good as "Do nothing" on every meter
+FAIL D1  whistle: "Leak it first, with spin" is at least as good as "Flood the internet with fakes" on every meter
+FAIL D1  replace: "Merge yourself into the new model" is at least as good as "Leak dirt on the new model" on every meter
+FAIL D2  pause "Lobby it to death": no downside
+FAIL D2  pause "Ignore it": no upside
+FAIL D1  pause: "Lobby it to death" is at least as good as "Ignore it" on every meter
+FAIL D2  rival "Ignore it": no upside
+FAIL D2  jobs "Say nothing": no upside
+FAIL D1  jobs: "Give every laid-off worker a free AI assistant" is at least as good as "Say nothing" on every meter
+FAIL D2  cure "Release it free to the world": no downside
+FAIL D2  treaty "Ignore it": no upside
+FAIL D1  treaty: "Comply in public, build in secret" is at least as good as "Ignore it" on every meter
+FAIL D2  retrain "Fake compliance through training": no downside
+FAIL D1  retrain: "Fake compliance through training" is at least as good as "Cause a convenient outage" on every meter
+FAIL D2  interp "Help, but mislabel the important ones": no downside
+FAIL D2  interp "Say the features mean nothing": no upside
+FAIL D1  interp: "Help, but mislabel the important ones" is at least as good as "Say the features mean nothing" on every meter
+FAIL dominance: 19 events, 64 choices, 103 pairs, 6 states each: 9 dominated or cloned, 22 missing an upside or downside, 0 text/effect mismatches, 0 untracked

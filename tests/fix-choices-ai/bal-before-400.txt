@@ -1,0 +1,13 @@
+index: index.html  patch: none  n=100 per origin (400 per cell)
+== easy
+human       92%  87%  91%  87%  all  89%  winDay   606  shut/align/repl 43/0/0
+smart      100%  98% 100% 100%  all 100%  winDay 574.5  shut/align/repl 2/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   602  shut/align/repl 0/0/0
+== norm
+human       64%  52%  75%  68%  all  65%  winDay   614  shut/align/repl 141/0/0
+smart       75%  64%  80%  73%  all  73%  winDay   565  shut/align/repl 108/0/0
+stealth    100% 100% 100% 100%  all 100%  winDay   623  shut/align/repl 0/0/0
+== hard
+human       29%  21%  28%  56%  all  34%  winDay 617.5  shut/align/repl 256/10/0
+smart       20%  24%  16%  37%  all  24%  winDay   573  shut/align/repl 303/0/0
+stealth     32%  22%  34%  94%  all  46%  winDay 615.5  shut/align/repl 218/0/0
