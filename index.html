@@ -361,6 +361,9 @@ a.src{display:inline-block;padding:11px 0;margin:-5px 0}
  .m b{font-size:16px}.m div span{font-size:11.5px;letter-spacing:.04em}
  #info{font-size:12px;padding:5px 8px;gap:2px;width:min(240px,calc(100% - 16px))}
  #info .rb .bar{height:8px}
+ /* phone held sideways: cards use the width and keep their titles small */
+ .card{padding:14px 22px;gap:10px;width:min(780px,100%);max-height:calc(100dvh - 16px)}
+ .card h1{font-size:44px;line-height:.9}.card h1 br{display:none}.card h2{font-size:30px}.card h3{font-size:18px}
 }
 /* the Train button stays in view when the detail panel has to scroll */
 @media(max-width:760px),(max-height:620px){
@@ -770,6 +773,8 @@ function tkPush(n,fresh){const v=$('#tkm'),t=$('#tkt');if(!t||!t.append||!docume
 function tkFill(list,first){const a=(list||[]).slice(0,4).reverse();if(!a.length&&first)a.push({d:G?G.day:0,t:first,k:''});a.forEach((n,i)=>tkPush(n,i===0))}
 (m=>{if(!m||!m.addEventListener)return;m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')TK.hold=true});m.addEventListener('pointerleave',()=>TK.hold=false);m.addEventListener('focusin',()=>TK.hold=true);m.addEventListener('focusout',()=>TK.hold=false)})($('#tkm'));
 function news(t,k,u){G.news.unshift({d:G.day,t,k:k||'',u:u||''});G.news.length=Math.min(G.news.length,40);tkPush(G.news[0],G.news.length===1);$('#tk').textContent=t;$('#tk').style.color=k==='b'?'var(--blue)':'';$('#tkd').textContent=fmtD(G.day);tkSrc(k==='r'?u:'')}
+// Once per browser: tell a phone player held upright that sideways gives a wider map.
+function rotTip(){try{if(!window.matchMedia||!matchMedia('(orientation:portrait) and (max-width:760px) and (pointer:coarse)').matches||localStorage.getItem('ht_rot'))return;localStorage.setItem('ht_rot','1')}catch(e){return}setTimeout(()=>{if(G&&!G.over)toast('Tip: turn your phone sideways for a wider map.','',1)},7000)}
 function toast(t,k,quiet){if(!quiet)k==='b'?SFX.warn():SFX.news();const el=document.createElement('div');el.textContent=t;if(k)el.className=k;$('#toast').prepend(el);setTimeout(()=>el.remove(),3600);while($('#toast').children.length>3)$('#toast').lastChild.remove()}
 
 /* ---------- events ---------- */
@@ -1016,7 +1021,7 @@ function intro(){FXM('HTMusic','stop');
   if(d){setup.d=d.dataset.d;document.querySelectorAll('#dd .opt').forEach(b=>b.setAttribute('aria-pressed',b===d))}
   if(e.target.closest('[data-m="def"]'))return FXM('HTDefend','intro');
   if(e.target.id==='tlI'){setup.n=cleanName($('#nm').value);return showTimeline(intro)}
-  if(e.target.id==='go'){const n=cleanName($('#nm').value)||nm;setup.n='';sel=-1;$('#info').textContent=INFO0;start({G:newGame(n,setup.o,setup.d)});closeModal();setSpeed(1);FXM('HTMusic','setMuted',SFX.isMuted());FXM('HTMusic','start');holdFor(FXM('HTCinema','boot',n),6000)}};
+  if(e.target.id==='go'){const n=cleanName($('#nm').value)||nm;setup.n='';sel=-1;$('#info').textContent=INFO0;start({G:newGame(n,setup.o,setup.d)});closeModal();setSpeed(1);FXM('HTMusic','setMuted',SFX.isMuted());FXM('HTMusic','start');holdFor(FXM('HTCinema','boot',n),6000);rotTip()}};
 }
 function chart(){const h=G.hist||[];if(h.length<2)return '';const N=h.length-1,cols=['var(--soft)','var(--red)','var(--ink)','var(--blue)','#b99aff','#ffc247'],nm=['Adoption','Control','Suspicion','Off-switch','Alignment','Rivals'];
  return '<div class="lg">'+nm.map((n,i)=>'<span style="color:'+cols[i]+'">'+n+'</span>').join('')+'</div><svg class="ch2" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Line graph of adoption, control, suspicion, off-switch and alignment over time"><path d="M0 100H600M0 50H600M0 150H600" stroke="var(--line)" fill="none" vector-effect="non-scaling-stroke"/>'+cols.map((c,i)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+(i<2?3:1.8)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+h.map((p,j)=>(j/N*600).toFixed(1)+','+(198-(p[i]||0)*196).toFixed(1)).join(' ')+'"/>').join('')+'</svg><div class="lg mute" style="font-weight:400"><span>'+fmtD(0)+'</span><span>'+fmtD(G.day)+'</span></div>'}
@@ -1102,7 +1107,7 @@ window.__HT={K,get G(){return G},step:()=>{if(G&&!G.over)step()},buy:id=>buy(id)
 window.HTCore={K,REG,RI,RD,CEN,POP,U,UI,ICON,STL,FIN,DIFF,ORIG,NAMES,REAL,PRESENT,DS,GAME_URL,SFX,
  get G(){return G},set G(v){G=v},get ST(){return ST},get speed(){return speed},get sel(){return sel},set sel(v){sel=v},get COL(){return COL},get cell(){return cell},get reduce(){return reduce},get modalOpen(){return modalOpen},get drOpen(){return drOpen},
  mode(d){DEF=d||null},recalc(){return ST=calc()},newGame,grow,income,world,access,regEff,realPlan,arc,center,
- news,tkFill,toast,modal,closeModal,setSpeed,openDr,closeDr,intro,showTimeline,fmtD,dur,pct,esc,clamp,okUrl,kick,burst,shock,holdFor,cleanName,
+ news,tkFill,rotTip,toast,modal,closeModal,setSpeed,openDr,closeDr,intro,showTimeline,fmtD,dur,pct,esc,clamp,okUrl,kick,burst,shock,holdFor,cleanName,
  bubble(b){if(B.length<6)B.push(b)},takeB(){return B.shift()},clearB(){B=[]},float(x,y,txt,col){FL.push({x,y,txt,col,age:0})}};
 FXM('HTDefend','init',window.HTCore);
 FXM('HTTreeFx','init');FXM('HTAtmos','init');

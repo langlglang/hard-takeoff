@@ -116,7 +116,7 @@
   }
   function begin() {
     const g = sim.newGame({ diff: setup.d }); enter(); H.clearB();
-    H.news(g.name + ' is released to the public. Your institute opens the same week.'); H.closeModal(); $('#modc').onclick = null; H.setSpeed(1); requestAnimationFrame(H.center); hud();
+    H.news(g.name + ' is released to the public. Your institute opens the same week.'); H.closeModal(); $('#modc').onclick = null; H.setSpeed(1); requestAnimationFrame(H.center); hud(); if (H.rotTip) H.rotTip();
     // mute comes from the sound module's own state, so it holds even where storage is blocked
     let mu = false; try { mu = H.SFX && H.SFX.isMuted ? !!H.SFX.isMuted() : localStorage.getItem('ht-mute') === '1'; } catch (e) {} fx('HTMusic', 'setMuted', mu); fx('HTMusic', 'start');
     // the briefing is optional. While it plays the clock waits, so no days pass behind it.
