@@ -16,7 +16,7 @@
 (function (root) {
   'use strict';
 
-  var RELAY = '';              // e.g. 'wss://misaligned-relay.<subdomain>.workers.dev'
+  var RELAY = 'wss://misaligned-relay.langlglang.workers.dev';   // server/ deployed on Cloudflare; '' = WebRTC only
 
   var PROTO = 'vsrelay1', SEC = 'vsnet.sec.', MAX = 65536;
   var T = {

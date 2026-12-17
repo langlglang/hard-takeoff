@@ -12,7 +12,7 @@ npx http-server . -p 8737 -c-1
 
 One player is the AI, the other runs the lab. Start menu: "Play a friend". The lab player's browser runs the Oversight rules (`defend/sim.js`, `sim.ai.*`); the AI player's browser draws a view and sends commands.
 
-- `versus/net.js` rooms and reconnects over WebRTC (PeerJS, vendored in `versus/vendor/`); `?vsnet=local` links two tabs of one browser instead.
+- `versus/net.js` rooms and reconnects. The transport is the relay in `versus/ws.js` (WebSockets to the Cloudflare Worker in `server/`) while `RELAY` there is set, which it is; with it empty, WebRTC (PeerJS, vendored in `versus/vendor/`). `?vsnet=local` links two tabs of one browser instead.
 - `versus/match.js` lobby, clock, pauses, timed decisions, dropouts, snapshots, rematch. Its top comment is the API.
 - `versus/lobby.js` entry screen, lobby, in-game overlay, tips, end screen. `versus/aiview.js` the AI player's game screen. The lab player uses the Oversight screen (`defend/defend.js`).
 
@@ -20,7 +20,7 @@ One player is the AI, the other runs the lab. Start menu: "Play a friend". The l
 
 - A room has a 5-letter code. The creator sends the code or the link (`?room=CODE`).
 - Opening a `?room=CODE` link does not connect by itself. It shows a "Join room CODE?" card first; "Not now" takes the room out of the address.
-- The entry screen and the join card say who can see what: the two browsers connect directly, set up through a public connection service, so each player's network address is visible to the other player and to that service. Names go to the other player only. Nothing is stored on a server.
+- The entry screen and the join card say who can see what: everything goes through the game's relay (a Cloudflare Worker, `server/`), so a player's network address is visible to the relay and Cloudflare, not to the other player. Names go to the other player only. The relay stores no messages (see `server/README.md`, Privacy).
 - Both players' address bars carry `?room=CODE` from the moment the room is open until they leave or the game ends.
 
 ### Reloading
@@ -68,5 +68,5 @@ node tests/versus/duel.js 200 --ai casual,careless,strong --lab casuallab,balanc
 ### Known limits
 
 - The lab player's browser is the authority: it runs the rules and the clock, and the AI player's browser only gets a view. Commands from the AI player are checked, but a lab player with a modified client can see everything and change the outcome. Play with people you trust.
-- The connection service is the free public PeerJS broker. It has no uptime promise. While it is down rooms cannot be opened or joined, and a link that dropped may not come back.
+- The relay runs on Cloudflare's free Workers plan, which has a daily request limit (see `server/README.md`, Limits). Past it, rooms cannot be opened or joined until 00:00 UTC. Check the request count in the Cloudflare dashboard after the first busy days; the paid plan (5 USD a month) lifts it.
 - A game lives in the two tabs. If the lab player's tab is closed for good, the game is gone.

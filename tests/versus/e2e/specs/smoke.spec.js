@@ -34,7 +34,7 @@ async function smoke(rig, opts) {
   const path = await icePath(a, { timeout: opts.transport === 'peer' ? 10000 : 500 });
   test.info().annotations.push({ type: 'link', description: opts.transport + ': ' + JSON.stringify(path) });
   console.log('  room ' + code + ', AI bought ' + bought.id + ' (' + bought.cost + '), link: ' + JSON.stringify(path));
-  if (opts.transport === 'peer') expect(['direct', 'relayed']).toContain(path.kind); else expect(path.kind).toBe('none');
+  if (opts.transport === 'peer') expect(['direct', 'relayed', 'none']).toContain(path.kind); else expect(path.kind).toBe('none');   // 'none' on peer: it went through the relay in versus/ws.js
 
   await leave(a);
   expect((await state(a)).active).toBe(false);
