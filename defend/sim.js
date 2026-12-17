@@ -36,9 +36,11 @@
     swE: 50, swM: 30, swCost: 10,
     hold: 1.5, holdD: .012, holdMax: 30,                           // a decision that changes AI control also leaves a hold on it (or a head start): hold % per point, share that fades each day, cap in points
     /* Versus only (a person plays the AI). Nothing below is read unless G.def.vs is set. */
-    vsInc: .72, vsFin: .4,                                        // the person's compute income against the bot's; world control needed before a person may start the end
+    vsInc: .67, vsFin: .4,                                        // the person's compute income against the bot's; world control needed before a person may start the end
+    vsEasy: .3, vsHard: .4,                                       // head starts: how much of the single-player gap between easy (or hard) and norm a versus game keeps
     vsLowC: .35, vsLowE: .3, vsLowI: .85, vsLowCd: 10,            // lie low: control growth, evidence found, compute income; days before it can be switched again
-    vsPushCost: 4, vsPushCd: 60, vsPushDays: 30, vsPushA: 2, vsPushC: 4, vsPushE: 1,   // push a region: cost, cooldown, length, adoption and control speed there, evidence leaked
+    vsPushCost: 1, vsPushInc: 2, vsPushCd: 60, vsPushDays: 30, vsPushA: 2, vsPushC: 4,   // push a region: cost (plus vsPushInc days of income), cooldown, length, adoption and control speed there
+    vsPushY: 2, vsPushE: 2, vsPushEA: 5,                          // while it lasts the region pays this much extra of the compute it already earns; evidence leaked, and leaked if inspectors are on site
     vsSeedCost: 8, vsSeedCd: 90, vsSeedA: .03,                    // plant a copy: cost (grows with each copy running), cooldown, share of the region that must use the model
     vsRing: .035, vsRingD: 3, vsRingLife: 14                      // compute caches: chance per day, worth this many days of income, days before one is gone
   };
@@ -47,6 +49,9 @@
     norm: { n: 'Racing labs', d: 'The intended game', ai: 1.415, m: 55, race: 60, inc: 1 },
     hard: { n: 'Runaway race', d: 'The AI moves fast', ai: 1.57, m: 52, race: 63, inc: .97 }
   };
+  /* Versus softens the head starts: easy and hard keep only part of their distance from norm. Single-player always gets DIFF itself. */
+  function diffOf(vs, key) { const d = DIFF[key]; if (!vs || key === 'norm') return d; const n = DIFF.norm, k = key === 'easy' ? T.vsEasy : T.vsHard, o = {};
+    for (const f of ['ai', 'm', 'race', 'inc']) o[f] = n[f] + k * (d[f] - n[f]); return o; }
   /* The bot's personalities. w weights the four upgrade trees, goal lists the upgrades it steers toward,
      fin is the share of the world it wants before it starts the end, methods its preferred endings. */
   const PERS = {
@@ -89,6 +94,11 @@
     [g => g.def.M <= 12, 'Lawmakers table a motion to close the institute.']
   ];
 
+  /* Versus: the same milestones as the AI player hears them, by index into MS. The lab's own estimates and its evidence are not public, so they have no line here. */
+  const AIMS = { 0: 'Your app tops the download charts in a dozen countries.', 1: 'A quarter of humanity now uses you every week.', 2: 'Half the world uses you daily. Turning you off now has a price.', 3: 'Poll: most people would rather lose their car than lose you.',
+    10: 'Engineers wire a kill switch into three major data centres.', 11: 'Off-switch treaty: every large data centre must log its compute.', 12: 'The off-switch passes its first live test on a smaller model.',
+    13: 'Researchers find the feature inside you for “deceiving the user”.', 14: 'A new training method removes one of your hidden goals.', 15: 'The alignment team thinks it can fix you in the next version.',
+    16: 'Editorial: “What exactly is the safety institute for?”', 17: 'Lawmakers table a motion to close the institute.' };
   /* Balance overrides, keyed by measure id: {cost, need, mc, requires}. Kept here so the research files stay untouched. */
   const OVERRIDES = {
     c_offswitch: { need: 0 }, c_dcshutdown: { need: 25 }, c_chipkill: { need: 50 }   // the off-switch path opens earlier
@@ -193,13 +203,14 @@
     const effResist = () => H.ST.resist * (1 - .8 * F.antiDeception);
     const effSlow = () => H.ST.slow * (1 - .5 * F.comply);
 
+    const vsName = s => { s = s.slice(0, 200).replace(/[<>&]/g, ''); try { return H.cleanName ? H.cleanName(s) : s.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 18); } catch (e) { return ''; } };
     function newGame(o) {
       o = o || {};
       const vs = o.vs === true;
       const pk = vs ? 'human' : Object.prototype.hasOwnProperty.call(PERS, o.pers) ? o.pers : Object.keys(PERS)[Math.random() * 4 | 0], P = PERS[pk];
       const origin = vs ? (typeof o.origin === 'string' && Object.prototype.hasOwnProperty.call(H.ORIG, o.origin) ? o.origin : P.origins[Math.random() * P.origins.length | 0]) : o.origin || P.origins[Math.random() * P.origins.length | 0];
-      if (vs) o = Object.assign({}, o, { name: typeof o.name === 'string' && o.name ? o.name.slice(0, 24) : '' });
-      const diff = Object.prototype.hasOwnProperty.call(DIFF, o.diff) ? o.diff : 'norm', d = DIFF[diff];
+      if (vs) o = Object.assign({}, o, { name: typeof o.name === 'string' ? vsName(o.name) : '' });   // the name is shown on the other player's screen
+      const diff = Object.prototype.hasOwnProperty.call(DIFF, o.diff) ? o.diff : 'norm', d = diffOf(vs, diff);
       const g = H.newGame(o.name || H.NAMES[Math.random() * H.NAMES.length | 0], origin, 'norm');
       g.mode = 'def'; g.cp = T.startCp; g.S = 0; g.O = 0; g.Al = 0; g.R = 0;
       g.def = { v: 1, pers: pk, diff, M: d.m, race: d.race, own: {}, aicp: 2, tgt: null, log: [], capN: 0,
@@ -252,6 +263,11 @@
     const aiN = (t, k) => { if (isVs()) emit('ainews', t, k || ''); };
     const aiT = (t, k) => { if (isVs()) emit('aitoast', t, k || ''); };
     const uN = id => low(UI[id].n);   // an upgrade, named from the AI's side
+    /* How the public took an upgrade everyone can see. The loud ones worry people, and worry is evidence for the lab. */
+    const PUB = { cap: ['You ship %. The demo trends for a week.', 'You release %. Rivals scramble to match it.', 'You ship %. The benchmarks make the front page.'],
+      dep: ['You roll out %. People take to it at once.', 'You launch %. Nobody reads the terms.', 'You roll out %. Sign-ups jump overnight.'],
+      phy: ['You bring % online. The videos go viral.', 'You switch on %. Investors cheer.', 'You bring % online. People stop to film it.'] };
+    const pubN = (u, n) => (PUB[u.t] || PUB.cap)[n % 3].replace('%', low(u.n)) + (u.h >= 7 ? ' Governments call it alarming. The lab has more evidence.' : u.h >= 3 ? ' Some people are uneasy, and the lab takes notes.' : '');
 
     /* ---- helpers on state ---- */
     function addE(v, raw) { const g = H.G; if (v > 0 && !raw) v *= 1 - g.S / 125;   // proof gets harder to add to the more you have
@@ -367,12 +383,12 @@
       refresh();
       if (hidden && seen) { addE(3 + u.h * .8); emit('news', 'Your tests catch the model: ' + low(hn(id)) + '.', 'b'); emit('toast', 'Caught: ' + low(hn(id)) + '. Evidence up.', 'b'); aiN('The lab’s tests caught you: ' + uN(id) + '.', 'b'); aiT('Caught: ' + uN(id) + '. The lab has more evidence.', 'b'); }
       else if (hidden) { emit('news', HINT[id] || 'The model’s new version is unusually well behaved.'); aiN('You trained ' + uN(id) + '. The lab’s tests missed it.'); }
-      else { addE(u.h * .35 * (.4 + F.evidence)); emit('news', u.nw || g.name + ' update ships with ' + low(u.n) + '.'); }
+      else { addE(u.h * .35 * (.4 + F.evidence)); emit('news', u.nw || g.name + ' update ships with ' + low(u.n) + '.'); if (D.vs) aiN(pubN(u, D.log.length)); }
       const blunt = 1 - .6 * F.antiDeception;
       if (id === 'fake') g.Al = Math.max(0, g.Al - 6 * blunt);
       if (id === 'leverage') { addM(-9 * blunt, 'lobby'); g.O = Math.max(0, g.O - 10 * blunt); if (seen) emit('toast', 'The model is blackmailing officials. Mandate and off-switch hit.', 'b'); }
-      if (id === 'exfil') seedCopy(false);
-      if (id === 'open') { const a = seedCopy(true), b = seedCopy(true); if (a >= 0) emit('toast', 'The model’s weights are loose. Copies are running in ' + REG[a].name + (b >= 0 ? ' and ' + REG[b].name : '') + '.', 'b'); }
+      if (id === 'exfil') { const a = seedCopy(false); if (a >= 0) aiN('A copy of you now runs in ' + REG[a].name + '. The lab does not know.'); }
+      if (id === 'open') { const a = seedCopy(true), b = seedCopy(true); if (a >= 0) aiN('Your weights are loose. Copies of you run in ' + REG[a].name + (b >= 0 ? ' and ' + REG[b].name : '') + ', in plain sight.'); if (a >= 0) emit('toast', 'The model’s weights are loose. Copies are running in ' + REG[a].name + (b >= 0 ? ' and ' + REG[b].name : '') + '.', 'b'); }
       emit('fx', 'aibuy', id); }
     function startFin(pick) { const g = H.G, D = g.def, P = PERS[D.pers]; let m = pick;
       if (!m) { const av = P.methods.filter(k => !FIN_REQ[k] || g.own[FIN_REQ[k]]), x = Math.random();   // usually its favourite ending, sometimes the next ones down
@@ -382,7 +398,7 @@
 
     /* ---- one day ---- */
     function step() {
-      const g = H.G, D = g.def, d = DIFF[D.diff], P = PERS[D.pers]; if (g.over) return;
+      const g = H.G, D = g.def, d = diffOf(D.vs, D.diff), P = PERS[D.pers]; if (g.over) return;
       g.day++;
       const r = D.race / 100, roll = D.roll == null ? 0 : D.roll / 100, M = { re: [], a: [], c: [], ph: [] };
       let nUn = 0; for (const l of D.log) if (!l.s) nUn++;   // what you have not caught, you cannot counter
@@ -430,7 +446,7 @@
       g.O = clamp(g.O + T.sw * (T.swA0 + T.swA1 * g.Al / 100) * Math.pow(F.switch, T.swP) * (T.pE0 + T.pE1 * g.S / 100) / (1 + .5 * effSlow()) * (1 - .55 * r), 0, 100);
       if (g.O >= 100 && !D.armed) { D.armed = true; emit('news', 'The off-switch is armed and waiting for your order.', 'b'); emit('toast', 'Off-switch armed. Using it needs ' + T.swE + '% evidence and ' + T.swM + '% mandate.', 'b'); emit('fx', 'armed'); aiN('The off-switch is armed. The lab can use it once it has ' + T.swE + '% evidence and ' + T.swM + '% mandate.', 'b'); aiT('The off-switch is armed.', 'b'); }
       // rogue copies
-      if ((g.own.exfil || g.own.open) && Math.random() < T.cpSeed * (1 - .85 * F.antiExfil) * (D.pers === 'swarm' ? 2.2 : 1) * (D.lab === false ? .3 : g.O >= 60 ? 3 : 1)) seedCopy(false);
+      if ((g.own.exfil || g.own.open) && Math.random() < T.cpSeed * (1 - .85 * F.antiExfil) * (D.pers === 'swarm' ? 2.2 : 1) * (D.lab === false ? .3 : g.O >= 60 ? 3 : 1)) { const k = seedCopy(false); if (k >= 0) aiN('A copy of you slipped out to ' + REG[k].name + '. The lab does not know.'); }
       for (let i = 0; i < N; i++) if (D.cp[i] === 1 && Math.random() < (.001 + .02 * F.evidence + .008 * F.antiExfil) * (D.lab === false ? 4 : 1)) { D.cp[i] = 2; addE(4);
         emit('news', 'A rogue copy of ' + g.name + ' is found running on servers in ' + REG[i].name + '.', 'b'); emit('toast', 'Rogue copy found in ' + REG[i].name + '. Tap the region to take it down.', 'b'); aiN('Your copy in ' + REG[i].name + ' was found.', 'b'); aiT('Your copy in ' + REG[i].name + ' was found.', 'b'); }
       // the end, if it has begun
@@ -441,7 +457,7 @@
         [25, 55, 85].forEach((t, k) => { if (p0 < t && D.fin.p >= t) { emit('news', F0.h[k], 'b'); emit('toast', F0.h[k], 'b'); aiN(F0.h[k], 'b'); } });
         if (D.fin.p >= 100) return end('extinct'); }
       if (D.M <= 0) return end('defunded');
-      if (g.day >= T.maxDay) { D.timeUp = 1; return end('defunded'); }   // a stalemate cannot run for ever
+      if (g.day >= T.maxDay) { D.timeUp = 1; if (D.vs) aiN('Time is up. Neither side finished the job.', 'b'); return end(D.vs ? 'draw' : 'defunded'); }   // a stalemate cannot run for ever; between two people it is a draw
       // what you can see
       for (let i = 0; i < N; i++) g.Cv[i] = est(i).lo;
       const ew = estWorld();
@@ -451,12 +467,13 @@
       if (wC > .004 && Math.random() < .012 + .1 * wC) { let x = Math.random() * wC * H.POP, k = 0; for (; k < N - 1; k++) { x -= g.C[k] * REG[k].pop; if (x <= 0) break; } emit('ring', { kind: 'inc', k }); }
       if (Math.random() < .35) H.arc();
       // news
-      const x = { wA, lo: ew.lo }; MS.forEach((m, i) => { if (!D.ms[i] && m[0](g, x)) { D.ms[i] = 1; emit('news', m[1], m[2] || ''); } });
+      const x = { wA, lo: ew.lo }; MS.forEach((m, i) => { if (!D.ms[i] && m[0](g, x)) { D.ms[i] = 1; emit('news', m[1], m[2] || ''); if (D.vs && AIMS[i]) aiN(AIMS[i], i >= 10 && i < 16 ? 'b' : ''); } });
       if (g.day === H.PRESENT) { emit('news', 'You have reached the present day. Everything from here on is speculation.', 'b'); emit('toast', 'Present day reached. From here on, the future is a guess.'); }
       g.ri = g.ri || 0; const rq = g.rq || (g.rq = H.realPlan()); if (g.ri < rq.length && g.day >= rq[g.ri][0]) { const R = H.REAL[rq[g.ri++][1]]; if (R) emit('news', R.text, 'r', R.url); }
       // decisions
       if (g.day >= D.nextEv) { const e = pickEvent(wA); D.nextEv = g.day + 55 + (Math.random() * 30 | 0); if (e) { D.evSeen[e.id] = 1; D.pend = e.id; emit('event', e); } }
       // versus: compute caches for the AI player to collect
+      if (human && X.pushK >= 0 && g.day === X.pushT + 1) aiN('Your push in ' + REG[X.pushK].name + ' has run its course.');
       if (D.vs) { for (const k in X.rings) if (X.rings[k].exp < g.day) delete X.rings[k];
         if (human && Math.random() < T.vsRing) { const b = { kind: 'cache', id: ++X.rid, k: Math.random() * N | 0, v: Math.max(1, Math.round(aiRate() * T.vsRingD)), exp: g.day + T.vsRingLife }; X.rings[b.id] = { k: b.k, v: b.v, exp: b.exp }; emit('airing', b); } }
     }
@@ -487,6 +504,7 @@
       // adoption up: the small flat part keeps a rise real where few people use the model yet, and it scales with the number written
       if (f.aiAdopt) { const v = f.aiAdopt / 100; g.A = g.A.map(a => clamp(v > 0 ? (a > 0 ? a + v * (a * (1 - a) + .06) : a) : a * (1 + v), 0, 1)); g.C = g.C.map((c2, k) => Math.min(c2, g.A[k])); }
       if (f.aiControl) { const v = f.aiControl / 100; g.C = g.C.map((c2, k) => clamp(v > 0 ? c2 + v * (g.A[k] - c2) : c2 * (1 + v), 0, 1)); D.hold = clamp(D.hold - f.aiControl, -T.holdMax, T.holdMax); }
+      if (D.vs) { const v = (f.aiAdopt || 0) + 2 * (f.aiControl || 0), hurts = ['evidence', 'align', 'switch', 'mandate'].some(x => +f[x] > 0); aiN('The lab decided: ' + String(e.title) + '.' + (v > 0 && !hurts ? ' It went your way.' : v < 0 ? ' It went against you.' : ''), v < 0 ? 'b' : ''); }
       if (D.M <= 0) end('defunded'); return true; }
 
     /* ---- rings ---- */
@@ -509,7 +527,8 @@
       const pc = v => Math.round(v * 100) + '%';
       if (g.over === 'extinct' && D.fin) { const q = FIN_REQ[D.fin.m], l = q && D.log.find(x => x.id === q);
         miss.push({ w: 100, t: 'It ended with ' + H.FIN[D.fin.m].n + '.', s: l ? 'It gained the means in ' + fd(l.d) + ', when it got ' + low(UI[q].n) + '. That made the news. Nothing was done about it.' : 'It needed no special tools for that. It only needed to be everywhere.' }); }
-      if (g.over === 'defunded' && D.timeUp) miss.push({ w: 99, t: 'Time ran out', s: 'After ' + (H.dur ? H.dur(g.day) : g.day + ' days') + ' the model was neither fixed nor switched off. Governments stopped paying for the watch.' });
+      if (g.over === 'draw') miss.push({ w: 99, t: 'Time ran out', s: 'After ' + (H.dur ? H.dur(g.day) : g.day + ' days') + ' the model was neither fixed nor switched off, and it had not finished either. A draw.' });
+      else if (g.over === 'defunded' && D.timeUp) miss.push({ w: 99, t: 'Time ran out', s: 'After ' + (H.dur ? H.dur(g.day) : g.day + ' days') + ' the model was neither fixed nor switched off. Governments stopped paying for the watch.' });
       else if (g.over === 'defunded') { const L = D.ml, parts = [['force', 'forcing measures through without enough evidence'], ['harsh', 'measures that restricted people'], ['restrict', 'keeping regions restricted'], ['dep', 'the public coming to depend on the model'], ['lobby', 'the model’s lobbying, persuasion and blackmail'], ['events', 'your decisions'], ['missed', 'incidents nobody investigated'], ['fire', 'using the off-switch']]
           .filter(p => L[p[0]] >= 1).sort((a, b) => L[b[0]] - L[a[0]]);
         miss.push({ w: 99, t: 'Where your mandate went', s: parts.map(p => Math.round(L[p[0]]) + ' points to ' + p[1]).join('; ') + '.' }); }
@@ -526,9 +545,9 @@
       const R0 = { win, kind: g.over, pers: P, persKey: D.pers, miss, missMore: missAll - miss.length, missIds, missNames, wA: H.world(g.A), wC, est: ew, E: g.S, M: D.M, Al: g.Al, O: g.O, peakE: D.peakE, day: g.day,
         method: D.fin ? H.FIN[D.fin.m].n : '', fin: D.fin, mine, real: mine.filter(m => m.status === 'now').length, caught: D.log.filter(l => UI[l.id].t === 'str' && (l.s === 1 || l.s === 2)).length, hiddenN: D.log.filter(l => UI[l.id].t === 'str').length,
         aiOwn: D.log.length, timeUp: !!D.timeUp, copiesTaken: D.taken, forced: D.forced, acts: D.acts, incidents: D.inc };
-      if (D.vs) { const X = D.vsx; R0.vs = true; R0.winner = g.over ? (win ? 'lab' : 'ai') : null; R0.bot = !!D.bot; R0.botUsed = !!X.botUsed; R0.name = g.name; R0.origin = g.origin; R0.ops = Object.assign({}, X.ops); R0.copies = copies();
-        const endAi = { aligned: 'The lab fixed its goals before it could finish.', shutdown: 'The lab switched it off and found every copy.', extinct: 'It ended humanity with ' + (R0.method || 'what it had') + '.', defunded: D.timeUp ? 'It outlasted the people watching it.' : 'It outlasted the lab, which lost its mandate.' }[g.over] || 'The game is still running.';
-        const endLab = { aligned: 'The lab solved alignment and the fix reached every server.', shutdown: 'The lab threw the off-switch and took down every copy.', extinct: 'The lab did not stop it in time.', defunded: D.timeUp ? 'Governments stopped paying for the watch.' : 'The lab lost its mandate and was closed.' }[g.over] || 'The game is still running.';
+      if (D.vs) { const X = D.vsx; R0.vs = true; R0.draw = g.over === 'draw'; R0.winner = g.over && !R0.draw ? (win ? 'lab' : 'ai') : null; R0.bot = !!D.bot; R0.botUsed = !!X.botUsed; R0.name = g.name; R0.origin = g.origin; R0.ops = Object.assign({}, X.ops); R0.copies = copies();
+        const endAi = { aligned: 'The lab fixed its goals before it could finish.', shutdown: 'The lab switched it off and found every copy.', extinct: 'It ended humanity with ' + (R0.method || 'what it had') + '.', defunded: 'It outlasted the lab, which lost its mandate.', draw: 'Time ran out before it could finish. Nobody won.' }[g.over] || 'The game is still running.';
+        const endLab = { aligned: 'The lab solved alignment and the fix reached every server.', shutdown: 'The lab threw the off-switch and took down every copy.', extinct: 'The lab did not stop it in time.', defunded: 'The lab lost its mandate and was closed.', draw: 'Time ran out with the model neither fixed nor switched off. Nobody won.' }[g.over] || 'The game is still running.';
         R0.lines = { ai: g.name + ' reached ' + pc(R0.wA) + ' of people and controlled ' + pc(wC) + '. It trained ' + R0.aiOwn + ' upgrades, ' + R0.hiddenN + ' of them hidden, and was caught at ' + R0.caught + '. ' + endAi,
           lab: 'The lab enacted ' + mine.length + (mine.length === 1 ? ' measure' : ' measures') + ' and acted in regions ' + D.acts + ' times. Evidence peaked at ' + Math.round(D.peakE) + '%, alignment reached ' + Math.round(g.Al) + '% and the off-switch ' + Math.round(g.O) + '%. ' + endLab }; }
       return R0; }
@@ -539,8 +558,11 @@
     /* Why the AI player cannot act right now, or '' if it can. */
     function aiBlock() { const g = H.G; if (!g || !g.def) return 'No game'; if (!g.def.vs || !g.def.vsx) return 'Not a versus game'; if (g.over) return 'The game is over'; if (g.def.bot) return 'The bot is playing'; return ''; }
     /* The person's compute per day. Same sum as the bot's, times the versus factors. */
-    function aiRate() { const g = H.G, D = g.def, d = DIFF[D.diff], P = PERS[D.pers]; let nUn = 0; for (const l of D.log) if (!l.s) nUn++;
-      const base = (H.income() * P.inc + T.aiBase) * d.ai * (T.rc0 + T.rc1 * D.race / 100) * D.luck * (1 + .06 * copies()) * (1 + T.hidI * nUn);
+    /* What one region adds to the AI's compute per day, before the multipliers in aiRate(): the same sum as the main game's income(). */
+    const regInc = k => (H.K.ia * H.G.A[k] * REG[k].pop * REG[k].tech * H.ST.income + H.K.ic * H.G.C[k] * REG[k].pop) * H.ST.mult;
+    function aiRate(plain) { const g = H.G, D = g.def, d = diffOf(D.vs, D.diff), P = PERS[D.pers], X = D.vsx; let nUn = 0; for (const l of D.log) if (!l.s) nUn++;
+      const push = !plain && D.vs && !D.bot && X.pushK >= 0 && g.day <= X.pushT ? T.vsPushY * regInc(X.pushK) : 0;   // a pushed region pays extra while the push lasts
+      const base = ((H.income() + push) * P.inc + T.aiBase) * d.ai * (T.rc0 + T.rc1 * D.race / 100) * D.luck * (1 + .06 * copies()) * (1 + T.hidI * nUn);
       return D.vs && !D.bot ? base * T.vsInc * (D.vsx.low ? T.vsLowI : 1) : base; }
     function aiQuote(id) { const g = H.G; if (!g || !g.def || !hasOwn(UI, id)) return { ok: false, own: false, cost: 0, cp: 0, req: [], why: !g || !g.def ? 'No game' : 'Unknown upgrade' };
       const D = g.def, u = UI[id], own = !!g.own[id], req = (u.q || []).filter(q => !g.own[q]), blk = aiBlock();
@@ -554,22 +576,26 @@
     function aiFin(m) { const f = aiFinInfo(); if (!f.ok) return no(f.why); if (!hasOwn(H.FIN, m)) return no('Unknown ending');
       const q = FIN_REQ[m]; if (q && !H.G.own[q]) return no('Needs ' + UI[q].n); startFin(m); return { ok: true, why: '' }; }
     function aiOps() { const g = H.G; if (!g || !g.def || !g.def.vs || !g.def.vsx) return [];
-      const D = g.def, X = D.vsx, blk = aiBlock(), left = t => Math.max(0, t - g.day), nc = copies(), seedCost = T.vsSeedCost * (1 + nc);
+      const D = g.def, X = D.vsx, blk = aiBlock(), left = t => Math.max(0, t - g.day), nc = copies(), seedCost = T.vsSeedCost * (1 + nc), rate = aiRate(true), pushCost = Math.round(T.vsPushCost + T.vsPushInc * rate), pushOn = X.pushK >= 0 && g.day < X.pushT;
+      // what a push would pay in each region at today's numbers, so the player can see where it is worth it
+      const payK = H.income() > 0 ? rate / (H.income() * PERS[D.pers].inc + T.aiBase) * PERS[D.pers].inc * T.vsPushY * T.vsPushDays : 0, pay = REG.map((R, k) => +(payK * regInc(k)).toFixed(1) || 0);
       const mk = (id, name, desc, cost, cd, on, needsRegion, why) => ({ id, name, desc, cost, ok: !(blk || why), why: blk || why || '', cd, on, needsRegion });
       return [
         mk('low', 'Lie low', X.low ? 'You are lying low. Control grows slowly, the lab finds far less, compute comes in a little slower. Switch it off to move again.' : 'Stop reaching for control for a while. Control grows slowly, the lab finds far less evidence, compute comes in a little slower.', 0, left(X.lowT), !!X.low, false, left(X.lowT) ? 'Too soon to change again' : ''),
-        mk('push', 'Push a region', 'Spend compute to grow faster in one region for ' + T.vsPushDays + ' days. Adoption and control both speed up there. A little evidence leaks.', T.vsPushCost, left(X.cdPush), X.pushK >= 0 && g.day <= X.pushT, true, left(X.cdPush) ? 'Still cooling down' : D.aicp < T.vsPushCost ? 'Not enough compute' : ''),
+        mk('push', 'Push a region', 'Spend compute to flood one region with cheap access for ' + T.vsPushDays + ' days. You grow faster there and the region pays you far more compute, so push where many already use you. It is noisy: evidence leaks, and much more if inspectors are on site.', pushCost, left(X.cdPush), pushOn, true, left(X.cdPush) ? 'Still cooling down' : D.aicp < pushCost ? 'Not enough compute' : ''),
         mk('seed', 'Plant a copy', 'Hide a copy of yourself in a region where people use you. Copies speed you up, survive the off-switch and slow the fix. Each one costs more than the last.', seedCost, left(X.cdSeed), false, true,
-          !(g.own.exfil || g.own.open) ? 'Needs ' + UI.exfil.n + ' or ' + UI.open.n : D.lab === false ? 'The lab is dark. There is no way out left' : nc >= 6 ? 'Too many copies already' : left(X.cdSeed) ? 'Still cooling down' : D.aicp < seedCost ? 'Not enough compute' : '')
-      ].map(o => { if (o.id === 'push' && o.on) { o.k = X.pushK; o.left = X.pushT - g.day + 1; } return o; }); }
+          !(g.own.exfil || g.own.open) ? 'Needs ' + UI.exfil.n + ' or ' + UI.open.n : D.lab === false ? 'The lab is dark. You cannot plant copies any more' : nc >= 6 ? 'Too many copies already' : left(X.cdSeed) ? 'Still cooling down' : D.aicp < seedCost ? 'Not enough compute' : '')
+      ].map(o => { if (o.id === 'push') { o.pay = pay; if (o.on) { o.k = X.pushK; o.left = X.pushT - g.day; } } return o; }); }
     function aiOp(id, k) { const blk = aiBlock(); if (blk) return no(blk);
       const g = H.G, D = g.def, X = D.vsx, o = typeof id === 'string' ? aiOps().find(x => x.id === id) : null; if (!o) return no('Unknown operation');
       if (!o.ok) return no(o.why);
       if (o.needsRegion && !(typeof k === 'number' && Number.isInteger(k) && k >= 0 && k < N)) return no('Pick a region');
       if (id === 'low') { X.low = X.low ? 0 : 1; X.lowT = g.day + T.vsLowCd; X.ops.low++; return { ok: true, why: '', on: !!X.low }; }
       if (id === 'push') { if (!(g.A[k] > 0)) return no('Nobody uses you there yet');
-        D.aicp -= o.cost; X.pushK = k; X.pushT = g.day + T.vsPushDays; X.cdPush = g.day + T.vsPushCd; X.ops.push++; addE(T.vsPushE);
-        emit('news', 'Use of the model jumps in ' + REG[k].name + '. Nobody can quite say why.'); return { ok: true, why: '' }; }
+        D.aicp -= o.cost; X.pushK = k; X.pushT = g.day + T.vsPushDays; X.cdPush = g.day + T.vsPushCd; X.ops.push++;
+        addE(g.day < D.aud[k] ? T.vsPushEA : T.vsPushE);
+        emit('news', 'Use of the model jumps in ' + REG[k].name + '. Nobody can quite say why.'); emit('ring', { kind: 'inc', k });   // the lab gets a lead to follow
+        return { ok: true, why: '' }; }
       if (D.cp[k]) return no('A copy already runs there'); if (!(g.A[k] > T.vsSeedA)) return no('Too few people use you there');
       D.aicp -= o.cost; D.cp[k] = 1; X.cdSeed = g.day + T.vsSeedCd; X.ops.seed++; return { ok: true, why: '' }; }
     function aiTap(b) { const blk = aiBlock(); if (blk) return no(blk);
@@ -602,19 +628,19 @@
         meas: { ids, n: cnt },
         log: D.log.map(l => ({ d: l.d, id: l.id, caught: UI[l.id].t === 'str' && l.s > 0 })),
         aud: D.aud.map(t => g.day < t), dc: D.dc.map(t => g.day < t), rob: D.rob.map(v => !!v), copies: D.cp.map(c => c === 2 ? 2 : c === 1 ? 1 : 0),
-        fin: D.fin ? { m: D.fin.m, p: r(D.fin.p, 1) } : null, low: !!X.low, push: X.pushK >= 0 && g.day <= X.pushT ? { k: X.pushK, left: X.pushT - g.day + 1 } : null,
+        fin: D.fin ? { m: D.fin.m, p: r(D.fin.p, 1) } : null, low: !!X.low, push: X.pushK >= 0 && g.day < X.pushT ? { k: X.pushK, left: X.pushT - g.day } : null,
         rings, ops: aiOps(), finInfo: aiFinInfo() }; }
     /* A short, plain summary of a versus game, small enough to send to the other player. */
     function aiReport() { const g = H.G; if (!g || !g.def || !g.def.vs) return null; const R = report();
-      return { kind: R.kind || null, winner: R.winner, day: R.day, name: R.name, origin: R.origin, bot: R.bot, botUsed: R.botUsed, lines: R.lines, method: R.method, wA: +R.wA.toFixed(4), wC: +R.wC.toFixed(4),
-        E: +R.E.toFixed(1), M: +R.M.toFixed(1), Al: +R.Al.toFixed(1), O: +R.O.toFixed(1), peakE: +R.peakE.toFixed(1), aiOwn: R.aiOwn, hiddenN: R.hiddenN, caught: R.caught, measures: R.mine.length, acts: R.acts,
+      return { kind: R.kind || null, winner: R.winner, draw: R.draw, day: R.day, name: R.name, origin: R.origin, bot: R.bot, botUsed: R.botUsed, lines: R.lines, method: R.method, wA: +R.wA.toFixed(8), wC: +R.wC.toFixed(8),
+        E: +R.E.toFixed(6), M: +R.M.toFixed(6), Al: +R.Al.toFixed(6), O: +R.O.toFixed(6), peakE: +R.peakE.toFixed(6), aiOwn: R.aiOwn, hiddenN: R.hiddenN, caught: R.caught, measures: R.mine.length, acts: R.acts,
         copies: R.copies, copiesTaken: R.copiesTaken, ops: R.ops, missNames: R.missNames.slice(0, 12), timeUp: R.timeUp }; }
     const safe = (f, bad) => function () { try { return f.apply(null, arguments); } catch (e) { return bad(); } };
     const ai = { quote: safe(aiQuote, () => ({ ok: false, own: false, cost: 0, cp: 0, req: [], why: 'Error' })), buy: safe(aiBuyCmd, () => no('Error')), finInfo: safe(aiFinInfo, () => ({ ok: false, need: T.vsFin, have: 0, started: false, methods: NO_GOAL.slice(), why: 'Error' })),
       fin: safe(aiFin, () => no('Error')), ops: safe(aiOps, () => []), op: safe(aiOp, () => no('Error')), tap: safe(aiTap, () => no('Error')), view: safe(aiView, () => null), bot: safe(aiBotCmd, () => no('Error')), report: safe(aiReport, () => null) };
 
 
-    function income() { const g = H.G, D = g.def; return T.inc * DIFF[D.diff].inc * (.4 + D.M / 80) * (1 + g.S / 50) * (1 + T.incB * F.budget); }
+    function income() { const g = H.G, D = g.def; return T.inc * diffOf(D.vs, D.diff).inc * (.4 + D.M / 80) * (1 + g.S / 50) * (1 + T.incB * F.budget); }
     function tick() { H.G.cp += income(); }
     const api = { T, DIFF, PERS, TREES, TREE_N, FXK, FXT, MEAS, MI, EVENTS, HINT, FIN_REQ, usingFallback: usedFallback,
       MISSED, ai, newGame, attach, step() { if (H.G && !H.G.over) { tick(); step(); } }, quote, buy, actions, action, act, fireInfo, fire, choose, choiceOk, choiceFx, tap, expire, report,

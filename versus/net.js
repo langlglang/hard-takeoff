@@ -5,18 +5,37 @@
  *   'local'  BroadcastChannel, two tabs of the same browser (tests, ?vsnet=local)
  *   object   anything a test injects (see "Transport interface" below)
  *
+ * A page can be reloaded and come back to its seat. The joiner keeps a random seat token in sessionStorage
+ * ("vsnet.tok.<CODE>") and shows it again. The creator registers the room again under the same code and keeps
+ * the token of its guest ("vsnet.host.<CODE>"), so the room that comes back only lets that same guest in.
+ * The other side hears 'drop', then 'back' {fresh: true}. Both keys are removed when the session ends.
+ *
  * Nothing about the player goes into the peer id or connection metadata. The room peer id is
  * "misaligned-vs-<CODE>", the joiner's peer id is random. Incoming data is only ever treated as JSON data.
+ *
+ * A page that comes back like that passes `back`, the time in ms it may keep trying: while it is still opening, a room that is
+ * not there yet, a code the broker has not let go of, or a broker that does not answer is tried again every 2 s instead of
+ * being an error (event 'retry' {code} each time). Without `back` the first failure ends the session, as a new visitor expects.
+ * A creator that comes back keeps the other seat for the guest it had, for T.redial. After that anybody with the link may take it,
+ * unless `hold` is set (a game is running, and the seat in it is nobody else's).
+ * close('replaced') lets go of the link without a goodbye and without forgetting the seat: another tab of this player has
+ * taken it over, and the other side only sees a short drop.
  *
  * Transport interface (what a fake must implement):
  *   host(code, cb)  register room <code>. cb.open() once registered, cb.link(link) for every visitor whose
  *                   link is open, cb.error(code, msg) if it cannot register ('taken'|'broker'|'unsupported').
- *                   The transport keeps the room registered by itself until close().
+ *                   May be called again after such an error. The transport keeps the room registered by itself until close().
  *   dial(code, cb)  one attempt to reach room <code>. cb.link(link) when open, or cb.error(code, msg)
  *                   ('noroom'|'broker'|'unsupported'|'timeout'). Returns {cancel()}.
  *   close()         drop everything.
+ *   Optional: cb.nopath() in host() when a visitor was heard of but no link to it can be made (event 'nopath' {} while waiting);
+ *   why() -> 'nopath'|'noanswer'|'' for a dial that is taking long; up() -> is the connection service there (see S.service()).
  *   link = { send(obj), close(), ondata: null, onclose: null }   the session sets ondata(obj) and onclose().
  *   A link is reliable and ordered, carries JSON-safe objects under 16 KB each, and may die silently.
+ *
+ * Limits on what the other side can make this page do: at most 4 visitors waiting to say hello; a seat that was
+ * just taken over cannot be taken over again for 2 s (the newcomer is told 'busy' and tries again); more than
+ * about 200 frames a second, after a burst of 1200, and the link is dropped (stats.flood counts these).
  */
 (function (root) {
   'use strict';
@@ -39,8 +58,11 @@
     attempt: 9000,    // one redial attempt may take this long
     hello: 5000,      // handshake must finish in this time once a link is open
     openWait: 20000,  // creating or joining must get somewhere in this time
-    flush: 300        // let a last frame leave before closing a link
+    flush: 300,       // let a last frame leave before closing a link
+    rehello: 2000     // a seat that was just taken over cannot be taken over again for this long
   };
+  var PENDMAX = 4;                            // visitors that have not said hello yet
+  var RATE = 200, BURST = 1200;               // frames a second the other side may send, and how many at once (a queue being flushed)
 
   function isObj(o) {
     if (o === null || typeof o !== 'object' || Array.isArray(o)) return false;
@@ -99,6 +121,15 @@
     }
     var closed = false, hostPeer = null, joinPeer = null, keeper = null, curDial = null;
 
+    /* PeerJS says so when ICE has given up: the two browsers found each other, but no direct way between their networks. */
+    function noPath(e) { return !!e && e.type === 'negotiation-failed'; }
+
+    /* Chrome ends in connectionState 'failed' while its iceConnectionState only says 'disconnected', which PeerJS does not report. */
+    function onPathFailed(conn, fn) {
+      var pc = conn.peerConnection; if (!pc || typeof pc.addEventListener !== 'function') return;
+      pc.addEventListener('connectionstatechange', function () { if (pc.connectionState === 'failed') fn(); });
+    }
+
     function wrap(conn) {
       var l = { ondata: null, onclose: null, dead: false };
       l.send = function (o) { if (!l.dead) conn.send(o); };
@@ -110,6 +141,8 @@
 
     function host(code, cb) {
       var opened = false, failed = false;
+      if (keeper !== null) { timers.clearInterval(keeper); keeper = null; }       // a second try after an error
+      if (hostPeer) { var old = hostPeer; hostPeer = null; try { old.destroy(); } catch (e) {} }
       function make() {
         var p;
         try { p = P(ROOM + code, { debug: 0 }); }   // default host, key and ICE servers
@@ -121,9 +154,13 @@
         });
         p.on('connection', function (conn) {
           if (closed || p !== hostPeer) { try { conn.close(); } catch (e) {} return; }
-          var l = wrap(conn);
-          conn.on('error', function () {});
+          var l = wrap(conn), told = false, late = null;
+          var blocked = function () { if (late !== null) { timers.clearTimeout(late); late = null; } if (told || closed) return; told = true; if (cb.nopath) cb.nopath(); };
+          late = timers.setTimeout(blocked, 18000);     // neither open nor given up: some browsers never say that it failed
+          conn.on('error', function (e) { if (noPath(e)) blocked(); });
+          onPathFailed(conn, blocked);
           conn.on('open', function () {
+            told = true; if (late !== null) { timers.clearTimeout(late); late = null; }
             if (closed || conn.serialization !== 'json') { l.close(); return; }
             cb.link(l);
           });
@@ -176,7 +213,8 @@
         if (!conn) { a.err('broker', 'not connected to the broker'); return; }
         a.conn = conn;
         var l = wrap(conn);
-        conn.on('error', function (e) { a.err('timeout', String(e && e.message || 'connection failed')); });
+        conn.on('error', function (e) { a.err(noPath(e) ? 'nopath' : 'timeout', String(e && e.message || 'connection failed')); });
+        onPathFailed(conn, function () { a.err('nopath', 'no direct way to the other browser'); });
         conn.on('open', function () {
           if (a.done || closed) { l.close(); return; }
           fin(); cb.link(l);
@@ -208,7 +246,17 @@
       hostPeer = joinPeer = curDial = null;
     }
 
-    return { host: host, dial: dial, close: close };
+    /* Why has the attempt that is running got nowhere? 'nopath': the room answered, and the browsers are still looking for a way to each other.
+       'noanswer': the connection service is there, the room has not said a word (a wrong code the service keeps quiet about, or a page that is
+       gone). '': the service itself is not there. */
+    function why() {
+      if (!joinPeer || !joinPeer.open || !curDial || !curDial.conn) return '';
+      var pc = curDial.conn.peerConnection; return pc && pc.remoteDescription ? 'nopath' : 'noanswer';
+    }
+    /* Is the connection service there right now? */
+    function up() { var p = hostPeer || joinPeer; return p ? !!p.open : null; }
+
+    return { host: host, dial: dial, close: close, why: why, up: up };
   }
 
   /* ---------- transport: BroadcastChannel (same browser, two tabs) ---------- */
@@ -303,16 +351,18 @@
     var code = clean(opts.code);
     var creator = !!opts.create;
 
-    var S = { state: 'opening', rtt: 0, isCreator: creator, code: code, stats: { bad: 0, rejected: 0 } };
+    var S = { state: 'opening', rtt: 0, isCreator: creator, code: code, stats: { bad: 0, rejected: 0, flood: 0, busy: 0 } };
+    var adoptAt = -1e12, bucket = BURST, bucketAt = 0, again = false;
     var handlers = {};
     var tr = null, link = null, queue = [], asm = null, mid = 0;
     var sid = rand(12), everLinked = false;
     var startAt = now(), lastSeen = 0, lastBeat = 0, dropAt = 0, tickH = null;
+    var backMs = typeof opts.back === 'number' && opts.back > 0 ? Math.min(opts.back, 600000) : 0, lastErr = null, hostAt = 0;
     var pending = [], guestTok = null, guestSid = null;                     // creator
     var token = null, hostSid = null, attempt = null, nextDialAt = 0;        // joiner
     var store = opts.storage;
     if (store === undefined) { try { store = root.sessionStorage || null; } catch (e) { store = null; } }
-    var KEY = 'vsnet.tok.' + code;
+    var KEY = 'vsnet.tok.' + code, HKEY = 'vsnet.host.' + code, hadGuest = false, failing = false, waitAt = 0;
 
     function emit(evt, payload) {
       var list = (handlers[evt] || []).slice();
@@ -325,13 +375,13 @@
     function kill(l) { if (!l) return; detach(l); try { l.close(); } catch (e) {} }
     function raw(l, o) { if (!l) return; try { l.send(o); } catch (e) {} }
     function closeSoon(l) { detach(l); timers.setTimeout(function () { try { l.close(); } catch (e) {} }, T.flush); }
-    function forget() { try { if (store && !creator) store.removeItem(KEY); } catch (e) {} }
+    function forget() { try { if (store) store.removeItem(creator ? HKEY : KEY); } catch (e) {} }
 
     function shut(reason, errCode, polite) {
       if (S.state === 'closed') return;
       S.state = 'closed';
       if (tickH !== null) timers.clearInterval(tickH);
-      if (reason !== 'replaced' && reason !== 'error') forget();   // keep the seat token when a retry could still use it
+      if (reason !== 'replaced' && reason !== 'error' && reason !== 'lost' && !failing) forget();   // keep the seat token when a retry could still use it
       var l = link, t = tr, i;
       link = null; tr = null; queue = []; asm = null;
       for (i = 0; i < pending.length; i++) kill(pending[i].link);
@@ -346,6 +396,7 @@
     }
     function fail(c, msg) {
       if (S.state === 'closed') return;
+      failing = true;                                  // a caller that closes the session from inside its error handler keeps the seat too
       emit('error', { code: c, msg: msg || c });
       shut('error', c);
     }
@@ -375,7 +426,12 @@
     }
 
     function onFrame(f) {
-      lastSeen = now();
+      // a token bucket over everything the other side sends: a flood costs it the link, not this page its main thread
+      var tn = now();
+      bucket = Math.min(BURST, bucket + Math.max(0, tn - bucketAt) * RATE / 1000); bucketAt = tn;
+      if (bucket < 1) { S.stats.flood++; lost(); return; }
+      bucket--;
+      lastSeen = tn;
       if (!isObj(f) || typeof f.k !== 'string') { bad(); return; }
       var s, g;
       switch (f.k) {
@@ -414,7 +470,7 @@
     }
 
     function adopt(l, fresh, resumed) {
-      link = l; asm = null; lastSeen = now(); lastBeat = 0;
+      link = l; asm = null; lastSeen = now(); lastBeat = 0; adoptAt = lastSeen;
       l.ondata = function (f) { if (link === l) onFrame(f); };
       l.onclose = function () { if (link === l) lost(); };
       var prev = S.state;
@@ -446,6 +502,7 @@
 
     function onIncoming(l) {
       if (S.state === 'closed') { try { l.close(); } catch (e) {} return; }
+      if (pending.length >= PENDMAX) { detach(l); try { l.close(); } catch (e) {} return; }
       var p = { link: l, at: now() };
       pending.push(p);
       l.ondata = function (f) { onHello(p, f); };
@@ -459,6 +516,8 @@
           typeof f.sid !== 'string' || !f.sid || f.sid.length > 64) { bad(); kill(l); return; }
       if (f.v !== V) { raw(l, { k: 'no', why: 'version', v: V }); closeSoon(l); return; }
       if (guestTok !== null && f.tok !== guestTok) { raw(l, { k: 'no', why: 'full' }); closeSoon(l); return; }
+      // the seat was taken over a moment ago and that link is alive: no second take-over yet (the newcomer tries again by itself)
+      if (link && now() - adoptAt < T.rehello) { S.stats.busy++; raw(l, { k: 'no', why: 'busy' }); closeSoon(l); return; }
       var known = guestTok !== null;
       var fresh = guestSid !== null && guestSid !== f.sid;
       var old = link;
@@ -466,9 +525,10 @@
         link = null;
         if (fresh) { raw(old, { k: 'bye', why: 'replaced' }); closeSoon(old); } else kill(old);
       }
+      if (guestTok !== f.tok) { try { if (store) store.setItem(HKEY, f.tok); } catch (e) {} }   // a reload of this page lets the same guest back in, nobody else
       guestTok = f.tok; guestSid = f.sid;
       raw(l, { k: 'ok', v: V, sid: sid, known: known });
-      adopt(l, fresh, false);
+      adopt(l, fresh, hadGuest && known);
     }
 
     /* joiner side */
@@ -479,9 +539,17 @@
       kill(a.link);
       if (a.h && typeof a.h.cancel === 'function') { try { a.h.cancel(); } catch (e) {} }
     }
+    /* a returning page that is still opening: is there time for another try? */
+    function tryAgain(c, msg) {
+      if (!backMs || everLinked || S.state !== 'opening' || c === 'unsupported' || now() - startAt >= backMs) return false;
+      lastErr = { c: c, msg: msg };
+      emit('retry', { code: c });
+      return true;
+    }
     function attemptFailed(c, msg) {
       abortAttempt();
       if (S.state === 'closed') return;
+      if (tryAgain(c, msg)) { if (S.state === 'opening') { again = true; nextDialAt = now() + T.retry; } return; }
       if (!everLinked || c === 'unsupported') fail(c, msg);
       else nextDialAt = now() + T.retry;
     }
@@ -514,11 +582,15 @@
         abortAttempt();
         if (f.why === 'full') fail('full', 'the room already has two players');
         else if (f.why === 'version') fail('version', 'the other player has a different version');
+        else if (f.why === 'busy') { abortAttempt(); again = true; nextDialAt = now() + T.retry; }   // the room is there, it just changed hands: try again shortly
         else attemptFailed('noroom', 'refused');
       } else bad();
     }
 
     /* housekeeping */
+
+    /* the word for an attempt that ran out of time, as exact as the transport can tell */
+    function stuck() { return !creator && tr && typeof tr.why === 'function' && tr.why() || 'timeout'; }
 
     function tick() {
       if (S.state === 'closed') return;
@@ -526,9 +598,15 @@
       for (i = pending.length - 1; i >= 0; i--) {
         if (t - pending[i].at >= T.hello) { var p = pending[i]; pending.splice(i, 1); kill(p.link); }
       }
-      if (attempt && attempt.link && t - attempt.helloAt >= T.hello) attemptFailed('timeout', 'no answer from the room');
+      if (attempt && attempt.link && t - attempt.helloAt >= T.hello) attemptFailed('noanswer', 'no answer from the room');
       if (S.state === 'opening') {
-        if (t - startAt >= T.openWait) fail('timeout', creator ? 'could not create the room in time' : 'could not join in time');
+        if (t - startAt >= (backMs || T.openWait)) fail(lastErr ? lastErr.c : stuck(), lastErr ? lastErr.msg : creator ? 'could not create the room in time' : 'could not join in time');
+        else if (creator) { if (hostAt && t >= hostAt) { hostAt = 0; host(); } }
+        else if (backMs && attempt && t - attempt.at >= T.attempt) attemptFailed(stuck(), 'no answer');
+        else if (again && !creator && !attempt && t >= nextDialAt) { again = false; dial(); }
+      } else if (S.state === 'waiting') {
+        // the guest from before the reload did not come back: the seat is free again for whoever has the link
+        if (guestTok !== null && !opts.hold && t - waitAt >= T.redial) { guestTok = null; guestSid = null; hadGuest = false; forget(); }
       } else if (S.state === 'linked') {
         if (t - lastSeen >= T.silence) lost();
         else if (t - lastBeat >= T.beat) { lastBeat = t; raw(link, { k: 'p', t: t }); }
@@ -539,6 +617,15 @@
           if (!attempt && t >= nextDialAt) dial();
         }
       }
+    }
+
+    function host() {
+      tr.host(code, {
+        open: function () { if (S.state === 'opening') { S.state = 'waiting'; waitAt = now(); emit('open', { code: code }); } },
+        link: onIncoming,
+        nopath: function () { if (S.state === 'waiting') emit('nopath', {}); },        // the room stays open
+        error: function (c, msg) { if (S.state !== 'opening') return; c = c || 'broker'; if (tryAgain(c, msg)) hostAt = now() + T.retry; else fail(c, msg); }
+      });
     }
 
     function start() {
@@ -552,11 +639,9 @@
       startAt = now();
       tickH = timers.setInterval(tick, T.tick);
       if (creator) {
-        tr.host(code, {
-          open: function () { if (S.state === 'opening') { S.state = 'waiting'; emit('open', { code: code }); } },
-          link: onIncoming,
-          error: function (c, msg) { if (S.state === 'opening') fail(c || 'broker', msg); }
-        });
+        // this page was reloaded while it had a guest: the seat stays theirs
+        try { var gt = store ? store.getItem(HKEY) : null; if (typeof gt === 'string' && gt.length >= 8 && gt.length <= 64) { guestTok = gt; hadGuest = true; } } catch (e) {}
+        host();
       } else {
         try { token = store ? store.getItem(KEY) : null; } catch (e) { token = null; }
         if (typeof token !== 'string' || token.length < 8 || token.length > 64) {
@@ -590,10 +675,12 @@
       queue.push(s);
       return true;
     };
+    /* true, false, or null when the transport cannot tell: is the connection service within reach of this page? */
+    S.service = function () { return tr && typeof tr.up === 'function' ? tr.up() : null; };
     S.close = function (reason) {
       if (S.state === 'closed') return;
-      var polite = !!link;
-      if (link) raw(link, { k: 'bye' });
+      var polite = !!link && reason !== 'replaced';
+      if (polite) raw(link, { k: 'bye' });
       shut(typeof reason === 'string' && reason ? reason : 'local', null, polite);
     };
 

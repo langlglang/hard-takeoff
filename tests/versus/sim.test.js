@@ -16,11 +16,12 @@ function same(a, b, msg, path) { path = path || 'value';
   if (Array.isArray(a) !== Array.isArray(b)) fail();
   const ka = Object.keys(a), kb = Object.keys(b); if (ka.length !== kb.length) fail();
   for (const k of ka) { if (!Object.prototype.hasOwnProperty.call(b, k)) fail(); same(a[k], b[k], msg, path + '.' + k); } }
-function mk(seed, o, out) { L.ctx.reseed(seed); const log = { ainews: [], aitoast: [], airing: [], news: [], toast: [], end: [] };
-  const cb = {}; Object.keys(log).forEach(k => cb[k] = function (a, b) { log[k].push(k === 'airing' || k === 'end' ? a : [a, b]); });
+function mk(seed, o, out) { L.ctx.reseed(seed); const log = { ainews: [], aitoast: [], airing: [], news: [], toast: [], end: [], ring: [] };
+  const cb = {}; Object.keys(log).forEach(k => cb[k] = function (a, b) { log[k].push(k === 'airing' || k === 'end' || k === 'ring' ? a : [a, b]); });
   const sim = DEFSim.create(H, DATA, Object.assign(cb, out || {})), g = sim.newGame(Object.assign({ vs: true, name: 'Test', origin: 'sv', diff: 'norm' }, o || {}));
   return { sim, g, log, ai: sim.ai, run(n) { for (let i = 0; i < n && !g.over; i++) sim.step(); } }; }
 const give = (g, ids) => ids.forEach(id => g.own[id] = 1);
+const get = (t, id) => { (UI[id].q || []).forEach(q => t.g.own[q] || get(t, q)); return t.ai.buy(id); };   // buy an upgrade and whatever it needs first
 
 test('single-player: a person is never drawn as the personality', () => {
   const sim = DEFSim.create(H, DATA, {}); L.ctx.reseed(5);
@@ -87,14 +88,26 @@ test('operation: lie low', () => {
 });
 test('operation: push a region', () => {
   const t = mk(15); t.run(3); const D = t.g.def, X = D.vsx, T = t.sim.T, home = t.g.A.findIndex(a => a > 0); D.aicp = 1;
+  let o = t.ai.ops().find(x => x.id === 'push');
+  same(Object.keys(o).sort(), ['cd', 'cost', 'desc', 'id', 'name', 'needsRegion', 'ok', 'on', 'pay', 'why'].sort()); assert.strictEqual(o.cost, Math.round(T.vsPushCost + T.vsPushInc * t.ai.view().inc)); assert.ok(o.cost >= 1 && Number.isInteger(o.cost));
+  assert.ok(o.pay.length === N && o.pay.every(v => typeof v === 'number' && v >= 0 && isFinite(v)), 'what each region would pay');
   same(t.ai.op('push', home), { ok: false, why: 'Not enough compute' }); D.aicp = 20;
   for (const bad of [undefined, null, -1, N, 1.5, '0', NaN, Infinity, {}, [0]]) { const s = snap(); same(t.ai.op('push', bad), { ok: false, why: 'Pick a region' }); assert.strictEqual(snap(), s); }
   const empty = t.g.A.findIndex(a => a === 0); if (empty >= 0) assert.strictEqual(t.ai.op('push', empty).ok, false);
-  const n0 = t.log.news.length; same(t.ai.op('push', home), { ok: true, why: '' }); assert.strictEqual(D.aicp, 20 - T.vsPushCost); assert.strictEqual(X.pushK, home); assert.ok(t.log.news.length > n0, 'the lab sees a hint');
-  const v = t.ai.view(); same(v.push, { k: home, left: T.vsPushDays + 1 }); const o = v.ops.find(x => x.id === 'push'); assert.ok(o.on && !o.ok && o.cd === T.vsPushCd && o.k === home);
-  assert.strictEqual(t.ai.op('push', home).ok, false); t.run(T.vsPushDays + 2); assert.strictEqual(t.ai.view().push, null); t.run(T.vsPushCd); assert.ok(t.ai.ops().find(x => x.id === 'push').ok);
-  const runOne = push => { const u = mk(78); u.run(2); u.g.def.aicp = 400; for (const id of ['cot', 'code', 'agent', 'chat', 'api']) u.ai.buy(id); u.g.A[home] = .2; u.g.C[home] = .01; if (push) assert.ok(u.ai.op('push', home).ok); u.run(30); return [u.g.A[home], u.g.C[home]]; };
-  const a = runOne(false), b = runOne(true); assert.ok(b[0] > a[0] && b[1] > a[1], 'faster there: ' + a + ' / ' + b);
+  const n0 = t.log.news.length, r0 = t.log.ring.length, e0 = t.g.S, cost = o.cost; same(t.ai.op('push', home), { ok: true, why: '' }); assert.strictEqual(D.aicp, 20 - cost); assert.strictEqual(X.pushK, home);
+  assert.ok(t.log.news.length > n0, 'the lab sees a hint'); same(t.log.ring.slice(r0), [{ kind: 'inc', k: home }], 'and gets a lead to follow'); assert.ok(t.g.S - e0 > .9 * T.vsPushE && t.g.S - e0 <= T.vsPushE, 'evidence leaks: ' + (t.g.S - e0));
+  const v = t.ai.view(); same(v.push, { k: home, left: T.vsPushDays }); o = v.ops.find(x => x.id === 'push'); assert.ok(o.on && !o.ok && o.cd === T.vsPushCd && o.k === home);
+  assert.strictEqual(t.ai.op('push', home).ok, false); t.run(T.vsPushDays + 2); assert.strictEqual(t.ai.view().push, null); assert.ok(t.log.ainews.some(x => /Your push in .* has run its course/.test(x[0])));
+  t.run(T.vsPushCd); assert.ok(t.ai.ops().find(x => x.id === 'push').ok);
+  // effect: same seed, same purchases, with and without. Faster there, and the region pays more compute while it lasts.
+  const runOne = push => { const u = mk(78); u.run(2); u.g.def.aicp = 400; for (const id of ['cot', 'code', 'agent', 'chat', 'api']) u.ai.buy(id); u.g.A[home] = .2; u.g.C[home] = .01; const pay = u.ai.ops().find(x => x.id === 'push').pay[home];
+    if (push) assert.ok(u.ai.op('push', home).ok); const i0 = u.ai.view().inc, c0 = u.g.def.aicp; u.run(T.vsPushDays); return { A: u.g.A[home], C: u.g.C[home], inc: i0, got: u.g.def.aicp - c0, pay }; };
+  const a = runOne(false), b = runOne(true); assert.ok(b.A > a.A && b.C > a.C, 'faster there: ' + JSON.stringify(a) + ' / ' + JSON.stringify(b)); assert.ok(b.inc > a.inc, 'the region pays more: ' + a.inc + ' ' + b.inc);
+  assert.ok(a.pay > 0 && b.got - a.got > a.pay * .8, 'it pays at least about what the view promised: ' + a.pay + ' promised, ' + (b.got - a.got) + ' paid');
+  // where nobody much uses it, a push is money down the drain: it pays less than it costs
+  const w = mk(79); w.run(3); w.g.def.aicp = 20; const ow = w.ai.ops().find(x => x.id === 'push'); assert.ok(ow.pay[home] < ow.cost, 'a push on day 3 does not pay: ' + ow.pay[home] + ' for ' + ow.cost);
+  // under the inspectors' eyes it leaks far more
+  const q = mk(80); q.run(3); q.g.def.aicp = 20; q.g.def.aud[home] = q.g.day + 50; const s0 = q.g.S; assert.ok(q.ai.op('push', home).ok); assert.ok(q.g.S - s0 > .9 * T.vsPushEA && q.g.S - s0 <= T.vsPushEA && T.vsPushEA > 2 * T.vsPushE, 'leak with inspectors in: ' + (q.g.S - s0));
 });
 test('operation: plant a copy', () => {
   const t = mk(16); t.run(3); const D = t.g.def, T = t.sim.T; D.aicp = 100; for (let i = 0; i < N; i++) t.g.A[i] = .2; t.g.A[3] = .01;
@@ -226,6 +239,98 @@ test('scripted players: every versus game ends, both sides can win', () => {
 test('same seed, same game', () => {
   const a = duel.play('strong', 'balanced', 'norm', 9), b = duel.play('strong', 'balanced', 'norm', 9);
   assert.strictEqual(JSON.stringify(a.sim.ai.view()), JSON.stringify(b.sim.ai.view())); assert.strictEqual(a.day, b.day);
+});
+
+test('AI-side news for its own public upgrades, its copies, decisions and milestones', () => {
+  const t = mk(40); t.run(3); const g = t.g, D = g.def; D.aicp = 900; for (let i = 0; i < N; i++) g.A[i] = .2;
+  const said = () => t.log.ainews.map(x => x[0]);
+  let bought = 0; for (let again = true; again;) { again = false; for (const u of H.U) { const id = u.id; if (u.t === 'str' || g.own[id] || !t.ai.quote(id).ok) continue; again = true; bought++; const n = said().length; assert.ok(t.ai.buy(id).ok, id); const line = said().slice(n).join(' | ');
+    assert.ok(line.toLowerCase().indexOf(UI[id].n.toLowerCase()) >= 0, 'a public upgrade is reported to the AI player: ' + id + ' -> ' + line); assert.ok(line.length < 200 && line.indexOf('—') < 0 && !/undefined|NaN|%/.test(line), line); } }
+  assert.ok(bought >= 20, 'public upgrades bought: ' + bought);
+  assert.ok(said().some(x => /alarming/.test(x)), 'a loud upgrade says the lab gained evidence'); assert.ok(said().some(x => !/lab/.test(x)), 'a quiet one does not');
+  assert.ok(new Set(said()).size >= 10, 'the lines vary');
+  // the same purchases draw the same random numbers whether or not anyone listens: the lab-side news is unchanged
+  const one = cb => { L.ctx.reseed(41); const news = [], sim = DEFSim.create(H, DATA, Object.assign({ news(x) { news.push(x); } }, cb)), g2 = sim.newGame({ vs: true, origin: 'sv', name: 'Test' }); g2.def.aicp = 500; for (let i = 0; i < 5; i++) sim.step(); for (const id of ['chat', 'cot', 'syco', 'aware', 'api', 'open', 'code', 'agent', 'exfil']) sim.ai.buy(id); for (let i = 0; i < 200; i++) sim.step(); return JSON.stringify([news, g2.A, g2.C, g2.S, g2.def.cp]); };
+  assert.strictEqual(one({}), one({ ainews() {}, aitoast() {}, airing() {} }));
+  // copies
+  const c = mk(42); c.run(3); c.g.def.aicp = 900; for (let i = 0; i < N; i++) c.g.A[i] = .2; assert.ok(get(c, 'exfil').ok);
+  assert.strictEqual(c.log.ainews.filter(x => /A copy of you now runs in/.test(x[0])).length, c.sim.copies(), 'told where the copy went');
+  assert.ok(get(c, 'open').ok); assert.ok(c.log.ainews.some(x => /Your weights are loose/.test(x[0])));
+  const n0 = c.sim.copies(); for (let k = 0; k < 600 && c.sim.copies() <= n0 && !c.g.over; k++) { c.g.def.M = 90; c.g.Al = 5; c.g.O = 5; c.sim.step(); }
+  if (c.sim.copies() > n0) assert.ok(c.log.ainews.some(x => /slipped out to/.test(x[0])), 'a copy that seeds itself is reported');
+  // decisions: the AI player hears the title and which way it went, nothing else
+  const d = mk(43); let pend = null; L.ctx.reseed(43); const sim = DEFSim.create(H, DATA, { event(e) { pend = e; }, ainews(x, k) { d2.push([x, k]); } }), d2 = [], g3 = sim.newGame({ vs: true, origin: 'sv' });
+  for (let i = 0; i < 400 && !pend; i++) sim.step(); assert.ok(pend, 'a decision comes up'); const ci = pend.choices.findIndex(x => { const o = sim.choiceOk(x); return o.tree && o.cost; }); assert.ok(sim.choose(pend, ci));
+  const dl = d2.filter(x => x[0].indexOf('The lab decided: ' + pend.title) === 0); assert.strictEqual(dl.length, 1); assert.ok(dl[0][0].indexOf(pend.choices[ci].label) < 0 && dl[0][0].length < pend.title.length + 50);
+  // milestones
+  const m = mk(44); m.run(5); for (let i = 0; i < N; i++) m.g.A[i] = .6; m.g.O = 30; m.g.Al = 30; m.g.def.M = 20; m.g.S = 60; m.sim.step(); const ms = m.log.ainews.map(x => x[0]).join(' | ');
+  for (const re of [/Half the world uses you/, /kill switch/, /feature inside you/, /What exactly is the safety institute for/]) assert.ok(re.test(ms), String(re)); assert.ok(!/analysts|hearings|front pages/.test(ms), 'the lab’s own estimates and evidence are not announced');
+});
+test('a time-out is a draw in versus, and still a lab loss in single-player', () => {
+  const t = mk(50); t.run(5); const T = t.sim.T; t.g.day = T.maxDay - 2; t.g.def.M = 90; t.run(5);
+  assert.strictEqual(t.g.over, 'draw'); assert.strictEqual(t.g.day, T.maxDay); same(t.log.end, ['draw']); assert.ok(t.log.ainews.some(x => /Time is up/.test(x[0])));
+  const R = t.sim.report(); assert.ok(R.vs && R.draw === true && R.winner === null && R.win === false && R.kind === 'draw' && R.timeUp === true); assert.ok(/Nobody won/.test(R.lines.ai) && /Nobody won/.test(R.lines.lab)); assert.ok(R.miss.some(x => x.t === 'Time ran out'));
+  const C = t.ai.report(); same(JSON.parse(JSON.stringify(C)), C); assert.ok(C.kind === 'draw' && C.winner === null && C.draw === true && C.timeUp === true); assert.ok(!/undefined|NaN|—/.test(JSON.stringify(C)));
+  assert.strictEqual(t.ai.view().over, 'draw'); for (const x of [t.ai.buy('cot'), t.ai.op('low'), t.ai.fin('slow'), t.ai.bot(true)]) same(x, { ok: false, why: 'The game is over' });
+  // every other ending still has a winner and is not a draw
+  for (const [aiP, labP] of [['strong', 'nothing'], ['idle', 'balanced']]) { const r = duel.play(aiP, labP, 'norm', 2), R2 = r.sim.report(); assert.ok(R2.draw === false && (R2.winner === 'ai' || R2.winner === 'lab') && r.sim.ai.report().draw === false); }
+  // two idle players: nobody wins by sitting still
+  const r = duel.play('idle', 'nothing', 'norm', 1); assert.ok(r.over === 'draw' || r.over === 'defunded'); if (r.over === 'draw') assert.ok(!r.ai && !r.lab && r.draw && r.day === T.maxDay);
+  // single-player is untouched
+  L.ctx.reseed(51); const end = [], sim = DEFSim.create(H, DATA, { end(k) { end.push(k); } }), g = sim.newGame({ pers: 'loud' }); for (let i = 0; i < 5; i++) sim.step(); g.day = T.maxDay - 2; g.def.M = 90; g.def.aicp = 0; g.def.tgt = 'super'; for (let i = 0; i < 5 && !g.over; i++) sim.step();
+  if (g.over === 'defunded') { same(end, ['defunded']); const R1 = sim.report(); assert.ok(R1.timeUp && R1.draw === undefined && R1.winner === undefined && R1.kind === 'defunded'); } else assert.notStrictEqual(g.over, 'draw');
+});
+test('head starts are softer in versus; single-player settings are as they were', () => {
+  const sim = DEFSim.create(H, DATA, {}), T = sim.T, DIFF = sim.DIFF;
+  same(JSON.parse(JSON.stringify(DIFF)), { easy: { n: 'Careful labs', d: 'The AI grows slowly', ai: 1.35, m: 58, race: 57, inc: 1.03 }, norm: { n: 'Racing labs', d: 'The intended game', ai: 1.415, m: 55, race: 60, inc: 1 }, hard: { n: 'Runaway race', d: 'The AI moves fast', ai: 1.57, m: 52, race: 63, inc: .97 } });
+  assert.ok(T.vsEasy > 0 && T.vsEasy < 1 && T.vsHard > 0 && T.vsHard < 1);
+  for (const diff of ['easy', 'norm', 'hard']) { L.ctx.reseed(60); const sp = sim.newGame({ diff, pers: 'loud' }); assert.strictEqual(sp.def.M, DIFF[diff].m); assert.strictEqual(sp.def.race, DIFF[diff].race); const i1 = sim.income();
+    const k = diff === 'easy' ? T.vsEasy : diff === 'hard' ? T.vsHard : 1, mix = f => DIFF.norm[f] + k * (DIFF[diff][f] - DIFF.norm[f]);
+    L.ctx.reseed(60); const v = sim.newGame({ vs: true, diff, origin: 'sv' }); assert.ok(Math.abs(v.def.M - mix('m')) < 1e-9 && Math.abs(v.def.race - mix('race')) < 1e-9, diff); assert.strictEqual(v.def.diff, diff);
+    assert.ok(Math.abs(sim.income() / (.4 + v.def.M / 80) / mix('inc') - i1 / (.4 + DIFF[diff].m / 80) / DIFF[diff].inc) < 1e-9, 'lab income uses the softened setting'); }
+  const inc = diff => { L.ctx.reseed(61); const g = sim.newGame({ vs: true, diff, origin: 'sv' }); g.def.race = 60; return sim.ai.view().inc; };
+  const e = inc('easy'), n = inc('norm'), h = inc('hard'); assert.ok(e < n && n < h, e + ' ' + n + ' ' + h); assert.ok(n / e < DIFF.norm.ai / DIFF.easy.ai && h / n < DIFF.hard.ai / DIFF.norm.ai, 'closer together than in single-player');
+});
+test('the model’s name is cleaned before it reaches the other player’s screen', () => {
+  for (const [bad, want] of [['<img src=x onerror=alert(1)>', /^[^<>&]*$/], ['a\u0000b\u202ec', /^abc$/], ['  Echo  ', /^Echo$/], ['x'.repeat(500), /^x{1,24}$/], ['<<<>>>', /^[A-Za-z0-9 .\-]+$/]]) { const t = mk(70, { name: bad }); assert.ok(typeof t.g.name === 'string' && t.g.name.length > 0 && t.g.name.length <= 24 && want.test(t.g.name), JSON.stringify(bad) + ' -> ' + JSON.stringify(t.g.name));
+    assert.ok(!/[<>&]/.test(t.ai.view().name)); t.g.over = 'draw'; assert.ok(!/[<>]/.test(JSON.stringify(t.ai.report()))); }
+});
+test('random commands from both sides never break the numbers', () => {
+  const rnd = () => L.ctx.Math.random(), ids = H.U.map(u => u.id), fins = Object.keys(H.FIN); let checks = 0;
+  for (let seed = 1; seed <= 12; seed++) { let pend = null; L.ctx.reseed(900 + seed); const sim = DEFSim.create(H, DATA, { event(e) { pend = e; }, ring(b) { rnd() < .5 ? sim.tap(b) : sim.expire(b); }, airing(b) { if (rnd() < .7) sim.ai.tap(b); } });
+    const g = sim.newGame({ vs: true, diff: ['easy', 'norm', 'hard'][seed % 3], origin: ['sv', 'bj', 'ldn', 'os'][seed % 4] }), ms = sim.MEAS.map(m => m.id);
+    while (!g.over && g.day < 3100) { sim.step(); if (g.over) break;
+      if (pend) { const ok = []; pend.choices.forEach((c, i) => { const o = sim.choiceOk(c); if (o.tree && o.cost) ok.push(i); }); if (ok.length) sim.choose(pend, ok[rnd() * ok.length | 0]); pend = null; if (g.over) break; }
+      const x = rnd();
+      if (x < .25) sim.ai.buy(ids[rnd() * ids.length | 0]); else if (x < .3) sim.ai.fin(fins[rnd() * fins.length | 0]); else if (x < .42) sim.ai.op(['low', 'push', 'seed'][rnd() * 3 | 0], rnd() * N | 0); else if (x < .44) sim.ai.bot(rnd() < .5);
+      else if (x < .6) sim.buy(ms[rnd() * ms.length | 0]); else if (x < .7) sim.act(rnd() * N | 0, ['audit', 'restrict', 'robots', 'dc', 'takedown'][rnd() * 5 | 0]); else if (x < .75) sim.fire();
+      if (g.over) break; if (g.day % 9) continue; checks++;
+      const s = JSON.stringify(g, (k, v) => typeof v === 'number' && !isFinite(v) ? 'BADNUM' : v); assert.ok(s.indexOf('BADNUM') < 0, 'seed ' + seed + ' day ' + g.day);
+      for (let i = 0; i < N; i++) assert.ok(g.A[i] >= 0 && g.A[i] <= 1 && g.C[i] >= 0 && g.C[i] <= g.A[i] + 1e-9, 'region ' + i + ' seed ' + seed + ' day ' + g.day);
+      assert.ok(g.def.aicp >= -1e-9 && g.cp >= -1e-9 && g.S >= 0 && g.S <= 100 && g.def.M >= 0 && g.def.M <= 100 && g.O >= 0 && g.O <= 100);
+      const v = sim.ai.view(), vs = JSON.stringify(v); same(JSON.parse(vs), v); assert.ok(!/NaN|Infinity|undefined/.test(vs)); assert.ok(v.inc > 0 && v.cp >= 0 && v.ops.every(o => o.cost >= 0)); }
+    assert.ok(g.over, 'seed ' + seed + ' ended'); const C = sim.ai.report(); assert.ok(C && !/NaN|undefined/.test(JSON.stringify(C))); assert.ok(C.winner === null ? C.draw : !C.draw); }
+  assert.ok(checks > 200, 'checks ' + checks);
+});
+test('ordinary players: scripts exist, finish their games, and the lab side can be played casually', () => {
+  for (const k of ['casual', 'careless', 'nopush', 'pushlit', 'pushspam']) assert.ok(duel.AIP[k], k); assert.ok(duel.LABP.casuallab && duel.LABP.balanced === POL.balanced);
+  const c = { ai: 0, lab: 0, draw: 0 }; for (let s = 1; s <= 16; s++) { const r = duel.play('casual', 'casuallab', 'norm', s); assert.ok(r.over !== 'timeout' && r.day <= 3000); c[r.ai ? 'ai' : r.lab ? 'lab' : 'draw']++; }
+  assert.ok(c.ai >= 2 && c.lab >= 2, 'both ordinary players win some: ' + JSON.stringify(c));
+  const r = duel.play('careless', 'casuallab', 'norm', 3); assert.ok(r.over !== 'timeout'); assert.ok(Object.keys(r.g.own).length > 5, 'the careless player still plays');
+  const lab = duel.play('idle', 'casuallab', 'norm', 4); assert.ok(lab.sim.report().mine.length > 5 && lab.g.def.acts > 0, 'the casual lab buys and acts');
+});
+test('push a region: worth it when used well, a loss when spammed', () => {
+  const wins = p => { let w = 0; for (let s = 1; s <= 40; s++) if (duel.play(p, 'balanced', 'norm', s).ai) w++; return w; };
+  const well = wins('strong'), none = wins('nopush'), spam = wins('pushspam'); console.log('     of 40 games against the balanced lab: used well ' + well + ', never ' + none + ', spammed ' + spam);
+  assert.ok(well > spam, 'spamming is worse than choosing'); assert.ok(well >= none - 2, 'and choosing is no worse than never pushing');
+  const r = duel.play('strong', 'balanced', 'norm', 5); assert.ok(r.sim.report().ops.push >= 1, 'the strong script does push');
+});
+test('the AI screen offers every ending the rules allow, and no tag that is untrue here', () => {
+  const fs = require('fs'), path = require('path'), src = fs.readFileSync(path.join(__dirname, '..', '..', 'versus', 'aiview.js'), 'utf8'), page = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
+  const t = duel.play('idle', 'nothing', 'norm', 1), n = t.sim.ai.view().finInfo.methods.length, cap = +/methods: (\d+)/.exec(src)[1];
+  assert.ok(n >= 10 && cap >= n, 'cap ' + cap + ' for ' + n + ' endings');
+  for (const x of ['Lets you finish with much less of the world', 'Goodwill counts for less the more you deceive', 'Too far ahead to switch off easily', 'Public goodwill: slows the off-switch', 'Rivals fall behind', 'Rivals catch up faster']) {
+    assert.ok(page.includes(x), 'the main game still words it this way: ' + x); assert.ok(src.includes(x), 'and the versus screen drops it: ' + x); }
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

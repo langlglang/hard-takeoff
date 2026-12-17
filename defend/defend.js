@@ -10,6 +10,7 @@
   let H = null, sim = null, on = false, was = 1, setup = { d: 'norm' };
   let dtab = 'detect', dpick = null, infoSel = -2, infoRefs = null, lastM = null, saved = null;
   let vs = null, solo = null;   // vs: the running versus match and its hooks (null in single-player); solo: the single-player rules while vs is on
+  let sheetRe = false, downAt = 0, upT = 0;   // versus: a sheet is being refreshed in place; when a press began inside a sheet (0: none)
   let sure = '', actT = 0, backEl = null;   // sure: the costly action waiting for a second tap; actT: time of the last regional action; backEl: where focus returns when a sheet closes
   const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
   const fx = (o, f, ...a) => { try { const m = window[o]; return m && m[f] && m[f](...a); } catch (e) {} };
@@ -73,6 +74,11 @@
     // F collects the oldest ring, so the mode can be played without a pointer
     document.addEventListener('keydown', e => { if (!on || H.modalOpen || H.drOpen || !H.G || H.G.over || e.target.tagName === 'INPUT' || (e.key !== 'f' && e.key !== 'F') || !vsOk()) return; const b = H.takeB(); if (b) { tap(b); hud(); } });
     $('#info').addEventListener('click', e => { if (on && vsOk() && e.target.closest('#iAct') && H.sel >= 0) regionSheet(H.sel); });
+    // versus: an open sheet or the drawer is refreshed while the clock runs, but never between a press and its click, or the tap would be lost
+    const inSheet = e => !!(vs && e.target && e.target.closest && e.target.closest('#modc,#dr'));
+    document.addEventListener('pointerdown', e => { if (inSheet(e)) { clearTimeout(upT); downAt = Date.now(); } }, true);
+    document.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && inSheet(e)) { clearTimeout(upT); downAt = Date.now(); } }, true);
+    ['pointerup', 'pointercancel', 'keyup'].forEach(k => document.addEventListener(k, () => { if (!downAt) return; clearTimeout(upT); upT = setTimeout(() => { downAt = 0; }, 120); }, true));   // the click comes a moment after the release
     return true;
   }
   const api = { step: () => { if (!vs) sim.step(); }, hud, info, tap, expire, tree, wires, world };
@@ -80,8 +86,16 @@
   function skin(v) { document.body.classList.toggle('def', !!v); }
   function focusNode() { const n = $('#grid [data-u="' + dpick + '"]'); if (n) try { n.focus({ preventScroll: true }); } catch (e) {} }
   /* Opening and closing sheets. Remember what had focus, give it back afterwards, and never leave a stale click handler behind. */
-  function sheet(html, sel) { if (!H.modalOpen) { hold(); const a = document.activeElement; backEl = a && a !== document.body ? a : null; } H.modal(html, sel); }
-  function shut(resume) { H.closeModal(); $('#modc').onclick = null; if (resume) release();
+  function sheet(html, sel) {
+    if (vs) { if (sheetRe) { if (html !== vs.shtml) { vs.shtml = html; repaint(html); } return; } vs.shtml = html; }
+    if (!H.modalOpen) { hold(); const a = document.activeElement; backEl = a && a !== document.body ? a : null; } H.modal(html, sel); }
+  /* Versus: put new numbers into the open sheet. The reader keeps their place: same scroll position, same button in focus. */
+  function repaint(html) { const mc = $('#modc'), st = mc.scrollTop, a = document.activeElement, inside = !!a && a !== mc && mc.contains(a), all = () => [...mc.querySelectorAll('button,a[href]')];
+    const key = !inside ? '' : a.id ? '#' + a.id : a.dataset.a ? '[data-a="' + a.dataset.a + '"]' : a.dataset.r ? '[data-r="' + a.dataset.r + '"]' : '', idx = inside && !key ? all().indexOf(a) : -1;
+    mc.innerHTML = html; const h = mc.querySelector('h1,h2'); if (h) h.id = 'modh'; mc.scrollTop = st;
+    if (!inside) return; let t = null; try { t = key ? mc.querySelector(key) : all()[idx] || null; } catch (e) {}
+    if (!t || t.disabled) t = mc.querySelector('#rX,#wX,#fX') || mc; try { t.focus({ preventScroll: true }); } catch (e) {} }
+  function shut(resume) { if (vs) { vs.sheet = null; vs.shtml = ''; } H.closeModal(); $('#modc').onclick = null; if (resume) release();
     const b = backEl; backEl = null; try { (b && document.contains(b) && b.offsetParent !== null ? b : $('#upBtn')).focus({ preventScroll: true }); } catch (e) {} }
   function enter() {
     on = true; skin(true); H.mode(api);
@@ -106,7 +120,8 @@
   /* ---- start screen ---- */
   function intro() {
     skin(true);
-    H.modal('<h1>OVER<i>/</i><br>SIGHT</h1><div class="opts mm" id="mm"><button class="opt" data-m="ai" aria-pressed="false"><b>Play as the AI</b><span>Spread, take control, end humanity.</span></button><button class="opt" data-m="def" aria-pressed="true"><b>Play as humanity</b><span>Run AI safety. Stop a misaligned AI.</span></button></div>' +
+    H.modal('<h1>OVER<i>/</i><br>SIGHT</h1><div class="opts mm" id="mm"><button class="opt" data-m="ai" aria-pressed="false"><b>Play as the AI</b><span>Spread, take control, end humanity.</span></button><button class="opt" data-m="def" aria-pressed="true"><b>Play as humanity</b><span>Run AI safety. Stop a misaligned AI.</span></button>' +
+      (window.HTVersus ? '<button class="opt" data-m="vs" aria-pressed="false"><b>Play a friend</b><span>One of you is the AI. The other runs the lab.</span></button>' : '') + '</div>' +
       '<p class="lead">A new AI model is spreading across the world. It may not want what we want, and it is good at hiding that. You run the international AI safety institute. Find proof, keep the public on your side, and stop it: fix its goals, or switch it off.</p>' +
       '<p class="mute">Every measure you can take is real or seriously proposed, and each comes with a source. You will not know which kind of AI you are facing until the end.</p>' +
       '<div class="f"><b style="font-size:14px">How fast is the race between labs?</b></div><div class="opts three" id="dd">' + Object.entries(sim.DIFF).map(([k, o]) => '<button class="opt" data-d="' + k + '" aria-pressed="' + (setup.d === k) + '"><b>' + o.n + '</b><span>' + o.d + '</span></button>').join('') + '</div>' +
@@ -114,6 +129,7 @@
       '<p class="mute">Tap blue rings for a little extra funding and red rings to investigate incidents. Tap a region to act there. Space pauses, U opens measures, F collects a ring.</p>', '#dgo');
     $('#modc').onclick = e => { const d = e.target.closest('[data-d]');
       if (e.target.closest('[data-m="ai"]')) { skin(false); return H.intro(); }
+      if (e.target.closest('[data-m="vs"]') && window.HTVersus) { $('#modc').onclick = null; skin(false); return window.HTVersus.intro(); }
       if (d) { setup.d = d.dataset.d; $$('#dd .opt').forEach(b => b.setAttribute('aria-pressed', b === d)); }
       if (e.target.id === 'tlI') return H.showTimeline(intro);
       if (e.target.id === 'dgo') begin(); };
@@ -181,6 +197,7 @@
   function regionSheet(i, note, keep) { const g = H.G; if (!g || g.over || !vsOk()) return;
     const R = H.REG[i], e = sim.est(i), c = sim.comp(i), acts = sim.actions(i), D = g.def, st = keep ? $('#modc').scrollTop : 0;
     const big = a => !a.lift && a.ok && a.mc >= 5 && a.mc >= D.M / 2, key = a => 'act:' + i + ':' + a.id;
+    if (vs) vs.sheet = { k: 'r', i, note: note || '' };
     sheet('<p class="mute">' + H.fmtD(g.day) + ' · Region</p><h2>' + H.esc(R.name) + '</h2><p>' + (regionState(i) || '<span class="mute">No measures in force here.</span>') + '</p>' +
       '<div class="stats"><div><b class="num">' + H.pct(g.A[i]) + '</b><span>use the AI</span></div><div><b class="num">' + rng(e.lo, e.hi) + '</b><span>AI control, estimated</span></div><div><b class="num">' + pc(c) + '</b><span>compliance</span></div></div>' +
       '<p class="mute">Compliance is how far local authorities will enforce what you ask. It is low where labs are racing. ' + (sim.isHome(i) ? 'The lab that built the model is based here, and its government protects it.' : '') + '</p>' +
@@ -277,7 +294,7 @@
         return '<button data-c="' + i + '"' + (ok.tree && ok.cost ? '' : ' disabled') + '><b>' + H.esc(c.label) + '</b><span>' + (ok.tree ? H.esc(c.desc) : 'Needs 3 ' + sim.TREE_N[c.needsTree] + ' measures. You have ' + sim.ownIn(c.needsTree) + '.') + (ok.tree && !ok.cost ? ' (not enough budget)' : '') + '</span><span class="efx">' + efx(c) + '</span></button>'; }).join('') + '</div>' +
       (e.choices.some(c => (c.fx || {}).aiControl) ? '<p class="mute">A change to AI control lasts: the model stays held back, or keeps its head start, for a few months before it fades.</p>' : ''));
     if (!quiet) H.SFX.event();
-    if (vs) { vs.dec = e.id; vsTick(); }
+    if (vs) { vs.dec = e.id; vs.sheet = null; vsTick(); }
     $('#modc').onclick = ev => { const b = ev.target.closest('[data-c]'); if (!b || b.disabled) return;
       // versus: the answer goes through the match, which restarts the clock. It may end the game, and with it this screen.
       if (vs) { const v = vs, id = v.dec; v.dec = ''; if (!v.match.choose(+b.dataset.c)) { v.dec = id; return; } if (vs !== v || !H.G) return; }
@@ -287,6 +304,7 @@
 
   /* ---- the off-switch ---- */
   function fireSheet(note) { const g = H.G, f = sim.fireInfo(), D = g.def;
+    if (vs) vs.sheet = { k: 'f', note: note || '' };
     const row = (ok, t) => '<div><span>' + t + '</span><span class="chip ' + (ok ? 'dchip' : 'c-now') + '">' + (ok ? 'Ready' : 'Not yet') + '</span></div>';
     sheet('<p class="mute">' + H.fmtD(g.day) + ' · Off-switch</p><h2>Shut ' + H.esc(g.name) + ' down?</h2><p class="lead">The switch cuts power to the lab’s copy of the model in every data centre that signed up. It cannot reach copies the model has made of itself elsewhere.</p>' +
       (note ? '<p class="dnote">' + H.esc(note) + '</p>' : '') +
@@ -308,6 +326,7 @@
       band + line(0, 'var(--soft)', 3) + (truth ? line(3, 'var(--red)', 3) : '') + line(4, 'var(--ink)', 1.8) + line(5, '#ffc247', 1.8) + line(6, '#b99aff', 1.8) + line(7, 'var(--blue)', 1.8) + '</svg><div class="lg mute" style="font-weight:400"><span>' + H.fmtD(0) + '</span><span>' + H.fmtD(g.day) + '</span></div>'; }
   function known() { const g = H.G; return g.def.log.filter(l => l.s).map(l => { const u = H.UI[l.id], x = sim.MISSED[l.id]; return x ? Object.assign({}, u, { n: x[0] }) : u; }); }
   function world() { const g = H.G; if (!g || g.over || !vsOk()) return; const D = g.def, kn = known(), e = sim.estWorld();
+    if (vs) vs.sheet = { k: 'w' };
     sheet('<h2>World report</h2><p class="mute">' + H.fmtD(g.day) + ' · pale bar is adoption, red bar is your estimate of control. Pick a region to act there.</p>' + chart(false) +
       '<div class="wr dwr">' + H.REG.map((R, i) => i).sort((a, b) => sim.est(b).hi - sim.est(a).hi || g.A[b] - g.A[a]).map(i => { const x = sim.est(i);
         return '<button data-r="' + i + '"><span><b>' + H.REG[i].name + '</b> ' + regionState(i) + '</span><span class="bb"><span class="bar soft"><i style="width:' + g.A[i] * 100 + '%"></i></span><span class="bar"><i style="margin-left:' + x.lo * 100 + '%;width:' + Math.max(1.5, (x.hi - x.lo) * 100) + '%"></i></span></span><span class="num">' + H.pct(g.A[i]) + ' / ' + rng(x.lo, x.hi) + '</span></button>'; }).join('') + '</div>' +
@@ -361,13 +380,20 @@
    * No start screen, no saving, no speed controls. The end screen belongs to versus/lobby.js. */
   // false while the match is paused, waiting on a decision, waiting for the other player, counting down or over
   const vsOk = () => !vs || (vs.match.state.phase === 'play' && !!H.G && !H.G.over);
+  /* Every change the lab makes to a versus game goes through this copy of the rules object, and it lets none through while the
+     clock is stopped. The handlers above check vsOk() too; this is the one place that makes it true whatever they do.
+     A decision is the exception: it is answered through match.choose(), which only works in the 'deciding' phase. */
+  function guarded(real) { const g = Object.create(real), no = { tap: null, expire: null };
+    ['buy', 'act', 'fire', 'tap', 'expire'].forEach(k => { if (typeof real[k] === 'function') g[k] = function () { return vsOk() ? real[k].apply(real, arguments) : (k in no ? no[k] : false); }; });
+    ['choose', 'step', 'newGame', 'attach'].forEach(k => { if (typeof real[k] === 'function') g[k] = () => false; });   // the match does these, never this screen
+    return g; }
   /* The rules instance for a versus game. `out` is the match's own set of callbacks; they come back here as match events. */
   function versusSim(out) { return window.DEFSim.create(H, window.DEFDATA, out); }
   function versus(match) {
     if (!H || !match || !match.sim || !H.G || !H.G.def) return false;
     if (vs) versusStop(); else if (on) exit();
-    solo = sim; sim = match.sim;
-    const v = vs = { match, offs: [], dec: '', sig: '', t: 0 };
+    solo = sim; sim = guarded(match.sim);
+    const v = vs = { match, offs: [], dec: '', sig: '', t: 0, sheet: null, shtml: '', n: 0 };
     const hook = (evt, fn) => { const f = a => { if (vs === v) fn(a); }; match.on(evt, f); v.offs.push(() => match.off(evt, f)); };
     hook('news', n => { if (H.G) H.news(n.text, n.kind, n.url); });
     hook('toast', n => H.toast(n.text, n.kind));
@@ -378,7 +404,11 @@
     hook('phase', p => { if (p.phase === 'play' && v.dec && H.modalOpen && $('#vsDecT')) { v.dec = ''; $('#modc').onclick = null; shut(true); hud(); } });
     if (H.drOpen) H.closeDr(); if (H.modalOpen) H.closeModal(); $('#modc').onclick = null;
     enter(); H.clearB(); H.setSpeed(1);
-    const g = H.G; H.news(g.name + ' is released to the public. Your institute opens the same week.'); requestAnimationFrame(H.center); hud();
+    const g = H.G, back = !!match.state.restored;     // back: this page was reloaded in the middle of the game
+    if (back) { try { $('#tk').textContent = g.news[0] && g.news[0].t ? g.news[0].t : ''; $('#tkd').textContent = H.fmtD(g.day); if (H.tkFill) H.tkFill(g.news); } catch (e) {} }
+    else H.news(g.name + ' is released to the public. Your institute opens the same week.');
+    requestAnimationFrame(H.center); hud();
+    if (back) { const e = match.sim.pending(); if (e && !g.over) showEvent(e, true); }   // a question that was open is open again
     let mu = false; try { mu = !!(H.SFX && H.SFX.isMuted && H.SFX.isMuted()); } catch (e) {} fx('HTMusic', 'setMuted', mu); fx('HTMusic', 'start');
     v.t = setInterval(vsTick, 250);
     return true;
@@ -386,7 +416,11 @@
   /* Four times a second: the decision countdown, and the open drawer, which in single-player never changes under you because the clock stops. */
   function vsTick() { if (!vs || !H.G) return; const m = vs.match, ph = m.state.phase, el = $('#vsDecT');
     if (el) { const t = ph === 'deciding' ? 'Time to decide: ' + Math.ceil(m.left() / 1000) + ' s. After that a choice is made for you.' : ph === 'dropped' ? 'The clock is stopped until the other player is back.' : ''; if (el.textContent !== t) el.textContent = t; el.hidden = !t; }
+    // an open region, world or off-switch sheet: new numbers and button states about twice a second, while the clock runs
+    if (H.modalOpen && vs.sheet && ++vs.n % 2 === 0 && ph === 'play' && !H.G.over && !(downAt && Date.now() - downAt < 1500)) refreshSheet();
+    if (!vs) return;
     if (!H.drOpen || H.modalOpen || !sim.MI[dpick]) { vs.sig = ''; return; }
+    if (downAt && Date.now() - downAt < 1500) return;       // a press in the drawer: the next beat draws what changed
     const g = H.G, q = sim.quote(dpick);
     const s = dtab + '|' + dpick + '|' + sim.MEAS.filter(x => x.tree === dtab).map(x => { const y = sim.quote(x.id); return (y.own ? 'o' : y.req.length ? 'l' : y.afford ? 'c' : 'n') + (y.force ? 'f' : ''); }).join('') +
       '|' + [q.afford, q.fatal, q.force, q.mc, q.need, q.force ? Math.round(g.S) : '', q.mc ? Math.floor(g.def.M) : ''].join(',');
@@ -396,6 +430,11 @@
       if (back) { const n = $(back); if (n) try { n.focus({ preventScroll: true }); } catch (e) {} } }
     else { const c = $('#drCp'), t = String(Math.floor(g.cp)); if (c && c.textContent !== t) c.textContent = t; }
     vs.sig = s; }
+  function refreshSheet() { const sh = vs.sheet, g = H.G;
+    if (!$('#modc #rX,#modc #wX,#modc #fX')) { vs.sheet = null; return; }       // the sheet is not ours any more
+    // what the off-switch sheet offered is gone (the lab was shut out): close it and say so
+    if (sh.k === 'f' && (g.def.lab === false || !sim.fireInfo().armed)) { shut(true); hud(); H.toast('The off-switch is out of your hands now.', 'b', 1); return; }
+    sheetRe = true; try { if (sh.k === 'r') regionSheet(sh.i, sh.note); else if (sh.k === 'w') world(); else fireSheet(sh.note); } catch (e) {} finally { sheetRe = false; } }
   function versusStop() { if (!vs) return; const v = vs; vs = null; clearInterval(v.t); v.offs.forEach(f => { try { f(); } catch (e) {} });
     try { if (H.drOpen) H.closeDr(); if (H.modalOpen) H.closeModal(); $('#modc').onclick = null; } catch (e) {}
     if (solo) sim = solo; solo = null; H.G = null;

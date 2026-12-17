@@ -108,6 +108,7 @@ add('balance-ai/rings', ['tests/balance-ai/rings.js', '1'], std({ must: [/^norm\
 // --- two-player mode (tests/versus)
 add('versus/sim', ['tests/versus/sim.test.js'], std({ must: [/\d+ passed, 0 failed/] }), 'two-player rules: sim.ai commands, view, operations, bot hand-over');
 add('versus/net', ['tests/versus/net.test.js'], std({ must: [/\d+ passed, 0 failed/] }), 'two-player transport over fake links: rooms, reconnect, full, bad messages');
+add('versus/ws', ['tests/versus/ws.test.js'], std({ must: [/\d+ passed, 0 failed|SKIPPED/], note: /SKIPPED.*|\d+ passed, \d+ failed/ }), 'relay transport over the real Worker in the local Workers runtime (skipped without npm install in server/)');
 add('versus/match', ['tests/versus/match.test.js'], std({ must: [/\d+ checks passed, 0 failed/] }), 'two-player match: lobby, clock, pause, decisions, drop, bot takeover, rematch, whole game');
 // --- data (tests/data-integrity)
 add('data-integrity/validate', ['tests/data-integrity/validate.js'], r => { const t = /TOTAL (\d+) ERR (\d+)/.exec(r.out); if (!t) return FAIL('no TOTAL line'); const e = (r.out.match(/^\[ERR\].*$/gm) || []);

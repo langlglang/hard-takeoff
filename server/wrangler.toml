@@ -1,0 +1,23 @@
+name = "misaligned-relay"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true        # address: https://misaligned-relay.<your subdomain>.workers.dev
+preview_urls = false
+send_metrics = false      # no wrangler telemetry
+
+[vars]
+# Pages that may use the relay, comma separated. A trailing ":*" means any port.
+ALLOWED_ORIGINS = "https://misaligned.online,http://localhost:*"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# A SQLite-backed class: the only kind the Workers Free plan has.
+[exports.Room]
+type = "durable-object"
+storage = "sqlite"
+
+# No logs: room codes are part of the request path.
+[observability]
+enabled = false

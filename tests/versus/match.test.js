@@ -46,6 +46,13 @@ function Pair(clock, lat) {
     return s; };
   const a = mk(true), b = mk(false); a.other = b; b.other = a;
   return { a, b,
+    /* The page on one side ('a' or 'b') is reloaded: its session dies without a word and a new one takes the seat.
+       The other side hears 'drop' now, and 'back' {fresh: true} when relink() is called. Returns the new session. */
+    reload(side) { const old = this[side], o = old.other, s2 = mk(old.isCreator); old.state = 'closed'; s2.other = o; o.other = s2; this[side] = s2;
+      if (o.state === 'linked') { o.state = 'dropped'; o.emit('drop', {}); } return s2; },
+    relink(side) { const s2 = this[side], o = s2.other; if (o.state !== 'dropped' || s2.state === 'closed') return; s2.state = o.state = 'linked';
+      for (const s of [s2, o]) { const q = s.q; s.q = []; q.forEach(m => s.wire(m)); }
+      s2.emit('peer', { resumed: true }); o.emit('back', { fresh: true }); },
     link() { a.state = b.state = 'linked'; for (const s of [a, b]) { const q = s.q; s.q = []; q.forEach(m => s.wire(m)); s.emit('peer', {}); } },
     drop() { for (const s of [a, b]) if (s.state === 'linked') { s.state = 'dropped'; s.emit('drop', {}); } },
     back() { for (const s of [a, b]) if (s.state === 'dropped') s.state = 'linked';
@@ -157,8 +164,9 @@ async function main() {
   ok(cnt('B', 'view') - v0 <= 26 && cnt('B', 'view') - v0 >= 5, 'views: at most 5 a second', cnt('B', 'view') - v0);
   eq(Bm.view.day, G().day, 'the AI side has the latest day'); eq(Bm.state.day, G().day, 'state.day follows');
   ok(JSON.stringify(Bm.view).indexOf('"budget"') < 0, 'the view does not carry the lab budget by name');
-  d0 = G().day; clock.advance(60000); A.pump(); eq(G().day - d0, K.maxSteps, 'after a stalled tab one pump steps at most 10 days');
-  A.pump(); eq(G().day - d0, 20, 'the next pump catches up 10 more'); A.pump(); ok(G().day - d0 <= 21, 'a backlog over 20 days is dropped', G().day - d0);
+  d0 = G().day; clock.advance(60000); A.pump(); ok(G().day - d0 <= 3, 'a page that was frozen for a minute plays at most 2 s of it', G().day - d0);
+  for (let i = 0; i < 5; i++) A.pump(); ok(G().day - d0 <= 3, 'and the rest does not come later', G().day - d0);
+  d0 = G().day; for (let i = 0; i < 5; i++) { clock.advance(1000); A.pump(); } ok(G().day - d0 >= 5 && G().day - d0 <= 7, 'a tab slowed down to one pump a second keeps the normal pace', G().day - d0);
   await run(250);
 
   /* ------------------------------------------------------------ pause */
@@ -274,24 +282,25 @@ async function main() {
   net.drop(); await run(1000); net.quietBack(); net.b.send('emote', { id: 1 }); await run(250);
   ok(A.state.phase === 'play' && Bm.state.phase === 'play', 'a message that gets through counts as the link being back', [A.state.phase, Bm.state.phase]);
   // only one side noticed the drop
-  net.b.state = 'dropped'; net.b.emit('drop', {}); eq(Bm.state.phase, 'dropped', 'AI side alone sees a drop'); net.b.state = 'linked'; net.b.emit('back', {}); await run(250);
-  ok(A.state.phase === 'play' && Bm.state.phase === 'play', 'it is synced again when its link returns');
+  net.b.state = 'dropped'; net.b.emit('drop', {}); eq(Bm.state.phase, 'dropped', 'AI side alone sees a drop'); net.b.state = 'linked'; net.b.emit('back', {}); await run(1250);
+  ok(A.state.phase === 'play' && Bm.state.phase === 'play', 'it is synced again when its link returns (the lab answers a request for a sync at most once a second)');
   eq(A.stats.bad, bad0, 'none of this counted as bad messages on the lab side', A.stats.lastBad);
 
   /* ------------------------------------------------------------ hostile messages */
   sec('hostile messages');
   const snap = () => JSON.stringify([G().own, G().def.own, G().def.fin || null, G().over || null, A.state.phase, A.state.role, A.state.pauses]);
   aiS.on = false; await run(500);
+  const cid0 = Math.max(0, ...net.b.log.filter(m => m.type === 'cmd').map(m => m.data.id)), HID = cid0 + 200, FID = cid0 + 400;
   const toLab = [
     null, 7, 'cmd', [], { type: 5, data: {} }, { type: 'cmd' }, { type: 'cmd', data: null }, { type: 'cmd', data: [1, 2] },
     { type: '__proto__', data: {} }, { type: 'constructor', data: {} }, { type: 'toString', data: {} }, { type: 'nonsense', data: {} },
     { type: 'cmd', data: { id: 'x', t: 'buy', a: { id: owned } } }, { type: 'cmd', data: { id: -4, t: 'buy', a: {} } }, { type: 'cmd', data: { id: 1.5, t: 'buy', a: {} } },
-    { type: 'cmd', data: { id: 900001, t: 'buy', a: { id: '__proto__' } } }, { type: 'cmd', data: { id: 900002, t: 'buy', a: { id: { toString: 1 } } } },
-    { type: 'cmd', data: { id: 900003, t: 'buy', a: null } }, { type: 'cmd', data: { id: 900004, t: 'win', a: {} } },
-    { type: 'cmd', data: { id: 900005, t: 'fin', a: { m: 'constructor' } } }, { type: 'cmd', data: { id: 900006, t: 'fin', a: { m: 'x'.repeat(5000) } } },
-    { type: 'cmd', data: { id: 900007, t: 'op', a: { id: 'push', r: -1 } } }, { type: 'cmd', data: { id: 900008, t: 'op', a: { id: 'push', r: 1.5 } } },
-    { type: 'cmd', data: { id: 900009, t: 'op', a: { id: 'push', r: '2' } } }, { type: 'cmd', data: { id: 900010, t: 'op', a: { id: 'nuke_lab' } } },
-    { type: 'cmd', data: { id: 900011, t: 'tap', a: { rid: 0 } } }, { type: 'cmd', data: { id: 900012, t: 'tap', a: { id: 1e12 } } },
+    { type: 'cmd', data: { id: HID + 1, t: 'buy', a: { id: '__proto__' } } }, { type: 'cmd', data: { id: HID + 2, t: 'buy', a: { id: { toString: 1 } } } },
+    { type: 'cmd', data: { id: HID + 3, t: 'buy', a: null } }, { type: 'cmd', data: { id: HID + 4, t: 'win', a: {} } },
+    { type: 'cmd', data: { id: HID + 5, t: 'fin', a: { m: 'constructor' } } }, { type: 'cmd', data: { id: HID + 6, t: 'fin', a: { m: 'x'.repeat(5000) } } },
+    { type: 'cmd', data: { id: HID + 7, t: 'op', a: { id: 'push', r: -1 } } }, { type: 'cmd', data: { id: HID + 8, t: 'op', a: { id: 'push', r: 1.5 } } },
+    { type: 'cmd', data: { id: HID + 9, t: 'op', a: { id: 'push', r: '2' } } }, { type: 'cmd', data: { id: HID + 10, t: 'op', a: { id: 'nuke_lab' } } },
+    { type: 'cmd', data: { id: HID + 11, t: 'tap', a: { rid: 0 } } }, { type: 'cmd', data: { id: HID + 12, t: 'tap', a: { id: 1e12 } } },
     { type: 'pause', data: { on: 'yes' } }, { type: 'pause', data: { on: false } },
     { type: 'view', data: { n: 1e6, v: { day: 1 } } }, { type: 'end', data: { kind: 'extinct', winner: 'ai', days: 1, report: null, bot: false } },
     { type: 'st', data: { phase: 'paused', pauses: { ai: 2, lab: 0 }, pause: { by: 'ai', left: 45000 } } }, { type: 'go', data: { game: 2, name: 'x', origin: 'sv' } },
@@ -309,7 +318,7 @@ async function main() {
   ok(snap() === s0 && G().day === dayH, 'nothing in the game or the match changed'); eq(A.stats.err.length, errA, 'and nothing threw');
   ok(!({}).polluted && Object.keys(Object.prototype).length === 0, 'no prototype pollution');
   // a flood of valid commands is rate-limited
-  clock.advance(1100); await settle(); bad0 = A.stats.bad; for (let i = 0; i < 60; i++) net.b.raw({ type: 'cmd', data: { id: 910000 + i, t: 'buy', a: { id: owned } } }); clock.advance(50); await settle();
+  clock.advance(1100); await settle(); bad0 = A.stats.bad; for (let i = 0; i < 60; i++) net.b.raw({ type: 'cmd', data: { id: FID + i, t: 'buy', a: { id: owned } } }); clock.advance(50); await settle();
   eq(A.stats.bad - bad0, 60 - K.cmdRate, 'more than 30 commands a second: the rest are refused');
   net.b.raw({ type: 'emote', data: { id: 1 } }); net.b.raw({ type: 'emote', data: { id: 2 } }); bad0 = A.stats.bad; clock.advance(50); await settle(); eq(A.stats.bad - bad0, 1, 'emote spam is dropped');
   // and the other way: a hostile lab page against the AI player's page
@@ -339,9 +348,14 @@ async function main() {
   /* ------------------------------------------------------------ the AI player reloads the page */
   sec('reload');
   const dayR = G().day, ownR = Object.keys(G().own).length;
+  const seatB = VSMatch.readSnapshot(JSON.stringify(Bm.snapshot()), H);   // what the AI player's page keeps in sessionStorage: its seat, nothing of the game
+  ok(seatB && seatB.role === 'ai' && seatB.creator === false && seatB.game === 1 && !('G' in seatB), 'the AI side snapshot is the seat only');
   Bm.destroy(); eq(net.b.listeners(), 0, 'destroy() unhooks from the net');
-  Bm = mkMatch(net.b); all.push(Bm); ev.B = {}; tap(Bm, 'B');
-  eq(Bm.state.phase, 'lobby', 'a fresh page starts in the lobby'); await run(250);
+  // a page with no snapshot is a stranger in the lobby: a sync does not pull it into a game it never agreed to
+  let Bx = mkMatch(net.b); all.push(Bx); await run(1250);
+  ok(Bx.state.phase === 'lobby' && Bx.view === null && Bx.stats.bad > 0, 'without its snapshot a fresh page is not synced into a game', [Bx.state.phase, Bx.stats.lastBad]); Bx.destroy();
+  Bm = mkMatch(net.b, { restore: seatB }); all.push(Bm); ev.B = {}; tap(Bm, 'B');
+  ok(Bm.state.phase === 'lobby' && Bm.restored === 'ai', 'the reloaded page starts in the lobby, on its seat'); await run(1250);
   ok(Bm.state.phase === A.state.phase && Bm.state.phase !== 'lobby' && Bm.state.role === 'ai' && Bm.state.game === 1 && Bm.view && Bm.view.day >= dayR, 'the lab syncs it straight back into the game', [Bm.state.phase, Bm.state.game]);
   ok(Object.keys(Bm.view.own).length === ownR && Bm.state.settings.pace === 'std' && Bm.state.ai.name === 'HAL' && Bm.state.pauses.ai === 0, 'with its upgrades, the settings and the pauses used');
   await runUntil(() => A.state.phase === 'play' && Bm.state.phase === 'play', 60000);
@@ -355,9 +369,10 @@ async function main() {
   const RA = A.state.result, RB = Bm.state.result;
   console.log('   game 1: ' + (RA && RA.kind) + ' on day ' + (RA && RA.days) + ', winner ' + (RA && RA.winner) + '; AI bought ' + Object.keys(G().own).length + ' upgrades (' + (aiS.bought + aiS2.bought) + ' by command), ops ' + (aiS.ops + aiS2.ops)
     + ', rings ' + (aiS.tapOk + aiS2.tapOk) + '/' + (aiS.taps + aiS2.taps) + ', end started: ' + (aiS.fin || aiS2.fin || 'no') + '; lab decisions ' + labS.chosen + '; ' + Math.round((clock.now() - t0) / 1000) + ' s of play after the tests above');
-  ok(RA && ['aligned', 'shutdown', 'extinct', 'defunded'].includes(RA.kind) && RA.kind === G().over, 'the lab side has the result');
+  ok(RA && typeof RA.kind === 'string' && RA.kind !== 'abandoned' && RA.kind === G().over, 'the lab side has the result');
   ok(RB && RB.kind === RA.kind && RB.winner === RA.winner && RB.days === RA.days, 'the AI side has the same result', RB && [RB.kind, RB.winner, RB.days]);
-  eq(RA.winner, RA.kind === 'aligned' || RA.kind === 'shutdown' ? 'lab' : 'ai', 'winner follows the ending'); eq(VSMatch.winnerOf('abandoned'), null, 'abandoned has no winner');
+  ok(RA.winner === null ? VSMatch.isDraw(RA) && RA.draw === true : RA.winner === (RA.kind === 'aligned' || RA.kind === 'shutdown' ? 'lab' : 'ai') && RA.draw === false, 'winner follows the ending (or nobody won: a draw)', [RA.kind, RA.winner]);
+  eq(VSMatch.winnerOf('abandoned'), null, 'abandoned has no winner');
   ok(RA.report && RA.report.kind === RA.kind && Array.isArray(RA.report.mine), 'lab side: the full report');
   ok(RB.report && typeof RB.report === 'object' && RB.report.kind === RA.kind && JSON.stringify(RB.report).length < 48000, 'AI side: a report small enough for the wire', RB.report && JSON.stringify(RB.report).length);
   ok(RB.report.lines && typeof RB.report.lines.ai === 'string' && typeof RB.report.lines.lab === 'string', 'with both players\' summary lines');
@@ -402,7 +417,7 @@ async function main() {
   d0 = G().day; ok(Bm.botTakeover(), 'botTakeover()'); ok(Bm.state.bot === true && Bm.state.phase === 'play' && G().def.bot === 1, 'the bot plays the AI now', [Bm.state.phase, G().def.bot]);
   ok(G().def.pers !== 'human', 'with a personality picked from what it owns: ' + G().def.pers);
   const sentB = Bm.stats.sent; ok(await runUntil(() => Bm.state.phase === 'over', 3600000), 'the lab plays on to the end', { day: G().day });
-  ok(G().day > d0 && Bm.state.result.bot === true && ['aligned', 'shutdown', 'extinct', 'defunded'].includes(Bm.state.result.kind), 'result marked as finished against the bot', Bm.state.result && [Bm.state.result.kind, Bm.state.result.bot]);
+  ok(G().day > d0 && Bm.state.result.bot === true && Bm.state.result.kind === G().over, 'result marked as finished against the bot', Bm.state.result && [Bm.state.result.kind, Bm.state.result.bot]);
   console.log('   game 2: ' + Bm.state.result.kind + ' on day ' + Bm.state.result.days + ' against the bot (' + G().def.pers + ')');
   ok(Bm.stats.sent - sentB <= 1, 'nothing more is sent to the player who left', Bm.stats.sent - sentB); eq(Bm.rematch(), false, 'no rematch against the bot');
   labS = null;
@@ -426,6 +441,424 @@ async function main() {
   const n5 = Pair(clock), a5 = VSMatch.create({ net: n5.a, core: H, makeSim: () => { throw new Error('boom'); }, now: clock.now, timers: clock.timers }), b5 = mkMatch(n5.b); all.push(b5);
   let err5 = null; a5.on('error', e => { err5 = e; }); n5.link(); a5.ready(true); b5.ready(true); clock.advance(3500); await settle();
   ok(a5.state.phase === 'lobby' && b5.state.phase === 'lobby' && err5 && err5.code === 'sim', 'if the sim cannot start both return to the lobby with an error', [a5.state.phase, b5.state.phase]);
+
+  /* ------------------------------------------------------------ junk command ids */
+  sec('command ids');
+  const adv = async ms => { for (let t = 0; t < ms; t += 250) { clock.advance(250); await settle(); } };
+  const cheap = () => U.filter(u => !G().own[u.id] && (u.q || []).every(q => G().own[q])).sort((x, y) => x.c - y.c)[0].id;
+  const resFor = (s, id) => s.log.filter(m => m.type === 'res' && m.data.id === id);
+  g3 = await mkGame(); await adv(1000);
+  p = g3.b.cmd('buy', { id: cheap() }); await adv(250); r = await p;
+  ok(r.why !== 'timeout' && r.why !== 'bad', 'an honest command is answered (id 1)', r);
+  let badC = g3.a.stats.bad, dupC = g3.a.stats.dup;
+  for (const id of [9e15, Number.MAX_SAFE_INTEGER, 1e9, 1002 + K.cmdAhead]) g3.n.b.raw({ type: 'cmd', data: { id, t: 'buy', a: { id: cheap() } } });
+  await adv(250);
+  eq(g3.a.stats.bad - badC, 4, 'ids far above anything handed out are refused and counted');
+  ok(resFor(g3.n.a, 9e15).length === 1 && resFor(g3.n.a, 9e15)[0].data.why === 'bad', 'each gets one reply, so no page waits for nothing');
+  p = g3.b.cmd('buy', { id: cheap() }); await adv(250); r = await p;
+  ok(r.why !== 'timeout' && r.why !== 'bad' && g3.a.stats.dup === dupC, 'the page that sent them is not locked out: its next command (id 2) is taken', r);
+  g3.n.b.raw({ type: 'cmd', data: { id: 9e15, t: 'buy', a: { id: cheap() } } }); await adv(250);
+  ok(resFor(g3.n.a, 9e15).length === 2 && g3.a.stats.dup === dupC, 'a junk id is not remembered as seen either');
+  // out of order inside the window: each id is taken once
+  await adv(1100); const logN = G().def.log.length;
+  g3.n.b.raw({ type: 'cmd', data: { id: 9, t: 'buy', a: { id: 'no_such_upgrade' } } }); g3.n.b.raw({ type: 'cmd', data: { id: 5, t: 'buy', a: { id: 'no_such_upgrade' } } }); await adv(250);
+  ok(resFor(g3.n.a, 9).length === 1 && resFor(g3.n.a, 5).length === 1 && g3.a.stats.dup === dupC, 'an id below the highest one, never seen, is still taken');
+  g3.n.b.raw({ type: 'cmd', data: { id: 5, t: 'buy', a: { id: cheap() } } }); g3.n.b.raw({ type: 'cmd', data: { id: 9, t: 'buy', a: { id: cheap() } } }); await adv(250);
+  ok(g3.a.stats.dup === dupC + 2 && resFor(g3.n.a, 5).length === 2 && resFor(g3.n.a, 5)[1].data.why === 'bad' && G().def.log.length === logN, 'seen ids are duplicates: the old reply is repeated, nothing is applied');
+  // far below the highest id: older than anything remembered
+  g3.n.b.raw({ type: 'cmd', data: { id: 9 + K.cmdAhead, t: 'buy', a: { id: 'no_such_upgrade' } } }); await adv(250);
+  g3.n.b.raw({ type: 'cmd', data: { id: 9 + K.cmdAhead - K.cmdBack, t: 'buy', a: { id: cheap() } } }); g3.n.b.raw({ type: 'cmd', data: { id: 3, t: 'buy', a: { id: cheap() } } }); await adv(250);
+  ok(g3.a.stats.dup === dupC + 4 && resFor(g3.n.a, 3).length === 0 && G().def.log.length === logN, 'an id 128 or more below the highest one is dropped as a duplicate');
+  g3.n.b.raw({ type: 'cmd', data: { id: 10 + K.cmdAhead - K.cmdBack, t: 'buy', a: { id: 'no_such_upgrade' } } }); await adv(250);
+  eq(resFor(g3.n.a, 10 + K.cmdAhead - K.cmdBack).length, 1, 'the edge of the window is still inside');
+  // many commands: the set of seen ids stays bounded and still catches repeats inside the window
+  for (let k = 0; k < 20; k++) { for (let i = 0; i < 25; i++) g3.n.b.raw({ type: 'cmd', data: { id: 2000 + k * 25 + i, t: 'buy', a: { id: 'no_such_upgrade' } } }); await adv(1250); }
+  dupC = g3.a.stats.dup; for (let i = 0; i < 20; i++) g3.n.b.raw({ type: 'cmd', data: { id: 2499 - i * 6, t: 'buy', a: { id: cheap() } } }); await adv(250);
+  ok(g3.a.stats.dup === dupC + 20 && G().def.log.length === logN, '500 commands later, repeats of the last 128 ids are all caught', g3.a.stats.dup - dupC);
+  eq(g3.a.stats.err.length + g3.b.stats.err.length, 0, 'nothing threw'); g3.a.leave(); g3.b.destroy();
+
+  /* ------------------------------------------------------------ a draw */
+  sec('draw');
+  eq(VSMatch.winnerOf('defunded'), 'ai', 'winnerOf by ending'); eq(VSMatch.winnerOf('defunded', null), null, 'winnerOf: a winner that is given as null wins over the ending');
+  eq(VSMatch.winnerOf('aligned', 'lab'), 'lab', 'winnerOf: a named winner'); eq(VSMatch.winnerOf('nonsense'), null, 'winnerOf: an unknown ending has no winner');
+  ok(VSMatch.isDraw({ kind: 'defunded', winner: null }) && VSMatch.isDraw({ kind: 'timeout', winner: null }) && !VSMatch.isDraw({ kind: 'abandoned', winner: null }) && !VSMatch.isDraw({ kind: 'extinct', winner: 'ai' }) && !VSMatch.isDraw(null), 'isDraw: nobody won and not abandoned');
+  // the rules say nobody won (their report has winner null), whatever flag they use for it
+  const drawGame = async (mut, how) => { const n = Pair(clock), mkS = out => { const sm = makeSim(out); mut(sm); return sm; };
+    const a = mkMatch(n.a, { makeSim: mkS }), b = mkMatch(n.b); all.push(a, b); const E = { a: [], b: [] }; a.on('end', x => E.a.push(x)); b.on('end', x => E.b.push(x));
+    n.link(); a.ready(true); b.ready(true); clock.advance(3500); await settle(); await adv(2000);
+    how(G()); await adv(500); return { n, a, b, E }; };
+  const nullWin = sm => { const rp = sm.report, ar = sm.ai.report; sm.report = () => Object.assign(rp(), { winner: null }); sm.ai.report = () => Object.assign(ar(), { winner: null }); };
+  let dg = await drawGame(nullWin, g => { g.def.timeUp = 1; g.over = 'defunded'; });
+  ok(dg.a.state.phase === 'over' && dg.b.state.phase === 'over' && dg.E.a.length === 1 && dg.E.b.length === 1, 'time ran out: both sides get one end event', [dg.a.state.phase, dg.b.state.phase]);
+  ok(dg.E.a[0].winner === null && dg.E.a[0].draw === true && dg.E.a[0].kind === 'defunded' && VSMatch.isDraw(dg.E.a[0]), 'lab side: nobody won, a draw', dg.E.a[0] && [dg.E.a[0].kind, dg.E.a[0].winner, dg.E.a[0].draw]);
+  ok(dg.E.b[0].winner === null && dg.E.b[0].draw === true && dg.E.b[0].kind === 'defunded' && VSMatch.isDraw(dg.E.b[0]) && dg.b.stats.bad === 0, 'AI side: the same, and the message was accepted', dg.E.b[0] && [dg.E.b[0].kind, dg.E.b[0].winner, dg.b.stats.lastBad]);
+  ok(dg.a.rematch() && dg.b.rematch(), 'a draw can be followed by a rematch'); await adv(250); ok(dg.a.state.phase === 'lobby' && dg.b.state.phase === 'lobby' && dg.a.state.last.draw === true, 'and both are back in the lobby, the draw remembered');
+  dg.a.leave(); dg.b.destroy();
+  dg = await drawGame(sm => { const rp = sm.report; sm.report = () => Object.assign(rp(), { draw: true }); }, g => { g.over = 'defunded'; });
+  ok(dg.E.a[0] && dg.E.a[0].winner === null && dg.E.b[0] && dg.E.b[0].winner === null, 'a report that says draw:true is a draw too'); dg.a.leave(); dg.b.destroy();
+  dg = await drawGame(() => {}, g => { g.over = 'timeout'; });
+  ok(dg.E.a[0] && dg.E.a[0].kind === 'timeout' && dg.E.a[0].winner === null && dg.E.a[0].draw && dg.E.b[0] && dg.E.b[0].kind === 'timeout' && dg.E.b[0].winner === null && dg.b.stats.bad === 0, 'an ending with a name of its own and no winner is a draw on both sides', dg.E.b[0] || dg.b.stats.lastBad);
+  dg.a.leave(); dg.b.destroy();
+  dg = await drawGame(() => {}, g => { g.over = 'extinct'; });
+  ok(dg.E.a[0].winner === 'ai' && dg.E.a[0].draw === false && dg.E.b[0].winner === 'ai' && dg.E.b[0].draw === false, 'an ordinary ending still has its winner');
+  dg.a.leave(); dg.b.destroy();
+  dg = await drawGame(() => {}, () => {}); bad0 = dg.b.stats.bad;
+  dg.n.a.raw({ type: 'end', data: { kind: 'aligned', winner: 'ai', days: 3, report: null, bot: false } }); dg.n.a.raw({ type: 'end', data: { kind: 'timeout', winner: 'lab', days: 3, report: null, bot: false } });
+  dg.n.a.raw({ type: 'end', data: { kind: 'abandoned', winner: null, days: 3, report: null, bot: false } }); dg.n.a.raw({ type: 'end', data: { kind: '<b>', winner: null, days: 3, report: null, bot: false } }); await adv(250);
+  ok(dg.b.stats.bad === bad0 + 4 && dg.b.state.phase === 'play', 'a winner that does not fit the ending, "abandoned" and a kind that is not an id are still refused', dg.b.stats.lastBad);
+  dg.a.leave(); dg.b.destroy();
+
+  /* ------------------------------------------------------------ the lab player reloads the page */
+  sec('host reload');
+  const Store = () => { const m = new Map(); return { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => { m.delete(k); }, size: () => m.size }; };
+  const canon = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, q) => (o[q] = x[q], o), {}) : x);
+  /* One room, played by the two scripts, with the lab on either seat. `when` picks the moment the lab's page is reloaded. */
+  const hostReload = async (labIsCreator, when) => {
+    const tag = (labIsCreator ? 'lab created the room' : 'lab joined the room') + ', reload while ' + when + ': ';
+    const n = Pair(clock), store = Store(), KEY = 'vs.snap';
+    const a = mkMatch(n.a), b = mkMatch(n.b); all.push(a, b); n.link(); await adv(250);
+    a.setName('Ann'); b.setName('Ben'); if (!labIsCreator) a.setRole('ai'); a.setSetting('pace', 'fast'); await adv(250);
+    let lab = labIsCreator ? a : b; const ai = labIsCreator ? b : a, labSide = labIsCreator ? 'a' : 'b';
+    ai.aiSetup({ name: 'Echo', origin: 'sv' }); a.ready(true); b.ready(true); await adv(3500);
+    ok(lab.state.phase === 'play' && ai.state.phase === 'play' && lab.sim && lab.state.role === 'lab' && lab.state.creator === labIsCreator, tag + 'the game starts', [lab.state.phase, ai.state.phase]);
+    let ls = labScript(lab); const as = aiScript(ai), evA = { view: 0, phase: [], end: [] }; ai.on('view', () => evA.view++); ai.on('phase', x => evA.phase.push(x.phase)); ai.on('end', x => evA.end.push(x));
+    const go = async ms => { for (let t = 0; t < ms; t += 250) { clock.advance(250); ls.beat(); await settle(); } };
+    const until = async (pred, max) => { let t = 0; while (!pred() && t < max) { await go(250); t += 250; } return pred(); };
+    ok(await until(() => as.bought >= 2 && G().day > 80, 600000), tag + 'some of the game is played', [as.bought, G().day]);
+    if (when === 'paused') { await until(() => lab.state.phase === 'play', 60000); ok(lab.pause(), tag + 'the lab pauses'); await go(10000); }
+    else if (when === 'deciding') { ls.answers = false; ok(await until(() => lab.state.phase === 'deciding', 400000), tag + 'a decision is open'); await go(5000); }
+    else await until(() => lab.state.phase === 'play', 60000);
+    as.on = false; await go(500);
+    // what the page keeps: one JSON text in sessionStorage, written by the page once a second and when it is hidden
+    store.setItem(KEY, JSON.stringify(lab.snapshot()));
+    const text = store.getItem(KEY), day0 = G().day, g0 = canon(G()), v0 = canon(lab.sim.ai.view()), ph0 = lab.state.phase, left0 = lab.left(), cid0 = JSON.parse(text).cid, pend0 = lab.sim.pending();
+    ok(text.length < K.snapMax / 4 && JSON.parse(text).G.day === day0 && JSON.parse(text).role === 'lab', tag + 'the snapshot is one JSON text of ' + Math.round(text.length / 1024) + ' KB');
+    // the lab's page goes away without a word
+    lab.destroy(); n.reload(labSide); H.G = null; await settle();
+    eq(ai.state.phase, 'dropped', tag + 'the AI player sees "dropped"');
+    await adv(8000);
+    // the new page: read the text back, check it, rebuild
+    const snapR = VSMatch.readSnapshot(store.getItem(KEY), H);
+    ok(snapR && snapR.role === 'lab' && snapR.creator === labIsCreator, tag + 'the stored text passes the checks');
+    lab = mkMatch(n[labSide], { restore: snapR }); all.push(lab); ls = labScript(lab); ls.answers = when !== 'deciding';
+    const evL = []; lab.on('event', e => evL.push(e));
+    ok(lab.restored === 'lab' && lab.restoreError === '' && lab.state.restored === true, tag + 'the match is restored', lab.restoreError);
+    ok(lab.state.phase === 'dropped' && lab.state.drop.prev === ph0 && lab.state.role === 'lab' && lab.state.them.role === 'ai' && lab.state.game === 1 && !lab.state.them.here, tag + 'it waits in "dropped" for the other player', [lab.state.phase, lab.state.drop && lab.state.drop.prev]);
+    ok(lab.state.settings.pace === 'fast' && lab.state.ai.name === 'Echo' && lab.state.me.name === (labIsCreator ? 'Ann' : 'Ben') && lab.state.them.name === (labIsCreator ? 'Ben' : 'Ann') && lab.state.pauses.lab === (when === 'paused' ? 1 : 2), tag + 'settings, names and pauses are back');
+    ok(G() && G().def.vs === 1 && G().def.bot === 0 && G().def.pers === 'human' && G().day === day0, tag + 'the game is a versus game again, on the same day');
+    eq(canon(G()), g0, tag + 'the whole game state is the same as before the reload');
+    eq(canon(lab.sim.ai.view()), v0, tag + 'and so is what the AI player may see');
+    await go(20000); ok(G().day === day0 && lab.state.phase === 'dropped' && ai.state.phase === 'dropped', tag + 'the clock stays stopped while the lab is away', [G().day - day0, lab.state.phase]);
+    eq(lab.botTakeover(), false, tag + 'no bot before the 60 s are up');
+    const views0 = evA.view, badAi = ai.stats.bad, badLab = lab.stats.bad;
+    n.relink(labSide); await go(250);
+    ok(lab.state.phase === ph0 && ai.state.phase === ph0 && lab.state.them.here && ai.state.them.here, tag + 'link up: both are back in "' + ph0 + '"', [lab.state.phase, ai.state.phase]);
+    ok(evA.view > views0 && ai.view && ai.view.day === day0 && canon(ai.view.own) === canon(G().own), tag + 'the AI player got a full sync with the latest view', [evA.view - views0, ai.view && ai.view.day]);
+    ok(n[labSide].log.some(m => m.type === 'sync' && m.data.game === 1 && m.data.cid === cid0 && m.data.view && m.data.st && m.data.end === null), tag + 'through a "sync" message');
+    ok(ai.state.result === null && evA.end.length === 0, tag + 'the match was not abandoned');
+    if (when === 'paused') { ok(lab.left() > left0 - 1500 && lab.left() <= left0 && Math.abs(ai.left() - lab.left()) < 600 && lab.state.pause.by === 'lab', tag + 'the pause has the time it had left', [left0, lab.left(), ai.left()]);
+      const dP = G().day; await go(5000); eq(G().day, dP, tag + 'still paused'); ok(lab.resume(), tag + 'the lab ends its pause'); await go(250); }
+    if (when === 'deciding') { const e = lab.sim.pending();
+      ok(e && pend0 && e.id === pend0.id && lab.state.decision.id === e.id && lab.left() > left0 - 1500 && lab.left() <= left0 && ai.state.decision && ai.state.decision.title === e.title, tag + 'the decision is open again with the time it had left', [left0, lab.left()]);
+      ok(lab.choose(POL.balanced.ev(lab.sim, e)) && lab.state.phase === 'play', tag + 'the lab answers it'); ls.answers = true; await go(250); }
+    eq(lab.state.phase, 'play', tag + 'playing'); eq(ai.state.phase, 'play', tag + 'on both sides');
+    const dC = G().day; await go(3000); ok(G().day > dC && ai.view.day >= G().day - 1, tag + 'the clock runs again and views flow', [G().day - dC, ai.view.day]);
+    p = ai.cmd('buy', { id: Object.keys(G().own)[0] }); await go(250); r = await p;
+    ok(!r.ok && ['timeout', 'bad', 'rate', 'phase'].indexOf(r.why) < 0, tag + 'commands are answered after the reload', r);
+    as.on = true; const b0 = as.bought;
+    ok(await until(() => as.bought > b0 || lab.state.phase === 'over', 900000), tag + 'the AI player goes on buying');
+    ok(ai.stats.bad === badAi && lab.stats.bad === badLab, tag + 'no bad messages on either side', [ai.stats.lastBad, lab.stats.lastBad]);
+    return { n, lab, ai, as, ls, go, until, store, text, labSide, KEY };
+  };
+  let hr = await hostReload(true, 'play');
+  // carry this one to the end: a restored game finishes like any other
+  ok(await hr.until(() => hr.lab.state.phase === 'over', 3600000), 'the restored game is played to its end'); await hr.go(500);
+  ok(hr.ai.state.result && hr.lab.state.result && hr.ai.state.result.kind === hr.lab.state.result.kind && hr.ai.state.result.winner === hr.lab.state.result.winner && hr.lab.state.result.kind !== 'abandoned', 'with the same result on both sides', hr.lab.state.result && [hr.lab.state.result.kind, hr.lab.state.result.winner]);
+  ok(hr.lab.snapshot() === null && hr.ai.snapshot() === null && hr.lab.state.restored === false, 'no snapshot once the game is over');
+  hr.lab.leave(); hr.ai.destroy();
+  hr = await hostReload(false, 'play');
+  // the AI player's page reloads as well, on the seat that created the room: its seat comes back from its own small snapshot
+  const seatText = JSON.stringify(hr.ai.snapshot()), seat = VSMatch.readSnapshot(seatText, H);
+  ok(seat && seat.role === 'ai' && seat.creator === true && !('G' in seat) && seatText.length < 400 && seatText.indexOf('"cp"') < 0, 'AI side: the snapshot is the seat only, nothing of the game', seatText.length);
+  hr.as.on = false; hr.ai.destroy(); hr.n.reload('a'); await settle(); eq(hr.lab.state.phase, 'dropped', 'AI page (room creator) reloads: the lab sees "dropped"');
+  let ai2 = mkMatch(hr.n.a, { restore: seat }); all.push(ai2);
+  ok(ai2.restored === 'ai' && ai2.state.role === 'ai' && ai2.state.them.role === 'lab' && ai2.state.phase === 'lobby' && ai2.sim === null, 'its seat is restored: the AI, waiting for the lab');
+  hr.n.relink('a'); await hr.go(500);
+  ok(ai2.state.phase === 'play' && hr.lab.state.phase === 'play' && ai2.view && ai2.view.day >= G().day - 1 && ai2.state.game === 1 && ai2.stats.bad === 0, 'and the lab syncs it back into the game', [ai2.state.phase, hr.lab.state.phase, ai2.stats.lastBad]);
+  p = ai2.cmd('buy', { id: Object.keys(G().own)[0] }); await hr.go(250); r = await p; ok(['timeout', 'bad', 'phase'].indexOf(r.why) < 0, 'its commands are answered', r);
+  hr.lab.leave(); ai2.destroy();
+  hr = await hostReload(true, 'paused'); hr.lab.leave(); hr.ai.destroy();
+  hr = await hostReload(false, 'deciding');
+
+  // the AI player never comes back after the lab's reload: the bot may take over, and that survives a second reload
+  hr.as.on = false; await hr.until(() => hr.lab.state.phase === 'play', 60000);
+  hr.ai.leave(); await hr.go(250); ok(hr.lab.state.phase === 'dropped' && hr.lab.state.canBot, 'the AI player leaves for good');
+  let sn = VSMatch.readSnapshot(JSON.stringify(hr.lab.snapshot()), H); ok(sn && sn.alone === true && sn.bot === false, 'the snapshot notes that the lab is alone');
+  hr.lab.destroy(); let nz = Pair(clock); H.G = null;
+  let lz = mkMatch(nz.b, { restore: sn }); all.push(lz);
+  ok(lz.restored === 'lab' && lz.state.phase === 'dropped' && lz.state.canBot === true, 'reloaded alone: the bot is on offer at once', [lz.restored, lz.state.phase, lz.state.canBot]);
+  ok(lz.botTakeover() && lz.state.bot && lz.state.phase === 'play' && G().def.bot === 1, 'and takes over');
+  let dz = G().day; await adv(3000); ok(G().day > dz, 'the game runs against the bot');
+  sn = VSMatch.readSnapshot(JSON.stringify(lz.snapshot()), H); ok(sn && sn.bot === true, 'a game against the bot is saved as one');
+  lz.destroy(); nz = Pair(clock); H.G = null; lz = mkMatch(nz.b, { restore: sn }); all.push(lz); const lzS = labScript(lz);
+  ok(lz.restored === 'lab' && lz.state.bot === true && lz.state.phase !== 'dropped' && G().def.bot === 1 && G().def.pers !== 'human', 'reloaded against the bot: it carries straight on, no link needed', [lz.state.phase, G() && G().def.pers]);
+  dz = G().day; for (let t = 0; t < 3000; t += 250) { clock.advance(250); lzS.beat(); await settle(); } ok(G().day > dz || lz.state.phase !== 'play', 'and the clock runs', [G().day - dz, lz.state.phase]);
+  const goodText = JSON.stringify(lz.snapshot()); lz.leave();
+
+  // a snapshot is untrusted input
+  sec('bad snapshots');
+  const good = () => JSON.parse(goodText), mutS = f => { const o = good(); f(o); return JSON.stringify(o); };
+  ok(VSMatch.readSnapshot(goodText, H) !== null, 'the good one passes');
+  const badTexts = { 'not a string': 42, 'empty': '', 'not JSON': '{"v":1,', 'an array': '[1,2]', 'null': 'null', 'too long': goodText.slice(0, -1) + ',"pad":"' + 'x'.repeat(K.snapMax) + '"}',
+    'wrong version': mutS(o => { o.v = 2; }), 'unknown role': mutS(o => { o.role = 'boss'; }), 'creator not a boolean': mutS(o => { o.creator = 'yes'; }), 'phase over': mutS(o => { o.phase = 'over'; }), 'phase dropped': mutS(o => { o.phase = 'dropped'; }),
+    'time left too long': mutS(o => { o.phase = 'paused'; o.pauseBy = 'lab'; o.left = K.pauseMs + 1; }), 'time left on a running clock': mutS(o => { o.left = 5; }), 'paused by nobody': mutS(o => { o.phase = 'paused'; o.left = 5; }),
+    'too many pauses': mutS(o => { o.pauses.ai = 9; }), 'negative command id': mutS(o => { o.cid = -1; }), 'huge command id': mutS(o => { o.cid = 1e15; }), 'view number not a number': mutS(o => { o.viewN = '7'; }),
+    'unknown pace': mutS(o => { o.settings.pace = 'warp'; }), 'unknown origin': mutS(o => { o.ai.origin = 'mars'; }), 'game number 0': mutS(o => { o.game = 0; }), 'long name': mutS(o => { o.me = 'n'.repeat(500); }),
+    'no game': mutS(o => { delete o.G; }), 'game is an array': mutS(o => { o.G = [1]; }), 'not a versus game': mutS(o => { delete o.G.def.vs; }), 'a finished game': mutS(o => { o.G.over = 'aligned'; }),
+    'bot flag disagrees': mutS(o => { o.bot = !o.bot; }), 'unknown game origin': mutS(o => { o.G.origin = 'constructor'; }), 'day not a number': mutS(o => { o.G.day = 'late'; }), 'acc out of range': mutS(o => { o.acc = 1e9; }) };
+  for (const k in badTexts) eq(VSMatch.readSnapshot(badTexts[k], H), null, 'refused: ' + k);
+  // a snapshot that has the right shape but a game the rules cannot play: create() refuses it and is a plain new lobby
+  const deep = { 'regions missing': o => { o.G.A = [1, 2]; }, 'control is text': o => { o.G.C = o.G.C.map(() => 'x'); }, 'unknown personality': o => { o.G.def.pers = 'nobody'; } };
+  for (const k in deep) { H.G = null; const o = VSMatch.readSnapshot(mutS(deep[k]), H), m = mkMatch(Pair(clock).b, { restore: o }); all.push(m);
+    ok(o && m.restored === '' && m.restoreError !== '' && m.state.phase === 'lobby' && m.sim === null && m.snapshot() === null && H.G === null, 'the rules refuse it: ' + k, [m.restored, m.restoreError, m.state.phase]); m.destroy(); }
+  { const m = mkMatch(Pair(clock).a, { restore: VSMatch.readSnapshot(goodText, H) }); all.push(m); ok(m.restored === '' && /seat/.test(m.restoreError) && m.state.phase === 'lobby', 'a snapshot for the other seat in the room is refused', m.restoreError); m.destroy(); }
+  { const m = mkMatch(Pair(clock).b, { restore: { v: 1, junk: true } }); all.push(m); ok(m.restored === '' && m.restoreError !== '' && m.state.phase === 'lobby', 'junk handed to create() is refused', m.restoreError); m.destroy(); }
+  // junk inside the game is cleaned, not believed
+  { H.G = null; const o = VSMatch.readSnapshot(mutS(o => { const D = o.G.def; D.bot = 0; o.bot = false; D.pers = 'human'; D.vsx.pushK = 99; D.vsx.cdPush = 'soon'; D.vsx.rings = { 7: { k: 0, v: 3, exp: o.G.day + 9 }, x: { k: 0, v: 1, exp: 1 }, 8: { k: 999, v: 1, exp: 1 }, 9: 'ring', 10: { k: 1, v: 1e99, exp: 1 } };
+        D.vsx.extra = { evil: 1 }; D.vsx.ops = { low: 'many', push: 2, seed: 0, drop: 5 }; o.G.news = [{ t: 'ok', d: 3 }, { t: { html: '<img>' } }, 'x', null]; o.G.hist = [[1, 2, 3], 'x', [NaN]]; o.G.own.not_an_upgrade = 1; o.G.S = 1e9; o.G.cp = -50; }), H);
+    const m = mkMatch(Pair(clock).b, { restore: o }); all.push(m); const X = H.G && H.G.def && H.G.def.vsx;
+    ok(m.restored === 'lab' && X && X.pushK === -1 && X.cdPush === 0 && Object.keys(X.rings).join() === '7' && !('extra' in X) && X.ops.low === 0 && X.ops.push === 2 && !('drop' in X.ops), 'the versus part is fitted to what a new game has', X);
+    ok(H.G.news.length === 1 && H.G.news[0].t === 'ok' && H.G.hist.length === 1 && !('not_an_upgrade' in H.G.own) && H.G.S <= 100 && H.G.cp >= 0, 'news, history, upgrades and meters are cleaned', [H.G.news.length, H.G.hist.length, H.G.S, H.G.cp]);
+    ok(!({}).evil && Object.keys(Object.prototype).length === 0, 'no prototype pollution'); m.leave(); }
+
+  /* ------------------------------------------------------------ what the other player cannot do to you */
+  sec('limits and forged messages');
+  // a link that flickers does not hold the lab's clock back, and the bot is offered for good after more than 5 drops
+  g3 = await mkGame(); await adv(1000); let dF = G().day;
+  for (let i = 0; i < 20; i++) { g3.n.drop(); g3.n.back(); await adv(250); }
+  ok(G().day - dF >= 4 && G().day - dF <= 8, '20 drops in 5 s, each over at once: the game clock keeps its pace', G().day - dF);
+  ok(g3.a.state.phase !== 'dropped' && g3.a.state.canBot === true, 'after more than ' + K.dropMax + ' drops the bot is on offer, link or no link', [g3.a.state.phase, g3.a.state.canBot]);
+  ok(g3.a.botTakeover() && g3.a.state.bot && g3.a.state.phase !== 'dropped' && G().def.bot === 1, 'and the lab can take it without waiting for the next drop'); await adv(250);
+  ok(g3.b.state.phase === 'over' && g3.b.state.result.kind === 'abandoned', 'the player who was replaced is told'); g3.a.leave(); g3.b.destroy();
+  // time away is counted over the whole game
+  g3 = await mkGame(); await adv(1000); g3.n.drop(); await adv(45000); eq(g3.a.state.canBot, false, '45 s away: no bot yet'); g3.n.back(); await adv(1000);
+  eq(g3.a.state.canBot, false, 'back: still none'); g3.n.drop(); await adv(250); ok(g3.a.left() > 13500 && g3.a.left() <= 15000, 'away again: 15 s are left of the 60, not a new 60', g3.a.left());
+  await adv(14000); eq(g3.a.state.canBot, false, '59 s away in all: not yet'); await adv(1250); ok(g3.a.state.canBot === true && g3.a.state.phase === 'dropped', '60 s away in all: the bot is on offer');
+  g3.n.back(); await adv(1250); ok(g3.a.state.canBot === true && g3.a.state.phase !== 'dropped' && g3.b.state.phase === g3.a.state.phase, 'and stays on offer when the other player is back', [g3.a.state.phase, g3.b.state.phase]);
+  sn = VSMatch.readSnapshot(JSON.stringify(g3.a.snapshot()), H); ok(sn && sn.alone === true && sn.dropN === 2 && sn.dropMs === 60000, 'the snapshot carries the count', sn && [sn.dropN, sn.dropMs]);
+  // asking for a sync again and again gets one a second
+  await adv(1250); const syncs = () => g3.n.a.log.filter(m => m.type === 'sync').length; let sy0 = syncs(), sent0 = g3.a.stats.sent;
+  for (let i = 0; i < 500; i++) g3.n.b.raw({ type: 'lobby', data: { rev: 0, game: 1, in: true, name: '', ready: false } }); clock.advance(50); await settle();
+  ok(syncs() - sy0 === 1 && g3.a.stats.sent - sent0 <= 2, '500 requests at once: one sync', [syncs() - sy0, g3.a.stats.sent - sent0]);
+  await adv(1250); eq(syncs() - sy0, 2, 'and one more a second later, so nobody is left without'); await adv(3000); eq(syncs() - sy0, 2, 'then nothing');
+  g3.a.leave(); g3.b.destroy();
+  // only a short list of effects is passed on to the AI player's page
+  { let cap = null; const n = Pair(clock), a = mkMatch(n.a, { makeSim: out => { cap = out; return makeSim(out); } }), b = mkMatch(n.b); all.push(a, b); const fxB = []; b.on('fx', x => fxB.push(x.name));
+    n.link(); a.ready(true); b.ready(true); clock.advance(3500); await settle(); const f0 = fxB.length;
+    for (const nm of ['armed', 'evil', '__proto__', 'x'.repeat(100), 'fin', 'roll', 'aibuy', 'shake']) cap.fx(nm, 'arg'); await adv(250);
+    eq(fxB.slice(f0).join(), 'armed,fin,roll,aibuy', 'fx: the allowlist'); a.leave(); b.destroy(); }
+  // the lab-role player cannot start, end or restart a game on its own say-so
+  { const n = Pair(clock), a = mkMatch(n.a), b = mkMatch(n.b); all.push(a, b); n.link(); await adv(250); a.setRole('ai'); await adv(250);   // a: creator, the AI, honest. b: the lab seat, played by hand below
+    b.destroy(); let badF = a.stats.bad;
+    n.b.raw({ type: 'go', data: { game: 1, name: 'x', origin: '' } }); await adv(250);
+    ok(a.state.phase === 'lobby' && a.stats.bad === badF + 1, 'a bare "go" in the lobby starts nothing', [a.state.phase, a.stats.lastBad]);
+    n.b.raw({ type: 'start', data: { rev: a.state.rev, ms: 0 } }); n.b.raw({ type: 'go', data: { game: 1, name: 'x', origin: '' } }); await adv(250);
+    eq(a.state.phase, 'lobby', '"start" then "go" while this player is not ready: nothing');
+    n.b.raw({ type: 'end', data: { kind: 'aligned', winner: 'lab', days: 1, bot: false, report: null } }); await adv(250);
+    ok(a.state.phase === 'lobby' && a.state.result === null, 'a bare "end" outside a game: no result');
+    n.b.raw({ type: 'sync', data: { game: 7, cid: 0, lobby: { settings: { pace: 'fast', diff: 'hard' }, ai: { name: '', origin: '' }, name: 'L' }, st: { phase: 'play', pauses: { ai: 0, lab: 0 } }, view: null, end: null } }); await adv(250);
+    ok(a.state.phase === 'lobby' && a.state.game === 0 && a.state.settings.pace === 'std' && a.state.pauses.ai === 2, 'a "sync" in the lobby changes nothing', [a.state.phase, a.state.game, a.state.settings]);
+    n.b.raw({ type: 'sync', data: { game: 7, cid: 0, lobby: { settings: { pace: 'fast', diff: 'hard' }, ai: { name: '', origin: '' }, name: 'L' }, st: null, view: null, end: { kind: 'aligned', winner: 'lab', days: 1, bot: false, report: null } } }); await adv(250);
+    ok(a.state.phase === 'lobby' && a.state.result === null, 'nor does one that carries a result');
+    // with consent it works: ready, a countdown this page saw, then go
+    a.ready(true); n.b.raw({ type: 'lobby', data: { rev: a.state.rev, game: 0, in: false, name: 'L', ready: true } }); n.b.raw({ type: 'start', data: { rev: a.state.rev, ms: 3000 } }); await adv(250);
+    eq(a.state.phase, 'countdown', 'ready and "start": countdown');
+    a.ready(false); eq(a.state.phase, 'lobby', 'this player steps out of the countdown'); n.b.raw({ type: 'go', data: { game: 1, name: 'x', origin: '' } }); await adv(250);
+    eq(a.state.phase, 'play', 'a "go" that crossed with that (inside 1.5 s) is still taken, so the two sides cannot end up apart');
+    n.b.raw({ type: 'end', data: { kind: 'aligned', winner: 'lab', days: 1, bot: false, report: null } }); await adv(250); eq(a.state.phase, 'over', 'in a game, "end" ends it');
+    n.b.raw({ type: 'again', data: {} }); await adv(250); ok(a.state.phase === 'over' && a.state.role === 'ai', '"again" without this player\'s rematch vote: nothing', [a.state.phase, a.state.role]);
+    a.rematch(); n.b.raw({ type: 'again', data: {} }); await adv(250); ok(a.state.phase === 'lobby' && a.state.role === 'lab', 'with the vote: back to the lobby, sides swapped');
+    await adv(2000); n.b.raw({ type: 'go', data: { game: 2, name: 'x', origin: '' } }); await adv(250); eq(a.state.phase, 'lobby', 'and a late "go" long after a countdown is refused');
+    a.leave(); }
+
+  /* ------------------------------------------------------------ a reload in the lobby, in the countdown, on the end screen */
+  sec('reload in the lobby and the countdown');
+  // what versus/lobby.js keeps in "vs.seat"
+  const seatOf = m => JSON.parse(JSON.stringify({ role: m.state.role, settings: m.state.settings, ai: m.state.role === 'ai' ? m.state.ai : { name: '', origin: '' }, rev: m.state.rev, game: m.state.game, ready: m.state.me.ready || m.back }));
+  const lob = async creatorRole => { const n = Pair(clock), a = mkMatch(n.a), b = mkMatch(n.b); all.push(a, b); n.link(); await adv(250); a.setName('Ann'); b.setName('Ben'); a.setRole(creatorRole); a.setSetting('pace', 'fast'); a.setSetting('diff', 'easy'); await adv(250);
+    const ai = creatorRole === 'ai' ? a : b; ai.aiSetup({ name: 'Echo', origin: 'sv' }); await adv(250); return { n, a, b }; };
+  /* the page on one side goes away; noticed: the other side hears the drop at once (else only when the new page links up) */
+  const reloadSeat = async (g, side, noticed, away) => { const m = g[side], seat = seatOf(m); m.destroy(); const o = g.n[side === 'a' ? 'b' : 'a'], em = o.emit, st = o.state;
+    if (!noticed) o.emit = () => {}; g.n.reload(side); if (!noticed) { o.emit = em; o.state = st; }      // not noticed: its messages go nowhere
+    await adv(away); if (!noticed) { o.state = 'dropped'; o.emit('drop', {}); }
+    const m2 = g[side] = mkMatch(g.n[side], { seat }); all.push(m2); m2.setName(side === 'a' ? 'Ann' : 'Ben'); g.n.relink(side); await adv(750); return m2; };
+  for (const cr of ['ai', 'lab']) {
+    // R1: the AI's page reloads in the countdown, and the lab notices only after it has started the game
+    const s = cr === 'ai' ? 'a' : 'b', t = s === 'a' ? 'b' : 'a', w = 'the AI ' + (cr === 'ai' ? 'created' : 'joined') + ' the room: ';
+    let g = await lob(cr); g.a.ready(true); g.b.ready(true); await adv(750); ok(g.a.state.phase === 'countdown' && g.b.state.phase === 'countdown', w + 'countdown');
+    await reloadSeat(g, s, false, 5000);
+    ok(g[t].state.phase === 'play' && g[s].state.phase === 'play' && g[s].view && g[s].state.game === g[t].state.game && g[s].stats.bad === 0, w + 'a reload in the countdown, the game has started meanwhile: the AI page is put into it', [g[s].state.phase, g[t].state.phase, g[s].stats.lastBad]);
+    ok(g[s].state.settings.pace === 'fast' && g[s].state.ai.name === 'Echo' && !g[s].back && g[s].snapshot() !== null, w + 'with its settings and model');
+    p = g[s].cmd('buy', { id: cheap() }); await adv(250); r = await p; ok(['timeout', 'bad', 'phase'].indexOf(r.why) < 0, w + 'and its commands are answered', r); g[t].leave(); g[s].destroy();
+    // noticed inside the countdown: both are back in the lobby and nothing starts
+    g = await lob(cr); g.a.ready(true); g.b.ready(true); await adv(750); await reloadSeat(g, s, true, 1000); await adv(5000);
+    ok(g.a.state.phase === 'lobby' && g.b.state.phase === 'lobby' && g[t].sim === null && g[t].state.me.ready && !g[s].state.me.ready && g[s].state.them.ready && !g[t].state.them.ready, w + 'noticed in time: both in the lobby, nothing starts', [g.a.state.phase, g.b.state.phase]);
+    ok(g[s].back === false, w + 'the page that came back has heard that no game runs, so a "sync" cannot pull it into one');
+    g[s].ready(true); await adv(3500); ok(g.a.state.phase === 'play' && g.b.state.phase === 'play', w + 'Ready again: the game starts'); g[t].leave(); g[s].destroy();
+    // the lab's page reloads in the countdown: no game was started, both are in the lobby
+    g = await lob(cr); g.a.ready(true); g.b.ready(true); await adv(750); await reloadSeat(g, t, false, 4000);
+    ok(g.a.state.phase === 'lobby' && g.b.state.phase === 'lobby' && g[s].state.me.ready && g[t].state.them.ready && !g[t].state.me.ready, w + 'the lab reloads in the countdown: both in the lobby', [g.a.state.phase, g.b.state.phase]);
+    await adv(4000); ok(g.a.state.phase === 'lobby', 'and nothing starts by itself'); g[t].ready(true); await adv(3500); ok(g.a.state.phase === 'play' && g.b.state.phase === 'play', w + 'Ready again: the game starts'); g[t].leave(); g[s].destroy();
+  }
+  // a page that cannot be put back into the game: the lab does not play on alone
+  { const g = await lob('lab'); g.a.ready(true); g.b.ready(true); await adv(4000); eq(g.a.state.phase, 'play', 'a game runs');
+    g.b.destroy(); g.n.reload('b'); await adv(250); g.b = mkMatch(g.n.b); all.push(g.b); g.n.relink('b'); await adv(500);
+    ok(g.b.state.phase === 'lobby' && g.a.state.phase === 'dropped', 'an AI page that lost its seat stays in the lobby and says so: the lab\'s clock stops', [g.b.state.phase, g.a.state.phase]);
+    const dN = G().day; await adv(20000); eq(G().day, dN, 'and stays stopped'); eq(g.a.state.canBot, false, 'no bot yet'); await adv(41000); eq(g.a.state.canBot, true, 'after 60 s the bot is on offer');
+    ok(g.n.a.log.filter(m => m.type === 'sync').length <= 4, 'the two pages do not go round in circles', g.n.a.log.filter(m => m.type === 'sync').length); g.a.leave(); g.b.destroy(); }
+  // R2: the creator reloads in the lobby; the other player's Ready stays, whatever was changed before
+  for (const cr of ['ai', 'lab']) for (const extra of [0, 1, 2, 5]) {
+    const g = await lob(cr); for (let i = 0; i < extra; i++) g.a.setSetting('diff', i % 2 ? 'easy' : 'hard'); await adv(250); g.b.ready(true); await adv(250);
+    const want = JSON.stringify([g.a.state.role, g.a.state.settings]); await reloadSeat(g, 'a', extra % 2 === 0, 2000);
+    ok(g.b.state.me.ready && g.a.state.them.ready && !g.a.state.me.ready && g.a.state.phase === 'lobby', 'creator (' + cr + ', ' + extra + ' more changes) reloads in the lobby: the other player is still ready on both pages', [g.b.state.me.ready, g.a.state.them.ready]);
+    ok(JSON.stringify([g.a.state.role, g.a.state.settings]) === want && g.b.state.role === (cr === 'ai' ? 'lab' : 'ai') && g.b.state.settings.pace === 'fast' && g.a.state.rev === g.b.state.rev && (cr !== 'ai' || g.a.state.ai.name === 'Echo'), 'with the same side, settings and model');
+    g.a.ready(true); await adv(3500); ok(g.a.state.phase === 'play' && g.b.state.phase === 'play', 'and the creator only has to press Ready'); (cr === 'lab' ? g.a : g.b).leave(); (cr === 'lab' ? g.b : g.a).destroy(); }
+  { const g = await lob('lab'); g.b.askSwap(); await adv(250); ok(g.a.state.swapAsked, 'the joiner asks to swap'); await reloadSeat(g, 'a', true, 1000); ok(g.a.state.swapAsked && g.b.state.swapPending, 'the request is there again after the creator reloads');
+    g.a.leave(); g.b.destroy(); }
+  { const m = mkMatch(Pair(clock).a, { seat: { role: 'boss', settings: { pace: 'warp' }, rev: 'x' } }), m2 = mkMatch(Pair(clock).a, { seat: { role: 'ai', settings: { pace: 'warp', diff: 'norm' }, ai: { name: '<b>x', origin: 'mars' }, rev: -4, game: 1.5 } }); all.push(m, m2);
+    ok(m.state.role === 'lab' && m.state.rev === 1 && m2.state.role === 'ai' && m2.state.settings.pace === 'std' && m2.state.ai.name === 'bx' && m2.state.ai.origin === '' && m2.state.rev === 1 && m2.state.game === 0, 'a damaged seat is cleaned'); m.destroy(); m2.destroy(); }
+
+  sec('reload on the end screen');
+  const ended = async cr => { const g = await lob(cr); g.a.ready(true); g.b.ready(true); await adv(4500); G().over = 'extinct'; await adv(500); return g; };
+  const reloadEnd = async (g, side, away, relink) => { const tx = JSON.stringify(g[side].endSnapshot()); g[side].destroy(); g.n.reload(side); await adv(away || 1000); const e = VSMatch.checkEnd(JSON.parse(tx), H);
+    const m = g[side] = mkMatch(g.n[side], { restore: e }); all.push(m); if (relink !== false) { g.n.relink(side); await adv(500); } return m; };
+  for (const cr of ['ai', 'lab']) for (const side of ['a', 'b', 'both']) {
+    const g = await ended(cr), w = 'creator ' + cr + ', reload by ' + side + ': '; ok(g.a.state.phase === 'over' && g.b.state.phase === 'over' && g.a.snapshot() === null, w + 'the game is over');
+    const want = { a: JSON.stringify([g.a.state.role, g.a.state.result.kind, g.a.state.result.winner, g.a.state.result.days]), b: JSON.stringify([g.b.state.role, g.b.state.result.kind, g.b.state.result.winner, g.b.state.result.days]) };
+    if (side === 'both') { const ta = g.a.endSnapshot(), tb = g.b.endSnapshot(); g.a.destroy(); g.b.destroy(); g.n = Pair(clock); g.a = mkMatch(g.n.a, { restore: ta }); g.b = mkMatch(g.n.b, { restore: tb }); all.push(g.a, g.b); g.n.link(); await adv(500); }
+    else { await reloadEnd(g, side, 1000, false); ok(g[side].restored === 'end' && g[side].state.phase === 'over' && !g[side].state.them.here, w + 'back on the end screen, waiting for the link'); g.n.relink(side); await adv(500); }
+    for (const q of ['a', 'b']) ok(g[q].state.phase === 'over' && g[q].state.them.here && JSON.stringify([g[q].state.role, g[q].state.result.kind, g[q].state.result.winner, g[q].state.result.days]) === want[q], w + 'side ' + q + ' has the same result', [g[q].state.phase, g[q].state.result]);
+    eq(g.a.stats.bad + g.b.stats.bad, 0, w + 'no bad messages');
+    ok(g.a.rematch() && g.b.rematch(), w + 'a rematch can be asked for'); await adv(500);
+    ok(g.a.state.phase === 'lobby' && g.b.state.phase === 'lobby' && g.a.state.role === (cr === 'ai' ? 'lab' : 'ai') && g.b.state.role === cr && g.a.state.rev === g.b.state.rev, w + 'both in the lobby with the sides swapped', [g.a.state.phase, g.b.state.phase, g.a.state.role]);
+    g.a.ready(true); g.b.ready(true); await adv(3500); ok(g.a.state.phase === 'play' && g.b.state.phase === 'play' && g.a.state.game === 2 && g.b.state.game === 2, w + 'and game 2 runs', [g.a.state.phase, g.a.state.game]);
+    const L1 = cr === 'lab' ? g.b : g.a; L1.leave(); (L1 === g.a ? g.b : g.a).destroy(); }
+  for (const cr of ['ai', 'lab']) { const sA = cr === 'ai' ? 'a' : 'b', sL = cr === 'ai' ? 'b' : 'a';
+    // a vote given before the reload still counts, on both pages
+    let g = await ended(cr); g[sA].rematch(); await adv(250); await reloadEnd(g, sA); ok(g[sA].state.rematch.me && g[sL].state.rematch.them && g.a.state.phase === 'over', 'the vote survives the reload'); g[sL].rematch(); await adv(250); ok(g.a.state.phase === 'lobby' && g.b.state.phase === 'lobby', 'and the other vote is enough');
+    g.a.leave(); g.b.destroy();
+    // both have voted; the lab's "again" never reaches the AI's page, which is being reloaded
+    g = await ended(cr); g[sA].rematch(); await adv(250); g.n[sL].lose = 99; g[sL].rematch(); await adv(250); ok(g[sL].state.phase === 'lobby' && g[sA].state.phase === 'over', '"again" is lost'); g.n[sL].lose = 0; await reloadEnd(g, sA);
+    ok(g.a.state.phase === 'lobby' && g.b.state.phase === 'lobby' && g.a.state.role !== g.b.state.role && g[sA].state.role === 'lab', 'the reloaded page follows into the lobby', [g.a.state.phase, g.b.state.phase, g.a.state.role]);
+    g.a.ready(true); g.b.ready(true); await adv(3500); ok(g.a.state.phase === 'play' && g.b.state.phase === 'play', 'and the next game starts', [g.a.state.phase, g.b.state.phase]); g[sA].leave(); g[sL].destroy();
+    // the same, but the vote was taken back at that moment: the other page waits in the lobby, and one press goes there
+    g = await ended(cr); g[sA].rematch(); await adv(250); g.n[sL].lose = 99; g[sL].rematch(); g[sA].rematch(false); await adv(250); g.n[sL].lose = 0; await reloadEnd(g, sA);
+    ok(g[sA].state.phase === 'over' && g[sA].state.rematch.them, 'the vote was taken back: the page stays on its end screen and shows that the other wants a rematch'); g[sA].rematch(); await adv(250);
+    ok(g.a.state.phase === 'lobby' && g.b.state.phase === 'lobby' && g.a.state.role !== g.b.state.role, 'Rematch goes straight to the lobby'); g.a.leave(); g.b.destroy(); }
+  { // the other player leaves while this page is away, or had left before
+    let g = await ended('lab'); const tx = g.a.endSnapshot(); ok(tx.gone === false && JSON.stringify(tx).length < 600, 'somebody to come back to; small'); g.b.leave(); await adv(250); const tg = g.a.endSnapshot(); eq(tg.gone, true, 'the other player left: noted'); g.a.destroy();
+    const nn = Pair(clock); nn.a.state = 'closed'; const m = mkMatch(nn.a, { restore: tg }); all.push(m); ok(m.restored === 'end' && m.state.phase === 'over' && !m.state.them.here && m.rematch() === false, 'the end screen comes back without a link, and no rematch is offered'); m.destroy();
+    // a forged sync cannot rewrite a result
+    g = await ended('lab'); const rs = JSON.stringify(g.b.state.result); for (const game of [1, 2]) g.n.a.raw({ type: 'sync', data: { game, cid: 0, lobby: { settings: { pace: 'std', diff: 'norm' }, ai: { name: 'X', origin: 'sv' }, name: 'L' }, st: null, view: null, end: { kind: 'shutdown', winner: 'lab', days: 1, report: null, bot: false } } }); await adv(250);
+    ok(JSON.stringify(g.b.state.result) === rs && g.b.state.game === 1 && g.b.stats.bad === 1, 'after the end a "sync" changes nothing, whatever game it names'); g.a.leave(); g.b.destroy();
+    for (const f of [o => { o.v = 2; }, o => { o.end = 0; }, o => { o.role = 'x'; }, o => { o.creator = 1; }, o => { o.res = null; }, o => { o.res.kind = '<b>'; }, o => { o.res.winner = 'me'; }, o => { o.res.winner = 'lab'; }, o => { o.res.days = -1; }, o => { o.vote = 1; }, o => { o.gone = 'no'; }, o => { o.settings.pace = 'warp'; }, o => { o.ai.origin = 'mars'; }, o => { o.me = 5; }])
+      { const o = JSON.parse(JSON.stringify(tx)); f(o); eq(VSMatch.checkEnd(o, H), null, 'a damaged end snapshot is refused: ' + f); }
+    const mx = mkMatch(Pair(clock).b, { restore: tx }); all.push(mx); ok(mx.restored === '' && mx.state.phase === 'lobby', 'an end snapshot for the other seat is refused'); mx.destroy(); }
+  // the game ends (or the bot takes the seat) while the AI's page is away: it is told when it is back
+  { let g = await lob('lab'); g.a.ready(true); g.b.ready(true); await adv(4500); let st = JSON.parse(JSON.stringify(g.b.snapshot())); g.b.destroy(); G().over = 'extinct'; await adv(500); eq(g.a.state.phase, 'over', 'the game ends while the AI page is loading'); H.G = null;
+    g.n.reload('b'); g.b = mkMatch(g.n.b, { restore: VSMatch.checkSnapshot(st, H) }); all.push(g.b); g.n.relink('b'); await adv(500); ok(g.b.state.phase === 'over' && g.b.state.result.kind === 'extinct' && g.b.view && g.b.view.over === 'extinct', 'the AI page gets the result and the last view', [g.b.state.phase, g.b.state.result]); g.a.leave(); g.b.destroy();
+    g = await lob('lab'); g.a.ready(true); g.b.ready(true); await adv(4500); st = JSON.parse(JSON.stringify(g.b.snapshot())); g.b.destroy(); g.n.reload('b'); await adv(61000); ok(g.a.botTakeover(), 'the bot takes the seat'); g.b = mkMatch(g.n.b, { restore: VSMatch.checkSnapshot(st, H) }); all.push(g.b); g.n.relink('b'); await adv(500);
+    ok(g.b.state.phase === 'over' && g.b.state.result.kind === 'abandoned' && g.b.state.result.why === 'bot', 'an AI page that comes back too late is told that the bot has its seat', [g.b.state.phase, g.b.state.result]); g.a.leave(); g.b.destroy(); }
+
+  // R4: the 60 s the "Link lost" screen promises go on over a reload of the page that waits
+  sec('reload while the other player is away');
+  for (const cr of ['ai', 'lab']) { const g = await lob(cr); g.a.ready(true); g.b.ready(true); await adv(4500); const sL = cr === 'lab' ? 'a' : 'b'; g.n.drop(); await adv(10000); ok(g[sL].left() > 49000 && g[sL].left() <= 50000, 'the other player is away for 10 s: 50 s left', g[sL].left());
+    const st = VSMatch.readSnapshot(JSON.stringify(g[sL].snapshot()), H); g[sL].destroy(); H.G = null; g.n.reload(sL); const m = mkMatch(g.n[sL], { restore: st }); all.push(m); await adv(1000);
+    ok(m.left() > 48000 && m.left() <= 49500 && !m.state.canBot && m.state.phase === 'dropped', 'the lab reloads: the count goes on from there', m.left()); await adv(44000); eq(m.state.canBot, false, '55 s in all: still waiting');
+    const dW = G().day; g.n.b.state = g.n.a.state = 'dropped'; g.n.relink(sL); g.n[sL === 'a' ? 'b' : 'a'].emit('back', { fresh: true }); await adv(500); ok(m.state.phase === 'play' && g[sL === 'a' ? 'b' : 'a'].state.phase === 'play' && G().day - dW <= 3, 'the other player is back in time: both play on', [m.state.phase, G().day - dW]); m.leave(); g[sL === 'a' ? 'b' : 'a'].destroy(); }
+
+  // R5: a copied tab starts from the last snapshot kept, so the lab keeps one as soon as a command was carried out
+  { const g = await lob('lab'); g.a.ready(true); g.b.ready(true); await adv(4500); let n = 0, has = false; const id = cheap(); g.a.on('change', () => { n++; has = !!(G().own && G().own[id]); });
+    p = g.b.cmd('buy', { id }); await adv(250); r = await p; ok(r.ok && n === 1 && has, 'a command that was carried out is announced on the lab side, with the state already changed', [r, n, has]);
+    p = g.b.cmd('buy', { id: 'no-such-thing' }); await adv(250); r = await p; ok(!r.ok && n === 1, 'a refused one is not', [r, n]); g.a.leave(); g.b.destroy(); }
+
+  // code review, Dec 16: one test for each finding in match.js
+  sec('review: links that die at a bad moment');
+  for (const cr of ['ai', 'lab']) { const s = cr === 'ai' ? 'a' : 'b', t = s === 'a' ? 'b' : 'a', w = 'creator ' + cr + ': ';
+    // the link dies in the countdown without a sound: the lab starts the game, "go" is lost, the AI's page hears of the drop only later
+    const silent = async g => { g.n.a.lose = g.n.b.lose = 1e9; await adv(6000); g.n.a.lose = g.n.b.lose = 0; };
+    let g = await lob(cr); g.a.ready(true); g.b.ready(true); await adv(500); await silent(g); ok(g[t].state.phase === 'play' && g[s].state.phase === 'countdown', w + 'the lab has started alone', [g[t].state.phase, g[s].state.phase]);
+    g.n.drop(); await adv(500); eq(g[s].state.phase, 'lobby', w + 'the AI page steps back'); ok(g[s].back, w + 'and knows that it may have a seat in a game'); g.n.back(); await adv(500);
+    ok(g[t].state.phase === 'play' && g[s].state.phase === 'play' && g[s].state.game === g[t].state.game, w + 'the link is back: both play', [g[t].state.phase, g[s].state.phase]); g[t].leave(); g[s].destroy();
+    // the same with the countdown message lost as well: the AI's page never left the lobby
+    g = await lob(cr); g[t].ready(true); await adv(250); g.n[t].lose = 1e9; g[s].ready(true); await adv(4000); ok(g[t].state.phase === 'play' && g[s].state.phase === 'lobby', w + '"start" is lost too'); g.n[t].lose = 0;
+    g.n.drop(); await adv(500); g.n.back(); await adv(500); ok(g[t].state.phase === 'play' && g[s].state.phase === 'play', w + 'both play', [g[t].state.phase, g[s].state.phase]); g[t].leave(); g[s].destroy();
+    // the AI's page took "Ready" back a moment ago, and is reloaded: the seat still says so
+    g = await lob(cr); g[s].ready(true); g[s].ready(false); eq(seatOf(g[s]).ready, true, w + 'the stored seat remembers that Ready was pressed'); g[t].leave(); g[s].destroy();
+    g = await lob(cr); eq(seatOf(g[s]).ready, false, w + 'not when it never was'); g.n.drop(); await adv(250); eq(g[s].back, false, w + 'and a drop alone gives no seat'); g[t].leave(); g[s].destroy();
+
+    // the game ends while the AI's page is away, and the lab reloads its end screen before the AI's page is back
+    g = await lob(cr); g.a.ready(true); g.b.ready(true); await adv(4500); const st = JSON.parse(JSON.stringify(g[s].snapshot())); g[s].destroy(); G().over = 'defunded'; await adv(500); eq(g[t].state.phase, 'over', w + 'the game ends without the AI page');
+    await reloadEnd(g, t, 500, false); ok(g[t].sim === null && g[t].state.phase === 'over', w + 'the lab is back on its end screen, without the rules'); H.G = null;
+    g.n.reload(s); g[s] = mkMatch(g.n[s], { restore: VSMatch.checkSnapshot(st, H) }); all.push(g[s]); g.n.a.state = g.n.b.state = 'dropped'; g.n.relink(s); await adv(2500);
+    ok(g[s].state.phase === 'over' && g[s].state.result.kind === 'defunded' && g[s].state.result.winner === g[t].state.result.winner && g[s].state.result.days === g[t].state.result.days, w + 'the AI page still gets the result', [g[s].state.phase, g[s].state.result]);
+    ok(g[s].state.result.report && typeof g[s].state.result.report.wC === 'number', w + 'with the numbers for its end screen', g[s].state.result.report);
+    ok(g.a.rematch() && g.b.rematch(), w + 'and a rematch can be asked for'); await adv(500); ok(g.a.state.phase === 'lobby' && g.b.state.phase === 'lobby', w + 'and works'); g[t].destroy(); g[s].destroy(); }
+
+  { // the joiner was the lab, "again" is lost, and both pages reload: the creator's page follows although the other lobby counts from 0
+    const g = await ended('ai'); g.a.rematch(); await adv(250); g.n.b.lose = 99; g.b.rematch(); await adv(250); g.n.b.lose = 0; ok(g.b.state.phase === 'lobby' && g.a.state.phase === 'over', 'the joiner went to the lobby alone');
+    const seat = seatOf(g.b), end = g.a.endSnapshot(); g.a.destroy(); g.b.destroy(); g.n = Pair(clock); g.a = mkMatch(g.n.a, { restore: end }); g.b = mkMatch(g.n.b, { seat }); all.push(g.a, g.b); eq(g.b.state.rev, 0, 'a joiner that was reloaded counts from 0'); g.n.link(); await adv(1000);
+    ok(g.a.state.phase === 'lobby' && g.b.state.phase === 'lobby' && g.a.state.role === 'lab' && g.b.state.role === 'ai', 'both are in the lobby with the sides swapped', [g.a.state.phase, g.b.state.phase, g.a.state.role, g.b.state.role]);
+    g.a.ready(true); g.b.ready(true); await adv(3500); ok(g.a.state.phase === 'play' && g.b.state.phase === 'play', 'and game 2 starts'); g.a.leave(); g.b.destroy(); }
+  for (const cr of ['ai', 'lab']) { // one player waits in the rematch lobby and is already Ready when the other one follows
+    const sA = cr === 'ai' ? 'a' : 'b', sL = cr === 'ai' ? 'b' : 'a', g = await ended(cr); g[sA].rematch(); await adv(250); g.n[sL].lose = 99; g[sL].rematch(); g[sA].rematch(false); await adv(250); g.n[sL].lose = 0; await reloadEnd(g, sA);
+    g[sL].ready(true); await adv(250); g[sA].rematch(); await adv(250); ok(g[sA].state.phase === 'lobby' && g[sA].state.them.ready && g[sL].state.me.ready, 'creator ' + cr + ': the Ready that was pressed before this page followed counts', [g[sA].state.phase, g[sA].state.them.ready, g[sL].state.me.ready]);
+    g[sA].ready(true); await adv(3500); ok(g.a.state.phase === 'play' && g.b.state.phase === 'play', 'creator ' + cr + ': and the game starts'); g[sA].leave(); g[sL].destroy(); }
+
+  { // the lab's own reloads are not charged to the other player's 60 s, a real absence is
+    const g = await lob('lab'); g.a.ready(true); g.b.ready(true); await adv(4500);
+    const again = async away => { const st = VSMatch.readSnapshot(JSON.stringify(g.a.snapshot()), H); g.a.destroy(); H.G = null; g.n.reload('a'); g.a = mkMatch(g.n.a, { restore: st }); all.push(g.a); await adv(away); };
+    for (let i = 0; i < 12; i++) { await again(8000); g.n.relink('a'); await adv(1000); if (g.a.state.phase === 'deciding') g.a.choose(0); }
+    ok(g.a.snapshot().dropMs === 0 && !g.a.state.canBot && g.b.state.phase !== 'over', 'twelve reloads of the lab, 8 s each: nothing is charged, no bot', [g.a.snapshot().dropMs, g.a.state.canBot]);
+    await again(25000); let q = g.a.snapshot(); ok(q.dropMs >= 14750 && q.dropMs <= 15250 && q.away === true, 'the other player does not come back for 25 s: 15 of them count', q.dropMs);
+    const l0 = g.a.left(); await again(5000); q = g.a.snapshot(); ok(q.dropMs >= 19500 && q.dropMs <= 20500, 'a second reload meanwhile does not give 10 s more', q.dropMs); ok(g.a.left() <= l0 + 10250, 'and the count goes on');
+    await adv(60000); eq(g.a.state.canBot, true, 'in the end the bot is on offer'); eq(VSMatch.checkSnapshot(Object.assign(JSON.parse(JSON.stringify(q)), { away: 'x' }), H), null, 'a damaged "away" is refused'); g.a.leave(); g.b.destroy(); }
+
+  { // both pages count the same 60 s, whatever was used up by earlier drops
+    for (const cr of ['ai', 'lab']) { const g = await lob(cr), sA = cr === 'ai' ? 'a' : 'b', sL = cr === 'ai' ? 'b' : 'a', w = 'creator ' + cr + ': '; g.a.ready(true); g.b.ready(true); await adv(4500);
+      g.n.drop(); await adv(35000); ok(Math.abs(g.a.left() - 25000) < 300 && Math.abs(g.b.left() - 25000) < 300, w + 'first drop: 25 s left on both pages', [g.a.left(), g.b.left()]); g.n.back(); await adv(1000);
+      g.n.drop(); await adv(5000); ok(Math.abs(g[sA].left() - 20000) < 500 && Math.abs(g[sA].left() - g[sL].left()) < 300, w + 'second drop: 20 s left on both pages', [g[sA].left(), g[sL].left()]);
+      const st = g[sA].snapshot(); ok(Math.abs(st.dropMs - 40000) < 500 && VSMatch.checkSnapshot(st, H).dropMs === st.dropMs, w + 'a reload of the AI page keeps the count', st.dropMs);
+      await adv(10000); g.n.back(); await adv(1000); ok(g.a.state.phase === g.b.state.phase && ['play', 'deciding'].indexOf(g.a.state.phase) >= 0, w + 'back with 10 s to spare: the game goes on', [g.a.state.phase, g.b.state.phase]);
+      for (const away of [-1, 60001, 1.5, 'x', null]) { const b0 = g[sA].stats.bad; g.n[sL].raw({ type: 'st', data: { phase: 'play', pauses: { ai: 2, lab: 2 }, away } }); await adv(250); ok(g[sA].stats.bad === b0 + 1, w + 'a wrong "away" is refused: ' + away); }
+      eq(VSMatch.checkSnapshot(Object.assign({}, st, { dropMs: 60001 }), H), null, w + 'and a damaged count in the AI snapshot');
+      // 50 s are used up: the lab's bot is on offer after 10 s, the AI page gives the lab 20 s (it may be reloading), and ends the match when its count says 0
+      g.n.drop(); await adv(10500); ok(g[sL].state.canBot && g[sA].state.phase === 'dropped' && Math.abs(g[sA].left() - 9500) < 300, w + '10 s later: the bot on offer, the AI page still counts', [g[sL].state.canBot, g[sA].left(), g[sA].state.phase]);
+      await adv(9000); eq(g[sA].state.phase, 'dropped', w + 'not over before the count ends'); await adv(1000); ok(g[sA].state.phase === 'over' && g[sA].state.result.why === 'lost', w + 'over when it says 0, not 40 s later', g[sA].state.phase); g[sL].leave(); g[sA].destroy(); } }
+  { // a refused swap is told to the one who asked, once
+    const g = await lob('ai'); let no = 0; g.b.on('swapno', () => no++); g.b.askSwap(); await adv(300); g.a.answerSwap(false); await adv(300); ok(no === 1 && !g.b.state.swapPending, 'swap refused: the joiner hears it', no);
+    g.b.askSwap(); await adv(300); g.a.answerSwap(true); await adv(300); eq(no, 1, 'swap accepted: no refusal'); g.a.leave(); g.b.destroy(); }
+
+  { // the lab's page freezes (a phone in a pocket) and hears only afterwards that the link was lost: the missed time is not played. A tab that is only slowed down to one pump a second keeps the pace
+    for (const pace of ['slow', 'std', 'fast']) { const g = await lob('lab'); g.a.setSetting('pace', pace); await adv(300); g.a.ready(true); g.b.ready(true); await adv(4500); const now0 = clock.now; let jump = 0; clock.now = () => now0() + jump; const D = () => g.a.sim.G ? g.a.sim.G.day : g.a.state.day;
+      let d = D(); jump += 60000; g.n.drop(); g.n.back(); await adv(1250); ok(D() - d <= Math.ceil(3.5 * K.pace[pace]) , pace + ': 60 s frozen, then the drop is noticed: no days played in a rush', D() - d);
+      g.a.leave(); g.b.destroy(); clock.now = now0; } }
+
+  // H-2: the link is up, but the lab says nothing any more
+  sec('a lab that stops talking');
+  for (const cr of ['ai', 'lab']) { const sA = cr === 'ai' ? 'a' : 'b', sL = cr === 'ai' ? 'b' : 'a', w = 'creator ' + cr + ': ', go = async () => { const g = await lob(cr); g.a.ready(true); g.b.ready(true); await adv(4500); return g; };
+    let g = await go(); g.n[sL].lose = 1e9; await adv(8500); eq(g[sA].state.phase, 'play', w + '8 s without a word: not yet'); await adv(3500); ok(g[sA].state.phase === 'dropped' && g.n[sA].state === 'linked' && g[sA].left() > 50000, w + 'about 10 s: shown as a lost link, with its count', [g[sA].state.phase, g[sA].left()]);
+    g.n[sL].lose = 0; await adv(4000); ok(g[sA].state.phase === g[sL].state.phase && ['play', 'deciding'].indexOf(g[sA].state.phase) >= 0, w + 'the lab talks again: the game goes on', [g[sA].state.phase, g[sL].state.phase]);
+    g.n[sL].lose = 1e9; await adv(75000); ok(g[sA].state.phase === 'over' && g[sA].state.result.kind === 'abandoned' && g[sA].state.result.why === 'lost', w + 'it never does: the match is over after the count', g[sA].state.phase); g.n[sL].lose = 0; g[sL].leave(); g[sA].destroy();
+    // one lost sync is asked for before anything is shown
+    g = await go(); const n0 = g.n[sA].log.filter(m => m.type === 'lobby').length; g.n[sL].lose = 1e9; await adv(6500); ok(g.n[sA].log.filter(m => m.type === 'lobby').length === n0 + 1 && g[sA].state.phase === 'play', w + 'after 5 s the AI page asks once'); g.n[sL].lose = 0; await adv(3000); eq(g[sA].state.phase === 'dropped', false, w + 'and nothing is shown when the answer comes'); g[sL].leave(); g[sA].destroy(); }
+  { // nothing new to show for a long time (the view does not change): no false alarm
+    const g = await lob('lab'); g.a.ready(true); g.b.ready(true); await adv(4500); const v = g.a.sim.ai.view(), real = g.a.sim.ai.view, step = g.a.sim.step; let seen = 0; g.b.on('phase', p => { if (p.phase === 'dropped') seen++; });
+    g.a.sim.ai.view = () => v; g.a.sim.step = () => {}; await adv(60000); eq(seen, 0, 'a minute without a change on the lab side: the AI page stays connected'); g.a.sim.ai.view = real; g.a.sim.step = step;
+    g.a.leave(); g.b.destroy(); }
+  { // the AI's page itself was frozen: its timers fire late, all at once, before the waiting messages
+    const g = await lob('lab'); g.a.ready(true); g.b.ready(true); await adv(4500); let seen = 0; g.b.on('phase', p => { if (p.phase === 'dropped') seen++; }); const keep = Object.assign({}, clock); let jump = 0;
+    const now0 = clock.now; clock.now = () => now0() + jump; jump = 45000; await adv(1500); eq(seen, 0, 'the clock jumps 45 s ahead: the lab is not blamed'); await adv(5000); eq(seen, 0, 'nor later'); g.a.leave(); g.b.destroy(); clock.now = keep.now; }
 
   const errs = all.reduce((t, m) => t.concat(m.stats.err), []);
   eq(errs.length, 0, 'no listener or handler threw anywhere', errs.slice(0, 3));

@@ -419,7 +419,10 @@ test('reload and return', () => {
   a.send('lostinflight', 1);
   const b2 = session(hub, clock, { code: 'CDEFG', create: false, storage: store, transport: t2 });
   clock.advance(100);
-  eq(b2.log, ['peer'], 'returning joiner is linked');
+  eq(b2.log, [], 'a seat taken a moment ago is not handed over again at once');
+  eq(a.stats.busy, 1, 'the room said busy');
+  clock.advance(3000);
+  eq(b2.log, ['peer'], 'returning joiner is linked on its next try');
   eq(a.log, ['open', 'peer', 'drop', 'back'], 'creator sees drop then back');
   let backPayload = null; a.on('back', p => { backPayload = p; });
   let peerPayload = null;
@@ -451,7 +454,7 @@ test('a duplicated tab takes the seat and the old one is told', () => {
   const b1 = session(hub, clock, { code: 'DEFGH', create: false, storage: store });
   clock.advance(10);
   const b2 = session(hub, clock, { code: 'DEFGH', create: false, storage: store });
-  clock.advance(1000);
+  clock.advance(3000);
   eq(b1.log, ['peer', 'close:replaced'], 'old tab closed as replaced, no ping-pong');
   eq(b2.state, 'linked', 'new tab linked');
   ok(!!store.m['vsnet.tok.DEFGH'], 'token kept for the new tab');
@@ -470,6 +473,144 @@ test('creator restarts: joiner redials into the new room', () => {
   clock.advance(5000);
   eq(a2.log, ['open', 'peer'], 'new creator gets peer');
   eq(back, { fresh: true }, 'joiner back, told the creator is fresh');
+});
+
+test('creator reloads: the room comes back for the same guest only', () => {
+  const clock = makeClock(), hub = makeHub(clock), storeA = makeStore(), storeB = makeStore();
+  const a = session(hub, clock, { code: 'EFGHK', create: true, storage: storeA });
+  clock.advance(10);
+  eq(Object.keys(storeA.m), [], 'creator stores nothing before it has a guest');
+  const b = session(hub, clock, { code: 'EFGHK', create: false, storage: storeB });
+  clock.advance(10);
+  eq(Object.keys(storeA.m), ['vsnet.host.EFGHK'], 'creator keeps the guest token under the room code');
+  eq(storeA.m['vsnet.host.EFGHK'], storeB.m['vsnet.tok.EFGHK'], 'it is the token the guest showed');
+  let back = null, peer = null; b.on('back', p => { back = p; });
+  b.send('lost', 1);
+  hub.cutAll(); delete hub.rooms.EFGHK;      // the creator's page reloads: no goodbye, the room id is free again
+  const a2 = VSNet.open({ code: 'EFGHK', create: true, storage: storeA, transport: hub.transport(), timers: clock, now: clock.now });
+  a2.log = []; a2.msgs = []; a2.on('peer', p => { peer = p; a2.log.push('peer'); }); a2.on('open', () => a2.log.push('open')); a2.on('msg', m => a2.msgs.push(m));
+  clock.advance(10);
+  eq(a2.log, ['open'], 'the room is registered again under the same code');
+  const x = rawDial(hub, clock, 'EFGHK', { k: 'hi', v: VSNet.V, tok: 'stranger-token-1234', sid: 'stranger' });
+  clock.advance(10);
+  eq(x.got, [{ k: 'no', why: 'full' }], 'a stranger who gets there first is refused: the seat is kept');
+  eq(a2.state, 'waiting', 'and the creator still waits for its guest');
+  clock.advance(8000);
+  eq(a2.log, ['open', 'peer'], 'the guest redials into the new page');
+  eq(peer, { resumed: true }, 'the creator is told it is the guest from before');
+  eq(back, { fresh: true }, 'the guest is told the creator page is fresh');
+  eq(b.log, ['peer', 'drop', 'back'], 'guest: drop, then back');
+  a2.send('sync', 1); b.send('cmd', 2); clock.advance(10);
+  eq(b.msgs, [{ type: 'sync', data: 1 }], 'new creator page talks to the guest');
+  eq(a2.msgs.slice(-1), [{ type: 'cmd', data: 2 }], 'guest talks to the new creator page');
+  a2.close(); clock.advance(1000);
+  eq(Object.keys(storeA.m), [], 'closing the room forgets the guest token');
+  // a damaged stored token is ignored
+  const st = makeStore(); st.setItem('vsnet.host.EFGHM', 'x');
+  const a3 = session(hub, clock, { code: 'EFGHM', create: true, storage: st }); clock.advance(10);
+  const b3 = session(hub, clock, { code: 'EFGHM', create: false }); clock.advance(10);
+  eq(b3.log, ['peer'], 'a stored token of the wrong shape does not lock the room');
+  a3.close(); clock.advance(1000);
+});
+
+test('a page that comes back to its seat keeps trying for as long as it may', () => {
+  // joiner: the room is away for most of a minute (its page is being reloaded, or the tab was closed and opened again)
+  let clock = makeClock(), hub = makeHub(clock), st = makeStore(); st.setItem('vsnet.tok.EFGHN', 'guest-token-1234'); const stA = makeStore(); stA.setItem('vsnet.host.EFGHN', 'guest-token-1234');
+  let b = session(hub, clock, { code: 'EFGHN', create: false, storage: st, back: 60000 }), tries = 0; b.on('retry', p => { tries++; eq(p, { code: 'noroom' }, 'back: the retry event says why'); });
+  clock.advance(55000);
+  ok(b.state === 'opening' && b.log.length === 0 && tries >= 20, 'back: 55 s without the room: still trying, no error (' + tries + ' tries)');
+  const a = session(hub, clock, { code: 'EFGHN', create: true, storage: stA }); clock.advance(3000);
+  eq(b.log, ['peer'], 'back: the room returns: linked'); eq(a.log, ['open', 'peer'], 'back: the creator too');
+  a.close(); clock.advance(1000);
+  // nobody comes: the error is the one the tries ended with, after the whole minute
+  b = session(hub, clock, { code: 'EFGHP', create: false, back: 60000 }); clock.advance(59000); eq(b.state, 'opening', 'back: 59 s: not given up'); clock.advance(2500);
+  eq(b.log, ['error:noroom', 'close:error'], 'back: given up after 60 s, with the reason');
+  // a new visitor still hears at once
+  b = session(hub, clock, { code: 'EFGHP', create: false }); clock.advance(100); eq(b.log, ['error:noroom', 'close:error'], 'without back: at once');
+  // creator: the code is still taken by the page that is going away; then the broker is down for a while
+  const o = session(hub, clock, { code: 'EFGHQ', create: true }); clock.advance(10);
+  let c = session(hub, clock, { code: 'EFGHQ', create: true, back: 60000 }); clock.advance(5000); eq([c.state, c.log.length], ['opening', 0], 'back: the code is taken: waits');
+  o.close(); clock.advance(3000); eq(c.log, ['open'], 'back: and gets it when it is free'); c.close(); clock.advance(500);
+  hub.down = true; c = session(hub, clock, { code: 'EFGHR', create: true, back: 60000 }); b = session(hub, clock, { code: 'EFGHR', create: false, back: 60000 }); clock.advance(40000); eq([c.state, b.state], ['opening', 'opening'], 'back: no broker for 40 s: both still trying');
+  hub.down = false; clock.advance(5000); ok(c.state === 'linked' && b.state === 'linked', 'back: the broker returns: linked'); c.close(); clock.advance(1000);
+  hub.down = true; c = session(hub, clock, { code: 'EFGHS', create: true, back: 20000 }); clock.advance(21000); eq(c.log, ['error:broker', 'close:error'], 'back: a shorter time is kept too'); hub.down = false;
+  // full and version are final
+  const a4 = session(hub, clock, { code: 'EFGHT', create: true }); clock.advance(10); session(hub, clock, { code: 'EFGHT', create: false }); clock.advance(10);
+  b = session(hub, clock, { code: 'EFGHT', create: false, back: 60000 }); clock.advance(100); eq(b.log, ['error:full', 'close:error'], 'back: somebody else has the seat: said at once'); a4.close(); clock.advance(1000);
+});
+
+test('close("replaced"): another tab takes the seat, the other side only sees a short drop', () => {
+  for (const creator of [true, false]) {
+    const clock = makeClock(), hub = makeHub(clock), sa = makeStore(), sb = makeStore(), w = creator ? 'creator tab: ' : 'joiner tab: ';
+    const a = session(hub, clock, { code: 'EFGHU', create: true, storage: sa }); clock.advance(10); const b = session(hub, clock, { code: 'EFGHU', create: false, storage: sb }); clock.advance(3000);
+    const old = creator ? a : b, other = creator ? b : a, copy = makeStore(); Object.assign(copy.m, (creator ? sa : sb).m);
+    old.close('replaced'); const n = session(hub, clock, { code: 'EFGHU', create: creator, storage: copy, back: 60000 }); clock.advance(6000);
+    eq(old.log.slice(-1), ['close:replaced'], w + 'the old tab is closed'); ok(Object.keys((creator ? sa : sb).m).length === 1, w + 'the seat is not forgotten');
+    eq(other.log.filter(x => /^close|^error/.test(x)), [], w + 'the other player hears no goodbye'); eq(other.log.slice(-2), ['drop', 'back'], w + 'only drop, then back');
+    ok(n.state === 'linked' && other.state === 'linked', w + 'the new tab has the link'); n.send('x', 1); clock.advance(10); eq(other.msgs.slice(-1), [{ type: 'x', data: 1 }], w + 'and it works');
+    n.close(); clock.advance(1000);
+  }
+});
+
+test('a seat is kept through an error, and given up when nobody comes back to it', () => {
+  // the caller closes the session from inside its error handler, as the page does when it puts up a message
+  let clock = makeClock(), hub = makeHub(clock), sb = makeStore(), sa = makeStore();
+  const a = session(hub, clock, { code: 'EFGHV', create: true, storage: sa }); clock.advance(10); let b = session(hub, clock, { code: 'EFGHV', create: false, storage: sb }); clock.advance(3000); ok(b.state === 'linked', 'linked');
+  b.close('replaced'); clock.advance(500); hub.down = true; b = session(hub, clock, { code: 'EFGHV', create: false, storage: sb, back: 20000 }); b.on('error', () => b.close('left')); clock.advance(21000);
+  eq(b.state, 'closed', 'given up while the broker is down'); ok(!!sb.getItem('vsnet.tok.EFGHV'), 'the seat token is still there'); hub.down = false;
+  b = session(hub, clock, { code: 'EFGHV', create: false, storage: sb }); clock.advance(3000); eq(b.state, 'linked', '"Try again" gets the seat back, not "full"'); b.close(); clock.advance(500); ok(!sb.getItem('vsnet.tok.EFGHV'), 'leaving on purpose still forgets it'); a.close();
+  // the creator is away for more than a minute: the joiner gives up, the creator returns, and the joiner can still get into its own room
+  clock = makeClock(); hub = makeHub(clock); sb = makeStore(); sa = makeStore();
+  let h = session(hub, clock, { code: 'EFGHX', create: true, storage: sa }); clock.advance(10); b = session(hub, clock, { code: 'EFGHX', create: false, storage: sb }); clock.advance(3000); h.close('replaced'); clock.advance(62000);
+  eq(b.log.slice(-1), ['close:lost'], 'the joiner gave up'); h = session(hub, clock, { code: 'EFGHX', create: true, storage: sa, back: 60000 }); clock.advance(1000);
+  b = session(hub, clock, { code: 'EFGHX', create: false, storage: sb }); clock.advance(3000); eq(b.state, 'linked', 'and gets its seat back when the creator returns'); h.close(); clock.advance(500);
+  // the guest closed its tab for good; the creator's page was reloaded; a friend opens the link in a new tab
+  for (const hold of [false, true]) {
+    clock = makeClock(); hub = makeHub(clock); sa = makeStore(); sa.setItem('vsnet.host.EFGHW', 'guest-token-1234'); const w = hold ? 'a game is running: ' : 'lobby: ';
+    const c = session(hub, clock, { code: 'EFGHW', create: true, storage: sa, back: 60000, hold }); clock.advance(50000);
+    let n = session(hub, clock, { code: 'EFGHW', create: false }); clock.advance(500); eq(n.log, ['error:full', 'close:error'], w + 'for 60 s the seat is the old guest\'s');
+    clock.advance(11000); n = session(hub, clock, { code: 'EFGHW', create: false }); clock.advance(3000);
+    if (hold) { eq(n.log, ['error:full', 'close:error'], w + 'nobody else gets the seat later either'); const o = makeStore(); o.setItem('vsnet.tok.EFGHW', 'guest-token-1234'); const g = session(hub, clock, { code: 'EFGHW', create: false, storage: o }); clock.advance(3000); eq(g.state, 'linked', w + 'the old guest still does'); }
+    else { eq(n.state, 'linked', w + 'then it is free'); ok(sa.getItem('vsnet.host.EFGHW') && sa.getItem('vsnet.host.EFGHW') !== 'guest-token-1234', w + 'and belongs to the new guest'); }
+    c.close(); clock.advance(500);
+  }
+});
+
+test('limits: hello storms, waiting visitors, floods', () => {
+  // a seat cannot change hands faster than once in 2 s, so re-sending hello cannot keep the room in drop/back for ever
+  let clock = makeClock(), hub = makeHub(clock), a = session(hub, clock, { code: 'FGHJK', create: true }), b = null;
+  clock.advance(10);
+  const tok = 'attacker-token-12';                               // a hostile guest: it holds the seat token and says hello by hand
+  let v = rawDial(hub, clock, 'FGHJK', { k: 'hi', v: VSNet.V, tok, sid: 's0' });
+  eq(a.log, ['open', 'peer'], 'limits: first hello takes the seat');
+  let okN = 0, busyN = 0;
+  for (let i = 1; i <= 100; i++) { clock.advance(200); const r = rawDial(hub, clock, 'FGHJK', { k: 'hi', v: VSNet.V, tok, sid: 's' + i }); clock.advance(5);
+    if (r.got.some(f => f.k === 'ok')) { okN++; v = r; } else if (r.got.some(f => f.k === 'no' && f.why === 'busy')) busyN++;
+    if (v.link) v.link.send({ k: 'p', t: clock.now() }); }
+  ok(okN >= 8 && okN <= 11 && busyN === 100 - okN, 'limits: 100 hellos in 20 s take the seat about once in 2 s, the rest hear busy (' + okN + ' taken, ' + busyN + ' busy)');
+  eq(a.log.filter(x => x === 'drop').length, okN, 'limits: one drop per take-over, not per hello');
+  eq(a.stats.busy, busyN, 'limits: counted');
+  // visitors that never say hello: at most 4 are kept waiting
+  const idle = []; for (let i = 0; i < 12; i++) idle.push(rawDial(hub, clock, 'FGHJK', null));
+  clock.advance(50);
+  eq(idle.filter(r => r.closed).length, 8, 'limits: only 4 silent visitors are kept, the rest are closed at once');
+  clock.advance(6000);
+  eq(idle.filter(r => r.closed).length, 12, 'limits: and those 4 are closed after 5 s');
+  // a flood of frames costs the sender its link
+  ({ clock, hub, a, b } = linked('FGHJM'));
+  const link = hub.pairs[hub.pairs.length - 1].b;                 // the joiner's end of the wire, used by hand
+  for (let i = 0; i < 1000; i++) link.send({ k: 'm', t: 'n', d: i });
+  clock.advance(10);
+  eq(a.msgs.length, 1000, 'limits: a burst of 1000 frames is fine (a queue being flushed)');
+  eq(a.state, 'linked', 'limits: still linked');
+  for (let s = 0; s < 5; s++) { for (let i = 0; i < 150; i++) link.send({ k: 'm', t: 'n', d: i }); clock.advance(1000); }
+  ok(a.state === 'linked' && a.msgs.length === 1750 && a.stats.flood === 0, 'limits: 150 frames a second goes on for ever');
+  for (let i = 0; i < 5000; i++) link.send({ k: 'm', t: 'lobby', d: {} });
+  clock.advance(10);
+  ok(a.msgs.length < 1750 + 1300 && a.stats.flood === 1, 'limits: 5000 frames at once: the rest is not delivered (' + (a.msgs.length - 1750) + ' got through)');
+  clock.advance(8000);
+  ok(a.log.slice(-2).join() === 'drop,back' && a.state === 'linked', 'limits: the link is dropped; a joiner page that redials is let back in');
+  a.close(); clock.advance(1000);
 });
 
 test('noroom, taken, broker, timeout, bad code, unsupported', () => {
@@ -576,13 +717,21 @@ function makeBroker(clock) {
     }
     connect(peer, options) {
       if (this.disconnected) { this._err('disconnected', 'Cannot connect to new Peer after disconnecting from server.'); return undefined; }
-      const c = new Conn(peer, this, options); this.conns.push(c); br.lastConnect = { peer, options };
+      const c = new Conn(peer, this, options); this.conns.push(c);
+      const pcOf = () => ({ remoteDescription: null, connectionState: 'new', fns: [], addEventListener(t, fn) { if (t === 'connectionstatechange') this.fns.push(fn); }, to(v) { this.connectionState = v; this.fns.forEach(x => x()); } });
+      c.peerConnection = pcOf(); br.lastConnect = { peer, options };
       clock.setTimeout(() => {
         const target = br.peers[peer];
-        if (!target || !target.open) { this._err('peer-unavailable', 'Could not connect to peer ' + peer); return; }
+        if (!target || !target.open) { if (br.silent) return; this._err('peer-unavailable', 'Could not connect to peer ' + peer); return; }
         const r = new Conn(this.id, target, { serialization: options.serialization, reliable: options.reliable, metadata: options.metadata });
-        target.conns.push(r); c.other = r; r.other = c;
+        target.conns.push(r); c.other = r; r.other = c; r.peerConnection = pcOf();
         target.emit('connection', r);
+        if (br.nat) {                   // the offer and the answer arrive, but the networks do not let the two browsers at each other
+          c.peerConnection.remoteDescription = r.peerConnection.remoteDescription = {};
+          if (br.nat === 'chrome') clock.setTimeout(() => { r.peerConnection.to('failed'); c.peerConnection.to('failed'); }, 15500);      // PeerJS itself says nothing
+          if (br.nat === 'failed') clock.setTimeout(() => { for (const x of [c, r]) x.emit('error', Object.assign(new Error('Negotiation failed.'), { type: 'negotiation-failed' })); }, 15500);
+          return;
+        }
         clock.setTimeout(() => { c.open = true; r.open = true; r.emit('open'); c.emit('open'); }, 0);
       }, 0);
       return c;
@@ -608,6 +757,27 @@ function makeBroker(clock) {
   br.kickFromBroker = id => { const p = br.peers[id]; if (p) { p._err('network', 'Lost connection to server.'); p.disconnect(); } };
   return br;
 }
+
+test('PeerJS transport: the reason a join fails is the true one', () => {
+  const clock = makeClock(), br = makeBroker(clock);
+  const mk = (code, create, back) => { const s = VSNet.open({ code, create, back, peerFactory: br.factory, timers: clock, now: clock.now, storage: makeStore() }); s.log = [];
+    for (const e of ['open', 'peer', 'drop', 'back', 'close', 'error', 'nopath']) s.on(e, p => s.log.push(e + (e === 'close' ? ':' + p.reason : e === 'error' ? ':' + p.code : ''))); return s; };
+  // the two networks do not connect: both sides are told, and the room stays open
+  const a = mk('MNPQV', true); clock.advance(10); eq(a.service(), true, 'the connection service is there');
+  br.nat = 'chrome'; let b = mk('MNPQV', false); clock.advance(16000); eq(b.log, ['error:nopath', 'close:error'], 'joiner: the browser gave up and PeerJS kept quiet: said at once'); eq(a.log, ['open', 'nopath'], 'creator too'); a.log.length = 1;
+  br.nat = 'failed'; b = mk('MNPQV', false); clock.advance(15000); eq(b.state, 'opening', 'still looking for a way'); clock.advance(1000);
+  eq(b.log, ['error:nopath', 'close:error'], 'joiner: no direct way, said as soon as the browser gives up'); eq(a.log, ['open', 'nopath'], 'creator: hears of it'); eq(a.state, 'waiting', 'and the room stays open');
+  br.nat = 'silent'; b = mk('MNPQV', false); clock.advance(21000); eq(b.log, ['error:nopath', 'close:error'], 'a browser that never says that it failed: the same after 20 s'); eq(a.log, ['open', 'nopath', 'nopath'], 'creator too');
+  br.nat = 'failed'; b = mk('MNPQV', false, 40000); clock.advance(39000); eq(b.state, 'opening', 'a returning page keeps trying'); clock.advance(3000); eq(b.log, ['error:nopath', 'close:error'], 'and then names the same reason');
+  clock.advance(30000); br.nat = ''; b = mk('MNPQV', false); clock.advance(3000); eq([a.state, b.state], ['linked', 'linked'], 'from another network the same room works'); const n = a.log.filter(x => x === 'nopath').length; clock.advance(30000); eq(a.log.filter(x => x === 'nopath').length, n, 'and a link that works raises no false alarm');
+  // a code the service says nothing about
+  b = mk('ZZZQX', false); clock.advance(100); eq(b.log, ['error:noroom', 'close:error'], 'unknown code, the service says so');
+  br.silent = true; b = mk('ZZZQX', false); clock.advance(21000); eq(b.log, ['error:noanswer', 'close:error'], 'unknown code, the service keeps quiet: no answer from that room, not a slow service');
+  // the service itself is away
+  br.down = true; b = mk('ZZZQX', false); clock.advance(100); eq(b.log, ['error:broker', 'close:error'], 'no service: still said as before');
+  br.kickFromBroker('misaligned-vs-MNPQV'); eq(a.service(), false, 'a page that lost the service knows it'); eq(a.state, 'linked', 'though its link lives on'); br.down = false; clock.advance(4000); eq(a.service(), true, 'and that it is back');
+  a.close(); clock.advance(1000); eq(a.service(), null, 'a closed session cannot tell');
+});
 
 test('PeerJS transport: ids, options, link, messages', () => {
   const clock = makeClock(), br = makeBroker(clock);

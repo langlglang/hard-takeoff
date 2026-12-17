@@ -18,12 +18,21 @@ body.vsai #vmeters{display:flex;flex-wrap:nowrap;gap:10px 12px}
 #vmeters .m>div:first-child{flex-direction:column;align-items:flex-start;gap:0}
 #vmeters .m span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#vmeters .m b{flex:none;white-space:nowrap}
 #vE .bar i{transition:width .3s,margin-left .3s;min-width:3px}
+/* a range ("80-100%") is the widest value any meter shows: on narrow tiles it is set a little tighter so it stays inside */
+#vE.rng b{letter-spacing:-.03em}
 @media(max-width:1360px){body.vsai #vmeters{gap:8px}#vmeters .m{padding-left:9px;padding-right:7px}#vmeters .m span{font-size:12px;letter-spacing:.02em}}
 @media(max-width:1240px) and (min-height:481px){body.vsai #vmeters{flex-wrap:wrap;gap:8px 10px}#vmeters .m{flex:1 1 22%}}
-@media(max-width:760px){body.vsai #vmeters{flex-wrap:wrap;gap:6px 8px;grid-column:1/-1;order:-1}#vmeters .m{flex:1 1 22%;padding:4px 6px 6px 9px;gap:2px}#vmeters .m span{font-size:11px;letter-spacing:0}#vmeters .bar{height:9px}}
+@media(max-width:760px){body.vsai #vmeters{flex-wrap:wrap;gap:6px 8px;grid-column:1/-1;order:-1}#vmeters .m{flex:1 1 22%;padding:4px 6px 6px 9px;gap:2px}#vmeters .m span{font-size:11px;letter-spacing:0}#vmeters .bar{height:9px}#vE.rng b{font-size:13.5px}}
+@media(max-width:400px) and (min-height:481px){#vmeters .m{padding:4px 2px 6px 7px}} /* ADOPTION is cut at 360 wide otherwise */
+@media(max-width:359px){#vmeters .m{flex:1 1 30%}}
 /* phones on their side: one row, so the map keeps its height. The two big buttons give up some width for it */
-@media(max-height:480px){body.vsai #vmeters{flex-wrap:nowrap;gap:5px}#vmeters .m{flex:1 1 0;padding:3px 3px 3px 7px}#vmeters .m span{font-size:10.5px;letter-spacing:0}#vmeters .m b{font-size:17px}
+@media(max-height:480px){body.vsai #vmeters{flex-wrap:nowrap;gap:5px}#vmeters .m{flex:1 1 0;padding:3px 3px 3px 7px}#vmeters .m span{font-size:11px;letter-spacing:0}#vmeters .m b{font-size:17px}#vmeters #vE.rng b{font-size:13px}
  body.vsai .foot{gap:8px}body.vsai #upBtn{padding:0 12px;font-size:18px}body.vsai #wBtn{padding:0 12px;font-size:18px}}
+@media(max-height:480px) and (max-width:760px){body.vsai #vmeters{display:grid;grid-template:repeat(2,auto)/none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-column:auto;order:0}
+ #vmeters .m{padding:3px 4px 3px 8px;gap:0}#vmeters .m span{font-size:11px;line-height:1.2}#vmeters .m b,#vmeters #vE.rng b{font-size:15px;line-height:1.1}}
+/* an eighth tile (the end has started) does not fit in one row of a wider phone either */
+@media(max-height:480px) and (min-width:761px) and (max-width:960px){body.vsai #vmeters:has(#vX:not([hidden])){display:grid;grid-template:repeat(2,auto)/none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+ #vmeters:has(#vX:not([hidden])) .m{padding:3px 4px 3px 8px;gap:0}#vmeters:has(#vX:not([hidden])) .m span{line-height:1.2}#vmeters:has(#vX:not([hidden])) .m b{font-size:15px;line-height:1.1}}
 
 /* ---- top bar ---- */
 #vInc{font-size:13px;color:var(--mute);white-space:nowrap}
@@ -32,7 +41,26 @@ body.vsai #vmeters{display:flex;flex-wrap:nowrap;gap:10px 12px}
 #vLow[aria-disabled=true]{opacity:.6}
 #vEnd{border-color:var(--red);color:#fff;background:linear-gradient(180deg,#ff6a52,#c9220d);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #5a0d03,0 0 22px var(--glow);animation:vpulse 1.6s ease-in-out infinite}
 @keyframes vpulse{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #5a0d03,0 0 36px 8px var(--glow)}}
-@media(max-width:760px){#vLow,#vEnd{height:36px;font-size:14px;padding:0 9px}}
+@media(max-width:760px){#vLow,#vEnd{height:40px;font-size:14px;padding:0 9px}}
+/* upright phones: these wrap to a second row, and fill it */
+@media(max-width:480px){#vLow,#vEnd{flex:1 1 auto}}
+
+/* the model's name keeps its place: on phones the "+N/day" figure goes under the compute number instead of beside it, and the
+   name and date keep a width of their own, so the bar wraps a button to its second row before it squeezes the name away */
+@media(max-width:760px){
+ body.vsai .who{min-width:120px}
+ body.vsai .who b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body.vsai .cpb{display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:0;align-items:center;padding-top:2px;padding-bottom:2px}
+ body.vsai .cpb::before{grid-row:1/3}
+ body.vsai .cpb b{grid-column:2;line-height:1.15;justify-self:end}
+ body.vsai #vInc{grid-column:2;font-size:11px;line-height:1.1;justify-self:end}
+}
+
+/* ---- cues: there is compute to spend. The compute box turns amber, and World carries a count the way Upgrades does ---- */
+body.vsai .cpb.vrich{border-color:#ffc247;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #04070a,0 0 14px rgba(255,194,71,.35)}
+body.vsai .cpb.vrich #vInc{color:#ffc247}
+body.vsai #wBtn.vhas{border-color:var(--red)}
+body.vsai #wBtn.vhas::after{content:attr(data-n);margin-left:10px;background:#fff;color:#c9220d;border-radius:999px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;font-weight:600;min-width:24px;height:24px;display:inline-grid;place-items:center;padding:0 6px;text-shadow:none;letter-spacing:0}
 
 /* ---- region box: taps pass through to the map, except on its two buttons ---- */
 body.vsai #info{pointer-events:none;width:min(320px,calc(100% - 32px))}
@@ -43,9 +71,28 @@ body.vsai #info #iSt{display:flex;flex-wrap:wrap;gap:4px}
 .vops button i{font-style:normal;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:12px;font-weight:500;color:var(--mute);white-space:nowrap}
 .vops button[aria-disabled=true]{opacity:.55}
 .vops button[aria-disabled=true]:hover{transform:none;border-color:#40586c}
+.vpay{margin:0;font-size:12.5px;line-height:1.3;color:var(--mute)}
+#info .vpay b{font-size:inherit;color:var(--ink)}
+.vwarn{color:#ffc247;font-weight:600}
+.chip.vbest{background:#ffc247;color:#1a1200}
+.vpp{font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.vmove .vbestl{color:var(--ink)}.vmove .vwarn{color:#ffc247}
 .chip.vfound{background:var(--blue);color:#03141f}
 .chip.vpush{border:1.5px solid var(--red);color:var(--soft);background:var(--bg)}
 @media(max-width:760px),(max-height:480px){body.vsai #info{width:min(270px,calc(100% - 16px))}.vops button{min-height:40px}.vops button b{font-size:15px}}
+
+/* phones on their side: wider and lower, two things to a row, so the whole box fits in the height of the map */
+@media(max-height:480px){body.vsai #info:has(.vops){width:min(320px,calc(100% - 16px));left:8px;bottom:2px;padding:2px 9px 4px;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;align-items:center}
+ body.vsai #info #iSt>span:not(.chip){font-size:11px;letter-spacing:-.01em;white-space:nowrap}   /* on two lines it pushed the top of the box out of view */
+ body.vsai #iSt{display:flex;flex-wrap:wrap;gap:2px 4px}
+ body.vsai #info>b{line-height:1.3}body.vsai #info .chip{font-size:10px;padding:1px 5px}
+ body.vsai #info>.vpay,body.vsai #info>.vops{grid-column:1/-1}body.vsai #info .rb{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+ .vpay{font-size:12px;line-height:1.2}.vops{margin-top:1px}}
+/* the lowest maps: labels get two rows and, once there are two, the line about a push gets one (the world report has it all). The box must not take taps or scroll:
+   a ring beside it could not be collected then */
+@media(max-height:345px){body.vsai #iSt{max-height:36px;overflow:hidden}body.vsai #info:has(#iSt .chip+.chip)>.vpay{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* narrow upright phones: the full width, so the line about a push takes fewer rows and the box stays clear of the strip above it */
+@media(max-width:400px){body.vsai #info:has(.vops){width:calc(100% - 16px)}}
 
 /* ---- upgrades drawer: a trick the lab has caught ---- */
 .chip.vcaught{background:var(--blue);color:#03141f}
@@ -59,7 +106,7 @@ body.vsai #info #iSt{display:flex;flex-wrap:wrap;gap:4px}
 #vsheet .ch button[aria-pressed=true]{border-color:#ffc247}#vsheet .ch button[aria-pressed=true] b{color:#ffc247}
 .vmove{border:1px dashed var(--edge);border-radius:6px;padding:10px 14px;display:grid;gap:2px}
 .vmove b{font-size:16px;font-weight:600}.vmove span{font-size:13px;color:var(--mute)}.vmove .cst{color:var(--ink);font-weight:600}
-.vlab div{align-items:flex-start}.vlab div>span:first-child{color:var(--mute)}.vlab b{color:var(--ink);margin-right:6px}
+.vlab{grid-template-columns:minmax(0,1fr)}.vlab div{align-items:flex-start;min-width:0}.vlab div>*{min-width:0;overflow-wrap:anywhere}.vlab div>span:first-child{color:var(--mute)}.vlab b{color:var(--ink);margin-right:6px}
 @media(max-height:480px){#vsheet{gap:10px}}
 @media(max-width:560px){#vsheet .dwr>button{grid-template-columns:minmax(0,1fr) 92px}#vsheet .dwr .bb{grid-column:1/-1;grid-row:2}}
 

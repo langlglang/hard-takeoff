@@ -1,0 +1,7 @@
+[
+ {"id":"R1","fixed":true,"title":"the AI player (room creator) reloads in the 3 s countdown: the lab starts the game and plays it alone while the AI player sits in the lobby","cases":["ai/ai/countdown"],"extra":["x8"]},
+ {"id":"R2","fixed":true,"title":"a reload by the room creator in the lobby takes back the Ready of the player who stayed","cases":["ai/ai/lobby1","lab/lab/lobby1"],"extra":[]},
+ {"id":"R3","fixed":true,"title":"a reload on the end screen: the creator lands on the start menu and the other player's Rematch stays on offer; the joiner lands in the room's lobby while the creator is still on the end screen","cases":["ai/*/end","lab/*/end"],"extra":[]},
+ {"id":"R4","fixed":true,"title":"a reload while the other player is away gives the match up after about 10 s, although the Link lost screen promises 60 s (joiner side)","cases":[],"extra":["x7 who=ai creator=lab","x7 who=lab creator=ai"]},
+ {"id":"R5","fixed":true,"title":"a duplicated lab tab leaves two copies of the game: one plays on, the other says the AI player is gone and offers the bot","cases":[],"extra":["x5b who=lab"]}
+]
